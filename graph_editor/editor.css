@@ -1,0 +1,74 @@
+.graph-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+  gap: 1rem;
+  color: var(--st-text-color, #202637);
+  font-family: inherit;
+}
+
+.graph-canvas {
+  height: 620px;
+  border: 1px solid var(--st-border-color, #d7dde5);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--st-background-color, #fff);
+}
+
+.graph-panel {
+  background: var(--st-secondary-background-color, #f4f6fa);
+  border-radius: 12px;
+  padding: 1rem;
+  align-self: start;
+}
+
+.graph-panel h3 { margin: 0; }
+.graph-panel p { margin: 0.6rem 0; font-size: 0.9rem; }
+.graph-panel details { margin-top: 1rem; }
+.graph-panel dl { display: grid; grid-template-columns: 1fr 1fr; font-size: 0.85rem; }
+.graph-panel dd { margin: 0; overflow-wrap: anywhere; }
+.graph-panel summary { cursor: pointer; }
+
+.graph-pair, .graph-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.graph-panel select, .graph-panel button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem;
+  color: inherit;
+  background: var(--st-background-color, #fff);
+  border: 1px solid var(--st-border-color, #d7dde5);
+  border-radius: 6px;
+  font: inherit;
+}
+.graph-panel button { cursor: pointer; font-size: 0.82rem; }
+.graph-panel button:disabled { opacity: 0.55; cursor: default; }
+.graph-panel button:enabled:hover { border-color: #168578; }
+.graph-legend { list-style: none; padding: 0; margin: 1rem 0 0; font-size: 0.82rem; }
+.graph-legend li { display: flex; align-items: center; gap: 0.45rem; }
+.graph-legend span { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+
+.phoneme {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 38px;
+  border: 2px solid #d2dce6;
+  border-radius: 9px;
+  background: #f7fbff;
+  color: #14324a;
+  font: 600 16px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.phoneme.highlighted { border-color: #168578; background: #d8f2ed; }
+.phoneme .react-flow__handle { width: 10px; height: 10px; background: #156d64; }
+.react-flow__edge { cursor: pointer; }
+
+@media (max-width: 740px) {
+  .graph-editor { grid-template-columns: minmax(0, 1fr); }
+  .graph-canvas { height: 500px; }
+}

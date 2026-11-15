@@ -40,3 +40,6 @@ dist/
 /reports/
 
 /src/phoneme_embeddings/classifier/weights/ResistantBias_*
+
+# Graph editor dependencies
+/graph_editor/node_modules/
