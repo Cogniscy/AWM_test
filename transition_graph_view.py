@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from transition_graph import differences, edit, initial_graph, save_version, two_step_paths, version_id
+from transition_graph import edit, initial_graph, save_version, transition, two_step_paths, version_id
 
 
 FEATURE_COLORS = {
@@ -31,19 +31,31 @@ def network(labels, shown_labels, edges, chain=()):
           "in_chain": label in chain_labels} for label in shown_labels],
         columns=["label", "x", "y", "in_chain"],
     )
-    chooser = alt.selection_point(name="vertex", fields=["label"], on="click", toggle=False, empty=False)
-    base = alt.Chart(nodes)
+    source_pick = alt.selection_point(
+        name="source_node", fields=["label"], on="click[!event.shiftKey]", toggle=False, empty=False,
+    )
+    target_pick = alt.selection_point(
+        name="target_node", fields=["label"], on="click[event.shiftKey]", toggle=False, empty=False,
+    )
+    axis = {"axis": None, "scale": alt.Scale(domain=[-1.16, 1.16])}
+    base = alt.Chart(nodes).encode(x=alt.X("x:Q", **axis), y=alt.Y("y:Q", **axis))
     points = base.mark_circle(size=450, opacity=1).encode(
-        x=alt.X("x:Q", axis=None, scale=alt.Scale(domain=[-1.16, 1.16])),
-        y=alt.Y("y:Q", axis=None, scale=alt.Scale(domain=[-1.16, 1.16])),
-        color=alt.condition(chooser, alt.value("#172b4d"), alt.value("#46657d")),
+        color=alt.condition(source_pick, alt.value("#172b4d"), alt.value("#46657d")),
         stroke=alt.condition("datum.in_chain", alt.value("#e9a52b"), alt.value("white")),
         strokeWidth=alt.condition("datum.in_chain", alt.value(3), alt.value(1)),
         tooltip=[alt.Tooltip("label:N", title="Метка")],
-    ).add_params(chooser)
-    captions = base.mark_text(color="white", fontSize=10).encode(x="x:Q", y="y:Q", text="label:N")
+    )
+    target_ring = points.mark_circle(size=650, filled=False, stroke="#118c83", strokeWidth=3).encode(
+        color=alt.value("#118c83"), stroke=alt.value("#118c83"), strokeWidth=alt.value(3),
+        opacity=alt.condition(target_pick, alt.value(1), alt.value(0)),
+    )
+    captions = base.mark_text(color="white", fontSize=10).encode(text="label:N")
+    hit_area = base.mark_circle(size=450, opacity=0).encode(
+        tooltip=[alt.Tooltip("label:N", title="Метка")],
+    ).add_params(source_pick, target_pick)
+
     if not edges:
-        return (points + captions).properties(height=580)
+        return (target_ring + points + captions + hit_area).properties(height=580)
     lines = []
     ordered_edges = sorted(edges, key=lambda edge: (edge["source"], edge["target"]) in chain_edges)
     for edge in ordered_edges:
@@ -68,15 +80,15 @@ def network(labels, shown_labels, edges, chain=()):
     arrow_opacity = alt.condition("datum.in_chain", alt.value(1), alt.value(.22 if chain else .85))
     tooltip = ["source:N", "target:N", "feature:N", "from:N", "to:N"]
     rules = line.mark_rule().encode(
-        x="x:Q", y="y:Q", x2="end_x:Q", y2="end_y:Q", color=color, tooltip=tooltip,
+        x=alt.X("x:Q", **axis), y=alt.Y("y:Q", **axis), x2="end_x:Q", y2="end_y:Q", color=color, tooltip=tooltip,
         opacity=line_opacity,
         strokeWidth=alt.condition("datum.in_chain", alt.value(4), alt.value(1.5)),
     )
     arrows = line.mark_point(shape="triangle-up", filled=True, size=42).encode(
-        x="arrow_x:Q", y="arrow_y:Q", angle=alt.Angle("angle:Q", scale=None),
+        x=alt.X("arrow_x:Q", **axis), y=alt.Y("arrow_y:Q", **axis), angle=alt.Angle("angle:Q", scale=None),
         color=color, opacity=arrow_opacity, tooltip=tooltip,
     )
-    return (rules + arrows + points + captions).properties(height=580)
+    return (rules + arrows + target_ring + points + captions + hit_area).properties(height=580)
 
 
 def render(root):
@@ -101,7 +113,7 @@ def render(root):
     enabled = [edge for edge in graph["edges"] if edge["enabled"]]
     st.caption(f"{len(labels)} метка · {len(enabled)} включённых переходов · "
                f"{len(graph['edges']) - len(enabled)} отключено")
-    view, editor, routes = st.tabs(["Просмотр", "Редактирование", "Двухшаговые пути"])
+    view, routes = st.tabs(["Схема", "Двухшаговые пути"])
     with view:
         focus = st.selectbox("Фильтр по метке", [None, *labels], format_func=lambda v: v or "Все")
         features = st.multiselect("Фильтр по признаку", sorted({e["feature"] for e in enabled}))
@@ -121,39 +133,53 @@ def render(root):
         if not shown:
             st.info("Нет включённых переходов для выбранных фильтров.")
         st.caption(f"На графе · {len(shown_labels)} фонем · {len(shown)} переходов")
-        selected = st.altair_chart(network(labels, shown_labels, shown, chains.get(chain, ())),
-                                   width="stretch",
-                                  on_select="rerun", selection_mode="vertex", key="transition_network")
-        selected_nodes = selected.selection.get("vertex", [])
-        label = selected_nodes[0]["label"] if selected_nodes else focus
-        label = st.selectbox("Метка для просмотра", labels,
-                             index=labels.index(label) if label in labels else 0,
-                             key=f"transition_inspect_{label}")
-        info = graph["labels"][label]
-        st.write(f"**{label} · {info['ipa']}**")
-        st.write(info["features"])
-        st.dataframe([info["counts"]], hide_index=True)
-        st.dataframe([{**e, "from": str(e["from"]), "to": str(e["to"])}
-                      for e in enabled if label in (e["source"], e["target"])], hide_index=True)
-    with editor:
-        source = st.selectbox("Из", labels, index=labels.index("b") if "b" in labels else 0)
-        target = st.selectbox("В", labels, index=labels.index("p") if "p" in labels else 0)
+        st.caption("Нажми на исходную фонему, затем Shift + клик по целевой. Можно выбрать пару и под схемой.")
+        selected = st.altair_chart(
+            network(labels, shown_labels, shown, chains.get(chain, ())),
+            width="stretch", on_select="rerun", selection_mode=["source_node", "target_node"],
+            key=f"transition_network_{base}",
+        )
+        source_nodes = selected.selection.get("source_node", [])
+        target_nodes = selected.selection.get("target_node", [])
+        picked_source = source_nodes[0]["label"] if source_nodes else None
+        picked_target = target_nodes[0]["label"] if target_nodes else None
+        source_col, target_col = st.columns(2)
+        source = source_col.selectbox("Из", labels, index=labels.index(picked_source or "b")
+                                     if (picked_source or "b") in labels else 0,
+                                     key=f"transition_source_{base}_{picked_source}")
+        target = target_col.selectbox("В", labels, index=labels.index(picked_target or "p")
+                                     if (picked_target or "p") in labels else 0,
+                                     key=f"transition_target_{base}_{picked_target}")
         active = {(e["source"], e["target"]) for e in enabled}
         forward = "включён" if (source, target) in active else "отключён или отсутствует"
         backward = "включён" if (target, source) in active else "отключён или отсутствует"
         st.caption(f"{source} → {target} · {forward} | {target} → {source} · {backward}")
-        diff = differences(graph["labels"], source, target)
-        st.dataframe([{"Признак": k, "До": str(v[0]), "После": str(v[1])}
-                      for k, v in diff.items()], hide_index=True)
-        actions = {"enable": "Добавить или включить", "disable": "Отключить",
-                   "reverse": "Развернуть", "both": "Включить оба направления"}
-        action = st.selectbox("Действие", list(actions), format_func=actions.get)
-        if st.button("Применить переход"):
-            try:
-                st.session_state.transition_draft = edit(graph, source, target, action)
-                st.rerun()
-            except ValueError as error:
-                st.error(str(error))
+        try:
+            pair = transition(graph["labels"], source, target)
+        except ValueError as error:
+            st.caption(str(error))
+        else:
+            st.caption(f"{pair['feature']} · {pair['from']} → {pair['to']}")
+            has_forward = (source, target) in active
+            has_backward = (target, source) in active
+            actions = [
+                ("Добавить стрелку", "enable", has_forward),
+                ("Убрать стрелку", "disable", not has_forward),
+                ("Развернуть", "reverse", not has_forward),
+                ("Оба направления", "both", has_forward and has_backward),
+            ]
+            for col, (title, action, disabled) in zip(st.columns(4), actions):
+                if col.button(title, disabled=disabled):
+                    st.session_state.transition_draft = edit(graph, source, target, action)
+                    st.rerun()
+        with st.expander("Сведения о фонеме"):
+            label = source
+            info = graph["labels"][label]
+            st.write(f"**{label} · {info['ipa']}**")
+            st.write(info["features"])
+            st.dataframe([info["counts"]], hide_index=True)
+            st.dataframe([{**e, "from": str(e["from"]), "to": str(e["to"])}
+                          for e in enabled if label in (e["source"], e["target"])], hide_index=True)
     with routes:
         paths = two_step_paths(enabled)
         multiple = st.checkbox("Только пары с несколькими порядками признаков")
