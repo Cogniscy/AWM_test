@@ -9,25 +9,44 @@ import streamlit as st
 from transition_graph import differences, edit, initial_graph, save_version, two_step_paths, version_id
 
 
-def network(labels, edges):
+FEATURE_COLORS = {
+    "backness": "#007b83",
+    "height": "#aa4733",
+    "manner": "#7754a3",
+    "palatalized": "#c45c00",
+    "place": "#2166ac",
+    "voice": "#267638",
+    "vowel_variant": "#ad3e77",
+}
+
+
+def network(labels, shown_labels, edges, chain=()):
     coords = {label: (math.cos(angle), math.sin(angle))
               for i, label in enumerate(labels)
               for angle in [2 * math.pi * i / len(labels)]}
-    nodes = pd.DataFrame([{"label": label, "x": x, "y": y}
-                          for label, (x, y) in coords.items()])
-    chooser = alt.selection_point(name="vertex", fields=["label"], on="click", toggle=False)
+    chain_edges = {(edge["source"], edge["target"]) for edge in chain}
+    chain_labels = {label for pair in chain_edges for label in pair}
+    nodes = pd.DataFrame(
+        [{"label": label, "x": coords[label][0], "y": coords[label][1],
+          "in_chain": label in chain_labels} for label in shown_labels],
+        columns=["label", "x", "y", "in_chain"],
+    )
+    chooser = alt.selection_point(name="vertex", fields=["label"], on="click", toggle=False, empty=False)
     base = alt.Chart(nodes)
     points = base.mark_circle(size=450, opacity=1).encode(
         x=alt.X("x:Q", axis=None, scale=alt.Scale(domain=[-1.16, 1.16])),
         y=alt.Y("y:Q", axis=None, scale=alt.Scale(domain=[-1.16, 1.16])),
-        color=alt.condition(chooser, alt.value("#3878a9"), alt.value("#a1b5c6")),
+        color=alt.condition(chooser, alt.value("#172b4d"), alt.value("#46657d")),
+        stroke=alt.condition("datum.in_chain", alt.value("#e9a52b"), alt.value("white")),
+        strokeWidth=alt.condition("datum.in_chain", alt.value(3), alt.value(1)),
         tooltip=[alt.Tooltip("label:N", title="Метка")],
     ).add_params(chooser)
-    captions = base.mark_text(color="white").encode(x="x:Q", y="y:Q", text="label:N")
+    captions = base.mark_text(color="white", fontSize=10).encode(x="x:Q", y="y:Q", text="label:N")
     if not edges:
         return (points + captions).properties(height=580)
     lines = []
-    for edge in edges:
+    ordered_edges = sorted(edges, key=lambda edge: (edge["source"], edge["target"]) in chain_edges)
+    for edge in ordered_edges:
         x, y = coords[edge["source"]]
         end_x, end_y = coords[edge["target"]]
         dx, dy = end_x - x, end_y - y
@@ -35,18 +54,27 @@ def network(labels, edges):
         offset_x, offset_y = -.014 * dy / length, .014 * dx / length
         x, y = x + offset_x, y + offset_y
         end_x, end_y = end_x + offset_x, end_y + offset_y
-        lines.append({**edge, "x": x, "y": y, "end_x": end_x, "end_y": end_y,
+        lines.append({**edge, "in_chain": (edge["source"], edge["target"]) in chain_edges,
+                      "x": x, "y": y, "end_x": end_x, "end_y": end_y,
                       "arrow_x": end_x - .06 * dx / length,
                       "arrow_y": end_y - .06 * dy / length,
                       "angle": math.degrees(math.atan2(dx, dy)) % 360})
-    line = alt.Chart(pd.DataFrame(lines))
+    line = alt.Chart(pd.DataFrame(lines).astype({"from": str, "to": str}))
+    features = sorted({edge["feature"] for edge in edges})
+    color = alt.Color("feature:N", title="Признак", scale=alt.Scale(
+        domain=features, range=[FEATURE_COLORS.get(feature, "#666666") for feature in features],
+    ), legend=alt.Legend(orient="bottom"))
+    line_opacity = alt.condition("datum.in_chain", alt.value(1), alt.value(.13 if chain else .5))
+    arrow_opacity = alt.condition("datum.in_chain", alt.value(1), alt.value(.22 if chain else .85))
     tooltip = ["source:N", "target:N", "feature:N", "from:N", "to:N"]
-    rules = line.mark_rule(opacity=.35).encode(
-        x="x:Q", y="y:Q", x2="end_x:Q", y2="end_y:Q", color="feature:N", tooltip=tooltip,
+    rules = line.mark_rule().encode(
+        x="x:Q", y="y:Q", x2="end_x:Q", y2="end_y:Q", color=color, tooltip=tooltip,
+        opacity=line_opacity,
+        strokeWidth=alt.condition("datum.in_chain", alt.value(4), alt.value(1.5)),
     )
     arrows = line.mark_point(shape="triangle-up", filled=True, size=42).encode(
         x="arrow_x:Q", y="arrow_y:Q", angle=alt.Angle("angle:Q", scale=None),
-        color="feature:N", tooltip=tooltip,
+        color=color, opacity=arrow_opacity, tooltip=tooltip,
     )
     return (rules + arrows + points + captions).properties(height=580)
 
@@ -77,11 +105,24 @@ def render(root):
     with view:
         focus = st.selectbox("Фильтр по метке", [None, *labels], format_func=lambda v: v or "Все")
         features = st.multiselect("Фильтр по признаку", sorted({e["feature"] for e in enabled}))
-        shown = [e for e in enabled if (focus is None or focus in (e["source"], e["target"]))
-                 and (not features or e["feature"] in features)]
+        matching = [e for e in enabled if not features or e["feature"] in features]
+        shown = [e for e in matching if focus is None or focus in (e["source"], e["target"])]
         shown_labels = labels if focus is None and not features else sorted(
             {label for edge in shown for label in (edge["source"], edge["target"])} | ({focus} if focus else set()))
-        selected = st.altair_chart(network(shown_labels, shown), width="stretch",
+        chains = {
+            " → ".join((first["source"], first["target"], second["target"])): (first, second)
+            for paths in two_step_paths(shown).values()
+            for first, second in paths
+        }
+        chain = st.selectbox(
+            "Выделить двухшаговую цепочку", ["Без выделения", *sorted(chains)],
+            disabled=not chains,
+        )
+        if not shown:
+            st.info("Нет включённых переходов для выбранных фильтров.")
+        st.caption(f"На графе · {len(shown_labels)} фонем · {len(shown)} переходов")
+        selected = st.altair_chart(network(labels, shown_labels, shown, chains.get(chain, ())),
+                                   width="stretch",
                                   on_select="rerun", selection_mode="vertex", key="transition_network")
         selected_nodes = selected.selection.get("vertex", [])
         label = selected_nodes[0]["label"] if selected_nodes else focus
