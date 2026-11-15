@@ -1,6 +1,7 @@
 """Streamlit editor for the CORPRES transition graph."""
 import json
 from functools import lru_cache
+
 import streamlit as st
 
 from transition_graph import edit, initial_graph, save_version, transition, two_step_paths, version_id
@@ -23,7 +24,7 @@ def graph_editor(assets):
         "phoneme_graph_editor",
         html='<div class="graph-editor-root"></div>',
         js=(assets / "editor.js").read_text(),
-        css=(assets / "editor.css").read_text(),
+        css="/* Bundled editor styles */\n" + (assets / "editor.css").read_text(),
     )
 
 
@@ -41,11 +42,17 @@ def allowed_pairs(labels):
     return allowed
 
 
-def render_editor(root, base, graph, enabled, shown, chain):
+def load_editor(root):
     try:
-        editor = graph_editor(root / "graph_editor/dist")
+        return graph_editor(root / "graph_editor/dist")
     except FileNotFoundError:
         st.error("Сначала собери редактор графа по инструкции в README.")
+        return None
+
+
+def render_editor(root, base, graph, enabled, shown, chain):
+    editor = load_editor(root)
+    if editor is None:
         return
 
     key = "phoneme_graph_editor"
@@ -136,9 +143,21 @@ def render(root):
             begin = st.selectbox("Начало маршрута", starts, index=starts.index("b") if "b" in starts else 0)
             ends = [b for a, b in candidates if a == begin]
             end = st.selectbox("Цель маршрута", ends, index=ends.index("p'") if "p'" in ends else 0)
+            pair_paths = paths[begin, end]
+            if diagram := load_editor(root):
+                diagram(
+                    key="phoneme_route_diagram",
+                    data={
+                        "mode": "routes",
+                        "start": begin,
+                        "end": end,
+                        "paths": pair_paths,
+                        "colors": FEATURE_COLORS,
+                    },
+                )
             st.dataframe([{"Маршрут": f"{begin} → {a['target']} → {end}",
                            "Первый шаг": a["feature"], "Второй шаг": b["feature"]}
-                          for a, b in paths[begin, end]], hide_index=True)
+                          for a, b in pair_paths], hide_index=True)
     st.caption(f"Идентификатор текущего графа · {version_id(graph)}")
     if st.button("Сохранить версию графа", type="primary"):
         try:

@@ -134,6 +134,85 @@ function Editor({data, send}) {
   );
 }
 
+function RouteDiagram({data}) {
+  const {start, end, paths, colors} = data;
+  const [selected, setSelected] = useState(null);
+  const gap = 82;
+  const middleY = (paths.length - 1) * gap / 2;
+
+  function node(label, x, y) {
+    return {
+      id: label, type: 'phoneme', ariaLabel: 'Фонема ' + label,
+      position: {x, y},
+      data: {label, highlighted: selected === label || label === start || label === end},
+    };
+  }
+
+  const nodes = [
+    node(start, 0, middleY),
+    ...paths.map(([first], index) => node(first.target, 230, index * gap)),
+    node(end, 460, middleY),
+  ];
+  const edges = paths.flatMap(pair => pair.map(edge => {
+    const color = colors[edge.feature] || '#737b89';
+    const active = selected === null || selected === pair[0].target;
+    const change = String(edge.from) + ' → ' + String(edge.to);
+    return {
+      id: JSON.stringify([edge.source, edge.target]),
+      source: edge.source, target: edge.target,
+      label: edge.feature,
+      ariaLabel: edge.source + ' → ' + edge.target + ', ' + edge.feature + ', ' + change,
+      markerEnd: {type: MarkerType.ArrowClosed, color},
+      style: {stroke: color, strokeWidth: active ? 3 : 1.5, opacity: active ? 1 : 0.2},
+      labelStyle: {fill: '#202637', opacity: active ? 1 : 0.5},
+      labelBgStyle: {fill: '#fff', fillOpacity: 0.95},
+      labelBgPadding: [6, 3],
+    };
+  }));
+
+  function toggle(label) {
+    setSelected(current => current === label ? null : label);
+  }
+
+  return (
+    <section className="route-diagram" aria-label="Схема двухшаговых путей">
+      <div className="graph-canvas route-canvas">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          edgesFocusable={false}
+          deleteKeyCode={null}
+          fitView
+          fitViewOptions={{padding: 0.18, maxZoom: 1.2}}
+          zoomOnScroll={false}
+          onNodeClick={(_, item) => {
+            if (item.id !== start && item.id !== end) toggle(item.id);
+          }}
+          onPaneClick={() => setSelected(null)}
+          ariaLabelConfig={{
+            'controls.ariaLabel': 'Управление масштабом',
+            'controls.fitView.ariaLabel': 'Показать весь маршрут',
+          }}
+        >
+          <Background gap={18} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      </div>
+      <div className="route-options" aria-label="Выделить маршрут">
+        {paths.map(([first, second]) =>
+          <button key={first.target} aria-pressed={selected === first.target}
+            onClick={() => toggle(first.target)}>
+            {first.source} → {first.target} → {second.target}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const roots = new WeakMap();
 
 export default function render({parentElement, data, setTriggerValue}) {
@@ -143,5 +222,10 @@ export default function render({parentElement, data, setTriggerValue}) {
     root = createRoot(container);
     roots.set(container, root);
   }
-  root.render(<Editor key={data.base} data={data} send={setTriggerValue} />);
+  if (data.mode === 'routes') {
+    const routeKey = JSON.stringify([data.start, data.end, data.paths.map(([first]) => first.target)]);
+    root.render(<RouteDiagram key={routeKey} data={data} />);
+  } else {
+    root.render(<Editor key={data.base} data={data} send={setTriggerValue} />);
+  }
 }
