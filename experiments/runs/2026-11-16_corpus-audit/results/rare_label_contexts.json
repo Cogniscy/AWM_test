@@ -1,0 +1,1159 @@
+{
+  "~": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0016",
+      "word": "ВПК",
+      "B1": [
+        "~",
+        "v",
+        "e1",
+        "p",
+        "e1",
+        "k",
+        "a0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "p",
+        "y1",
+        "k",
+        "a0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0022",
+      "word": "ВВМУ",
+      "B1": [
+        "~",
+        "v",
+        "e1",
+        "v",
+        "e1",
+        "m",
+        "e1",
+        "u0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "v",
+        "y1",
+        "m",
+        "y1",
+        "u0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0023",
+      "word": "ВВП",
+      "B1": [
+        "~",
+        "v",
+        "e1",
+        "v",
+        "e1",
+        "p",
+        "e0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "v",
+        "y1",
+        "p",
+        "e0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0025",
+      "word": "ВГТРК",
+      "B1": [
+        "~",
+        "v",
+        "e1",
+        "g",
+        "e1",
+        "t",
+        "e1",
+        "e1",
+        "r",
+        "k",
+        "a0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "g",
+        "y1",
+        "t",
+        "y1",
+        "i1",
+        "r",
+        "k",
+        "a0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0027",
+      "word": "ВДВ",
+      "B1": [
+        "~",
+        "v",
+        "e1",
+        "d",
+        "e1",
+        "v",
+        "e0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "d",
+        "y1",
+        "v",
+        "e0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0029",
+      "word": "ВЧК",
+      "B1": [
+        "~",
+        "v",
+        "y1",
+        "ch",
+        "i1",
+        "k",
+        "a0"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "ch",
+        "i1",
+        "k",
+        "a0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0039",
+      "word": "ГПТУ",
+      "B1": [
+        "~",
+        "g",
+        "y1",
+        "p",
+        "y1",
+        "t",
+        "y1",
+        "u0"
+      ],
+      "B2": [
+        "g",
+        "y1",
+        "p",
+        "y1",
+        "t",
+        "y1",
+        "u0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0046",
+      "word": "ГТРК",
+      "B1": [
+        "~",
+        "g",
+        "e1",
+        "t",
+        "e1",
+        "e1",
+        "r",
+        "k",
+        "a0"
+      ],
+      "B2": [
+        "g",
+        "y1",
+        "t",
+        "y1",
+        "i1",
+        "r",
+        "k",
+        "a0"
+      ]
+    }
+  ],
+  "H": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0010",
+      "word": "тридцатых",
+      "B1": [
+        "t",
+        "r'",
+        "i1",
+        "c",
+        "a0",
+        "t",
+        "y4",
+        "H"
+      ],
+      "B2": [
+        "t",
+        "r'",
+        "i1",
+        "c",
+        "a0",
+        "t",
+        "y4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0022",
+      "word": "российских",
+      "B1": [
+        "r",
+        "a1",
+        "s'",
+        "i0",
+        "i4",
+        "s",
+        "k'",
+        "i4",
+        "H"
+      ],
+      "B2": [
+        "r",
+        "a1",
+        "s'",
+        "i0",
+        "j",
+        "s",
+        "k'",
+        "i4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0030",
+      "word": "крупных",
+      "B1": [
+        "k",
+        "r",
+        "u0",
+        "p",
+        "n",
+        "y4",
+        "H"
+      ],
+      "B2": [
+        "k",
+        "r",
+        "u0",
+        "p",
+        "n",
+        "y4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/bank/mbn0001-0500/mbn0036",
+      "word": "необходимых",
+      "B1": [
+        "n'",
+        "e1",
+        "a2",
+        "p",
+        "h",
+        "a1",
+        "d'",
+        "i0",
+        "m",
+        "y4",
+        "H"
+      ],
+      "B2": [
+        "n'",
+        "i1",
+        "a2",
+        "p",
+        "h",
+        "a1",
+        "d'",
+        "i0",
+        "m",
+        "y4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0005",
+      "word": "русских",
+      "B1": [
+        "r",
+        "u0",
+        "s",
+        "k'",
+        "i4",
+        "H"
+      ],
+      "B2": [
+        "r",
+        "u0",
+        "s",
+        "k'",
+        "i4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0007",
+      "word": "этих",
+      "B1": [
+        "e0",
+        "t'",
+        "i4",
+        "H"
+      ],
+      "B2": [
+        "e0",
+        "t'",
+        "i4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0025",
+      "word": "воздух",
+      "B1": [
+        "v",
+        "o0",
+        "z",
+        "d",
+        "u4",
+        "H"
+      ],
+      "B2": [
+        "v",
+        "o0",
+        "z",
+        "d",
+        "u4",
+        "H"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0028",
+      "word": "мелких",
+      "B1": [
+        "m'",
+        "e0",
+        "l",
+        "k'",
+        "i4",
+        "H"
+      ],
+      "B2": [
+        "m'",
+        "e0",
+        "l",
+        "k'",
+        "i4",
+        "H"
+      ]
+    }
+  ],
+  "SC": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0015",
+      "word": "заезжих",
+      "B1": [
+        "z",
+        "a1",
+        "i1",
+        "e0",
+        "SC",
+        "i4",
+        "h"
+      ],
+      "B2": [
+        "z",
+        "a1",
+        "j",
+        "e0",
+        "SC",
+        "y4",
+        "h"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1501-2000/mta1692",
+      "word": "отъезжающего",
+      "B1": [
+        "a1",
+        "t",
+        "j",
+        "i1",
+        "SC",
+        "a0",
+        "e4",
+        "sc",
+        "i4",
+        "v",
+        "a4"
+      ],
+      "B2": [
+        "a1",
+        "t",
+        "j",
+        "i1",
+        "SC",
+        "a0",
+        "j u4",
+        "sc",
+        "i4",
+        "v",
+        "a4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1501-2000/mta1693",
+      "word": "съезжаться",
+      "B1": [
+        "s",
+        "j",
+        "i1",
+        "SC",
+        "a0",
+        "c",
+        "a4"
+      ],
+      "B2": [
+        "s",
+        "j",
+        "i1",
+        "SC",
+        "a0",
+        "c",
+        "a4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-frazy/mtf0001-0500/mtf0105",
+      "word": "позже",
+      "B1": [
+        "p",
+        "o0",
+        "SC",
+        "i4"
+      ],
+      "B2": [
+        "p",
+        "o0",
+        "SC",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-frazy/mtf0001-0500/mtf0112",
+      "word": "позже",
+      "B1": [
+        "p",
+        "o0",
+        "SC",
+        "i4"
+      ],
+      "B2": [
+        "p",
+        "o0",
+        "SC",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-spravochnik/msp0001-0500/msp0095",
+      "word": "проезжать",
+      "B1": [
+        "p",
+        "r",
+        "y1",
+        "i1",
+        "SC",
+        "a0",
+        "t'"
+      ],
+      "B2": [
+        "p",
+        "r",
+        "a2",
+        "j i1",
+        "SC",
+        "a0",
+        "t'"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0044",
+      "word": "проезжать",
+      "B1": [
+        "p",
+        "r",
+        "y1",
+        "i1",
+        "SC",
+        "a0",
+        "t'"
+      ],
+      "B2": [
+        "p",
+        "r",
+        "a2",
+        "j i1",
+        "SC",
+        "a0",
+        "t'"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0213",
+      "word": "жюри",
+      "B1": [
+        "~",
+        "SC",
+        "u1",
+        "r'",
+        "i0"
+      ],
+      "B2": [
+        "SC",
+        "u1",
+        "r'",
+        "i0"
+      ]
+    }
+  ],
+  "CH": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alph/mal0001-0500/mal0038",
+      "word": "G",
+      "B1": [
+        "CH",
+        "i0"
+      ],
+      "B2": [
+        "CH",
+        "i0"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0025",
+      "word": "тысяч",
+      "B1": [
+        "t",
+        "y0",
+        "s'",
+        "i4",
+        "CH"
+      ],
+      "B2": [
+        "t",
+        "y0",
+        "s'",
+        "i4",
+        "CH"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0027",
+      "word": "врач",
+      "B1": [
+        "v",
+        "r",
+        "a0",
+        "CH"
+      ],
+      "B2": [
+        "v",
+        "r",
+        "a0",
+        "CH"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0259",
+      "word": "[-]вот",
+      "B1": [
+        "v",
+        "o0",
+        "CH"
+      ],
+      "B2": [
+        "v",
+        "o0",
+        "d"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0391",
+      "word": "[+]тут",
+      "B1": [
+        "t",
+        "u0",
+        "CH"
+      ],
+      "B2": [
+        "t",
+        "u0",
+        "d"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00455",
+      "word": "тысяч",
+      "B1": [
+        "t",
+        "y0",
+        "s'",
+        "i4",
+        "CH"
+      ],
+      "B2": [
+        "t",
+        "y0",
+        "s'",
+        "i4",
+        "CH"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01525",
+      "word": "чжонг",
+      "B1": [
+        "CH",
+        "zh",
+        "o0",
+        "n",
+        "k"
+      ],
+      "B2": [
+        "CH",
+        "zh",
+        "o0",
+        "n",
+        "k"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01526",
+      "word": "чжонг",
+      "B1": [
+        "CH",
+        "zh",
+        "o0",
+        "n",
+        "k"
+      ],
+      "B2": [
+        "CH",
+        "zh",
+        "o0",
+        "n",
+        "k"
+      ]
+    }
+  ],
+  "C": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/diphone/mdf0001-0500/mdf0013",
+      "word": "шпицбергене",
+      "B1": [
+        "sh",
+        "p'",
+        "i1",
+        "C",
+        "b'",
+        "e0",
+        "r",
+        "g'",
+        "i4",
+        "n'",
+        "e4"
+      ],
+      "B2": [
+        "sh",
+        "p'",
+        "i1",
+        "C",
+        "b'",
+        "e0",
+        "r",
+        "g'",
+        "i4",
+        "n'",
+        "i4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0734",
+      "word": "отец",
+      "B1": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ],
+      "B2": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0771",
+      "word": "отец",
+      "B1": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ],
+      "B2": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0151",
+      "word": "вслед",
+      "B1": [
+        "f",
+        "s",
+        "l'",
+        "e0",
+        "C"
+      ],
+      "B2": [
+        "f",
+        "s",
+        "l'",
+        "e0",
+        "d"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1186",
+      "word": "вслед",
+      "B1": [
+        "f",
+        "s",
+        "l'",
+        "e0",
+        "C"
+      ],
+      "B2": [
+        "f",
+        "s",
+        "l'",
+        "e0",
+        "d"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0418",
+      "word": "[-]отец",
+      "B1": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ],
+      "B2": [
+        "a1",
+        "t'",
+        "e0",
+        "C"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0495",
+      "word": "выходит",
+      "B1": [
+        "v",
+        "y1",
+        "h",
+        "o0",
+        "d'",
+        "i4",
+        "C"
+      ],
+      "B2": [
+        "v",
+        "y1",
+        "h",
+        "o0",
+        "d'",
+        "i4",
+        "d"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0511",
+      "word": "сделает",
+      "B1": [
+        "z",
+        "d'",
+        "e0",
+        "l",
+        "y4",
+        "e4",
+        "C"
+      ],
+      "B2": [
+        "z",
+        "d'",
+        "e0",
+        "l",
+        "a4",
+        "j i4",
+        "d"
+      ]
+    }
+  ],
+  "ch_": [
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0003",
+      "word": "худшее",
+      "B1": [
+        "h",
+        "u0",
+        "ch_",
+        "sh",
+        "e4",
+        "e4"
+      ],
+      "B2": [
+        "h",
+        "u0",
+        "t",
+        "sh",
+        "y4 j",
+        "i4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0004",
+      "word": "худшее",
+      "B1": [
+        "h",
+        "u0",
+        "ch_",
+        "sh",
+        "e4",
+        "e4"
+      ],
+      "B2": [
+        "h",
+        "u0",
+        "t",
+        "sh",
+        "y4",
+        "j i4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0004",
+      "word": "улучшение",
+      "B1": [
+        "o1",
+        "l",
+        "u1",
+        "ch_",
+        "sh",
+        "e0",
+        "n'",
+        "e4",
+        "e4"
+      ],
+      "B2": [
+        "u1",
+        "l",
+        "u1",
+        "ch",
+        "sh",
+        "e0",
+        "n'",
+        "i4 j",
+        "i4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0032",
+      "word": "лучше",
+      "B1": [
+        "l",
+        "u0",
+        "ch_",
+        "sh",
+        "y4"
+      ],
+      "B2": [
+        "l",
+        "u0",
+        "ch",
+        "sh",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0262",
+      "word": "лучше",
+      "B1": [
+        "l",
+        "u0",
+        "ch_",
+        "sh",
+        "y4"
+      ],
+      "B2": [
+        "l",
+        "u0",
+        "ch",
+        "sh",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0282",
+      "word": "лучше",
+      "B1": [
+        "l",
+        "u0",
+        "ch_",
+        "sh",
+        "e4"
+      ],
+      "B2": [
+        "l",
+        "u0",
+        "ch",
+        "sh",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0283",
+      "word": "лучше",
+      "B1": [
+        "l",
+        "u0",
+        "ch_",
+        "sh",
+        "y4"
+      ],
+      "B2": [
+        "l",
+        "u0",
+        "ch",
+        "sh",
+        "y4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0368",
+      "word": "лучше",
+      "B1": [
+        "l",
+        "u0",
+        "ch_",
+        "sh",
+        "y4"
+      ],
+      "B2": [
+        "l",
+        "u0",
+        "ch",
+        "sh",
+        "y4"
+      ]
+    }
+  ],
+  "zh'": [
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1091",
+      "word": "выезжали",
+      "B1": [
+        "v",
+        "y1",
+        "i1",
+        "zh'",
+        "a0",
+        "l'",
+        "i4"
+      ],
+      "B2": [
+        "v",
+        "y1 j",
+        "i1",
+        "SC",
+        "a0",
+        "l'",
+        "i4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0013",
+      "word": "через",
+      "B1": [
+        "ch",
+        "i1",
+        "zh'",
+        "y1",
+        "sh"
+      ],
+      "B2": [
+        "ch",
+        "i1",
+        "r'",
+        "i1",
+        "sh"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0789",
+      "word": "нахмурившись",
+      "B1": [
+        "n",
+        "a1",
+        "h",
+        "m",
+        "u0",
+        "r'",
+        "i4",
+        "f",
+        "sh",
+        "y4",
+        "zh'"
+      ],
+      "B2": [
+        "n",
+        "a1",
+        "h",
+        "m",
+        "u0",
+        "r'",
+        "i4",
+        "f",
+        "sh",
+        "y4",
+        "zh"
+      ]
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alloph/caf0001-0500/caf0025",
+      "word": "заезжих",
+      "B1": [
+        "z",
+        "a1",
+        "j",
+        "e0",
+        "zh'",
+        "i4",
+        "h"
+      ],
+      "B2": [
+        "z",
+        "a1",
+        "j",
+        "e0",
+        "zh",
+        "y4",
+        "h"
+      ]
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1166",
+      "word": "поезжай",
+      "B1": [
+        "p",
+        "a2",
+        "i1",
+        "zh'",
+        "a0"
+      ],
+      "B2": [
+        "p",
+        "a2",
+        "j i1",
+        "zh",
+        "a0 j"
+      ]
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1167",
+      "word": "поезжай",
+      "B1": [
+        "p",
+        "y1",
+        "i1",
+        "zh'",
+        "a0"
+      ],
+      "B2": [
+        "p",
+        "a2",
+        "j i1",
+        "zh",
+        "a0 j"
+      ]
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1693",
+      "word": "съезжаться",
+      "B1": [
+        "s",
+        "j",
+        "i1",
+        "zh'",
+        "a0",
+        "c",
+        "a4"
+      ],
+      "B2": [
+        "s",
+        "j",
+        "i1",
+        "zh",
+        "a0",
+        "c",
+        "a4"
+      ]
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0338",
+      "word": "съезжаться",
+      "B1": [
+        "s",
+        "j",
+        "i1",
+        "zh'",
+        "a0",
+        "c",
+        "a4"
+      ],
+      "B2": [
+        "s",
+        "j",
+        "i1",
+        "zh",
+        "a0",
+        "c",
+        "a4"
+      ]
+    }
+  ]
+}

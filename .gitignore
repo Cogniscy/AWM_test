@@ -43,3 +43,20 @@ dist/
 
 # Graph editor dependencies
 /graph_editor/node_modules/
+
+# Research: keep narratives, tables, SVG/PDF and manifests; ignore only heavy caches.
+/local-data/
+/local-models/
+/experiments/**/cache/
+/experiments/**/checkpoints/
+/experiments/**/embeddings/
+/experiments/**/*.npy
+/experiments/**/*.npz
+/experiments/**/*.sqlite
+/paper/build/
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out
+/paper/*.toc
+/paper/*.synctex.gz

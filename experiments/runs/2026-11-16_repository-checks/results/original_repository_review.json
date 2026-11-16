@@ -1,0 +1,164 @@
+{
+  "repository": "https://github.com/Cogniscy/AWM_test",
+  "local_path": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test",
+  "commit": "5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd",
+  "branch": "main",
+  "review_date": "2026-11-16",
+  "working_tree_clean": true,
+  "implemented": [
+    "frozen encoder adapters: HuBERT-Soft, ContentVec 256/768, Whisper encoder states, SyllableLM",
+    "frame and segment_mean extraction with resumable processing",
+    "Streamlit inspection, vector projections and React Flow graph editor",
+    "41-label, 130-edge single-feature graph",
+    "one-step residual MLP with configurable width/depth and optional operation conditioning",
+    "speaker holdout and optional unordered pair holdout",
+    "MSE and frozen classifier scoring; identity, train mean-shift and target prototype controls",
+    "copied thesis training modules/notebooks and classifier label maps"
+  ],
+  "graph": {
+    "labels": 41,
+    "directed_edges": 130,
+    "operation_codes": 44,
+    "two_step_routes": 364,
+    "two_step_endpoint_groups": 248,
+    "endpoint_groups_with_multiple_feature_orders": 104
+  },
+  "predictor": {
+    "file": "mlp_experiments.py",
+    "formula": "z + MLP(concat(z, one_hot(feature,from,to)))",
+    "dimension": 256,
+    "hidden_layers_have_residual_connections": false,
+    "stepwise_path_training": false,
+    "data_unit": "one class prototype per speaker split",
+    "validation": "same applications as train, different speaker",
+    "default_test": "same applications as train, different speaker",
+    "optional_application_holdout": "remove both directions of selected pair from train and validation; verify action still appears in train"
+  },
+  "original_classifier": {
+    "architecture": [
+      256,
+      512,
+      256,
+      128,
+      64
+    ],
+    "output_heads": [
+      "start",
+      "center",
+      "end"
+    ],
+    "checkpoint_class_counts": {
+      "VACXUXVEXO": 42,
+      "RGCAIQYZHB": 46
+    },
+    "saved_evaluation": {
+      "VACXUXVEXO": {
+        "frames": 163224,
+        "excluded_frames": 15865,
+        "true_classes": 41,
+        "macro_f1_classes": 42,
+        "accuracy": 0.8407648385041415,
+        "balanced_accuracy": 0.8411555141041485,
+        "macro_f1": 0.8196586324213254
+      },
+      "RGCAIQYZHB": {
+        "frames": 179089,
+        "excluded_frames": 0,
+        "true_classes": 45,
+        "macro_f1_classes": 46,
+        "accuracy": 0.7961516341037138,
+        "balanced_accuracy": 0.7964769453298643,
+        "macro_f1": 0.7756602021023286
+      }
+    },
+    "metric_verification": "Recomputed saved confusion matrices; agrees to 1e-12. No checkpoint inference performed."
+  },
+  "missing_from_clone": [
+    "encoder weights",
+    "two classifier checkpoints (SHA256SUMS present)",
+    "full train/test embedding datasets",
+    "prototype cache and prototype construction script referenced under ignored reports/",
+    "MLP experiment results",
+    "Thesis_project_final/ToIPA.py imported by historical notebooks"
+  ],
+  "historical_paths": {
+    "thesis_root": "~/Downloads/Thesis_project_final",
+    "embedding_host": "nid-tts-01",
+    "embedding_directory": "CORPRES_embs_no_averaging",
+    "original_train_speakers": [
+      "Vladimir",
+      "Maria",
+      "Mikhail",
+      "Anna"
+    ],
+    "original_test_speakers": [
+      "Galina",
+      "Victoria",
+      "Petr",
+      "Alexander"
+    ]
+  },
+  "current_split": {
+    "corpus": "CORPRES",
+    "encoder": "hubert_soft",
+    "representation": "segment_mean",
+    "source_run": "data/extracted/hubert_soft/CORPRES/20261107-182942-681191",
+    "label_policy": "raw_seg_B2",
+    "exclude_labels": [
+      "sil"
+    ],
+    "require_vector": true,
+    "speakers": {
+      "train": [
+        "Alexander",
+        "Galina",
+        "Maria",
+        "Petr",
+        "Vladimir"
+      ],
+      "validation": [
+        "Mikhail"
+      ],
+      "test": [
+        "Victoria"
+      ]
+    }
+  },
+  "protocol_issues": [
+    "raw_seg_B2 policy uses canonical rather than actual B1 transcription established by corpus audit",
+    "HuBERT-Soft timing deliberately reproduces legacy uniform duration/T bins; keep separate from convolution-support timing",
+    "phoneme feature table mixes broad base-phone features and allophonic IPA, e.g. a4=schwa but height=open",
+    "validation applications are not independently held out for the primary cross-application hypothesis",
+    "only one test speaker; no uncertainty or capacity sweep orchestration",
+    "path enumeration is implemented but recurrent shared-operator training and terminal-only loss are absent"
+  ],
+  "validation": {
+    "existing_resume_tests_passed": 4,
+    "python_sources_ast_parsed": 56,
+    "graph_edges_checked": 130,
+    "control_embedding_shape": [
+      181,
+      256
+    ],
+    "control_labels_regenerated": 181,
+    "control_label_mismatches": 0,
+    "control_segment_means_shape": [
+      36,
+      256
+    ],
+    "control_vector_norms": "approximately 1",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "trained_models": false,
+    "downloaded_weights": false,
+    "github_release_assets_found": 0
+  },
+  "recommended_sequence": [
+    "recover original HuBERT-Soft and classifier weights by expected hashes",
+    "preserve legacy B2/timing configuration for reproduction, create a separate audited B1 protocol",
+    "rebuild pilot prototypes from audited segments with provenance and train-only normalization",
+    "confirm frozen classifier target-vector accuracy before predictor evaluation",
+    "add shared stepwise predictor with terminal loss and held-out valid action sequences",
+    "sweep parameter budgets with multiple seeds and independent application validation"
+  ]
+}

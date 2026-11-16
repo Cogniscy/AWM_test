@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AWM research record",
+  "type": "object",
+  "required": ["schema_version", "run_id", "status", "kind", "created_utc", "code", "environment", "randomness", "data", "models", "commands", "artifacts", "reproducibility"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["planned", "completed", "imported", "failed"]},
+    "kind": {"type": "string"},
+    "created_utc": {"type": "string"},
+    "code": {"type": "object", "required": ["commit", "dirty", "source_files"], "properties": {"commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "dirty": {"type": "boolean"}, "source_files": {"type": "object"}}},
+    "environment": {"type": "object"},
+    "randomness": {"type": "object", "required": ["seeds", "note"], "properties": {"seeds": {"type": "array", "items": {"type": "integer"}}, "note": {"type": "string"}}},
+    "data": {"type": "array"},
+    "models": {"type": "array"},
+    "commands": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "reproducibility": {"type": "object", "required": ["level", "limitations"]}
+  }
+}

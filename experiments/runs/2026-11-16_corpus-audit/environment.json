@@ -1,0 +1,6 @@
+{
+  "python": "3.7.3",
+  "platform": "Windows 10 x86_64",
+  "packages": {},
+  "note": "Original audit used standard library only. Figure generation environment stored separately."
+}

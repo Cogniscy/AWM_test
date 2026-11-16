@@ -1,0 +1,452 @@
+{
+  "counts": {
+    "B1_files": 37204,
+    "valid_B1_intervals": 1922525,
+    "nonempty_B1_intervals": 1838923,
+    "word_instances_with_B1": 345033,
+    "word_instances_B1_B2_compared": 344528,
+    "word_instances_B1_B2_different": 116961,
+    "nonempty_under_20ms": 23513,
+    "invalid_B1_intervals": 39,
+    "lowercase_b1_files_included": 4,
+    "zero_length_B1_intervals": 18
+  },
+  "unique_B1_labels": 63,
+  "nonempty_B1_labels": 62,
+  "B1_bad_files": [
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00805",
+      "flags": [
+        "B1:decreasing_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01382",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01737",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01852",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02103",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02132",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02137",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02141",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02305",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02358",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02763",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02765",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02767",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02831",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03125",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03841",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00006",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00044",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00209",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00216",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00251",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00258",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00265",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00304",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00377",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00418",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00440",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00442",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00458",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00477",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00580",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00650",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01050",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01084",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01529",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01764",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01775",
+      "flags": [
+        "B1:duplicate_offsets"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02155",
+      "flags": [
+        "B1:offset_past_wave_end"
+      ]
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0245",
+      "flags": [
+        "B1:N_LABEL_mismatch"
+      ]
+    },
+    {
+      "stem": "CORPRES/Victoria/Base/obmen/ota0001-0500/ota0196",
+      "flags": [
+        "B1:N_LABEL_mismatch"
+      ]
+    }
+  ],
+  "speakers_B1": {
+    "Alexander": 311465,
+    "Galina": 335042,
+    "Maria": 98608,
+    "Mikhail": 336716,
+    "Petr": 90206,
+    "Victoria": 372816,
+    "Vladimir": 377729
+  },
+  "metadata_by_speaker": {
+    "Alexander:sex": {
+      "male": 9166
+    },
+    "Alexander:style": {
+      "phr": 4110,
+      "lit": 5056
+    },
+    "Alexander:emo": {
+      "neu": 9166
+    },
+    "Alexander:language": {
+      "ru": 9166
+    },
+    "Galina:sex": {
+      "female": 5537
+    },
+    "Galina:style": {
+      "pub": 4237,
+      "lit": 1300
+    },
+    "Galina:emo": {
+      "neu": 5537
+    },
+    "Galina:language": {
+      "ru": 5537
+    },
+    "Maria:sex": {
+      "female": 2645,
+      "None": 1
+    },
+    "Maria:style": {
+      "phr": 2146,
+      "lit": 499,
+      "None": 1
+    },
+    "Maria:emo": {
+      "neu": 2645,
+      "None": 1
+    },
+    "Maria:language": {
+      "ru": 2645,
+      "None": 1
+    },
+    "Mikhail:sex": {
+      "male": 5509
+    },
+    "Mikhail:style": {
+      "pub": 4209,
+      "lit": 1300
+    },
+    "Mikhail:emo": {
+      "neu": 5509
+    },
+    "Mikhail:language": {
+      "ru": 5509
+    },
+    "Petr:sex": {
+      "male": 2900
+    },
+    "Petr:style": {
+      "lit": 2900
+    },
+    "Petr:emo": {
+      "neu": 2900
+    },
+    "Petr:language": {
+      "ru": 2900
+    },
+    "Victoria:sex": {
+      "female": 5721
+    },
+    "Victoria:style": {
+      "phr": 4081,
+      "lit": 1300,
+      "pub": 340
+    },
+    "Victoria:emo": {
+      "neu": 5721
+    },
+    "Victoria:language": {
+      "ru": 5721
+    },
+    "Vladimir:sex": {
+      "male": 5725
+    },
+    "Vladimir:style": {
+      "phr": 2145,
+      "lit": 3260,
+      "pub": 320
+    },
+    "Vladimir:emo": {
+      "neu": 5725
+    },
+    "Vladimir:language": {
+      "ru": 5725
+    }
+  },
+  "B1_wave_hours": 52.02292863441683,
+  "lexicon_entries": 72921,
+  "lexicon_words": 27040,
+  "word_comparison_note": "Raw sequence differences include composite symbols and boundary conventions, not an acoustic error rate.",
+  "md5_scope": "Metadata MD5 values for B1-associated files only; not recomputed PCM hashes.",
+  "no_frame_center_nonempty_intervals": {
+    "hf_base": 4847,
+    "hubert_soft": 4820
+  },
+  "metadata_audio_duplicate_groups": 2,
+  "metadata_audio_duplicate_examples": [
+    [
+      "CORPRES/Victoria/Base/a_corr/obmen/ota1001-1500/ota1374",
+      "CORPRES/Victoria/Base/a_corr/obmen/ota1001-1500/ota1375"
+    ],
+    [
+      "CORPRES/Victoria/Base/a_corr/obmen/ota1001-1500/ota1381",
+      "CORPRES/Victoria/Base/a_corr/obmen/ota1001-1500/ota1382"
+    ]
+  ],
+  "shared_text_groups_across_speakers": 10017,
+  "historical_QA_reports": 4,
+  "mapping_status_counts": {
+    "broad_correspondence": 55,
+    "non_phone": 1,
+    "unresolved_nonphone_candidate": 1,
+    "tentative_corpus_specific": 6
+  },
+  "safe_broad_label_counts": {
+    "a1": 100161,
+    "z": 26416,
+    "e1": 12461,
+    "l": 42566,
+    "k": 54004,
+    "a0": 81708,
+    "e0": 56040,
+    "s": 61869,
+    "i0": 36748,
+    "m": 43412,
+    "o0": 69836,
+    "p": 46348,
+    "y1": 19816,
+    "n": 76680,
+    "u0": 20060,
+    "t": 86066,
+    "f": 21263,
+    "v": 54626,
+    "d": 39273,
+    "h": 15109,
+    "v'": 16975,
+    "i1": 80808,
+    "n'": 44568,
+    "t'": 35973,
+    "a2": 25525,
+    "b": 21270,
+    "g": 19680,
+    "b'": 6554,
+    "r": 60327,
+    "ch": 21688,
+    "g'": 2733,
+    "c": 16512,
+    "y0": 15318,
+    "u1": 21604,
+    "j": 19649,
+    "zh": 17609,
+    "o1": 6924,
+    "s'": 29630,
+    "o4": 3163,
+    "y4": 44803,
+    "sh": 21515,
+    "z'": 4921,
+    "f'": 2750,
+    "d'": 19844,
+    "i4": 70791,
+    "r'": 27963,
+    "a4": 73578,
+    "p'": 7832,
+    "m'": 19084,
+    "l'": 40983,
+    "k'": 7463,
+    "e4": 32888,
+    "h'": 575,
+    "u4": 20243,
+    "sc": 7178
+  },
+  "lexicon_method": "Phone onsets inside Y1 interval; empirical and contextual. Boundary-crossing phones not resegmented; not a normative or fully word-aligned dictionary.",
+  "limits": "Structural checks do not establish auditory boundary accuracy; broad IPA does not assert exact allophones."
+}

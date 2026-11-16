@@ -1,0 +1,20 @@
+{
+  "status": "planned",
+  "protocol_version": "b1-compositional-v0.1-draft",
+  "encoder": "legacy-hubert-soft-256; exact checkpoint pending",
+  "annotation": "B1 with explicit legacy B2 control",
+  "seeds": [17, 42, 2026],
+  "models": [],
+  "data": [{"id": "CORPRES-local-2026-11-16", "manifest": "experiments/runs/2026-11-16_corpus-audit/results/summary.json"}],
+  "predictors": ["action_shift", "low_rank_residual", "residual_mlp"],
+  "widths": [8, 16, 32, 64, 128],
+  "depths": [1, 2, 4],
+  "low_ranks": [4, 16],
+  "conditions": ["no_action", "fixed_valid_path", "variable_valid_paths"],
+  "loss": "terminal_mse",
+  "frozen_encoder": true,
+  "frozen_classifier": true,
+  "metrics": ["mse", "phoneme_error", "real_target_classifier_error", "path_consistency", "parameters", "rollout_steps"],
+  "selection": "validation applications; success margin to be fixed before confirmatory test",
+  "constraints": ["No held-out edge inside training paths", "Train-only normalization and prototypes", "No target-phone ID in predictor conditioning", "No launch until checkpoint hashes and split are fixed"]
+}

@@ -1,0 +1,316 @@
+{
+  "complete_archive_scan": true,
+  "gzip_crc_checked": true,
+  "part_hashes": [
+    {
+      "name": "CORPRES.tar.gz.part_aa",
+      "bytes": 1572864000,
+      "sha256": "851cd9050ab490735494f28e8dbec74237b38e128bdfb2dc1420c751a19cb3b8"
+    },
+    {
+      "name": "CORPRES.tar.gz.part_ab",
+      "bytes": 1572864000,
+      "sha256": "1a1235ae911bcbe241b4456679582590b86f0573cc0421f1c72bcc99114f3729"
+    },
+    {
+      "name": "CORPRES.tar.gz.part_ac",
+      "bytes": 1572864000,
+      "sha256": "36759e6cfb1bb79836ef796eacbc7ce591732d358960dfd26016404c232530f7"
+    },
+    {
+      "name": "CORPRES.tar.gz.part_ad",
+      "bytes": 1572864000,
+      "sha256": "76436ddb2468f7bcbc4075cd89a35acc759bf4d4ea5553e7a9d3ce073df16d49"
+    },
+    {
+      "name": "CORPRES.tar.gz.part_ae",
+      "bytes": 312756379,
+      "sha256": "b6247a36976fbab145bc9296a39f6a87bfeb12a7f643d659ed50c108061fda4a"
+    }
+  ],
+  "counts": {
+    "tar_members": 460726,
+    "files": 460506,
+    "document_candidates": 49
+  },
+  "extensions": {
+    ".ftr": 1,
+    ".html": 18,
+    ".info": 2,
+    ".json": 36464,
+    ".meta": 39553,
+    ".parquet": 96,
+    ".seg": 110,
+    ".seg_B1": 37200,
+    ".seg_B2": 37204,
+    ".seg_B3": 37202,
+    ".seg_G1": 37283,
+    ".seg_G1_original": 7059,
+    ".seg_G2": 36293,
+    ".seg_G3": 37151,
+    ".seg_R2": 36903,
+    ".seg_R3": 1490,
+    ".seg_Y1": 37203,
+    ".seg_Y2": 37023,
+    ".seg_Y3": 2662,
+    ".seg_b1": 4,
+    ".txt": 31,
+    ".wav": 39554
+  },
+  "wav_formats": [
+    [
+      22050,
+      1,
+      2,
+      39554
+    ]
+  ],
+  "total_wav_hours": 54.257048664651094,
+  "speakers": [
+    [
+      "Alexander",
+      11325,
+      40041.674013605436,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Galina",
+      5541,
+      31831.72358276654,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Maria",
+      2709,
+      12646.78943310657,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Mikhail",
+      5564,
+      30273.02911564622,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Petr",
+      2900,
+      8651.066349206356,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Victoria",
+      5746,
+      35619.269478458154,
+      22050,
+      22050,
+      1,
+      1
+    ],
+    [
+      "Vladimir",
+      5769,
+      36261.823219954604,
+      22050,
+      22050,
+      1,
+      1
+    ]
+  ],
+  "metadata_values": {
+    "speaker_name": {
+      "Alexander": 11325,
+      "Galina": 5541,
+      "Maria": 2708,
+      "Mikhail": 5564,
+      "Petr": 2900,
+      "Victoria": 5746,
+      "Vladimir": 5769
+    },
+    "sex": {
+      "male": 25558,
+      "female": 13995
+    },
+    "language": {
+      "ru": 39553
+    },
+    "style": {
+      "pub": 11307,
+      "phr": 12631,
+      "lit": 15615
+    },
+    "emo": {
+      "neu": 39553
+    }
+  },
+  "coverage_by_speaker": {
+    "Alexander": {
+      "metadata": 11325,
+      "B2_metadata_utterances": 9166
+    },
+    "Galina": {
+      "metadata": 5541,
+      "B2_metadata_utterances": 5537
+    },
+    "Maria": {
+      "metadata": 2708,
+      "B2_metadata_utterances": 2645
+    },
+    "Mikhail": {
+      "metadata": 5564,
+      "B2_metadata_utterances": 5509
+    },
+    "Petr": {
+      "metadata": 2900,
+      "B2_metadata_utterances": 2900
+    },
+    "Victoria": {
+      "metadata": 5746,
+      "B2_metadata_utterances": 5721
+    },
+    "Vladimir": {
+      "metadata": 5769,
+      "B2_metadata_utterances": 5725
+    }
+  },
+  "annotation_layers": {
+    "B2": {
+      "files": 37204,
+      "rows": 1942687
+    },
+    "Y2": {
+      "files": 37023,
+      "rows": 428923
+    },
+    "B3": {
+      "files": 37202,
+      "rows": 2071613
+    },
+    "G1": {
+      "files": 37283,
+      "rows": 15075857
+    },
+    "B1": {
+      "files": 37200,
+      "rows": 1922569
+    },
+    "Y1": {
+      "files": 37203,
+      "rows": 429149
+    },
+    "G2": {
+      "files": 36293,
+      "rows": 1148461
+    },
+    "R2": {
+      "files": 36903,
+      "rows": 181961
+    },
+    "G3": {
+      "files": 37151,
+      "rows": 428502
+    },
+    "G1_original": {
+      "files": 7059,
+      "rows": 3537217
+    },
+    "R3": {
+      "files": 1490,
+      "rows": 4824
+    },
+    "Y3": {
+      "files": 2662,
+      "rows": 5627
+    },
+    "b1": {
+      "files": 4,
+      "rows": 13
+    }
+  },
+  "encodings": {
+    ".seg_B2:utf-8-sig": 37204,
+    ".seg_Y2:utf-8-sig": 37023,
+    ".seg_B3:utf-8-sig": 37202,
+    ".json:utf-8-sig": 36464,
+    ".seg_G1:utf-8-sig": 37283,
+    ".seg_B1:utf-8-sig": 37200,
+    ".seg_Y1:utf-8-sig": 37203,
+    ".seg_G2:utf-8-sig": 36293,
+    ".meta:utf-8-sig": 39553,
+    ".seg_R2:utf-8-sig": 36903,
+    ".seg_G3:utf-8-sig": 37151,
+    ".seg_G1_original:utf-8-sig": 7059,
+    ".seg_R3:utf-8-sig": 1490,
+    ".seg_Y3:utf-8-sig": 2662,
+    ".seg_b1:utf-8-sig": 4
+  },
+  "comparisons": {
+    "metadata_wav_compared": 39553,
+    "B2:metadata_seg_compared": 37203,
+    "R2:metadata_seg_compared": 36902,
+    "Y1:metadata_seg_compared": 37202,
+    "Y2:metadata_seg_compared": 37023,
+    "G3:metadata_seg_compared": 37150,
+    "Y1:metadata_seg_mismatch": 3813,
+    "G3:metadata_seg_mismatch": 23717,
+    "Y2:metadata_seg_mismatch": 115,
+    "B2:metadata_seg_mismatch": 4363
+  },
+  "issues_by_category": {
+    "B1:N_LABEL_mismatch": 2,
+    "B1:decreasing_offsets": 1,
+    "B1:duplicate_offsets": 18,
+    "B1:offset_past_wave_end": 19,
+    "B2:N_LABEL_mismatch": 1,
+    "B2:decreasing_offsets": 30,
+    "B2:duplicate_offsets": 18,
+    "B2:invalid_metadata_spans": 66,
+    "B2:metadata_seg_mismatch": 4363,
+    "B2:offset_past_wave_end": 18,
+    "B2:unaligned_byte_offset": 311,
+    "B3:decreasing_offsets": 1,
+    "B3:duplicate_offsets": 251,
+    "B3:offset_past_wave_end": 18,
+    "G1:decreasing_offsets": 2185,
+    "G1:duplicate_offsets": 1432,
+    "G1:offset_past_wave_end": 39,
+    "G1_original:offset_past_wave_end": 1,
+    "G2:decreasing_offsets": 106,
+    "G2:duplicate_offsets": 500,
+    "G2:negative_offsets": 3,
+    "G3:invalid_metadata_spans": 18,
+    "G3:metadata_seg_mismatch": 23717,
+    "G3:offset_past_wave_end": 18,
+    "G3:unaligned_byte_offset": 314,
+    "R2:unaligned_byte_offset": 136,
+    "Y1:N_LABEL_mismatch": 2,
+    "Y1:invalid_metadata_spans": 19,
+    "Y1:metadata_seg_mismatch": 3813,
+    "Y1:offset_past_wave_end": 19,
+    "Y1:unaligned_byte_offset": 311,
+    "Y2:decreasing_offsets": 97,
+    "Y2:invalid_metadata_spans": 115,
+    "Y2:metadata_seg_mismatch": 115,
+    "Y2:offset_past_wave_end": 18
+  },
+  "elapsed_seconds": 421.6687250137329,
+  "limitations": [
+    "Structural consistency only; no expert auditory boundary validation.",
+    "G1 pitch rows checked in stream; only first/last rows retained in SQLite.",
+    "Missing paired records in bounded runs do not establish missing corpus files."
+  ]
+}

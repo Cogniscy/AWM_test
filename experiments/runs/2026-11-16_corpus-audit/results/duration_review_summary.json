@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "over_500ms": 51,
+    "under_5ms": 17
+  },
+  "counts_by_label": {
+    "~:over_500ms": 1,
+    "m:over_500ms": 14,
+    "a4:under_5ms": 1,
+    "a4:over_500ms": 10,
+    "o0:over_500ms": 2,
+    "i4:under_5ms": 9,
+    "t':over_500ms": 2,
+    "i4:over_500ms": 6,
+    "y4:over_500ms": 2,
+    "j:over_500ms": 2,
+    "k:over_500ms": 1,
+    "a0:over_500ms": 4,
+    "u0:over_500ms": 2,
+    "i1:over_500ms": 2,
+    "d:over_500ms": 1,
+    "l':over_500ms": 1,
+    "e0:over_500ms": 1,
+    "i1:under_5ms": 1,
+    "y1:under_5ms": 4,
+    "j:under_5ms": 1,
+    "o1:under_5ms": 1
+  },
+  "criteria": "Review flags only: duration <5ms or >500ms; long vowels, expressive speech and special add-ons can be valid."
+}

@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  All artifacts must be written in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: Acoustic World Model, frozen acoustic embeddings and phonetic transformations.
+  Read openspec/STATUS.md and openspec/ROADMAP.md before planning work.
+  Existing code implements one-step residual MLP over class prototypes, not path training.
+  Legacy reproduction uses B2 and the historical HuBERT-Soft frame grid.
+  New scientific experiments must use an explicitly versioned annotation/timing protocol;
+  the corpus audit distinguishes actual B1 from canonical B2.
+  Keep measured results separate from imported historical results and planned experiments.
+  paper/current.pdf must match its TeX, bibliography and figure sources.
+  Preserve experiment narratives, tables and vector figures in experiments/.
+  Heavy audio, embedding caches and checkpoints remain external with hashes and retrieval instructions.
+
+rules:
+  proposal:
+    - Distinguish observed implementation, proposed behavior and unavailable artifacts.
+  specs:
+    - Every requirement must have at least one testable Scenario.
+  tasks:
+    - Include experiment provenance, artifact retention and manuscript freshness where relevant.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

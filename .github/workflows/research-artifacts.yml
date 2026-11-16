@@ -1,0 +1,25 @@
+name: Research artifacts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Lightweight dependencies
+        run: python -m pip install numpy==2.3.5 jsonschema==4.25.1
+      - name: Existing behavior and provenance checks
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Retained records and current PDF
+        run: python scripts/validate_research.py

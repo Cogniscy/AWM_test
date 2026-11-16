@@ -1,0 +1,1020 @@
+[
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0001",
+    "word": "АЗЛК",
+    "B1_actual": [
+      "a1",
+      "z",
+      "e1",
+      "e1",
+      "l",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "a1",
+      "z",
+      "y1",
+      "i1",
+      "l",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0002",
+    "word": "АЗС",
+    "B1_actual": [
+      "a1",
+      "z",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "a1",
+      "z",
+      "y1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0004",
+    "word": "АКМ",
+    "B1_actual": [
+      "a1",
+      "k",
+      "e1",
+      "e0",
+      "m"
+    ],
+    "B2_canonical": [
+      "a1",
+      "k",
+      "a1",
+      "e0",
+      "m"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0007",
+    "word": "АПЛ",
+    "B1_actual": [
+      "a1",
+      "p",
+      "e1",
+      "e0",
+      "l"
+    ],
+    "B2_canonical": [
+      "a1",
+      "p",
+      "y1",
+      "e0",
+      "l"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0008",
+    "word": "АПН",
+    "B1_actual": [
+      "a1",
+      "p",
+      "e1",
+      "e0",
+      "n"
+    ],
+    "B2_canonical": [
+      "a1",
+      "p",
+      "y1",
+      "e0",
+      "n"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0009",
+    "word": "ТП",
+    "B1_actual": [
+      "t",
+      "e1",
+      "p",
+      "e0"
+    ],
+    "B2_canonical": [
+      "t",
+      "y1",
+      "p",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0010",
+    "word": "АТФ",
+    "B1_actual": [
+      "a1",
+      "t",
+      "e1",
+      "e0",
+      "f"
+    ],
+    "B2_canonical": [
+      "a1",
+      "t",
+      "y1",
+      "e0",
+      "f"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0012",
+    "word": "ВДНХ",
+    "B1_actual": [
+      "v",
+      "e1",
+      "d",
+      "e1",
+      "e1",
+      "n",
+      "h",
+      "a0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "d",
+      "y1",
+      "i1",
+      "n",
+      "h",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0014",
+    "word": "ВКПб",
+    "B1_actual": [
+      "v",
+      "e1",
+      "k",
+      "a2",
+      "p",
+      "y1",
+      "b",
+      "e0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "k",
+      "a2",
+      "p",
+      "y1",
+      "b",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0015",
+    "word": "ВМС",
+    "B1_actual": [
+      "v",
+      "e1",
+      "m",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "m",
+      "y1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0016",
+    "word": "ВПК",
+    "B1_actual": [
+      "~",
+      "v",
+      "e1",
+      "p",
+      "e1",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "p",
+      "y1",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0017",
+    "word": "ВТО",
+    "B1_actual": [
+      "v",
+      "e1",
+      "t",
+      "e1",
+      "o0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "t",
+      "y1",
+      "o0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0019",
+    "word": "БГТУ",
+    "B1_actual": [
+      "b",
+      "e1",
+      "g",
+      "e1",
+      "t",
+      "e1",
+      "u0"
+    ],
+    "B2_canonical": [
+      "b",
+      "y1",
+      "g",
+      "y1",
+      "t",
+      "y1",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0022",
+    "word": "ВВМУ",
+    "B1_actual": [
+      "~",
+      "v",
+      "e1",
+      "v",
+      "e1",
+      "m",
+      "e1",
+      "u0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "v",
+      "y1",
+      "m",
+      "y1",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0023",
+    "word": "ВВП",
+    "B1_actual": [
+      "~",
+      "v",
+      "e1",
+      "v",
+      "e1",
+      "p",
+      "e0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "v",
+      "y1",
+      "p",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0024",
+    "word": "ВВС",
+    "B1_actual": [
+      "v",
+      "e1",
+      "v",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "v",
+      "y1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0025",
+    "word": "ВГТРК",
+    "B1_actual": [
+      "~",
+      "v",
+      "e1",
+      "g",
+      "e1",
+      "t",
+      "e1",
+      "e1",
+      "r",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "g",
+      "y1",
+      "t",
+      "y1",
+      "i1",
+      "r",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0026",
+    "word": "ВГТУ",
+    "B1_actual": [
+      "v",
+      "e1",
+      "g",
+      "e1",
+      "t",
+      "y1",
+      "u0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "g",
+      "y1",
+      "t",
+      "y1",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0027",
+    "word": "ВДВ",
+    "B1_actual": [
+      "~",
+      "v",
+      "e1",
+      "d",
+      "e1",
+      "v",
+      "e0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "d",
+      "y1",
+      "v",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0028",
+    "word": "ВЧ",
+    "B1_actual": [
+      "v",
+      "e1",
+      "ch",
+      "e0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "ch",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0029",
+    "word": "ВЧК",
+    "B1_actual": [
+      "~",
+      "v",
+      "y1",
+      "ch",
+      "i1",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "ch",
+      "i1",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0038",
+    "word": "ВЦСПС",
+    "B1_actual": [
+      "v",
+      "e1",
+      "c",
+      "e1",
+      "e1",
+      "s",
+      "p",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "v",
+      "y1",
+      "c",
+      "y1",
+      "i1",
+      "s",
+      "p",
+      "y1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0039",
+    "word": "ГПТУ",
+    "B1_actual": [
+      "~",
+      "g",
+      "y1",
+      "p",
+      "y1",
+      "t",
+      "y1",
+      "u0"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "p",
+      "y1",
+      "t",
+      "y1",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0041",
+    "word": "ГРМ",
+    "B1_actual": [
+      "g",
+      "e1",
+      "e1",
+      "r",
+      "e0",
+      "m"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "i1",
+      "r",
+      "e0",
+      "m"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0042",
+    "word": "ГРУ",
+    "B1_actual": [
+      "g",
+      "e1",
+      "e1",
+      "r",
+      "u0"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "i1",
+      "r",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0044",
+    "word": "ГСМ",
+    "B1_actual": [
+      "g",
+      "e1",
+      "e1",
+      "s",
+      "e0",
+      "m"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "i1",
+      "s",
+      "e0",
+      "m"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0045",
+    "word": "ГТО",
+    "B1_actual": [
+      "g",
+      "e1",
+      "t",
+      "y1",
+      "o0"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "t",
+      "y1",
+      "o0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0046",
+    "word": "ГТРК",
+    "B1_actual": [
+      "~",
+      "g",
+      "e1",
+      "t",
+      "e1",
+      "e1",
+      "r",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "t",
+      "y1",
+      "i1",
+      "r",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0049",
+    "word": "ЕСКД",
+    "B1_actual": [
+      "j",
+      "e1",
+      "e1",
+      "s",
+      "k",
+      "a1",
+      "d",
+      "e0"
+    ],
+    "B2_canonical": [
+      "j",
+      "i1",
+      "i1",
+      "s",
+      "k",
+      "a1",
+      "d",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0050",
+    "word": "ЕЭС",
+    "B1_actual": [
+      "j",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "j",
+      "i1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0051",
+    "word": "ЖБК",
+    "B1_actual": [
+      "~",
+      "zh",
+      "e1",
+      "b",
+      "y1",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "zh",
+      "y1",
+      "b",
+      "y1",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0053",
+    "word": "ЖКХ",
+    "B1_actual": [
+      "zh",
+      "e1",
+      "k",
+      "e1",
+      "h",
+      "a0"
+    ],
+    "B2_canonical": [
+      "zh",
+      "y1",
+      "k",
+      "a1",
+      "h",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0054",
+    "word": "ЖСК",
+    "B1_actual": [
+      "zh",
+      "e1",
+      "e1",
+      "s",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "zh",
+      "y1",
+      "y1",
+      "s",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0056",
+    "word": "ГКО",
+    "B1_actual": [
+      "g",
+      "e1",
+      "k",
+      "a1",
+      "o0"
+    ],
+    "B2_canonical": [
+      "g",
+      "y1",
+      "k",
+      "a1",
+      "o0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0060",
+    "word": "ГОЭРЛО",
+    "B1_actual": [
+      "g",
+      "o1",
+      "e1",
+      "r",
+      "l",
+      "o0"
+    ],
+    "B2_canonical": [
+      "g",
+      "a2",
+      "i1",
+      "r",
+      "l",
+      "o0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0061",
+    "word": "ДВП",
+    "B1_actual": [
+      "~",
+      "d",
+      "e1",
+      "v",
+      "e1",
+      "p",
+      "e0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "v",
+      "y1",
+      "p",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0062",
+    "word": "ДДТ",
+    "B1_actual": [
+      "d",
+      "e1",
+      "d",
+      "e1",
+      "t",
+      "e0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "d",
+      "y1",
+      "t",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0063",
+    "word": "ДНК",
+    "B1_actual": [
+      "d",
+      "e1",
+      "e1",
+      "n",
+      "k",
+      "a0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "i1",
+      "n",
+      "k",
+      "a0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0065",
+    "word": "ДОСААФ",
+    "B1_actual": [
+      "d",
+      "y1",
+      "s",
+      "e1",
+      "a0",
+      "f"
+    ],
+    "B2_canonical": [
+      "d",
+      "a2",
+      "s",
+      "a1",
+      "a0",
+      "f"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0066",
+    "word": "ДПС",
+    "B1_actual": [
+      "d",
+      "e1",
+      "p",
+      "e1",
+      "e0",
+      "s"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "p",
+      "y1",
+      "e0",
+      "s"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0067",
+    "word": "ДРП",
+    "B1_actual": [
+      "d",
+      "e1",
+      "e1",
+      "r",
+      "p",
+      "e0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "i1",
+      "r",
+      "p",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0068",
+    "word": "ДРСУ",
+    "B1_actual": [
+      "d",
+      "e1",
+      "e1",
+      "r",
+      "s",
+      "u0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "i1",
+      "r",
+      "s",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0069",
+    "word": "ДСП",
+    "B1_actual": [
+      "d",
+      "e1",
+      "e1",
+      "s",
+      "p",
+      "e0"
+    ],
+    "B2_canonical": [
+      "d",
+      "y1",
+      "i1",
+      "s",
+      "p",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0072",
+    "word": "КВН",
+    "B1_actual": [
+      "k",
+      "a2",
+      "v",
+      "e1",
+      "e0",
+      "n"
+    ],
+    "B2_canonical": [
+      "k",
+      "a2",
+      "v",
+      "y1",
+      "e0",
+      "n"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0073",
+    "word": "КГБ",
+    "B1_actual": [
+      "k",
+      "a2",
+      "g",
+      "e1",
+      "b",
+      "e0"
+    ],
+    "B2_canonical": [
+      "k",
+      "y1",
+      "g",
+      "y1",
+      "b",
+      "e0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0074",
+    "word": "КГУ",
+    "B1_actual": [
+      "k",
+      "e1",
+      "g",
+      "y1",
+      "u0"
+    ],
+    "B2_canonical": [
+      "k",
+      "a2",
+      "g",
+      "y1",
+      "u0"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0075",
+    "word": "КЗОТ",
+    "B1_actual": [
+      "k",
+      "z",
+      "o0",
+      "t"
+    ],
+    "B2_canonical": [
+      "g",
+      "z",
+      "o0",
+      "t"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0077",
+    "word": "КНДР",
+    "B1_actual": [
+      "k",
+      "e1",
+      "e1",
+      "n",
+      "d",
+      "e1",
+      "e0",
+      "r"
+    ],
+    "B2_canonical": [
+      "k",
+      "a2",
+      "i1",
+      "n",
+      "d",
+      "y1",
+      "e0",
+      "r"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0080",
+    "word": "ИНН",
+    "B1_actual": [
+      "i1",
+      "e1",
+      "n",
+      "e0",
+      "n"
+    ],
+    "B2_canonical": [
+      "i1",
+      "i1",
+      "n",
+      "e0",
+      "n"
+    ]
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0081",
+    "word": "КПД",
+    "B1_actual": [
+      "k",
+      "a2",
+      "p",
+      "e1",
+      "d",
+      "e0"
+    ],
+    "B2_canonical": [
+      "k",
+      "a2",
+      "p",
+      "y1",
+      "d",
+      "e0"
+    ]
+  }
+]

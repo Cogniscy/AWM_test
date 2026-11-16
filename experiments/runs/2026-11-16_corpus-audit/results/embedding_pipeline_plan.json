@@ -1,0 +1,207 @@
+{
+  "status": "Research design; no weights downloaded and no embeddings extracted",
+  "annotation_primary": "case-insensitive .seg_B1; preserve original case and label strings",
+  "annotation_reference": "B2 canonical, not actual-phoneme ground truth",
+  "source_audio_sampling_rate": 22050,
+  "model_sampling_rate": 16000,
+  "resampling": "anti-aliased whole-utterance resampling; keep annotation times as rational sample_index/source_sr",
+  "inference_unit": "whole original utterance, no cross-split audio context",
+  "batching": "length buckets, true lengths, checkpoint-specific attention_mask; check single-item vs padded-batch parity",
+  "chunking": "only if needed; save absolute starts, context policy and retained frames; compare chunk and full utterance on pilot",
+  "pooling_candidates": [
+    "frame closest to phonetic midpoint",
+    "mean of frames with centers inside full phone",
+    "mean of frames with centers in central 60 percent"
+  ],
+  "short_phone_policy": "retain empty/low-support flag; never zero-fill or silently borrow a neighboring frame",
+  "storage": [
+    "unaltered frame embeddings per utterance",
+    "absolute frame center times and local CNN support",
+    "pooled embeddings per phone instance",
+    "raw labels and broad IPA candidates with mapping status",
+    "speaker/word/left-right-phone/prosody/style provenance"
+  ],
+  "precision": "evaluate in float32; optional float16 frame cache only after numeric parity check",
+  "normalization": "checkpoint waveform processor first; embedding scaling fit on train only",
+  "deduplication": "group metadata-MD5 duplicates; confirm PCM hashes before final split; hold shared text groups when testing context generalization",
+  "split_axes": [
+    "speaker",
+    "word/text/context",
+    "held-out transformation applications",
+    "held-out action paths"
+  ],
+  "models": [
+    {
+      "id": "bshall/hubert:hubert_soft",
+      "source_revision": "c01819f21aa07393b213189094e85adbf5fbb8d7",
+      "checkpoint_url": "https://github.com/bshall/hubert/releases/download/v0.2/hubert-soft-35d9f29f.pt",
+      "checkpoint_downloaded": false,
+      "checkpoint_sha256": null,
+      "adapter": "HubertSoft.units",
+      "sampling_rate": 16000,
+      "frozen": true,
+      "eval_mode": true,
+      "hidden_dimension": 256,
+      "output": "continuous_projection_not_softmax_probabilities",
+      "conv_kernel": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "conv_stride": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "explicit_waveform_padding": [
+        40,
+        40
+      ],
+      "nominal_first_frame_center_seconds": 0.01
+    },
+    {
+      "id": "facebook/wav2vec2-base",
+      "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+      "adapter": "transformers.AutoModel",
+      "sampling_rate": 16000,
+      "processor_do_normalize": true,
+      "processor_return_attention_mask": false,
+      "frozen": true,
+      "eval_mode": true,
+      "output": "hidden_states",
+      "candidate_layers_1_based": [
+        6,
+        9,
+        12
+      ],
+      "hidden_dimension": 768,
+      "conv_kernel": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "conv_stride": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "explicit_waveform_padding": [
+        0,
+        0
+      ],
+      "nominal_first_frame_center_seconds": 0.0125
+    },
+    {
+      "id": "facebook/hubert-base-ls960",
+      "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+      "adapter": "transformers.AutoModel",
+      "sampling_rate": 16000,
+      "processor_do_normalize": true,
+      "processor_return_attention_mask": false,
+      "frozen": true,
+      "eval_mode": true,
+      "output": "hidden_states",
+      "candidate_layers_1_based": [
+        6,
+        9,
+        12
+      ],
+      "hidden_dimension": 768,
+      "conv_kernel": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "conv_stride": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "explicit_waveform_padding": [
+        0,
+        0
+      ],
+      "nominal_first_frame_center_seconds": 0.0125
+    },
+    {
+      "id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "adapter": "transformers.AutoModel",
+      "sampling_rate": 16000,
+      "processor_do_normalize": false,
+      "processor_return_attention_mask": true,
+      "frozen": true,
+      "eval_mode": true,
+      "output": "hidden_states",
+      "candidate_layers_1_based": [
+        6,
+        9,
+        12
+      ],
+      "hidden_dimension": 768,
+      "conv_kernel": [
+        10,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "conv_stride": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "explicit_waveform_padding": [
+        0,
+        0
+      ],
+      "nominal_first_frame_center_seconds": 0.0125
+    }
+  ],
+  "classifier": "Legacy frozen classifier is usable only with its original encoder, layer, preprocessing, pooling and label order; otherwise matched per-encoder probes.",
+  "JEPA": "Adapter slot only; exact acoustic checkpoint not selected or verified in this audit.",
+  "legacy_work": {
+    "paper": "https://arxiv.org/abs/2507.06794",
+    "relationship_to_masters": "confirmed_by_user",
+    "confirmed_date": "2026-11-16",
+    "code_availability": "Recovered in AWM_test repository, including copied training notebooks and modules; some historical dependencies missing",
+    "embeddings_availability": "One 181x256 reference example in Git; full datasets absent",
+    "classifier_checkpoint_availability": "Absent from Git clone; filenames and SHA256SUMS recovered",
+    "working_assumption": "Continue independent benchmark design using the paper; do not claim exact reproduction of the original classifier.",
+    "classifier_label_order": "Recovered: classifier_classes.json, 42 and 46 classes",
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "local_repository": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test",
+    "repository_commit": "5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd"
+  },
+  "existing_repository_review": "awm_test_repository_review.json"
+}

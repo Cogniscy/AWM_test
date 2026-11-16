@@ -1,0 +1,70 @@
+{
+  "meta_files_with_B1_segmentations": 0,
+  "segmentations_keysets": [
+    {
+      "layers": [
+        "B2",
+        "G3",
+        "R2",
+        "Y1",
+        "Y2"
+      ],
+      "files": 36713
+    },
+    {
+      "layers": [],
+      "files": 2350
+    },
+    {
+      "layers": [
+        "B2",
+        "G3",
+        "Y1",
+        "Y2"
+      ],
+      "files": 257
+    },
+    {
+      "layers": [
+        "B2",
+        "G3",
+        "R2",
+        "Y1"
+      ],
+      "files": 138
+    },
+    {
+      "layers": [
+        "B2",
+        "R2",
+        "Y1",
+        "Y2"
+      ],
+      "files": 50
+    },
+    {
+      "layers": [
+        "B2",
+        "G3",
+        "Y1"
+      ],
+      "files": 42
+    },
+    {
+      "layers": [
+        "B2",
+        "Y1",
+        "Y2"
+      ],
+      "files": 2
+    },
+    {
+      "layers": [
+        "B2",
+        "R2",
+        "Y2"
+      ],
+      "files": 1
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "graph_labels": 41,
+  "graph_edges": 130,
+  "two_step_routes": 364,
+  "control_embedding_shape": [
+    181,
+    256
+  ],
+  "control_segment_means_shape": [
+    36,
+    256
+  ],
+  "regenerated_labels": 181,
+  "label_mismatches": 0,
+  "saved_confusion_metrics_verified": {
+    "VACXUXVEXO": {
+      "frames": 163224,
+      "accuracy": 0.8407648385041415,
+      "balanced_accuracy": 0.8411555141041485,
+      "macro_f1": 0.8196586324213254
+    },
+    "RGCAIQYZHB": {
+      "frames": 179089,
+      "accuracy": 0.7961516341037138,
+      "balanced_accuracy": 0.7964769453298643,
+      "macro_f1": 0.7756602021023286
+    }
+  },
+  "src_python_files_parsed": 48,
+  "checkpoint_inference_executed": false
+}

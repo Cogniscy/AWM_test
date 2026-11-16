@@ -1,0 +1,43 @@
+{
+  "normalization": [
+    "strip outer label whitespace",
+    "convert byte offsets to sample indices by floor",
+    "prepend unlabelled initial interval",
+    "omit empty sentinel at exactly audio end",
+    "merge adjacent empty intervals only"
+  ],
+  "comparisons": {
+    "B2": {
+      "compared": 37203,
+      "normalized_exact": 37203,
+      "source_with_nonpositive_or_out_of_bounds_interval": 66
+    },
+    "Y1": {
+      "compared": 37202,
+      "normalized_exact": 37202,
+      "source_with_nonpositive_or_out_of_bounds_interval": 19
+    },
+    "G3": {
+      "compared": 37150,
+      "normalized_exact": 37150,
+      "source_with_nonpositive_or_out_of_bounds_interval": 18
+    },
+    "Y2": {
+      "compared": 37023,
+      "normalized_exact": 37023,
+      "source_with_nonpositive_or_out_of_bounds_interval": 115
+    },
+    "R2": {
+      "compared": 36902,
+      "normalized_exact": 36902
+    }
+  },
+  "residual_examples": {
+    "B2": [],
+    "Y1": [],
+    "G3": [],
+    "Y2": [],
+    "R2": []
+  },
+  "warning": "A matching serialized representation does not validate its acoustic boundaries. No invalid intervals repaired."
+}

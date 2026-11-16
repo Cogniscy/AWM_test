@@ -1,0 +1,72 @@
+[
+  {
+    "file": "hubert_soft_model.py",
+    "url": "https://raw.githubusercontent.com/bshall/hubert/main/hubert/model.py",
+    "resolved_url": "https://raw.githubusercontent.com/bshall/hubert/main/hubert/model.py",
+    "revision": null,
+    "sha256": "81d2b3b7af5f6b110446c6f277ddc1ca36ee1e221594eba9af60ff8f93df521d"
+  },
+  {
+    "file": "hubert_soft_encode.py",
+    "url": "https://raw.githubusercontent.com/bshall/hubert/main/encode.py",
+    "resolved_url": "https://raw.githubusercontent.com/bshall/hubert/main/encode.py",
+    "revision": null,
+    "sha256": "964df17c97e0777798a5ff69593c3594348461f856809e7c7d16a1c00c7af125"
+  },
+  {
+    "file": "hubert_soft_hubconf.py",
+    "url": "https://raw.githubusercontent.com/bshall/hubert/main/hubconf.py",
+    "resolved_url": "https://raw.githubusercontent.com/bshall/hubert/main/hubconf.py",
+    "revision": null,
+    "sha256": "606365b310dd4957fe4cf4b3971711ff3aba3997b23a4a39489995c9b4367759"
+  },
+  {
+    "file": "hubert_soft_README.txt",
+    "url": "https://raw.githubusercontent.com/bshall/hubert/main/README.md",
+    "resolved_url": "https://raw.githubusercontent.com/bshall/hubert/main/README.md",
+    "revision": null,
+    "sha256": "e1e514269bbeefc728d091602bd2707224a0170cf2baa4ad48b92a8de89a8981"
+  },
+  {
+    "file": "wav2vec2_base_config.json",
+    "url": "https://huggingface.co/facebook/wav2vec2-base/resolve/main/config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/facebook/wav2vec2-base/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8/config.json?%2Ffacebook%2Fwav2vec2-base%2Fresolve%2Fmain%2Fconfig.json=&etag=%2247d7dc533f6d412e1c021eb181615d006e403bed%22",
+    "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+    "sha256": "4937977e24d12d1bba70cdce8709c3c04807a8e4ae8ddac4229c48c436ae99ae"
+  },
+  {
+    "file": "hubert_base_config.json",
+    "url": "https://huggingface.co/facebook/hubert-base-ls960/resolve/main/config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/facebook/hubert-base-ls960/dba3bb02fda4248b6e082697eee756de8fe8aa8a/config.json?%2Ffacebook%2Fhubert-base-ls960%2Fresolve%2Fmain%2Fconfig.json=&etag=%225d89400e973a3e0330ca2f517e65d3231e44c762%22",
+    "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+    "sha256": "56be398848bbd9cbc720172b0d45b2f01cac7652f2968f0f31f5faf9f2986acc"
+  },
+  {
+    "file": "wavlm_base_plus_config.json",
+    "url": "https://huggingface.co/microsoft/wavlm-base-plus/resolve/main/config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/microsoft/wavlm-base-plus/4c66d4806a428f2e922ccfa1a962776e232d487b/config.json?%2Fmicrosoft%2Fwavlm-base-plus%2Fresolve%2Fmain%2Fconfig.json=&etag=%22b7b4e5f6c410f71283a59e26250e40855ca99310%22",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "sha256": "fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4"
+  },
+  {
+    "file": "wav2vec2_base_preprocessor.json",
+    "url": "https://huggingface.co/facebook/wav2vec2-base/resolve/main/preprocessor_config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/facebook/wav2vec2-base/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8/preprocessor_config.json?%2Ffacebook%2Fwav2vec2-base%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%223f24dc078fcba55ee1d417a413847ead40c093a3%22",
+    "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+    "sha256": "b225d617c025463b9e157e06afea8b90dc7078fc70b013c533328423e0486b4a"
+  },
+  {
+    "file": "hubert_base_preprocessor.json",
+    "url": "https://huggingface.co/facebook/hubert-base-ls960/resolve/main/preprocessor_config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/facebook/hubert-base-ls960/dba3bb02fda4248b6e082697eee756de8fe8aa8a/preprocessor_config.json?%2Ffacebook%2Fhubert-base-ls960%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%228df8da1de6563b3f11638f4df5f2336f4ca94c04%22",
+    "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+    "sha256": "4a93853b74278b7c769d07f5a861e5d12ceb5db2bced5620d335f87238cb9e86"
+  },
+  {
+    "file": "wavlm_base_plus_preprocessor.json",
+    "url": "https://huggingface.co/microsoft/wavlm-base-plus/resolve/main/preprocessor_config.json",
+    "resolved_url": "https://huggingface.co/api/resolve-cache/models/microsoft/wavlm-base-plus/4c66d4806a428f2e922ccfa1a962776e232d487b/preprocessor_config.json?%2Fmicrosoft%2Fwavlm-base-plus%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%2210f6def8c83d70a2b087a567dcf523b75152a80b%22",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "sha256": "99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2"
+  }
+]

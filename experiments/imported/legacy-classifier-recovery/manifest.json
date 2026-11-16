@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "run_id": "legacy-classifier-recovery",
+  "status": "imported",
+  "kind": "model_evaluation",
+  "created_utc": "2026-11-16T15:48:15.349073+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd",
+    "dirty": false,
+    "source_files": {
+      "reproduce/evaluate.py": "5ce8897d21b081472eba8b5751d94eeee29e0314435f3f7480d7fead57b0cae7"
+    },
+    "source_tree_sha256": "9c05bbb474c1bffb914bd3b27ed91ce05ce07e0766ce9861010c71967211d0d0",
+    "note": "Unchanged imported historical evaluation script from the stated upstream commit."
+  },
+  "environment": {
+    "python": "3.12 (patch version not recorded)",
+    "packages": {
+      "numpy": "2.3.5"
+    },
+    "platform": "Not recorded in the imported report."
+  },
+  "randomness": {
+    "seeds": [],
+    "deterministic": true,
+    "note": "Historical fixed-input evaluation, dropout disabled."
+  },
+  "data": [
+    {
+      "id": "PhoneticFeatures_Training/data/train_embeddings.pt",
+      "sha256": "3fe767aaec465742271bd0eba587ad2f139bbc6dd4ed6e22a895e825f790d266",
+      "location": "External original thesis dataset; see README."
+    },
+    {
+      "id": "PhoneticFeatures_Training/data/test_embeddings.pt",
+      "sha256": "a9b2c5cfac5048b6c98f5106ccf442962bde97d9ebf8b4e5d1c9c7a5dc7fdfea",
+      "location": "External original thesis dataset; see README."
+    }
+  ],
+  "models": [
+    {
+      "id": "VACXUXVEXO",
+      "revision": "5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd",
+      "weights_sha256": "54751a89f5ff5f4f342d90c4c8fdcc457b57214fa68b31886e635a63647f1cd3",
+      "availability": "external, absent from Git"
+    },
+    {
+      "id": "RGCAIQYZHB",
+      "revision": "5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd",
+      "weights_sha256": "7ec870b9af464750b451a97c80cb274026d4267155652b39df71ed08067d26a7",
+      "availability": "external, absent from Git"
+    }
+  ],
+  "commands": [
+    "python scripts/repository_checks.py (arithmetic check from saved matrices)",
+    "Historical full inference requires exact external inputs and path adaptation in reproduce/evaluate.py; see README."
+  ],
+  "artifacts": [
+    {
+      "path": "environment.json",
+      "sha256": "eb7f1222a53d1d1f6e85651abe52fdb13535408c74ab2473abe734846aaba0f2",
+      "bytes": 155,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bd9aec084ef6a36fe049302741862e8e2d84293d848d766d5797342553fc2480",
+      "bytes": 1959,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/evaluate.py",
+      "sha256": "5ce8897d21b081472eba8b5751d94eeee29e0314435f3f7480d7fead57b0cae7",
+      "bytes": 5477,
+      "kind": "source"
+    },
+    {
+      "path": "results/class_mapping.json",
+      "sha256": "d4012031ba3d0eea5b3802a36ec75fec547bc921b575768af1ab8b0456e16d9d",
+      "bytes": 1497,
+      "kind": "json"
+    },
+    {
+      "path": "results/metrics.json",
+      "sha256": "d865124ec136482fd373c05e31f14ddaa04a22f28dd903d49412fa76098402b9",
+      "bytes": 25820,
+      "kind": "json"
+    },
+    {
+      "path": "results/report.md",
+      "sha256": "0cecddf0908605e3d4091bbc8d1004c686ac633b20ede2bc296be397f15ff462",
+      "bytes": 4613,
+      "kind": "md"
+    },
+    {
+      "path": "results/RGCAIQYZHB_center_confusion.csv",
+      "sha256": "751097dcb7d11205128b26bf47c63e0ae88adb23e552be3882f86164aed1f4de",
+      "bytes": 5281,
+      "kind": "csv"
+    },
+    {
+      "path": "results/VACXUXVEXO_center_confusion.csv",
+      "sha256": "54919095838f912e8b1679ded3ffcbbda2c0350f654faf0b8c76a642dc7a02cc",
+      "bytes": 4403,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "imported_evidence_with_verified_matrix_arithmetic",
+    "limitations": [
+      "No new checkpoint inference.",
+      "Different class sets and selected frames.",
+      "Full original train/test split cannot be reconstructed from basenames."
+    ]
+  }
+}

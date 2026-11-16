@@ -1,0 +1,6 @@
+# Preserve archived bytes: manifests record SHA256 of these exact files.
+# Git must not convert their line endings on Windows or CI checkouts.
+experiments/** -text -whitespace
+paper/** -text whitespace=cr-at-eol
+# Matplotlib emits intentional whitespace inside generated SVG path data.
+paper/figures/*.svg -whitespace

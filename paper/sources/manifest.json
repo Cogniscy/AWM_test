@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "citation_key": "skrelin2010corpres",
+      "url": "https://aclanthology.org/L10-1188.pdf",
+      "file": "raw/skrelin2010corpres.pdf",
+      "sha256": "b02359be8bea000f86b3be665bb36cf4e38b285b4a6fa2c7474632bbc978ce41",
+      "bytes": 322141,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/skrelin2010corpres.md"
+    },
+    {
+      "citation_key": "ananeva2025temporal",
+      "url": "https://arxiv.org/pdf/2507.06794v1",
+      "file": "raw/ananeva2025temporal.pdf",
+      "sha256": "5964aaa1cd9469d48160072aa20d1c0a7bbb86e2f3c92bf1cee2e2cd6fc3a6ee",
+      "bytes": 1549147,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/ananeva2025temporal.md"
+    },
+    {
+      "citation_key": "baevski2020wav2vec",
+      "url": "https://arxiv.org/pdf/2006.11477v1",
+      "file": "raw/baevski2020wav2vec.pdf",
+      "sha256": "480195334287138408b4668dddff6d5528307ba8b3cd5d891e186f55d4e83814",
+      "bytes": 738517,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/baevski2020wav2vec.md"
+    },
+    {
+      "citation_key": "hsu2021hubert",
+      "url": "https://arxiv.org/pdf/2106.07447v1",
+      "file": "raw/hsu2021hubert.pdf",
+      "sha256": "3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+      "bytes": 374525,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/hsu2021hubert.md"
+    },
+    {
+      "citation_key": "chen2021wavlm",
+      "url": "https://arxiv.org/pdf/2110.13900v1",
+      "file": "raw/chen2021wavlm.pdf",
+      "sha256": "fff461fc2f4615ce3b059def9082f967112e170eacf86586603043cff3ca9d3a",
+      "bytes": 1004148,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/chen2021wavlm.md"
+    },
+    {
+      "citation_key": "vanniekerk2021soft",
+      "url": "https://arxiv.org/pdf/2111.02392v1",
+      "file": "raw/vanniekerk2021soft.pdf",
+      "sha256": "f3206b933fe3978c2392afe653e74082fec0b354e86dc0dc7533f6400f4939ed",
+      "bytes": 365459,
+      "retrieved_date": "2026-11-16",
+      "analysis": "analysis/vanniekerk2021soft.md"
+    }
+  ]
+}
