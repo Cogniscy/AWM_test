@@ -12,6 +12,20 @@
 
 Полноразмерное извлечение находится в работе; его текущий progress не является итоговым результатом.
 
+## Индивидуальные сегменты и контролируемый генератор
+
+| Этап | Статус | Отчёт |
+|---|---|---|
+| Независимый development-пул 500/100 | completed | [Дизайн](runs/2026-11-17_strict-pilot-design/README.md), [extraction](runs/2026-11-17_strict-pilot-extraction/README.md), [массивы](runs/2026-11-17_individual-arrays/README.md) |
+| 48 fits на individual segments | completed | [Методика, метрики и ограничения](runs/2026-11-17_strict-predictor-pilot/README.md) |
+| Source/target в разных WAV | completed | [Восемь дополнительных fits](runs/2026-11-17_disjoint-context-control-v2/README.md) |
+| Выходной bottleneck и oracle rank bound | completed | [Допущения и расчёт](runs/2026-11-17_output-rank-diagnostic/README.md) |
+| VTL: первичный синтез | completed | [12 состояний](runs/2026-11-17_vtl-feasibility/README.md) |
+| VTL: reset-only и чувствительность encoder | completed | [36 повторов](runs/2026-11-17_vtl-repeatability/README.md) |
+| VTL: общий seed для Windows-сборки | completed | [24 проверки](runs/2026-11-17_vtl-seed-control/README.md) |
+
+Ни один development-результат выше не обозначает прохождение C1–C4/H4 или H5.
+
 | Этап | Статус | Материалы |
 |---|---|---|
 | Encoder preflight | completed | [Отчёт](runs/2026-11-17_encoder-preflight/README.md), [измерения](runs/2026-11-17_encoder-preflight/results/summary.json) |

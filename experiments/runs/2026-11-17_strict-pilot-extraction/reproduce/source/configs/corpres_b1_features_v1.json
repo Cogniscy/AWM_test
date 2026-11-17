@@ -1,0 +1,513 @@
+{
+  "version": "corpres-b1-broad-features-v1",
+  "status": "explicit conservative research coding; not expert narrow transcription",
+  "sources": [
+    "https://www.coli.uni-saarland.de/elaut/Languages_Sites/sampaRussisch.htm",
+    "https://www.internationalphoneticassociation.org/content/full-ipa-chart"
+  ],
+  "legacy_features_sha256": "64bc8faaf10b09740363c7ee96fe803d23a3559c9a11b937d76d5f568de3e507",
+  "exclusions": {
+    "reduced_vowels": "Unresolved realization versus phonemic feature conflict; no a4=schwa/open contradiction propagated",
+    "rare_labels": "H,C,CH,SC,ch_,zh-prime and annotation events excluded pending codebook/expert review"
+  },
+  "semantics": [
+    "Broad categorical features, not independent physical controls.",
+    "secondary_palatalization is not inherent softness; ch/sc have primary alveolo-palatal place.",
+    "Place distinctions are coarse research categories; detailed dentalization/velarization unmodeled.",
+    "Vowels limited to stressed inventory; stress fixed, no vowel_variant operation."
+  ],
+  "labels": {
+    "a0": {
+      "ipa": "a",
+      "features": {
+        "type": "vowel",
+        "height": "open",
+        "backness": "central",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "b": {
+      "ipa": "b",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "b'": {
+      "ipa": "bʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "c": {
+      "ipa": "t͡s",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "affricate",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "ch": {
+      "ipa": "t͡ɕ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolo-palatal",
+        "manner": "affricate",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "d": {
+      "ipa": "d",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "d'": {
+      "ipa": "dʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "e0": {
+      "ipa": "e",
+      "features": {
+        "type": "vowel",
+        "height": "mid",
+        "backness": "front",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "f": {
+      "ipa": "f",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "f'": {
+      "ipa": "fʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "g": {
+      "ipa": "ɡ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "h": {
+      "ipa": "x",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "i0": {
+      "ipa": "i",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "front",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "j": {
+      "ipa": "j",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "palatal",
+        "manner": "approximant",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "k": {
+      "ipa": "k",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "k'": {
+      "ipa": "kʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "l": {
+      "ipa": "l",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "lateral",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "l'": {
+      "ipa": "lʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "lateral",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "m": {
+      "ipa": "m",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "nasal",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "m'": {
+      "ipa": "mʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "nasal",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "n": {
+      "ipa": "n",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "nasal",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "n'": {
+      "ipa": "nʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "nasal",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "o0": {
+      "ipa": "o",
+      "features": {
+        "type": "vowel",
+        "height": "mid",
+        "backness": "back",
+        "rounded": true
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "p": {
+      "ipa": "p",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "p'": {
+      "ipa": "pʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "r": {
+      "ipa": "r",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "trill",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "r'": {
+      "ipa": "rʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "trill",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "s": {
+      "ipa": "s",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "s'": {
+      "ipa": "sʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "sh": {
+      "ipa": "ʂ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "postalveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "t": {
+      "ipa": "t",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "t'": {
+      "ipa": "tʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "u0": {
+      "ipa": "u",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "back",
+        "rounded": true
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "v": {
+      "ipa": "v",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "v'": {
+      "ipa": "vʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "y0": {
+      "ipa": "ɨ",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "central",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "z": {
+      "ipa": "z",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "z'": {
+      "ipa": "zʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "zh": {
+      "ipa": "ʐ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "postalveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "g'": {
+      "ipa": "ɡʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad_correspondence"
+    },
+    "h'": {
+      "ipa": "xʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad_correspondence"
+    },
+    "sc": {
+      "ipa": "ɕː",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolo-palatal",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "long"
+      },
+      "mapping": "broad_correspondence; primary alveolo-palatal place, not secondary palatalization"
+    }
+  }
+}

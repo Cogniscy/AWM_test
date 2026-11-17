@@ -1,0 +1,3 @@
+python scripts/train_strict_pilot.py --arrays local-data/b1-strict-arrays --run experiments/runs/<fresh-strict-pilot> --model-directory local-data/<fresh-model-directory> --pairing within_utterance --steps 300 --widths 16 64 --seeds 17 42 2026
+python scripts/analyze_strict_pilot.py --arrays local-data/b1-strict-arrays --run experiments/runs/<fresh-strict-pilot>
+python scripts/render_followup_reports.py

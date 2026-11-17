@@ -1,0 +1,1 @@
+python scripts/select_strict_pilot.py --run experiments/runs/<fresh-strict-design>

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "VTL2.4-controlled-geometric-pilot",
+    "version": "LP-TCY-JA coupled-noise JD2",
+    "corpres_used": false,
+    "source": "local-data/controlled-vtl-pilot"
+  }
+]

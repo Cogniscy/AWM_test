@@ -1,0 +1,17 @@
+{
+  "samples": 224,
+  "train_bases": 12,
+  "validation_bases": 4,
+  "train_anchor_states": 24,
+  "validation_anchor_states": 4,
+  "atomic_targets_used_for_training": false,
+  "additive_composition_design_rank": 3,
+  "additive_design_note": "Full rank only identifies an additive average effect model, not arbitrary nonlinear factorization.",
+  "embeddings_sha256": "31f8e8d13d2c304f21888c6ebf3a4493610f0416ab6a441025ab3eb1ea489df6",
+  "index_sha256": "d4a525bc22c5795f591ebe9c6b2968fbccb1122120939e51693a07f63a1b092c",
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "runtime_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9",
+  "encoder_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "scope": "No final test; no C1-C4 thresholds or acoustic-output decoder; H4 pilot only."
+}

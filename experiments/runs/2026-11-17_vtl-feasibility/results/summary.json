@@ -1,0 +1,25 @@
+{
+  "samples": 12,
+  "bases": [
+    "a",
+    "i",
+    "u"
+  ],
+  "geometric_actions": {
+    "LP": 0.3,
+    "TCY": 0.32
+  },
+  "duration_total": 6.0,
+  "zip_sha256": "f1acc3ae62d9078a04321561bc522c290096a5a0a4f53968d8dfe08bfcbede0c",
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "license": "GPL-3.0; official package license retained externally",
+  "h4_status": "feasibility only; no predictor trained or C1-C4 decision",
+  "limitations": [
+    "One synthetic speaker; no natural-speech generalization.",
+    "Requested geometric controls are not yet mapped to Russian phonological features.",
+    "Physical tract constraints may couple requested dimensions; effective geometry still needs auditing.",
+    "API does not expose a random seed here; repeatability must be checked explicitly.",
+    "No final-test split or power/threshold preregistration yet."
+  ]
+}

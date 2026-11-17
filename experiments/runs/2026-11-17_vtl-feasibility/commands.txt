@@ -1,0 +1,3 @@
+curl.exe --fail --location --output local-models/vtl/VTL2.4.zip https://vocaltractlab.de/download-vocaltractlab/VTL2.4.zip
+Extract official API directory, JD2.speaker, bundled runtime DLLs and license into local-models/vtl; verify recorded SHA256.
+python scripts/vtl_feasibility.py --run experiments/runs/<fresh-vtl-feasibility> --output local-data/<fresh-vtl-audio>

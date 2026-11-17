@@ -1,0 +1,2 @@
+Historical premature invocation: python scripts/train_controlled_vtl_pilot.py before embeddings/index were generated.
+Correct order: build_controlled_vtl_pilot.py, then verify_controlled_vtl_dataset.py, then train_controlled_vtl_pilot.py; use new output directories.

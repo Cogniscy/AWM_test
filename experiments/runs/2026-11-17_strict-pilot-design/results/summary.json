@@ -1,0 +1,18 @@
+{
+  "utterances": 600,
+  "train": 500,
+  "validation": 100,
+  "train_val_family_overlap": 0,
+  "train_val_speaker_overlap": 0,
+  "seed": 17,
+  "final_test_records": 0,
+  "source_inventory_sha256": "a2c37c7f37b72936c14bf33f0d7177030128c9d613c7edb182576d9277c4677c",
+  "speakers": {
+    "Alexander": 100,
+    "Galina": 100,
+    "Maria": 100,
+    "Petr": 100,
+    "Vladimir": 100,
+    "Mikhail": 100
+  }
+}

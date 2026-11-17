@@ -1,0 +1,12 @@
+[
+  {
+    "id": "VTL2.4-DLL",
+    "revision": "official Windows package Dec 2025",
+    "weights_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+  },
+  {
+    "id": "JD2-speaker",
+    "revision": "VTL2.4 official package",
+    "weights_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+  }
+]

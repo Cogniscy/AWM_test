@@ -1,0 +1,3 @@
+Prepare the official VTL2.4 package and frozen HuBERT-Soft checkpoint using previous stage manifests.
+python scripts/check_vtl_repeatability.py --run experiments/runs/<fresh-vtl-repeatability> --output local-data/<fresh-vtl-repeats>
+python scripts/render_followup_reports.py

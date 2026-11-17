@@ -1,0 +1,335 @@
+{
+  "controls": [
+    {
+      "experiment": "application",
+      "model": "predicted_class_symbolic_prototype",
+      "mse": 0.0012423626612871885,
+      "phoneme_error": 0.12857142857142856,
+      "invalid_symbolic_states": 14,
+      "pairs": 280,
+      "families": 36
+    },
+    {
+      "experiment": "composition",
+      "model": "predicted_class_symbolic_prototype",
+      "mse": 0.0015892190858721733,
+      "phoneme_error": 0.11967213114754098,
+      "invalid_symbolic_states": 80,
+      "pairs": 1220,
+      "families": 85
+    }
+  ],
+  "exploratory_intervals": [
+    {
+      "experiment": "application",
+      "model": "no_action",
+      "width": 16,
+      "families": 36,
+      "family_macro_mse": 0.005778647493571043,
+      "exploratory_ci_low": 0.005294192582368851,
+      "exploratory_ci_high": 0.006232145242393017,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "no_action",
+      "width": 64,
+      "families": 36,
+      "family_macro_mse": 0.003452178556472063,
+      "exploratory_ci_low": 0.0032075978815555573,
+      "exploratory_ci_high": 0.0037194546312093735,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path",
+      "width": 16,
+      "families": 36,
+      "family_macro_mse": 0.0055899834260344505,
+      "exploratory_ci_low": 0.005108948796987534,
+      "exploratory_ci_high": 0.006045084446668625,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path",
+      "width": 64,
+      "families": 36,
+      "family_macro_mse": 0.0022303787991404533,
+      "exploratory_ci_low": 0.0019879620522260666,
+      "exploratory_ci_high": 0.002498707501217723,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths",
+      "width": 16,
+      "families": 36,
+      "family_macro_mse": 0.00559567054733634,
+      "exploratory_ci_low": 0.005113106220960617,
+      "exploratory_ci_high": 0.00605563772842288,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths",
+      "width": 64,
+      "families": 36,
+      "family_macro_mse": 0.0022597715724259615,
+      "exploratory_ci_low": 0.0020035775378346443,
+      "exploratory_ci_high": 0.0025390267837792635,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "action_only",
+      "width": 16,
+      "families": 36,
+      "family_macro_mse": 0.003022807417437434,
+      "exploratory_ci_low": 0.00291659077629447,
+      "exploratory_ci_high": 0.003146357601508498,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "application",
+      "model": "action_only",
+      "width": 64,
+      "families": 36,
+      "family_macro_mse": 0.0021427436731755733,
+      "exploratory_ci_low": 0.001979575492441654,
+      "exploratory_ci_high": 0.0023264943156391382,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action",
+      "width": 16,
+      "families": 85,
+      "family_macro_mse": 0.006755612324923277,
+      "exploratory_ci_low": 0.006569926161319017,
+      "exploratory_ci_high": 0.006925109773874283,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action",
+      "width": 64,
+      "families": 85,
+      "family_macro_mse": 0.004556381143629551,
+      "exploratory_ci_low": 0.004397787619382143,
+      "exploratory_ci_high": 0.004705775994807482,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path",
+      "width": 16,
+      "families": 85,
+      "family_macro_mse": 0.00654999166727066,
+      "exploratory_ci_low": 0.006370405666530132,
+      "exploratory_ci_high": 0.006716014817357063,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path",
+      "width": 64,
+      "families": 85,
+      "family_macro_mse": 0.0028642837423831224,
+      "exploratory_ci_low": 0.0026991392951458693,
+      "exploratory_ci_high": 0.0030344033148139715,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths",
+      "width": 16,
+      "families": 85,
+      "family_macro_mse": 0.006541444920003414,
+      "exploratory_ci_low": 0.006366476882249117,
+      "exploratory_ci_high": 0.006706112064421177,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths",
+      "width": 64,
+      "families": 85,
+      "family_macro_mse": 0.002815078943967819,
+      "exploratory_ci_low": 0.0026521135587245226,
+      "exploratory_ci_high": 0.0029828050173819065,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only",
+      "width": 16,
+      "families": 85,
+      "family_macro_mse": 0.0033925077877938747,
+      "exploratory_ci_low": 0.0033051795326173306,
+      "exploratory_ci_high": 0.0034708715975284576,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only",
+      "width": 64,
+      "families": 85,
+      "family_macro_mse": 0.0024897765833884478,
+      "exploratory_ci_low": 0.0023586528841406107,
+      "exploratory_ci_high": 0.002615556586533785,
+      "scope": "single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval"
+    }
+  ],
+  "checkpoint_metrics_reproduced": true,
+  "checked_models": 48,
+  "final_test_evaluated": false,
+  "cross_utterance_control": [
+    {
+      "experiment": "application",
+      "model": "predicted_class_symbolic_prototype",
+      "pairs": 280,
+      "same_utterance_mse": 0.0012423625448718667,
+      "different_utterance_mse": 0.0013449745019897819,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "no_action-16",
+      "pairs": 280,
+      "same_utterance_mse": 0.005607898812741041,
+      "different_utterance_mse": 0.005575896240770817,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "no_action-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.00323784863576293,
+      "different_utterance_mse": 0.0032257421407848597,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path-16",
+      "pairs": 280,
+      "same_utterance_mse": 0.005419442895799875,
+      "different_utterance_mse": 0.005391833372414112,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.002099502831697464,
+      "different_utterance_mse": 0.0021317352075129747,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths-16",
+      "pairs": 280,
+      "same_utterance_mse": 0.005421949550509453,
+      "different_utterance_mse": 0.005396656692028046,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0020774032454937696,
+      "different_utterance_mse": 0.002117835683748126,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "action_only-16",
+      "pairs": 280,
+      "same_utterance_mse": 0.002938435645774007,
+      "different_utterance_mse": 0.00292152795009315,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "action_only-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0019878637976944447,
+      "different_utterance_mse": 0.0020013025496155024,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "predicted_class_symbolic_prototype",
+      "pairs": 1220,
+      "same_utterance_mse": 0.0015892188530415297,
+      "different_utterance_mse": 0.0015708345454186201,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action-16",
+      "pairs": 1220,
+      "same_utterance_mse": 0.006580164656043053,
+      "different_utterance_mse": 0.006538760382682085,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action-64",
+      "pairs": 1220,
+      "same_utterance_mse": 0.004557740408927202,
+      "different_utterance_mse": 0.0045488858595490456,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path-16",
+      "pairs": 1220,
+      "same_utterance_mse": 0.006406252272427082,
+      "different_utterance_mse": 0.006361415144056082,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path-64",
+      "pairs": 1220,
+      "same_utterance_mse": 0.002952912589535117,
+      "different_utterance_mse": 0.002964945510029793,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths-16",
+      "pairs": 1220,
+      "same_utterance_mse": 0.006400126963853836,
+      "different_utterance_mse": 0.006354780867695808,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths-64",
+      "pairs": 1220,
+      "same_utterance_mse": 0.0029145812150090933,
+      "different_utterance_mse": 0.002918442478403449,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only-16",
+      "pairs": 1220,
+      "same_utterance_mse": 0.0033959525171667337,
+      "different_utterance_mse": 0.0033729190472513437,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only-64",
+      "pairs": 1220,
+      "same_utterance_mse": 0.002476098481565714,
+      "different_utterance_mse": 0.0024739166256040335,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    }
+  ],
+  "context_warning": "Within-utterance source representations have Transformer access to target audio. This is a confound, not evidence of a physical intervention model.",
+  "note": "Symbolic predicted-class control added after initial pilot fits; no confirmatory decisions or threshold selection."
+}

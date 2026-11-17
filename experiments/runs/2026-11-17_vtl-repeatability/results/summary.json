@@ -1,0 +1,60 @@
+{
+  "samples": 36,
+  "repeats_per_state": 3,
+  "encoder_device": "cpu",
+  "repeat_embedding_mse_mean": 2.7238090434774282e-05,
+  "repeat_embedding_mse_max": 0.0003329100727569312,
+  "repeat_wave_max_difference": 0.11375281841334414,
+  "effects": [
+    {
+      "base": "a",
+      "action": "LP",
+      "mean_embedding_mse": 2.4685410608071834e-05
+    },
+    {
+      "base": "a",
+      "action": "TCY",
+      "mean_embedding_mse": 0.00030857755336910486
+    },
+    {
+      "base": "a",
+      "action": "LP+TCY",
+      "mean_embedding_mse": 0.0001802203623810783
+    },
+    {
+      "base": "i",
+      "action": "LP",
+      "mean_embedding_mse": 9.267393761547282e-05
+    },
+    {
+      "base": "i",
+      "action": "TCY",
+      "mean_embedding_mse": 0.008153381757438183
+    },
+    {
+      "base": "i",
+      "action": "LP+TCY",
+      "mean_embedding_mse": 0.008156297728419304
+    },
+    {
+      "base": "u",
+      "action": "LP",
+      "mean_embedding_mse": 3.073764673899859e-05
+    },
+    {
+      "base": "u",
+      "action": "TCY",
+      "mean_embedding_mse": 0.007783506065607071
+    },
+    {
+      "base": "u",
+      "action": "LP+TCY",
+      "mean_embedding_mse": 0.007786736823618412
+    }
+  ],
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "encoder_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "interpretation": "Feasibility and measurement sensitivity only; no learned intervention predictor or H4 decision.",
+  "noise_warning": "API reset is not an exposed random-seed control; use repeat distributions unless coupling is established."
+}

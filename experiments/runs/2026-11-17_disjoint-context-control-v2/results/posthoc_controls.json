@@ -1,0 +1,110 @@
+{
+  "controls": [
+    {
+      "experiment": "application",
+      "model": "predicted_class_symbolic_prototype",
+      "mse": 0.001352683873847127,
+      "phoneme_error": 0.16071428571428573,
+      "invalid_symbolic_states": 19,
+      "pairs": 280,
+      "families": 67
+    },
+    {
+      "experiment": "composition",
+      "model": "predicted_class_symbolic_prototype",
+      "mse": 0.0015481294831261039,
+      "phoneme_error": 0.10080645161290322,
+      "invalid_symbolic_states": 66,
+      "pairs": 1240,
+      "families": 96
+    }
+  ],
+  "exploratory_intervals": [],
+  "checkpoint_metrics_reproduced": true,
+  "checked_models": 8,
+  "final_test_evaluated": false,
+  "cross_utterance_control": [
+    {
+      "experiment": "application",
+      "model": "predicted_class_symbolic_prototype",
+      "pairs": 280,
+      "same_utterance_mse": 0.0013526837574318051,
+      "different_utterance_mse": 0.0013299339916557074,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "no_action-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0030258267652243376,
+      "different_utterance_mse": 0.002956186421215534,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0019994694739580154,
+      "different_utterance_mse": 0.001942722941748798,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0019193487241864204,
+      "different_utterance_mse": 0.001861603930592537,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "application",
+      "model": "action_only-64",
+      "pairs": 280,
+      "same_utterance_mse": 0.0020575872622430325,
+      "different_utterance_mse": 0.001995835918933153,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "predicted_class_symbolic_prototype",
+      "pairs": 1240,
+      "same_utterance_mse": 0.0015481295995414257,
+      "different_utterance_mse": 0.0015333557967096567,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action-64",
+      "pairs": 1240,
+      "same_utterance_mse": 0.004061346407979727,
+      "different_utterance_mse": 0.004082236904650927,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path-64",
+      "pairs": 1240,
+      "same_utterance_mse": 0.002565969480201602,
+      "different_utterance_mse": 0.0025550893042236567,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths-64",
+      "pairs": 1240,
+      "same_utterance_mse": 0.0024333468172699213,
+      "different_utterance_mse": 0.0024363435804843903,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only-64",
+      "pairs": 1240,
+      "same_utterance_mse": 0.002494905376806855,
+      "different_utterance_mse": 0.0024859977420419455,
+      "note": "Same target classes and speaker; different waveform and text family. Descriptive posthoc control."
+    }
+  ],
+  "context_warning": "Same-utterance sources can attend to target audio. Disjoint-utterance mode avoids that direct overlap but is still observational; no single-family CI for two-way target dependence.",
+  "note": "Symbolic predicted-class control added after initial pilot fits; no confirmatory decisions or threshold selection."
+}

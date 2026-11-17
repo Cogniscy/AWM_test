@@ -1,0 +1,3 @@
+python scripts/train_strict_pilot.py --run experiments/runs/<fresh-disjoint-run> --model-directory local-data/<fresh-disjoint-models> --pairing disjoint_utterance --widths 64 --seeds 17 --steps 600
+python scripts/analyze_strict_pilot.py --run experiments/runs/<fresh-disjoint-run>
+python scripts/render_additional_reports.py

@@ -1,8 +1,12 @@
-# Статус AWM на 17 ноября 2026 года
+# Статус AWM на 18 ноября 2026 года
 
 Исходный снимок кода: `5d43bb2ce5be76ce788017d27b6f0c2ecc4a39dd` (`Cogniscy/AWM_test`, main). Инфраструктура исследования подготовлена поверх этого снимка; незакоммиченные файлы учитываются отдельными SHA256.
 
 ## Реализовано и проверено
+
+- Завершены 48 individual-segment fits и 8 disjoint-WAV controls с application/composition validation. Все checkpoint-метрики повторно проверены; predicted-class symbolic prototype baseline сильнее исследованных MLP по MSE. Final test закрыт.
+- Новый train-only frozen readout: validation accuracy 89,66%, macro 87,03% на broad 42-class поднаборе. Это не исторический classifier; его weights остаются недоступными, см. docs/MODEL_AVAILABILITY.md.
+- VTL2.4: reset-only не повторяем; для конкретной Windows DLL экспериментальный CRT seed hook повторяет сигналы. 224 управляемых состояния дополнительно пересинтезированы в перемешанном порядке и совпали по PCM; подготовлен development-набор для проверки скрытых атомарных эффектов. Обучение H4-P идёт, C1–C4 не проверены подтверждающим тестом.
 
 - Проверены interrupted resume (3 переиспользованы, 97 досчитаны), восстановление одного повреждённого шарда (99 переиспользованы, 1 пересчитан) и длинные записи до 83,471 с с пиком 1,67 ГиБ CUDA allocated. Реализованы атомарные per-utterance shards, протокольные fingerprints и повтор Windows rename при временной блокировке.
 - Зафиксирован B1 sample-aligned inventory: 36 839 из 37 204 файлов; 40 структурных замечаний и отдельный консервативный фильтр 325 межотсчётных байтовых границ. Подготовлены exact-text/metadata-MD5 families и раздельные speaker/text folds.

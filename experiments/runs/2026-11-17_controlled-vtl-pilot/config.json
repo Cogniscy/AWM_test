@@ -1,0 +1,46 @@
+{
+  "role": "H4 development pilot, not confirmatory",
+  "bases": 16,
+  "train_base_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "validation_base_ids": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "train_noise_seeds": [
+    17,
+    42
+  ],
+  "validation_noise_seeds": [
+    2026
+  ],
+  "base_selection_seed": 2026,
+  "actions": [
+    "LP",
+    "TCY",
+    "JA"
+  ],
+  "delta": [
+    0.3,
+    0.32,
+    0.35000000000000003
+  ],
+  "training_targets": "two-action endpoints only: AB,AC,BC; no atomic/intermediate targets used for fitting T",
+  "validation_targets": "atomics, known two-action sets on new bases, and unseen ABC length3/permutations",
+  "generator": "VTL2.4 JD2 with verified Windows ucrtbase srand + API reset; full binary hashes recorded",
+  "domain": "steady phonation, one synthetic anatomy; geometric increments, not Russian phonological features"
+}

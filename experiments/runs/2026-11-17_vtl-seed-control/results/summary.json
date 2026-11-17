@@ -1,0 +1,12 @@
+{
+  "comparisons": 24,
+  "max_difference": 0.0,
+  "exact_repeatability_observed": true,
+  "hook": "ucrtbase.dll srand(seed), then official vtlResetTractSynthesis",
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "scope": "Empirical repeatability of exact Windows binary; no causal predictor or H4 decision.",
+  "different_seed_wave_max_difference": 0.06052063978859243,
+  "different_seed_changes_output": true,
+  "ucrtbase_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9"
+}

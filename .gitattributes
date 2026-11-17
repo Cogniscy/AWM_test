@@ -4,3 +4,5 @@ experiments/** -text -whitespace
 paper/** -text whitespace=cr-at-eol
 # Matplotlib emits intentional whitespace inside generated SVG path data.
 paper/figures/*.svg -whitespace
+# Upstream source archives retain original formatting and checksums.
+paper/sources/raw/** -whitespace

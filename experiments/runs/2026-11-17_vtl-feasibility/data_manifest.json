@@ -1,0 +1,9 @@
+[
+  {
+    "id": "VocalTractLab2.4-synthetic-states",
+    "version": "2026-11-17_vtl-feasibility",
+    "anatomy": "JD2.speaker",
+    "corpres_used": false,
+    "large_artifacts": "local-data/vtl-feasibility"
+  }
+]

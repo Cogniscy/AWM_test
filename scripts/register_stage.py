@@ -12,6 +12,9 @@ def main():
     parser.add_argument('--status',choices=['completed','failed','planned'],default='completed')
     parser.add_argument('--commands-file',type=Path,required=True)
     parser.add_argument('--refresh',action='store_true')
+    parser.add_argument('--models-file',type=Path)
+    parser.add_argument('--seeds',type=int,nargs='*')
+    parser.add_argument('--data-file',type=Path)
     args=parser.parse_args();run=args.run.resolve()
     if (run/'manifest.json').exists() and not args.refresh:raise ValueError('Already registered; deliberate --refresh required')
     if not (run/'README.md').is_file():raise ValueError('Write the stage report before registering')
@@ -24,11 +27,18 @@ def main():
     if args.kind in ('embedding_extraction','extraction_qa'):
         models=[{'id':'bshall-hubert-soft-v0.1','revision':'upstream release v0.1; retained implementation',
             'weights_sha256':sha256(checkpoint),'source':'https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt'}]
+    code=code_snapshot(run)
+    if args.models_file:
+        models=json.loads(args.models_file.read_text(encoding='utf-8'))
+        for model in models:model.setdefault('revision',code['commit']+' + retained source snapshot')
+    seeds=args.seeds if args.seeds is not None else [17] if models else []
+    if args.kind=='training' and (not models or not seeds):raise ValueError('Training requires explicit models and seeds')
+    data=json.loads(args.data_file.read_text(encoding='utf-8')) if args.data_file else [{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}]
     save_json(run/'manifest.json',{'schema_version':1,'run_id':run.name,'created_utc':utc_now(),'kind':args.kind,
-        'status':args.status,'code':code_snapshot(run),'environment':env,'models':models,
-        'randomness':{'seeds':[17] if models else [],'deterministic':False if models else True,
+        'status':args.status,'code':code,'environment':env,'models':models,
+        'randomness':{'seeds':seeds,'deterministic':False if models else True,
             'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'},
-        'data':[{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}],
+        'data':data,
         'commands':commands,'artifacts':artifact_inventory(run),
         'reproducibility':{'level':'completed_stage_with_sources_and_exact_commands',
             'limitations':['Read README for scope, exclusions and observational interpretation.','Large cache remains external with checksums.']}})

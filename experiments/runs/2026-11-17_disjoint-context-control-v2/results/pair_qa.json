@@ -1,0 +1,18 @@
+[
+  {
+    "experiment": "application",
+    "train_pairs": 4435,
+    "validation_pairs": 280,
+    "train_endpoint_pairs_unsupported": [],
+    "validation_endpoint_pairs_unsupported": [],
+    "validation_source_utterances": 67
+  },
+  {
+    "experiment": "composition",
+    "train_pairs": 2772,
+    "validation_pairs": 840,
+    "train_endpoint_pairs_unsupported": [],
+    "validation_endpoint_pairs_unsupported": [],
+    "validation_source_utterances": 96
+  }
+]

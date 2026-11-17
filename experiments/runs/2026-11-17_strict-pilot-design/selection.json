@@ -1,0 +1,3005 @@
+{
+  "selection": [
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0041",
+      "speaker": "Alexander",
+      "duration": 2.516643990929705
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0199",
+      "speaker": "Alexander",
+      "duration": 4.574920634920635
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1501",
+      "speaker": "Alexander",
+      "duration": 5.818185941043084
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0237",
+      "speaker": "Alexander",
+      "duration": 3.355328798185941
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0082",
+      "speaker": "Alexander",
+      "duration": 0.5505215419501134
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0086",
+      "speaker": "Alexander",
+      "duration": 3.7442630385487528
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-goroda/mtg0001-0500/mtg0439",
+      "speaker": "Alexander",
+      "duration": 0.8378231292517007
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1065",
+      "speaker": "Alexander",
+      "duration": 1.5970975056689343
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0442",
+      "speaker": "Alexander",
+      "duration": 2.1853968253968254
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0432",
+      "speaker": "Alexander",
+      "duration": 3.23827664399093
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0224",
+      "speaker": "Alexander",
+      "duration": 1.2476643990929706
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc1501-2000/mtc1574",
+      "speaker": "Alexander",
+      "duration": 2.624807256235828
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-vokzaly/mtv0001-0500/mtv0320",
+      "speaker": "Alexander",
+      "duration": 1.022857142857143
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-electro/mtr0001-0500/mtr0056",
+      "speaker": "Alexander",
+      "duration": 8.231564625850341
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0021",
+      "speaker": "Alexander",
+      "duration": 26.987437641723357
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0125",
+      "speaker": "Alexander",
+      "duration": 11.33061224489796
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0272",
+      "speaker": "Alexander",
+      "duration": 0.9241723356009071
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1590",
+      "speaker": "Alexander",
+      "duration": 4.228390022675737
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0862",
+      "speaker": "Alexander",
+      "duration": 1.8398639455782313
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0262",
+      "speaker": "Alexander",
+      "duration": 2.453106575963719
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-vokzaly/mtv0001-0500/mtv0040",
+      "speaker": "Alexander",
+      "duration": 1.293514739229025
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb2001-2500/mtb2056",
+      "speaker": "Alexander",
+      "duration": 3.5760090702947847
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta1001-1500/mta1119",
+      "speaker": "Alexander",
+      "duration": 1.8293877551020408
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1456",
+      "speaker": "Alexander",
+      "duration": 2.770702947845805
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0387",
+      "speaker": "Alexander",
+      "duration": 5.341950113378685
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1357",
+      "speaker": "Alexander",
+      "duration": 3.389886621315193
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1920",
+      "speaker": "Alexander",
+      "duration": 5.015736961451247
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0226",
+      "speaker": "Alexander",
+      "duration": 1.3766439909297052
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0634",
+      "speaker": "Alexander",
+      "duration": 5.3638548752834465
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0078",
+      "speaker": "Alexander",
+      "duration": 1.8621315192743764
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-goroda/mtg0001-0500/mtg0038",
+      "speaker": "Alexander",
+      "duration": 0.952108843537415
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0349",
+      "speaker": "Alexander",
+      "duration": 1.969750566893424
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1001-1500/mta1465",
+      "speaker": "Alexander",
+      "duration": 1.6529705215419501
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-goroda/mtg0001-0500/mtg0069",
+      "speaker": "Alexander",
+      "duration": 0.9541496598639456
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1563",
+      "speaker": "Alexander",
+      "duration": 17.72861678004535
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1338",
+      "speaker": "Alexander",
+      "duration": 2.266439909297052
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-menu/mtm0001-0500/mtm0020",
+      "speaker": "Alexander",
+      "duration": 2.0448072562358277
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-goroda/mtg0001-0500/mtg0196",
+      "speaker": "Alexander",
+      "duration": 0.6954195011337868
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0447",
+      "speaker": "Alexander",
+      "duration": 4.462494331065759
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0145",
+      "speaker": "Alexander",
+      "duration": 1.6344671201814058
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0435",
+      "speaker": "Alexander",
+      "duration": 3.9914739229024945
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1448",
+      "speaker": "Alexander",
+      "duration": 3.7589569160997733
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0244",
+      "speaker": "Alexander",
+      "duration": 1.7318820861678004
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-poezda/mtp0001-0500/mtp0112",
+      "speaker": "Alexander",
+      "duration": 1.1913378684807256
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0501-1000/mts0531",
+      "speaker": "Alexander",
+      "duration": 2.549886621315193
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0222",
+      "speaker": "Alexander",
+      "duration": 2.0929705215419503
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-frazy/mtf0001-0500/mtf0045",
+      "speaker": "Alexander",
+      "duration": 2.255827664399093
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0552",
+      "speaker": "Alexander",
+      "duration": 2.835238095238095
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1340",
+      "speaker": "Alexander",
+      "duration": 1.5073469387755103
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1501-2000/mta1529",
+      "speaker": "Alexander",
+      "duration": 6.289977324263038
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0305",
+      "speaker": "Alexander",
+      "duration": 2.8677097505668936
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0156",
+      "speaker": "Alexander",
+      "duration": 4.914965986394558
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1501-2000/mta1655",
+      "speaker": "Alexander",
+      "duration": 2.4908843537414964
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta1001-1500/mta1176",
+      "speaker": "Alexander",
+      "duration": 2.949931972789116
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb2001-2500/mtb2045",
+      "speaker": "Alexander",
+      "duration": 3.164580498866213
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0824",
+      "speaker": "Alexander",
+      "duration": 4.155419501133787
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1353",
+      "speaker": "Alexander",
+      "duration": 0.48226757369614515
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0501-1000/mtc0901",
+      "speaker": "Alexander",
+      "duration": 0.8373696145124716
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-goroda/mtg0001-0500/mtg0090",
+      "speaker": "Alexander",
+      "duration": 0.8209977324263038
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0001-0500/mtb0206",
+      "speaker": "Alexander",
+      "duration": 1.8024036281179139
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1558",
+      "speaker": "Alexander",
+      "duration": 4.055147392290249
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0146",
+      "speaker": "Alexander",
+      "duration": 22.74984126984127
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1573",
+      "speaker": "Alexander",
+      "duration": 5.517551020408163
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta1001-1500/mta1164",
+      "speaker": "Alexander",
+      "duration": 3.847528344671202
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0501-1000/mts0600",
+      "speaker": "Alexander",
+      "duration": 2.2777777777777777
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0181",
+      "speaker": "Alexander",
+      "duration": 1.8866666666666667
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0394",
+      "speaker": "Alexander",
+      "duration": 2.2128344671201816
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0145",
+      "speaker": "Alexander",
+      "duration": 0.6254875283446713
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0501-1000/mtc0596",
+      "speaker": "Alexander",
+      "duration": 2.44453514739229
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1001-1500/mta1341",
+      "speaker": "Alexander",
+      "duration": 5.0731972789115645
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0923",
+      "speaker": "Alexander",
+      "duration": 4.004081632653061
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0784",
+      "speaker": "Alexander",
+      "duration": 4.641995464852608
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/zakaz/mza0001-0500/mza0065",
+      "speaker": "Alexander",
+      "duration": 5.073605442176871
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1001-1500/mta1327",
+      "speaker": "Alexander",
+      "duration": 5.938185941043084
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0856",
+      "speaker": "Alexander",
+      "duration": 1.3566439909297052
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0175",
+      "speaker": "Alexander",
+      "duration": 0.5109297052154195
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0501-1000/mtc0694",
+      "speaker": "Alexander",
+      "duration": 1.4212244897959183
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1150",
+      "speaker": "Alexander",
+      "duration": 1.7300680272108844
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0048",
+      "speaker": "Alexander",
+      "duration": 1.6022222222222222
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb2001-2500/mtb2144",
+      "speaker": "Alexander",
+      "duration": 3.9937868480725625
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/obmen/mta0001-0500/mta0119",
+      "speaker": "Alexander",
+      "duration": 2.7542857142857144
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0018",
+      "speaker": "Alexander",
+      "duration": 10.0378231292517
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-electro/mtr0001-0500/mtr0135",
+      "speaker": "Alexander",
+      "duration": 5.26562358276644
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0414",
+      "speaker": "Alexander",
+      "duration": 1.3113378684807255
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-poezda/mtp0001-0500/mtp0149",
+      "speaker": "Alexander",
+      "duration": 1.6234920634920635
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0122",
+      "speaker": "Alexander",
+      "duration": 4.77156462585034
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0090",
+      "speaker": "Alexander",
+      "duration": 2.7514285714285713
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/frazy/mf0001-0500/mf0019",
+      "speaker": "Alexander",
+      "duration": 0.5185034013605442
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1001-1500/mta1420",
+      "speaker": "Alexander",
+      "duration": 5.2989115646258504
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-vokzaly/mtv0001-0500/mtv0199",
+      "speaker": "Alexander",
+      "duration": 1.3756462585034013
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/obmen/mta1001-1500/mta1484",
+      "speaker": "Alexander",
+      "duration": 3.323310657596372
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1280",
+      "speaker": "Alexander",
+      "duration": 4.5239455782312925
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-vokzaly/mtv0001-0500/mtv0291",
+      "speaker": "Alexander",
+      "duration": 1.5515646258503402
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-infa/msi0001-0500/msi0029",
+      "speaker": "Alexander",
+      "duration": 4.334149659863946
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0876",
+      "speaker": "Alexander",
+      "duration": 6.571473922902494
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0501-1000/mtc0951",
+      "speaker": "Alexander",
+      "duration": 2.5941043083900226
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1730",
+      "speaker": "Alexander",
+      "duration": 2.3524263038548754
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0401",
+      "speaker": "Alexander",
+      "duration": 3.142358276643991
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0147",
+      "speaker": "Alexander",
+      "duration": 2.6361451247165535
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0374",
+      "speaker": "Alexander",
+      "duration": 6.01891156462585
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01348",
+      "speaker": "Galina",
+      "duration": 3.600136054421769
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02630",
+      "speaker": "Galina",
+      "duration": 1.5047165532879818
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03242",
+      "speaker": "Galina",
+      "duration": 4.041224489795918
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03662",
+      "speaker": "Galina",
+      "duration": 1.657596371882086
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03361",
+      "speaker": "Galina",
+      "duration": 3.877551020408163
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01776",
+      "speaker": "Galina",
+      "duration": 2.826167800453515
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03490",
+      "speaker": "Galina",
+      "duration": 2.7354195011337867
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00983",
+      "speaker": "Galina",
+      "duration": 13.79891156462585
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02865",
+      "speaker": "Galina",
+      "duration": 2.0003174603174605
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03523",
+      "speaker": "Galina",
+      "duration": 1.8005895691609977
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00104",
+      "speaker": "Galina",
+      "duration": 14.910022675736961
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00545",
+      "speaker": "Galina",
+      "duration": 7.81891156462585
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03663",
+      "speaker": "Galina",
+      "duration": 1.7737414965986396
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00209",
+      "speaker": "Galina",
+      "duration": 6.528027210884353
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0151",
+      "speaker": "Galina",
+      "duration": 1.1308390022675736
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0233",
+      "speaker": "Galina",
+      "duration": 1.573015873015873
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00583",
+      "speaker": "Galina",
+      "duration": 10.563537414965987
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02080",
+      "speaker": "Galina",
+      "duration": 5.217551020408163
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03265",
+      "speaker": "Galina",
+      "duration": 5.485578231292517
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02713",
+      "speaker": "Galina",
+      "duration": 9.095873015873016
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00794",
+      "speaker": "Galina",
+      "duration": 4.141768707482993
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0344",
+      "speaker": "Galina",
+      "duration": 2.0708390022675736
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00228",
+      "speaker": "Galina",
+      "duration": 11.674013605442177
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0751",
+      "speaker": "Galina",
+      "duration": 4.510022675736962
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01443",
+      "speaker": "Galina",
+      "duration": 4.078820861678005
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/IT/ste0001-0500/ste0375",
+      "speaker": "Galina",
+      "duration": 6.13360544217687
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/IT/ste0001-0500/ste0261",
+      "speaker": "Galina",
+      "duration": 3.613560090702948
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01915",
+      "speaker": "Galina",
+      "duration": 2.3624489795918366
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02050",
+      "speaker": "Galina",
+      "duration": 2.736009070294785
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02646",
+      "speaker": "Galina",
+      "duration": 2.22702947845805
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01571",
+      "speaker": "Galina",
+      "duration": 6.38562358276644
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01153",
+      "speaker": "Galina",
+      "duration": 4.387120181405896
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02243",
+      "speaker": "Galina",
+      "duration": 5.8459410430839
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00541",
+      "speaker": "Galina",
+      "duration": 5.029931972789115
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03217",
+      "speaker": "Galina",
+      "duration": 4.45156462585034
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03320",
+      "speaker": "Galina",
+      "duration": 4.376734693877551
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03330",
+      "speaker": "Galina",
+      "duration": 18.143401360544217
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00534",
+      "speaker": "Galina",
+      "duration": 9.907392290249433
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01683",
+      "speaker": "Galina",
+      "duration": 2.31718820861678
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0147",
+      "speaker": "Galina",
+      "duration": 32.34417233560091
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00971",
+      "speaker": "Galina",
+      "duration": 15.13891156462585
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03283",
+      "speaker": "Galina",
+      "duration": 5.554875283446712
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02634",
+      "speaker": "Galina",
+      "duration": 2.2253061224489796
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/IT/ste0001-0500/ste0383",
+      "speaker": "Galina",
+      "duration": 17.292698412698414
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0297",
+      "speaker": "Galina",
+      "duration": 3.1918367346938776
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00893",
+      "speaker": "Galina",
+      "duration": 15.862675736961451
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02544",
+      "speaker": "Galina",
+      "duration": 1.374875283446712
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02365",
+      "speaker": "Galina",
+      "duration": 2.45578231292517
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02785",
+      "speaker": "Galina",
+      "duration": 1.9821315192743765
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01702",
+      "speaker": "Galina",
+      "duration": 11.693560090702947
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03104",
+      "speaker": "Galina",
+      "duration": 3.195827664399093
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00532",
+      "speaker": "Galina",
+      "duration": 3.0448072562358277
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0362",
+      "speaker": "Galina",
+      "duration": 2.3472108843537414
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/IT/ste0001-0500/ste0273",
+      "speaker": "Galina",
+      "duration": 6.176598639455782
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0357",
+      "speaker": "Galina",
+      "duration": 1.9858956916099773
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02341",
+      "speaker": "Galina",
+      "duration": 1.642312925170068
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0039",
+      "speaker": "Galina",
+      "duration": 2.551655328798186
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0656",
+      "speaker": "Galina",
+      "duration": 2.5760090702947847
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0417",
+      "speaker": "Galina",
+      "duration": 3.8758730158730157
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00818",
+      "speaker": "Galina",
+      "duration": 9.151972789115646
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0069",
+      "speaker": "Galina",
+      "duration": 4.2030839002267575
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02299",
+      "speaker": "Galina",
+      "duration": 3.5230385487528344
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02407",
+      "speaker": "Galina",
+      "duration": 2.5828571428571427
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0324",
+      "speaker": "Galina",
+      "duration": 6.835102040816326
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03352",
+      "speaker": "Galina",
+      "duration": 0.9756916099773243
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01970",
+      "speaker": "Galina",
+      "duration": 16.31251700680272
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03836",
+      "speaker": "Galina",
+      "duration": 2.2285714285714286
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00311",
+      "speaker": "Galina",
+      "duration": 6.570566893424036
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0695",
+      "speaker": "Galina",
+      "duration": 4.428979591836734
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0182",
+      "speaker": "Galina",
+      "duration": 5.718049886621316
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00580",
+      "speaker": "Galina",
+      "duration": 18.745804988662133
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03459",
+      "speaker": "Galina",
+      "duration": 2.7554648526077097
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01758",
+      "speaker": "Galina",
+      "duration": 3.346031746031746
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02426",
+      "speaker": "Galina",
+      "duration": 1.5937868480725623
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03299",
+      "speaker": "Galina",
+      "duration": 2.3197732426303856
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/IT/ste0001-0500/ste0023",
+      "speaker": "Galina",
+      "duration": 13.501632653061224
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01796",
+      "speaker": "Galina",
+      "duration": 5.705079365079365
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02229",
+      "speaker": "Galina",
+      "duration": 9.592154195011338
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03197",
+      "speaker": "Galina",
+      "duration": 6.394104308390022
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0307",
+      "speaker": "Galina",
+      "duration": 3.8312018140589568
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03742",
+      "speaker": "Galina",
+      "duration": 2.9959637188208617
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0465",
+      "speaker": "Galina",
+      "duration": 2.0931065759637186
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00978",
+      "speaker": "Galina",
+      "duration": 6.320907029478458
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0684",
+      "speaker": "Galina",
+      "duration": 5.186848072562358
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01103",
+      "speaker": "Galina",
+      "duration": 7.022176870748299
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0732",
+      "speaker": "Galina",
+      "duration": 0.8829931972789116
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00113",
+      "speaker": "Galina",
+      "duration": 2.7113378684807254
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02011",
+      "speaker": "Galina",
+      "duration": 8.54031746031746
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01865",
+      "speaker": "Galina",
+      "duration": 6.884580498866213
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0470",
+      "speaker": "Galina",
+      "duration": 1.552925170068027
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0115",
+      "speaker": "Galina",
+      "duration": 2.073061224489796
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0422",
+      "speaker": "Galina",
+      "duration": 2.812879818594104
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0544",
+      "speaker": "Galina",
+      "duration": 4.9799546485260775
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01432",
+      "speaker": "Galina",
+      "duration": 9.405215419501134
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0245",
+      "speaker": "Galina",
+      "duration": 1.9712925170068027
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0002",
+      "speaker": "Galina",
+      "duration": 2.196235827664399
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr00128",
+      "speaker": "Galina",
+      "duration": 2.8271201814058955
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr03093",
+      "speaker": "Galina",
+      "duration": 1.6142403628117914
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr02766",
+      "speaker": "Galina",
+      "duration": 1.9658503401360545
+    },
+    {
+      "stem": "CORPRES/Galina/Base/auto/usr01921",
+      "speaker": "Galina",
+      "duration": 13.665396825396826
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0475",
+      "speaker": "Maria",
+      "duration": 6.045351473922903
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0020",
+      "speaker": "Maria",
+      "duration": 1.486122448979592
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0055",
+      "speaker": "Maria",
+      "duration": 11.641179138321995
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0242",
+      "speaker": "Maria",
+      "duration": 7.811201814058957
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1603",
+      "speaker": "Maria",
+      "duration": 4.9163718820861675
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1252",
+      "speaker": "Maria",
+      "duration": 2.9
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/tur/ctu0001-0500/ctu0001",
+      "speaker": "Maria",
+      "duration": 5.63265306122449
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1232",
+      "speaker": "Maria",
+      "duration": 2.493151927437642
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0138",
+      "speaker": "Maria",
+      "duration": 2.267936507936508
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0132",
+      "speaker": "Maria",
+      "duration": 1.6905215419501134
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0283",
+      "speaker": "Maria",
+      "duration": 2.2988662131519275
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alloph/caf0001-0500/caf0013",
+      "speaker": "Maria",
+      "duration": 20.234331065759637
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0029",
+      "speaker": "Maria",
+      "duration": 2.8590022675736964
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0442",
+      "speaker": "Maria",
+      "duration": 4.349206349206349
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0529",
+      "speaker": "Maria",
+      "duration": 1.7697959183673468
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0035",
+      "speaker": "Maria",
+      "duration": 1.4774149659863947
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0066",
+      "speaker": "Maria",
+      "duration": 1.8532879818594103
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alph/cal0001-0500/cal0022",
+      "speaker": "Maria",
+      "duration": 1.0465306122448979
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1612",
+      "speaker": "Maria",
+      "duration": 9.65138321995465
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0568",
+      "speaker": "Maria",
+      "duration": 3.122448979591837
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0258",
+      "speaker": "Maria",
+      "duration": 14.404399092970522
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0365",
+      "speaker": "Maria",
+      "duration": 2.2314285714285713
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0283",
+      "speaker": "Maria",
+      "duration": 11.888616780045352
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0117",
+      "speaker": "Maria",
+      "duration": 2.000136054421769
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0487",
+      "speaker": "Maria",
+      "duration": 6.367074829931973
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/zakaz/cza0001-0500/cza0032",
+      "speaker": "Maria",
+      "duration": 5.505668934240362
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alloph/caf0001-0500/caf0014",
+      "speaker": "Maria",
+      "duration": 25.08562358276644
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/zakaz/cza0001-0500/cza0025",
+      "speaker": "Maria",
+      "duration": 3.933106575963719
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0263",
+      "speaker": "Maria",
+      "duration": 2.3089795918367346
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0038",
+      "speaker": "Maria",
+      "duration": 6.1505668934240365
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0080",
+      "speaker": "Maria",
+      "duration": 3.2042630385487527
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0465",
+      "speaker": "Maria",
+      "duration": 2.653922902494331
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0062",
+      "speaker": "Maria",
+      "duration": 1.7328344671201814
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1572",
+      "speaker": "Maria",
+      "duration": 3.8346938775510204
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0075",
+      "speaker": "Maria",
+      "duration": 11.888616780045352
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0040",
+      "speaker": "Maria",
+      "duration": 11.164126984126984
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/tur/ctu0001-0500/ctu0020",
+      "speaker": "Maria",
+      "duration": 2.435374149659864
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0308",
+      "speaker": "Maria",
+      "duration": 4.374467120181406
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0166",
+      "speaker": "Maria",
+      "duration": 2.221496598639456
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0152",
+      "speaker": "Maria",
+      "duration": 2.898140589569161
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0391",
+      "speaker": "Maria",
+      "duration": 5.454648526077097
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0075",
+      "speaker": "Maria",
+      "duration": 1.7923356009070295
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0115",
+      "speaker": "Maria",
+      "duration": 4.85374149659864
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1437",
+      "speaker": "Maria",
+      "duration": 16.276643990929706
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/zakaz/cza0001-0500/cza0068",
+      "speaker": "Maria",
+      "duration": 2.878684807256236
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alph/cal0001-0500/cal0047",
+      "speaker": "Maria",
+      "duration": 1.0964172335600908
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1505",
+      "speaker": "Maria",
+      "duration": 1.8303401360544218
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0382",
+      "speaker": "Maria",
+      "duration": 2.642448979591837
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0147",
+      "speaker": "Maria",
+      "duration": 2.2291609977324263
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0641",
+      "speaker": "Maria",
+      "duration": 1.8979591836734695
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0083",
+      "speaker": "Maria",
+      "duration": 4.548253968253968
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0152",
+      "speaker": "Maria",
+      "duration": 1.9824489795918367
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0082",
+      "speaker": "Maria",
+      "duration": 1.8548299319727892
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0431",
+      "speaker": "Maria",
+      "duration": 2.38562358276644
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0082",
+      "speaker": "Maria",
+      "duration": 4.197052154195012
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0270",
+      "speaker": "Maria",
+      "duration": 2.340816326530612
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0288",
+      "speaker": "Maria",
+      "duration": 3.4160090702947845
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1308",
+      "speaker": "Maria",
+      "duration": 5.485986394557823
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1280",
+      "speaker": "Maria",
+      "duration": 14.726621315192745
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0347",
+      "speaker": "Maria",
+      "duration": 4.913378684807256
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0097",
+      "speaker": "Maria",
+      "duration": 5.0881179138322
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0200",
+      "speaker": "Maria",
+      "duration": 11.888616780045352
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0037",
+      "speaker": "Maria",
+      "duration": 19.720725623582766
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0499",
+      "speaker": "Maria",
+      "duration": 3.2993197278911564
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0435",
+      "speaker": "Maria",
+      "duration": 3.6491156462585033
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1481",
+      "speaker": "Maria",
+      "duration": 4.617324263038549
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1453",
+      "speaker": "Maria",
+      "duration": 8.217687074829932
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0274",
+      "speaker": "Maria",
+      "duration": 5.677097505668934
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0019",
+      "speaker": "Maria",
+      "duration": 1.7662131519274376
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0051",
+      "speaker": "Maria",
+      "duration": 4.1157823129251705
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0674",
+      "speaker": "Maria",
+      "duration": 3.5238095238095237
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0491",
+      "speaker": "Maria",
+      "duration": 4.380498866213152
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1259",
+      "speaker": "Maria",
+      "duration": 7.072517006802721
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0205",
+      "speaker": "Maria",
+      "duration": 1.6718820861678005
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/tur/ctu0001-0500/ctu0013",
+      "speaker": "Maria",
+      "duration": 3.366213151927438
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0672",
+      "speaker": "Maria",
+      "duration": 4.314058956916099
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0064",
+      "speaker": "Maria",
+      "duration": 3.239501133786848
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0083",
+      "speaker": "Maria",
+      "duration": 1.8997278911564626
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0326",
+      "speaker": "Maria",
+      "duration": 3.9068027210884355
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0623",
+      "speaker": "Maria",
+      "duration": 1.9682539682539681
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0147",
+      "speaker": "Maria",
+      "duration": 36.33646258503401
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0326",
+      "speaker": "Maria",
+      "duration": 1.7704308390022676
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1223",
+      "speaker": "Maria",
+      "duration": 7.166167800453515
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1210",
+      "speaker": "Maria",
+      "duration": 2.1128344671201815
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alph/cal0001-0500/cal0034",
+      "speaker": "Maria",
+      "duration": 1.2436281179138322
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1246",
+      "speaker": "Maria",
+      "duration": 7.75578231292517
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/bank/cbn0001-0500/cbn0001",
+      "speaker": "Maria",
+      "duration": 4.066893424036281
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0080",
+      "speaker": "Maria",
+      "duration": 3.230521541950113
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0222",
+      "speaker": "Maria",
+      "duration": 1.986575963718821
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0307",
+      "speaker": "Maria",
+      "duration": 3.6573242630385487
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1677",
+      "speaker": "Maria",
+      "duration": 2.720861678004535
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0044",
+      "speaker": "Maria",
+      "duration": 7.391473922902494
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0322",
+      "speaker": "Maria",
+      "duration": 2.0629478458049886
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1501-2000/cta1542",
+      "speaker": "Maria",
+      "duration": 4.101179138321996
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alph/cal0001-0500/cal0053",
+      "speaker": "Maria",
+      "duration": 1.155374149659864
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0253",
+      "speaker": "Maria",
+      "duration": 2.470657596371882
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0241",
+      "speaker": "Maria",
+      "duration": 1.9006802721088436
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0185",
+      "speaker": "Maria",
+      "duration": 1.7400907029478458
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0476",
+      "speaker": "Maria",
+      "duration": 13.766439909297052
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1490",
+      "speaker": "Maria",
+      "duration": 3.66734693877551
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1198",
+      "speaker": "Petr",
+      "duration": 1.1873922902494332
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0581",
+      "speaker": "Petr",
+      "duration": 1.2415419501133786
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0501",
+      "speaker": "Petr",
+      "duration": 2.9978684807256237
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1481",
+      "speaker": "Petr",
+      "duration": 1.310702947845805
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0157",
+      "speaker": "Petr",
+      "duration": 2.0397732426303854
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0659",
+      "speaker": "Petr",
+      "duration": 2.246485260770975
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0612",
+      "speaker": "Petr",
+      "duration": 6.6670294784580495
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0296",
+      "speaker": "Petr",
+      "duration": 2.3413605442176872
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1098",
+      "speaker": "Petr",
+      "duration": 3.1785034013605444
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0427",
+      "speaker": "Petr",
+      "duration": 0.8360997732426304
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0259",
+      "speaker": "Petr",
+      "duration": 1.2142857142857142
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0267",
+      "speaker": "Petr",
+      "duration": 1.8923809523809523
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0726",
+      "speaker": "Petr",
+      "duration": 3.6160090702947847
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0001",
+      "speaker": "Petr",
+      "duration": 1.5290249433106575
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0703",
+      "speaker": "Petr",
+      "duration": 1.8689342403628117
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0309",
+      "speaker": "Petr",
+      "duration": 0.9936054421768707
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0238",
+      "speaker": "Petr",
+      "duration": 2.9635374149659865
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0359",
+      "speaker": "Petr",
+      "duration": 1.9224489795918367
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0758",
+      "speaker": "Petr",
+      "duration": 4.768253968253968
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1235",
+      "speaker": "Petr",
+      "duration": 3.3768707482993197
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0555",
+      "speaker": "Petr",
+      "duration": 5.429160997732426
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1033",
+      "speaker": "Petr",
+      "duration": 0.7381859410430839
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0096",
+      "speaker": "Petr",
+      "duration": 2.44453514739229
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0339",
+      "speaker": "Petr",
+      "duration": 1.037687074829932
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0784",
+      "speaker": "Petr",
+      "duration": 0.6322902494331065
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0384",
+      "speaker": "Petr",
+      "duration": 1.2471655328798186
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0292",
+      "speaker": "Petr",
+      "duration": 1.4336961451247165
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0782",
+      "speaker": "Petr",
+      "duration": 1.6824943310657596
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0213",
+      "speaker": "Petr",
+      "duration": 4.1486167800453515
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1258",
+      "speaker": "Petr",
+      "duration": 2.645895691609977
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0788",
+      "speaker": "Petr",
+      "duration": 5.624444444444444
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0296",
+      "speaker": "Petr",
+      "duration": 1.4960090702947846
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0598",
+      "speaker": "Petr",
+      "duration": 1.8785034013605442
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0159",
+      "speaker": "Petr",
+      "duration": 1.4327437641723355
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1074",
+      "speaker": "Petr",
+      "duration": 1.9745578231292518
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0811",
+      "speaker": "Petr",
+      "duration": 0.964671201814059
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0569",
+      "speaker": "Petr",
+      "duration": 2.9174603174603173
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0851",
+      "speaker": "Petr",
+      "duration": 1.29297052154195
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0601",
+      "speaker": "Petr",
+      "duration": 2.966485260770975
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0519",
+      "speaker": "Petr",
+      "duration": 2.0002721088435376
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1514",
+      "speaker": "Petr",
+      "duration": 1.2486621315192743
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0040",
+      "speaker": "Petr",
+      "duration": 9.02063492063492
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0131",
+      "speaker": "Petr",
+      "duration": 0.9333333333333333
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1326",
+      "speaker": "Petr",
+      "duration": 1.64140589569161
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0553",
+      "speaker": "Petr",
+      "duration": 5.991473922902494
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0393",
+      "speaker": "Petr",
+      "duration": 4.923038548752834
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0232",
+      "speaker": "Petr",
+      "duration": 1.523310657596372
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0444",
+      "speaker": "Petr",
+      "duration": 7.57297052154195
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0661",
+      "speaker": "Petr",
+      "duration": 3.4673015873015873
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1547",
+      "speaker": "Petr",
+      "duration": 1.1975510204081632
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0816",
+      "speaker": "Petr",
+      "duration": 2.9801360544217688
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0396",
+      "speaker": "Petr",
+      "duration": 12.517551020408163
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0362",
+      "speaker": "Petr",
+      "duration": 6.0345124716553284
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1115",
+      "speaker": "Petr",
+      "duration": 1.1010884353741497
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0373",
+      "speaker": "Petr",
+      "duration": 1.0373696145124716
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1072",
+      "speaker": "Petr",
+      "duration": 1.1075283446712019
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1350",
+      "speaker": "Petr",
+      "duration": 3.3869387755102043
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0392",
+      "speaker": "Petr",
+      "duration": 6.4209523809523805
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1257",
+      "speaker": "Petr",
+      "duration": 1.0380952380952382
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0278",
+      "speaker": "Petr",
+      "duration": 2.7508843537414966
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0282",
+      "speaker": "Petr",
+      "duration": 4.838367346938775
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0938",
+      "speaker": "Petr",
+      "duration": 1.5270748299319727
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1184",
+      "speaker": "Petr",
+      "duration": 1.0357369614512473
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1574",
+      "speaker": "Petr",
+      "duration": 1.7453061224489796
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1277",
+      "speaker": "Petr",
+      "duration": 1.366439909297052
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0655",
+      "speaker": "Petr",
+      "duration": 5.745986394557823
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0246",
+      "speaker": "Petr",
+      "duration": 2.1593197278911567
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0260",
+      "speaker": "Petr",
+      "duration": 0.7619954648526077
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0042",
+      "speaker": "Petr",
+      "duration": 4.214149659863946
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0886",
+      "speaker": "Petr",
+      "duration": 3.193560090702948
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0789",
+      "speaker": "Petr",
+      "duration": 1.6811337868480725
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0674",
+      "speaker": "Petr",
+      "duration": 0.6803174603174603
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0655",
+      "speaker": "Petr",
+      "duration": 2.5908843537414965
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1498",
+      "speaker": "Petr",
+      "duration": 0.6752834467120181
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1528",
+      "speaker": "Petr",
+      "duration": 1.3504308390022677
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0965",
+      "speaker": "Petr",
+      "duration": 0.8826303854875284
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0403",
+      "speaker": "Petr",
+      "duration": 0.9487528344671202
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1177",
+      "speaker": "Petr",
+      "duration": 0.8503854875283446
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0083",
+      "speaker": "Petr",
+      "duration": 4.087120181405895
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0595",
+      "speaker": "Petr",
+      "duration": 1.6935147392290248
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1228",
+      "speaker": "Petr",
+      "duration": 1.3626303854875284
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0064",
+      "speaker": "Petr",
+      "duration": 2.6890702947845804
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0176",
+      "speaker": "Petr",
+      "duration": 4.912426303854875
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0315",
+      "speaker": "Petr",
+      "duration": 0.9537868480725623
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1408",
+      "speaker": "Petr",
+      "duration": 1.1711111111111112
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0549",
+      "speaker": "Petr",
+      "duration": 3.597641723356009
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0081",
+      "speaker": "Petr",
+      "duration": 3.4496145124716553
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0189",
+      "speaker": "Petr",
+      "duration": 2.2990022675736963
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0897",
+      "speaker": "Petr",
+      "duration": 0.876734693877551
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1147",
+      "speaker": "Petr",
+      "duration": 0.8682993197278912
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0326",
+      "speaker": "Petr",
+      "duration": 3.227981859410431
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0348",
+      "speaker": "Petr",
+      "duration": 0.9515192743764173
+    },
+    {
+      "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0138",
+      "speaker": "Petr",
+      "duration": 1.1415873015873015
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0654",
+      "speaker": "Petr",
+      "duration": 1.9278911564625851
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0511",
+      "speaker": "Petr",
+      "duration": 1.9086621315192744
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0621",
+      "speaker": "Petr",
+      "duration": 2.06702947845805
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1466",
+      "speaker": "Petr",
+      "duration": 3.4648979591836735
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0554",
+      "speaker": "Petr",
+      "duration": 1.9618594104308391
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0751",
+      "speaker": "Petr",
+      "duration": 2.18562358276644
+    },
+    {
+      "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1555",
+      "speaker": "Petr",
+      "duration": 1.6575510204081632
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0515",
+      "speaker": "Vladimir",
+      "duration": 9.413832199546485
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1443",
+      "speaker": "Vladimir",
+      "duration": 1.5319727891156463
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0160",
+      "speaker": "Vladimir",
+      "duration": 10.983310657596371
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0394",
+      "speaker": "Vladimir",
+      "duration": 1.141904761904762
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1925",
+      "speaker": "Vladimir",
+      "duration": 3.816326530612245
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1155",
+      "speaker": "Vladimir",
+      "duration": 1.0705668934240362
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1747",
+      "speaker": "Vladimir",
+      "duration": 2.671201814058957
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1296",
+      "speaker": "Vladimir",
+      "duration": 4.7470748299319725
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0709",
+      "speaker": "Vladimir",
+      "duration": 3.7760997732426302
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1241",
+      "speaker": "Vladimir",
+      "duration": 16.53174603174603
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0562",
+      "speaker": "Vladimir",
+      "duration": 1.2921541950113378
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1237",
+      "speaker": "Vladimir",
+      "duration": 4.710249433106576
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0791",
+      "speaker": "Vladimir",
+      "duration": 3.24
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0486",
+      "speaker": "Vladimir",
+      "duration": 7.862222222222222
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0878",
+      "speaker": "Vladimir",
+      "duration": 3.9348299319727893
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0636",
+      "speaker": "Vladimir",
+      "duration": 7.356371882086168
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1765",
+      "speaker": "Vladimir",
+      "duration": 3.9717913832199545
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0180",
+      "speaker": "Vladimir",
+      "duration": 1.827891156462585
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0597",
+      "speaker": "Vladimir",
+      "duration": 9.976643990929706
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0091",
+      "speaker": "Vladimir",
+      "duration": 8.45968253968254
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0711",
+      "speaker": "Vladimir",
+      "duration": 3.0927891156462586
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0338",
+      "speaker": "Vladimir",
+      "duration": 6.174467120181406
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1501-2000/atd1750",
+      "speaker": "Vladimir",
+      "duration": 5.3953741496598635
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1832",
+      "speaker": "Vladimir",
+      "duration": 2.092154195011338
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1231",
+      "speaker": "Vladimir",
+      "duration": 9.104671201814059
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1635",
+      "speaker": "Vladimir",
+      "duration": 5.0541496598639455
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0826",
+      "speaker": "Vladimir",
+      "duration": 9.422721088435374
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0928",
+      "speaker": "Vladimir",
+      "duration": 3.851065759637188
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1720",
+      "speaker": "Vladimir",
+      "duration": 2.648934240362812
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0847",
+      "speaker": "Vladimir",
+      "duration": 11.06766439909297
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0031",
+      "speaker": "Vladimir",
+      "duration": 1.9945578231292518
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1880",
+      "speaker": "Vladimir",
+      "duration": 7.51437641723356
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1448",
+      "speaker": "Vladimir",
+      "duration": 4.807755102040816
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0859",
+      "speaker": "Vladimir",
+      "duration": 11.51437641723356
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1622",
+      "speaker": "Vladimir",
+      "duration": 5.689115646258504
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1209",
+      "speaker": "Vladimir",
+      "duration": 11.926349206349206
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0173",
+      "speaker": "Vladimir",
+      "duration": 2.687981859410431
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1501-2000/atd1554",
+      "speaker": "Vladimir",
+      "duration": 5.529659863945578
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0777",
+      "speaker": "Vladimir",
+      "duration": 7.207755102040816
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1440",
+      "speaker": "Vladimir",
+      "duration": 9.864761904761904
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1502",
+      "speaker": "Vladimir",
+      "duration": 1.4278911564625851
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1143",
+      "speaker": "Vladimir",
+      "duration": 5.09655328798186
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0046",
+      "speaker": "Vladimir",
+      "duration": 6.353786848072563
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1291",
+      "speaker": "Vladimir",
+      "duration": 3.505668934240363
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1692",
+      "speaker": "Vladimir",
+      "duration": 7.9366439909297055
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0706",
+      "speaker": "Vladimir",
+      "duration": 4.3218140589569165
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0098",
+      "speaker": "Vladimir",
+      "duration": 8.125714285714286
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0811",
+      "speaker": "Vladimir",
+      "duration": 4.181814058956916
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0247",
+      "speaker": "Vladimir",
+      "duration": 9.22875283446712
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb2001-2500/atb2093",
+      "speaker": "Vladimir",
+      "duration": 2.867573696145125
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0847",
+      "speaker": "Vladimir",
+      "duration": 15.504625850340137
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1485",
+      "speaker": "Vladimir",
+      "duration": 1.3466213151927438
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1456",
+      "speaker": "Vladimir",
+      "duration": 1.1048072562358278
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata1001-1500/ata1079",
+      "speaker": "Vladimir",
+      "duration": 7.6177777777777775
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0519",
+      "speaker": "Vladimir",
+      "duration": 8.657278911564626
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1711",
+      "speaker": "Vladimir",
+      "duration": 5.665124716553288
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0963",
+      "speaker": "Vladimir",
+      "duration": 1.6084807256235827
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0080",
+      "speaker": "Vladimir",
+      "duration": 9.653696145124716
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0356",
+      "speaker": "Vladimir",
+      "duration": 2.9937414965986395
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1722",
+      "speaker": "Vladimir",
+      "duration": 1.728888888888889
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0320",
+      "speaker": "Vladimir",
+      "duration": 20.401678004535146
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1931",
+      "speaker": "Vladimir",
+      "duration": 2.371111111111111
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0935",
+      "speaker": "Vladimir",
+      "duration": 3.8603174603174604
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1576",
+      "speaker": "Vladimir",
+      "duration": 1.3025850340136054
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0575",
+      "speaker": "Vladimir",
+      "duration": 2.5961451247165535
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0580",
+      "speaker": "Vladimir",
+      "duration": 2.213877551020408
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1692",
+      "speaker": "Vladimir",
+      "duration": 2.4494331065759636
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1348",
+      "speaker": "Vladimir",
+      "duration": 4.251292517006803
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0118",
+      "speaker": "Vladimir",
+      "duration": 3.19297052154195
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1836",
+      "speaker": "Vladimir",
+      "duration": 1.3629024943310657
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0525",
+      "speaker": "Vladimir",
+      "duration": 3.800544217687075
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0393",
+      "speaker": "Vladimir",
+      "duration": 5.01827664399093
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1185",
+      "speaker": "Vladimir",
+      "duration": 3.1048526077097507
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1014",
+      "speaker": "Vladimir",
+      "duration": 4.980725623582766
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0325",
+      "speaker": "Vladimir",
+      "duration": 10.35922902494331
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb2001-2500/atb2106",
+      "speaker": "Vladimir",
+      "duration": 1.534421768707483
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1464",
+      "speaker": "Vladimir",
+      "duration": 9.703537414965986
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0674",
+      "speaker": "Vladimir",
+      "duration": 7.474149659863945
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1032",
+      "speaker": "Vladimir",
+      "duration": 11.007981859410432
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0606",
+      "speaker": "Vladimir",
+      "duration": 7.989115646258504
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1550",
+      "speaker": "Vladimir",
+      "duration": 7.671065759637188
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0772",
+      "speaker": "Vladimir",
+      "duration": 2.380453514739229
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0963",
+      "speaker": "Vladimir",
+      "duration": 17.483038548752834
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1507",
+      "speaker": "Vladimir",
+      "duration": 12.692290249433107
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1399",
+      "speaker": "Vladimir",
+      "duration": 9.346530612244898
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0154",
+      "speaker": "Vladimir",
+      "duration": 14.448616780045352
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1304",
+      "speaker": "Vladimir",
+      "duration": 2.402766439909297
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1610",
+      "speaker": "Vladimir",
+      "duration": 2.2741950113378686
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0900",
+      "speaker": "Vladimir",
+      "duration": 14.718140589569161
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1307",
+      "speaker": "Vladimir",
+      "duration": 7.2332426303854875
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0921",
+      "speaker": "Vladimir",
+      "duration": 7.86498866213152
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd0501-1000/atd0802",
+      "speaker": "Vladimir",
+      "duration": 4.170657596371882
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/politics/atd1001-1500/atd1362",
+      "speaker": "Vladimir",
+      "duration": 7.782176870748299
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1666",
+      "speaker": "Vladimir",
+      "duration": 2.708299319727891
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0401",
+      "speaker": "Vladimir",
+      "duration": 3.4125170068027213
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0224",
+      "speaker": "Vladimir",
+      "duration": 6.266485260770975
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0139",
+      "speaker": "Vladimir",
+      "duration": 10.684489795918367
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/politics/atd0001-0500/atd0161",
+      "speaker": "Vladimir",
+      "duration": 22.089433106575964
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0134",
+      "speaker": "Vladimir",
+      "duration": 6.629931972789116
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1287",
+      "speaker": "Vladimir",
+      "duration": 3.7667573696145125
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0324",
+      "speaker": "Mikhail",
+      "duration": 6.07469387755102
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01033",
+      "speaker": "Mikhail",
+      "duration": 2.0307936507936506
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0857",
+      "speaker": "Mikhail",
+      "duration": 5.331065759637188
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00020",
+      "speaker": "Mikhail",
+      "duration": 10.918321995464852
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0046",
+      "speaker": "Mikhail",
+      "duration": 1.5862585034013605
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01206",
+      "speaker": "Mikhail",
+      "duration": 3.954875283446712
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0291",
+      "speaker": "Mikhail",
+      "duration": 12.771972789115646
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0279",
+      "speaker": "Mikhail",
+      "duration": 7.865306122448979
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0036",
+      "speaker": "Mikhail",
+      "duration": 2.404671201814059
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00598",
+      "speaker": "Mikhail",
+      "duration": 4.948072562358277
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0241",
+      "speaker": "Mikhail",
+      "duration": 1.3712925170068027
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01096",
+      "speaker": "Mikhail",
+      "duration": 9.012199546485261
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0130",
+      "speaker": "Mikhail",
+      "duration": 2.0270748299319727
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0003",
+      "speaker": "Mikhail",
+      "duration": 15.098458049886622
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01423",
+      "speaker": "Mikhail",
+      "duration": 6.637006802721088
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01722",
+      "speaker": "Mikhail",
+      "duration": 5.598412698412698
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00800",
+      "speaker": "Mikhail",
+      "duration": 7.933832199546485
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0249",
+      "speaker": "Mikhail",
+      "duration": 3.923265306122449
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00398",
+      "speaker": "Mikhail",
+      "duration": 6.215419501133787
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0501-1000/gtb0606",
+      "speaker": "Mikhail",
+      "duration": 2.790294784580499
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02224",
+      "speaker": "Mikhail",
+      "duration": 4.460907029478458
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr03222",
+      "speaker": "Mikhail",
+      "duration": 1.399546485260771
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0187",
+      "speaker": "Mikhail",
+      "duration": 2.6431292517006804
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00993",
+      "speaker": "Mikhail",
+      "duration": 2.93437641723356
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01248",
+      "speaker": "Mikhail",
+      "duration": 4.557006802721088
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0794",
+      "speaker": "Mikhail",
+      "duration": 14.540408163265306
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00577",
+      "speaker": "Mikhail",
+      "duration": 10.560136054421768
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0286",
+      "speaker": "Mikhail",
+      "duration": 4.605215419501134
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0041",
+      "speaker": "Mikhail",
+      "duration": 2.642721088435374
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0095",
+      "speaker": "Mikhail",
+      "duration": 8.993015873015873
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02890",
+      "speaker": "Mikhail",
+      "duration": 2.819954648526077
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02619",
+      "speaker": "Mikhail",
+      "duration": 1.3253061224489795
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0446",
+      "speaker": "Mikhail",
+      "duration": 1.488299319727891
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0003",
+      "speaker": "Mikhail",
+      "duration": 9.943990929705215
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01461",
+      "speaker": "Mikhail",
+      "duration": 1.2998639455782313
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02475",
+      "speaker": "Mikhail",
+      "duration": 0.8672562358276644
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0381",
+      "speaker": "Mikhail",
+      "duration": 5.215510204081633
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0148",
+      "speaker": "Mikhail",
+      "duration": 6.324126984126984
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01372",
+      "speaker": "Mikhail",
+      "duration": 1.1400907029478458
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0359",
+      "speaker": "Mikhail",
+      "duration": 8.748979591836735
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01795",
+      "speaker": "Mikhail",
+      "duration": 9.619274376417234
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02588",
+      "speaker": "Mikhail",
+      "duration": 3.2517913832199548
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01792",
+      "speaker": "Mikhail",
+      "duration": 2.9783673469387755
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0936",
+      "speaker": "Mikhail",
+      "duration": 4.790839002267574
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0501-1000/gtb0639",
+      "speaker": "Mikhail",
+      "duration": 12.116825396825396
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01225",
+      "speaker": "Mikhail",
+      "duration": 2.4752380952380952
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0139",
+      "speaker": "Mikhail",
+      "duration": 7.507845804988662
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00512",
+      "speaker": "Mikhail",
+      "duration": 9.509659863945577
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0168",
+      "speaker": "Mikhail",
+      "duration": 3.3804081632653062
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01189",
+      "speaker": "Mikhail",
+      "duration": 5.160317460317461
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0761",
+      "speaker": "Mikhail",
+      "duration": 15.16716553287982
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02899",
+      "speaker": "Mikhail",
+      "duration": 2.914512471655329
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02572",
+      "speaker": "Mikhail",
+      "duration": 2.9648526077097506
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0501-1000/gtb0760",
+      "speaker": "Mikhail",
+      "duration": 2.431700680272109
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02452",
+      "speaker": "Mikhail",
+      "duration": 2.540861678004535
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02430",
+      "speaker": "Mikhail",
+      "duration": 2.8522448979591837
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02028",
+      "speaker": "Mikhail",
+      "duration": 7.011972789115647
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0022",
+      "speaker": "Mikhail",
+      "duration": 8.222086167800454
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0188",
+      "speaker": "Mikhail",
+      "duration": 2.3848526077097505
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0126",
+      "speaker": "Mikhail",
+      "duration": 8.71360544217687
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00231",
+      "speaker": "Mikhail",
+      "duration": 6.796553287981859
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01177",
+      "speaker": "Mikhail",
+      "duration": 4.758503401360544
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00660",
+      "speaker": "Mikhail",
+      "duration": 5.1249886621315195
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01438",
+      "speaker": "Mikhail",
+      "duration": 2.2131972789115646
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00007",
+      "speaker": "Mikhail",
+      "duration": 3.6178231292517005
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0465",
+      "speaker": "Mikhail",
+      "duration": 6.0351020408163265
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/rebenok/gtb0001-0500/gtb0159",
+      "speaker": "Mikhail",
+      "duration": 1.439501133786848
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0396",
+      "speaker": "Mikhail",
+      "duration": 14.150068027210885
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01488",
+      "speaker": "Mikhail",
+      "duration": 1.7859410430839002
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0302",
+      "speaker": "Mikhail",
+      "duration": 5.9294784580498865
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0596",
+      "speaker": "Mikhail",
+      "duration": 10.411020408163266
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01988",
+      "speaker": "Mikhail",
+      "duration": 5.367619047619048
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0098",
+      "speaker": "Mikhail",
+      "duration": 18.45700680272109
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02372",
+      "speaker": "Mikhail",
+      "duration": 2.738548752834467
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02157",
+      "speaker": "Mikhail",
+      "duration": 3.18843537414966
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0542",
+      "speaker": "Mikhail",
+      "duration": 3.168843537414966
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00198",
+      "speaker": "Mikhail",
+      "duration": 10.987845804988662
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02909",
+      "speaker": "Mikhail",
+      "duration": 3.286349206349206
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr03050",
+      "speaker": "Mikhail",
+      "duration": 5.240453514739229
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02848",
+      "speaker": "Mikhail",
+      "duration": 9.573968253968253
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0850",
+      "speaker": "Mikhail",
+      "duration": 6.887256235827665
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00077",
+      "speaker": "Mikhail",
+      "duration": 10.8237641723356
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr00120",
+      "speaker": "Mikhail",
+      "duration": 4.924308390022675
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0189",
+      "speaker": "Mikhail",
+      "duration": 6.40639455782313
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr02941",
+      "speaker": "Mikhail",
+      "duration": 3.258185941043084
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0767",
+      "speaker": "Mikhail",
+      "duration": 12.064353741496598
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01835",
+      "speaker": "Mikhail",
+      "duration": 2.9979591836734696
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0520",
+      "speaker": "Mikhail",
+      "duration": 2.6109750566893424
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr03231",
+      "speaker": "Mikhail",
+      "duration": 1.4055328798185942
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01822",
+      "speaker": "Mikhail",
+      "duration": 2.3224036281179137
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0012",
+      "speaker": "Mikhail",
+      "duration": 15.476689342403628
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0908",
+      "speaker": "Mikhail",
+      "duration": 1.0603628117913833
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0398",
+      "speaker": "Mikhail",
+      "duration": 18.345442176870748
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/obmen/gta0001-0500/gta0365",
+      "speaker": "Mikhail",
+      "duration": 4.544126984126984
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01019",
+      "speaker": "Mikhail",
+      "duration": 14.520498866213153
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/auto_corr/IT/gte0501-1000/gte0912",
+      "speaker": "Mikhail",
+      "duration": 10.334013605442177
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr01976",
+      "speaker": "Mikhail",
+      "duration": 4.143854875283447
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/auto/Wav/usr03208",
+      "speaker": "Mikhail",
+      "duration": 2.7513378684807255
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0080",
+      "speaker": "Mikhail",
+      "duration": 7.618548752834467
+    },
+    {
+      "stem": "CORPRES/Mikhail/Base/hand/IT/gte0001-0500/gte0367",
+      "speaker": "Mikhail",
+      "duration": 4.510294784580499
+    }
+  ],
+  "role": "500 train + 100 development validation; no final test"
+}

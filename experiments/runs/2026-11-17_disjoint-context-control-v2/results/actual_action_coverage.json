@@ -1,0 +1,12 @@
+{
+  "application": {
+    "all_evaluable_validation_actions_seen_in_evaluable_train": true,
+    "train_codes": 42,
+    "validation_codes": 10
+  },
+  "composition": {
+    "all_evaluable_validation_actions_seen_in_evaluable_train": true,
+    "train_codes": 42,
+    "validation_codes": 24
+  }
+}

@@ -1,0 +1,316 @@
+diff --git a/paper/build_manifest.json b/paper/build_manifest.json
+index 1ca9493..43de4ad 100644
+--- a/paper/build_manifest.json
++++ b/paper/build_manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schema_version": 1,
+-  "built_utc": "2026-11-17T20:21:49.193472+00:00",
++  "built_utc": "2026-11-17T20:36:50.692664+00:00",
+   "sources": {
+     "figures/corpus_hours.pdf": "5aeea38bb80ffa352b07d27cc5d03e6a04b8bce85b7d22f1c6ad50b08f91b97f",
+     "figures/corpus_hours.svg": "141ac5621ccce7eb9ab5925c451791b4d672be55a47d99ad6527a461f404da1f",
+@@ -8,10 +8,15 @@
+     "figures/development_capacity.svg": "fa185fb6fe23330f390bf6ba0506e669d6a27f97ba6a9174e379b4996f62f7e2",
+     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
+     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
+-    "main.tex": "8b2dac4b168c064b26a7bbbe25bdad1d1a87d3f5f9d4da1417972b66ef5cf533",
+-    "references.bib": "45d23b1189518ff0a0cfd818069072cf7a59ad77c480a00ad15f0d7f4558c72c",
++    "figures/strict_validation_capacity.pdf": "285a20295eb8eb76c10241b5fc79f5720cdf8339193fc697887a977aa2f40e46",
++    "figures/strict_validation_capacity.svg": "1541da3b680b4b88c2a7e3ebf0256bbf958a54bf5cf6f5216af0ed68b268ba67",
++    "figures/vtl_sensitivity.pdf": "9f4a1ae8bfb585676ff4d3336b1e87d2bf0b82b51b3521ccbccd9f70ddd6b06b",
++    "figures/vtl_sensitivity.svg": "a150e3307092a8d84d0c240e40bd86c87c1c28a9a305446a4f2f551c9b9a8386",
++    "main.tex": "adbb921b7cb04544d923c7f4d0214865a4b4c5f5c027983adca3c6c623b851b2",
++    "references.bib": "8d6853656a742e2639798d31158489b2b1dc2a5519c2b6d82b50639dd6c7e11b",
+     "sections/data.tex": "e537fa76fa27c101cae2c8798f3ce48e6bc9bcc2cd07d7776e67adfaad6c0331",
+     "sections/extraction_validation.tex": "9d36dfe5882410cc7a5febbf91ce231ae5ca0e954ba5339fefab0b8527a7065f",
++    "sections/followup_pilots.tex": "01ae65773e4b023b43002bf9835001d1035a820cce163a7e4156056abc125716",
+     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
+     "sections/method.tex": "1f2808895da1a43c36c18206a20e916ae7e24e90d754691eef42c2c7310ae4ee",
+     "sections/research_protocol.tex": "583f0b94b41a54e25a0f85682bc3b94c09b915adcf2d1ba4d75bb16cf290c4eb",
+@@ -20,7 +25,7 @@
+     "tables/corpus_speakers.tex": "a9c466017c085a567e1a2dbcccc3843f4fb78a89047d52558528e29ae468b2e4"
+   },
+   "pdf": "current.pdf",
+-  "pdf_sha256": "5269f82289bc958d8f3db37eb7d74a4e2092f35280a7a8f68dabcc670833d048",
++  "pdf_sha256": "37c0ae93c92f66b50b2dba9e4638fcd2d3a5a2b0b348fc1b2ea4a17e281998c8",
+   "tools": {
+     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
+     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
+diff --git a/paper/current.pdf b/paper/current.pdf
+index a30471038d19ce59b6addb6e46830473c1f54f5d..40f9b4e6221d9950838497ddfaab66043fd03b1f 100644
+--- a/paper/current.pdf
++++ b/paper/current.pdf
+@@ -21,7 +21,7 @@
+ простоту структуры encoder.
+ 
+     Рассматриваются замороженные акустические представления семейства wav2vec 2.0 [2],
+-HuBERT [4] и WavLM [3]. Мягкие речевые единицы изучались в задаче voice conversion [6].
++HuBERT [6] и WavLM [4]. Мягкие речевые единицы изучались в задаче voice conversion [8].
+ Эти работы задают семейства encoder и представлений, но не подтверждают нашу гипотезу о
+ переносимых действиях.
+ 
+@@ -38,7 +38,7 @@ HuBERT [4] и WavLM [3]. Мягкие речевые единицы изучал
+ 2. Данные и подтверждённый аудит
+ 
+     CORPRES содержит профессионально прочитанную русскую речь и несколько уровней анно-
+-тации [5]. Исходная публикация описывает восемь дикторов и 60 часов. Статистика ниже относится
++тации [7]. Исходная публикация описывает восемь дикторов и 60 часов. Статистика ниже относится
+ к локальной копии и получена отдельным структурным аудитом пяти частей архива.
+ 
+     Найдено 39 554 WAV общей длительностью 54,257 часа; формат всех записей — mono PCM,
+@@ -396,6 +396,104 @@ IPA/SAMPA соответствия и явно фиксирует крупные
+ тического обнаружения отсутствующего train-кода. Эти числа характеризуют задачи, а не качество
+ предсказания.
+ 
++8. Пилот на отдельных произнесениях и новые контроли
++
++    Выделены 500 train-записей пяти дикторов и 100 validation-записей Mikhail из непересекающих-
++ся текстовых семейств. Получены 15 497 train и 4 711 validation сегментов broad-поднабора. Прото-
++типы не используются как обучающие примеры предиктора. Все embeddings заморожены; каждый
++сегмент нормируется L2.
++
++    Новый readout 256–128–42 обучен только на train и затем заморожен; validation accuracy 89.66%,
++macro accuracy 87.03%. Это другой словарь и протокол, поэтому числа не сравниваются напрямую
++с classifier магистерской.
++
++    Выполнены 48 CPU-прогонов: два независимых эксперимента application/composition holdout,
++четыре режима (включая action-only), две ширины и три seeds. Shared predictor имеет один residual-
++блок; 300 обновлений Adam, batch 256, learning rate 0.001, terminal MSE. Final test не открывался.
++Модель выбирается не по этим числам: это development pilot, численные пороги минимальности
++ещё не зафиксированы.
++
++Тест         Модель (ширина 64)        MSE Ошибка фонем
++
++application  fixed path                0.002100  0.140
++application  variable paths            0.002077  0.175
++application  action only               0.001988  0.595
++application  predicted-class symbolic  0.001242  0.129
++composition  fixed path                0.002953  0.323
++composition  variable paths            0.002915  0.296
++composition  action only               0.002476  0.628
++composition  predicted-class symbolic  0.001589  0.120
++
++                     Таблица 3: Development-результаты; для MLP среднее трёх seeds.
++
++    Символический контроль с распознанным исходным классом сильнее исследованных MLP по
++MSE. Action-only иногда уменьшает MSE, но имеет существенно большую фонемную ошибку: один
++критерий регрессии недостаточен. Ошибка readout на настоящих targets составляет около 13.2%
++для application и 10.1% для composition; это диагностический уровень, а не математическая нижняя
++граница ошибки на предсказанных векторах.
++
++    Оценки checkpoint после повторной загрузки воспроизведены для всех 48 моделей. Application
++validation содержит 36 исходных произнесений, composition — 85; неподдержанные пары концов
++отмечены отдельно. Исследовательский bootstrap по семействам условен на одном validation-
++дикторе и не является одновременным подтверждающим интервалом C1–C4.
++
++    Первый pilot использует source и target из одного произнесения. Поскольку encoder контекст-
++ный, source-представление может иметь доступ к target-аудио через Transformer; это существенное
++ограничение интерпретации. Добавлен posthoc-контроль с target того же класса и диктора из другого
++WAV и другого текстового семейства. Отдельный контроль обучения на раздельных WAV рассмат-
++ривается следующим этапом. Наблюдательные пары в любом случае не становятся физическими
++контрфактическими парами.
++
++9. Первый интервенционный генератор: feasibility
++
++    Использован официальный VocalTractLab 2.4 и анатомический файл JD2.speaker [3]. Синтезиро-
++ваны 12 геометрических состояний на основах a/i/u, затем отдельная серия из 36 примеров с тремя
++
++             8
++                                               application holdout                                                                                                      composition holdout
++
++Validation mse  0.005                                                                          predicted-class symbolic  Validation mse  0.006
++                0.004                                                                          no_action                                 0.005
++                0.003                                                                          fixed_path                                0.004
++                0.002                                                                          variable_paths                            0.003
++                                                                                               action_only                               0.002
++
++                                                10000 15000 20000 25000 30000 35000 40000 45000                                                                          10000 15000 20000 25000 30000 35000 40000 45000
++                                                                                    Parameters                                                                                                               Parameters
++
++                                                                      application holdout                                                                                                     composition holdout
++
++                                          1.0                                                                                                                      1.0
++
++                Validation phoneme_error  0.8                                                                                            Validation phoneme_error  0.8
++
++                                          0.6                                                                                                                      0.6
++                                          0.4
++                                          0.2                                                                                                                      0.4
++
++                                                10000 15000 20000 25000 30000 35000 40000 45000                                                                    0.2
++                                                                                    Parameters                                                                           10000 15000 20000 25000 30000 35000 40000 45000
++                                                                                                                                                                                                             Parameters
++
++                Рис. 4: Среднее и SD по seeds; интервалы характеризуют обучение, не популяцию дикторов.
++
++повторами каждого состояния. LP и TCY — геометрические параметры; их соответствие фонологи-
++ческим действиям не предполагается автоматически. Tube geometry, запросы управления и SHA256
++DLL/speaker сохранены.
++
++    Повтор одного геометрического состояния не дал идентичный waveform: максимальная разница
++0.1138; средний within-state embedding MSE 2.72e-05, максимум 0.000333. API reset не обеспечива-
++ет проверенного общего случайного шума. Будущий H4 должен использовать повторные реализа-
++ции/распределения либо отдельно реализованную фиксацию шума.
++
++    Эффект небольшого изменения LP в HuBERT-Soft сопоставим с вариативностью повторов; TCY
++для i/u заметно изменяет представление. Это не доказывает отсутствие LP-информации: проверены
++лишь три основы и три повтора. Но измерительная чувствительность должна быть проверена до
++критерия причинного предсказания. H4 не считается выполненной; H5 отложена.
++
++    Широкая таблица русских соответствий использует IPA/SAMPA источник [5]; он не заменяет
++codebook редких меток CORPRES или измерение артикуляции.
++
+ Список литературы
+ 
+ [1] Anastasia Ananeva, Anton Tomilov, and Marina Volkova. Revealing the hidden temporal structure of
+@@ -404,21 +502,45 @@ IPA/SAMPA соответствия и явно фиксирует крупные
+ [2] Alexei Baevski, Henry Zhou, Abdelrahman Mohamed, and Michael Auli. wav2vec 2.0: A framework
+      for self-supervised learning of speech representations. arXiv:2006.11477, 2020.
+ 
+-[3] Sanyuan Chen, Chengyi Wang, Zhengyang Chen, Yu Wu, Shujie Liu, et al. WavLM: Large-scale
++[3] Peter Birkholz. VocalTractLab 2.4: User Manual, 2025. Official Windows GUI and C API
++     documentation.
++
++[4] Sanyuan Chen, Chengyi Wang, Zhengyang Chen, Yu Wu, Shujie Liu, et al. WavLM: Large-scale
+      self-supervised pre-training for full stack speech processing. arXiv:2110.13900, 2021.
+ 
+-[4] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov,
++                                                                                                                         9
++               10−2               Simulator pilot: 3 repetitions per geometric state
++               10−3
++                     within-state repeat MSE (mean)
++                     within-state repeat MSE (max)
++                     LP
++                     TCY
++                     LP+TCY
++
++Embedding MSE
++
++               10−4
++
++                     a      i                                                         u
++
++Рис. 5: Изменения mean embedding и вариативность повторов; описательный pilot, не тест значимо-
++сти эффектов.
++
++[5] eLAUT, Saarland University. Russisch: Ipa and sampa correspondences, 2008. Updated 17 June 2008;
++     accessed 17 November 2026.
++
++[6] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov,
+      and Abdelrahman Mohamed. HuBERT: Self-supervised speech representation learning by masked
+      prediction of hidden units. arXiv:2106.07447, 2021.
+ 
+-[5] Pavel Skrelin, Nina Volskaya, Daniil Kocharov, Karina Evgrafova, Olga Glotova, and Vera
++[7] Pavel Skrelin, Nina Volskaya, Daniil Kocharov, Karina Evgrafova, Olga Glotova, and Vera
+      Evdokimova. A fully annotated corpus of russian speech. In Proceedings of the Seventh International
+      Conference on Language Resources and Evaluation. European Language Resources Association,
+      2010.
+ 
+-[6] Benjamin van Niekerk, Marc-André Carbonneau, Julian Zaïdi, Mathew Baas, Hugo Seuté, and
++[8] Benjamin van Niekerk, Marc-André Carbonneau, Julian Zaïdi, Mathew Baas, Hugo Seuté, and
+      Herman Kamper. A comparison of discrete and soft speech units for improved voice conversion.
+      arXiv:2111.02392, 2021.
+ 
+-                                                               8
++                        10
+ 
+\ No newline at end of file
+diff --git a/paper/main.tex b/paper/main.tex
+index 67b5e4a..e3340ec 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -29,6 +29,7 @@
+ \input{sections/research_protocol}
+ \input{sections/stage_reports}
+ \input{sections/extraction_validation}
++\input{sections/followup_pilots}
+ \bibliographystyle{plain}
+ \bibliography{references}
+ \end{document}
+diff --git a/paper/references.bib b/paper/references.bib
+index ef49fe6..727a089 100644
+--- a/paper/references.bib
++++ b/paper/references.bib
+@@ -41,3 +41,19 @@
+   howpublished={arXiv:2111.02392},
+   url={https://arxiv.org/abs/2111.02392}
+ }
++@manual{birkholz2025vtlmanual,
++  author = {Birkholz, Peter},
++  title = {VocalTractLab 2.4: User Manual},
++  year = {2025},
++  url = {https://vocaltractlab.de/download-vocaltractlab/VTL2.4-manual.pdf},
++  note = {Official Windows GUI and C API documentation}
++}
++
++@misc{russiansampa2008,
++  author = {{eLAUT, Saarland University}},
++  title = {Russisch: IPA and SAMPA Correspondences},
++  year = {2008},
++  url = {https://www.coli.uni-saarland.de/elaut/Languages_Sites/sampaRussisch.htm},
++  note = {Updated 17 June 2008; accessed 17 November 2026}
++}
++
+diff --git a/paper/sources/manifest.json b/paper/sources/manifest.json
+index 2d524d5..bec77b8 100644
+--- a/paper/sources/manifest.json
++++ b/paper/sources/manifest.json
+@@ -54,6 +54,24 @@
+       "bytes": 365459,
+       "retrieved_date": "2026-11-16",
+       "analysis": "analysis/vanniekerk2021soft.md"
++    },
++    {
++      "citation_key": "birkholz2025vtlmanual",
++      "url": "https://vocaltractlab.de/download-vocaltractlab/VTL2.4-manual.pdf",
++      "file": "raw/birkholz2025vtlmanual.pdf",
++      "sha256": "fb1df5249b770a7cc9f756274a23c9261b680c029181d2979f6c77b6c255202f",
++      "bytes": 3992314,
++      "retrieved_date": "2026-11-17",
++      "analysis": "analysis/birkholz2025vtlmanual.md"
++    },
++    {
++      "citation_key": "russiansampa2008",
++      "url": "https://www.coli.uni-saarland.de/elaut/Languages_Sites/sampaRussisch.htm",
++      "file": "raw/russian_sampa.html",
++      "sha256": "b1d8a73e5af17460e5dbeee68fadb810dd54b59e5c2bffbef36ec0b8c2c49d6d",
++      "bytes": 42240,
++      "retrieved_date": "2026-11-17",
++      "analysis": "analysis/russiansampa2008.md"
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/scripts/register_stage.py b/scripts/register_stage.py
+index 0d2236b..395cf3f 100644
+--- a/scripts/register_stage.py
++++ b/scripts/register_stage.py
+@@ -12,6 +12,8 @@ def main():
+     parser.add_argument('--status',choices=['completed','failed','planned'],default='completed')
+     parser.add_argument('--commands-file',type=Path,required=True)
+     parser.add_argument('--refresh',action='store_true')
++    parser.add_argument('--models-file',type=Path)
++    parser.add_argument('--seeds',type=int,nargs='*')
+     args=parser.parse_args();run=args.run.resolve()
+     if (run/'manifest.json').exists() and not args.refresh:raise ValueError('Already registered; deliberate --refresh required')
+     if not (run/'README.md').is_file():raise ValueError('Write the stage report before registering')
+@@ -24,9 +26,15 @@ def main():
+     if args.kind in ('embedding_extraction','extraction_qa'):
+         models=[{'id':'bshall-hubert-soft-v0.1','revision':'upstream release v0.1; retained implementation',
+             'weights_sha256':sha256(checkpoint),'source':'https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt'}]
++    code=code_snapshot(run)
++    if args.models_file:
++        models=json.loads(args.models_file.read_text(encoding='utf-8'))
++        for model in models:model.setdefault('revision',code['commit']+' + retained source snapshot')
++    seeds=args.seeds if args.seeds is not None else [17] if models else []
++    if args.kind=='training' and (not models or not seeds):raise ValueError('Training requires explicit models and seeds')
+     save_json(run/'manifest.json',{'schema_version':1,'run_id':run.name,'created_utc':utc_now(),'kind':args.kind,
+-        'status':args.status,'code':code_snapshot(run),'environment':env,'models':models,
+-        'randomness':{'seeds':[17] if models else [],'deterministic':False if models else True,
++        'status':args.status,'code':code,'environment':env,'models':models,
++        'randomness':{'seeds':seeds,'deterministic':False if models else True,
+             'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'},
+         'data':[{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}],
+         'commands':commands,'artifacts':artifact_inventory(run),

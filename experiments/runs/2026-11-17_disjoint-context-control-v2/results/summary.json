@@ -1,0 +1,152 @@
+{
+  "fits": 8,
+  "metrics": [
+    {
+      "experiment": "application",
+      "model": "identity",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.0057291616685688496,
+      "phoneme_error": 1.0,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "oracle_train_prototype",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.0010902828071266413,
+      "phoneme_error": 0.0,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "shared_action_shift",
+      "width": 0,
+      "seed": 0,
+      "parameters": 10752,
+      "mse": 0.0031141501385718584,
+      "phoneme_error": 0.23928570747375488,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "no_action",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.0030258267652243376,
+      "phoneme_error": 0.8714285492897034,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.0019994694739580154,
+      "phoneme_error": 0.16785714030265808,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.0019193487241864204,
+      "phoneme_error": 0.15000000596046448,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "application",
+      "model": "action_only",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.002057587495073676,
+      "phoneme_error": 0.5714285969734192,
+      "real_target_phoneme_error": 0.1428571492433548
+    },
+    {
+      "experiment": "composition",
+      "model": "identity",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.006682844366878271,
+      "phoneme_error": 0.9983870983123779,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "oracle_train_prototype",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.0012778956443071365,
+      "phoneme_error": 0.0,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "shared_action_shift",
+      "width": 0,
+      "seed": 0,
+      "parameters": 10752,
+      "mse": 0.0039075156673789024,
+      "phoneme_error": 0.26290321350097656,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "no_action",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.004061346407979727,
+      "phoneme_error": 0.9822580814361572,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.0025659697130322456,
+      "phoneme_error": 0.2588709592819214,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.0024333465844392776,
+      "phoneme_error": 0.2750000059604645,
+      "real_target_phoneme_error": 0.10725806653499603
+    },
+    {
+      "experiment": "composition",
+      "model": "action_only",
+      "width": 64,
+      "seed": 17,
+      "parameters": 44096,
+      "mse": 0.002494905376806855,
+      "phoneme_error": 0.6129032373428345,
+      "real_target_phoneme_error": 0.10725806653499603
+    }
+  ],
+  "final_test_evaluated": false,
+  "limitations": [
+    "Development subset; widths/steps are pilot choices, not a minimum-capacity proof.",
+    "Within-utterance observations are not counterfactual pairs.",
+    "New readout is an evaluator with its own errors, not ground truth.",
+    "Unsupported endpoint pairs excluded explicitly; coverage conditions scope of conclusions."
+  ]
+}

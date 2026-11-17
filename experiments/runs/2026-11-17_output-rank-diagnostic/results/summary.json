@@ -1,0 +1,107 @@
+{
+  "experiments": {
+    "application": {
+      "pairs": 280,
+      "lower_bounds": [
+        {
+          "width": 0,
+          "oracle_mse_lower_bound": 0.005723050278042604,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 3,
+          "oracle_mse_lower_bound": 0.002088299227377384,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 8,
+          "oracle_mse_lower_bound": 0.0008490344389124297,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 16,
+          "oracle_mse_lower_bound": 0.00034117506212634355,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 32,
+          "oracle_mse_lower_bound": 8.99922660448508e-05,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 64,
+          "oracle_mse_lower_bound": 8.360477734575133e-06,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 128,
+          "oracle_mse_lower_bound": 3.352684382876605e-07,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 256,
+          "oracle_mse_lower_bound": 0.0,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        }
+      ],
+      "pair_file_sha256": "50538908e965254abf1a2827fb6bf8925e978ba9631703614a051f55c51c80d3"
+    },
+    "composition": {
+      "pairs": 1240,
+      "lower_bounds": [
+        {
+          "width": 0,
+          "oracle_mse_lower_bound": 0.0064962600579817915,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 3,
+          "oracle_mse_lower_bound": 0.004150834479365644,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 8,
+          "oracle_mse_lower_bound": 0.0024958143411425086,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 16,
+          "oracle_mse_lower_bound": 0.0011488847807782062,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 32,
+          "oracle_mse_lower_bound": 0.00038087205049710534,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 64,
+          "oracle_mse_lower_bound": 4.0986337894301017e-05,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 128,
+          "oracle_mse_lower_bound": 1.7220733182736499e-06,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        },
+        {
+          "width": 256,
+          "oracle_mse_lower_bound": 0.0,
+          "scope": "Affine rank-width reconstruction of observed displacements; oracle diagnostic, not a trained predictor."
+        }
+      ],
+      "pair_file_sha256": "589d991100c5462a713e2949eb44ebbcb71b8138e98545d21a53400ab1d8c009"
+    }
+  },
+  "assumptions": [
+    "Same output matrix at every step",
+    "Fixed path length K",
+    "No output normalization/nonlinearity after residual addition"
+  ],
+  "statement": "After centering, predicted displacement matrix rank <= output bottleneck width. Eckart-Young PCA residual gives a necessary MSE lower bound.",
+  "limitations": [
+    "Oracle uses validation targets to characterize rank, not to fit an evaluated model.",
+    "Bound does not ensure a function of z/action can attain it, or remove stochastic target ambiguity.",
+    "No causal or minimum-network proof."
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "VTL2.4-DLL",
+    "revision": "VTL2.4 official Windows package or system runtime",
+    "weights_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+  },
+  {
+    "id": "JD2",
+    "revision": "VTL2.4 official Windows package or system runtime",
+    "weights_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+  },
+  {
+    "id": "ucrtbase",
+    "revision": "VTL2.4 official Windows package or system runtime",
+    "weights_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9"
+  },
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall release/v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649"
+  }
+]

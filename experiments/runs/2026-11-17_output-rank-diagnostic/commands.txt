@@ -1,0 +1,2 @@
+python scripts/analyze_capacity_bound.py
+python scripts/render_additional_reports.py

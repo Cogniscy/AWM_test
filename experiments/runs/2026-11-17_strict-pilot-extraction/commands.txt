@@ -1,0 +1,2 @@
+python scripts/prepare_selected_audio.py --selection experiments/runs/2026-11-17_b1-design-audit/full_selection.json --parts <CORPRES_PARTS_DIR> --output local-data/corpres-b1-full
+python scripts/extract_b1_dataset.py --data local-data/corpres-b1-full --selection experiments/runs/2026-11-17_strict-pilot-design/selection.json --output local-data/b1-strict-pilot-cache --run experiments/runs/<fresh-strict-extraction>

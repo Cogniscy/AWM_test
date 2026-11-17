@@ -1,0 +1,1 @@
+python scripts/build_individual_arrays.py --cache local-data/b1-strict-pilot-cache --inventory experiments/runs/2026-11-17_strict-pilot-design/inventory.csv --output local-data/b1-strict-arrays --run experiments/runs/<fresh-arrays-run>

@@ -1,0 +1,906 @@
+{
+  "states": 224,
+  "mismatches": 0,
+  "complete": true,
+  "checks": [
+    {
+      "id": "b01-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b14-s2026-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b09-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b15-s2026-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b01-s42-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b13-s2026-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s42-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b02-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s42-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b07-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s17-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b08-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s17-010",
+      "pcm_exact": true
+    },
+    {
+      "id": "b06-s17-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-110",
+      "pcm_exact": true
+    },
+    {
+      "id": "b05-s42-111",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b03-s42-100",
+      "pcm_exact": true
+    },
+    {
+      "id": "b00-s17-011",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b11-s17-101",
+      "pcm_exact": true
+    },
+    {
+      "id": "b10-s42-000",
+      "pcm_exact": true
+    },
+    {
+      "id": "b12-s2026-001",
+      "pcm_exact": true
+    },
+    {
+      "id": "b04-s42-001",
+      "pcm_exact": true
+    }
+  ],
+  "verification_order": "shuffled with seed 73 to test history independence",
+  "index_sha256": "d4a525bc22c5795f591ebe9c6b2968fbccb1122120939e51693a07f63a1b092c",
+  "scope": "Exact PCM model inputs for this DLL/runtime/speaker, not a cross-platform guarantee."
+}

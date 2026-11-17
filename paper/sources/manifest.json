@@ -54,6 +54,24 @@
       "bytes": 365459,
       "retrieved_date": "2026-11-16",
       "analysis": "analysis/vanniekerk2021soft.md"
+    },
+    {
+      "citation_key": "birkholz2025vtlmanual",
+      "url": "https://vocaltractlab.de/download-vocaltractlab/VTL2.4-manual.pdf",
+      "file": "raw/birkholz2025vtlmanual.pdf",
+      "sha256": "fb1df5249b770a7cc9f756274a23c9261b680c029181d2979f6c77b6c255202f",
+      "bytes": 3992314,
+      "retrieved_date": "2026-11-17",
+      "analysis": "analysis/birkholz2025vtlmanual.md"
+    },
+    {
+      "citation_key": "russiansampa2008",
+      "url": "https://www.coli.uni-saarland.de/elaut/Languages_Sites/sampaRussisch.htm",
+      "file": "raw/russian_sampa.html",
+      "sha256": "b1d8a73e5af17460e5dbeee68fadb810dd54b59e5c2bffbef36ec0b8c2c49d6d",
+      "bytes": 42240,
+      "retrieved_date": "2026-11-17",
+      "analysis": "analysis/russiansampa2008.md"
     }
   ]
 }

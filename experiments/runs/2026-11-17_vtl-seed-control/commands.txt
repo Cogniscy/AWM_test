@@ -1,0 +1,3 @@
+Prepare official VTL2.4 API/runtime/speaker and verify recorded hashes.
+python scripts/check_vtl_seed_control.py
+python scripts/render_additional_reports.py

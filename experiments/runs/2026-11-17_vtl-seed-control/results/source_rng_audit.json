@@ -1,0 +1,10 @@
+{
+  "zip_sha256": "f1acc3ae62d9078a04321561bc522c290096a5a0a4f53968d8dfe08bfcbede0c",
+  "TdsModel.cpp_sha256": "faa99d46606dd32e210e0b2279397941b701efd6b40a0fb626f6e2fa824a170b",
+  "GeometricGlottis2025.cpp_sha256": "9e7081128bd0ac1860e86de85d5c890a4b03af950a49402152a6de2146dd2084",
+  "findings": [
+    "TdsModel::resetMotion seeds mt19937 with 10",
+    "GeometricGlottis2025 uses C rand for jitter",
+    "Experimental ucrtbase srand + reset yielded repeatability in all 24 tested state/seed combinations."
+  ]
+}
