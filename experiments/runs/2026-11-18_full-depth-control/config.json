@@ -1,0 +1,31 @@
+{
+  "role": "development pilot, no final test",
+  "steps": 1500,
+  "batch_size": 256,
+  "lr": 0.001,
+  "seeds": [
+    17
+  ],
+  "widths": [
+    64,
+    256
+  ],
+  "depth": 2,
+  "conditions": [
+    "fixed_path",
+    "variable_paths"
+  ],
+  "experiments": [
+    "application",
+    "composition"
+  ],
+  "loss": "terminal MSE",
+  "pairing": "disjoint_utterance",
+  "model_directory": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test\\local-data\\full-development-models-d2",
+  "array_index_sha256": "6c89ac028c5fa55de476a99ad33075adb81d9f6cb8538bb0042f0c578548794c",
+  "path_design_sha256": "c039e3a5d94ec4c457adc837e6be6c3e44dee8aea9fcc764ca0845840f813bdd",
+  "readout": "new 256->128->42 GELU classifier, trained on train only, 3000 updates; frozen thereafter",
+  "model_selection": "last update; no test or early stopping",
+  "training_device": "cuda",
+  "pairs_per_endpoint": 100
+}

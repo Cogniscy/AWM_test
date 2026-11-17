@@ -1,0 +1,14 @@
+[
+  {
+    "experiment": "application",
+    "path": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test\\local-data\\corpres-b1-individual-arrays\\2026-11-18_full-development-capacity-application-validation-predictions.npz",
+    "sha256": "b86fc0d3dfd4acbb9307395735e90e996202f0bfc171eb4ee573094ed3f565e6",
+    "pairs_sha256": "b191d89d3e7abfa84fe887edc69181de02839ae5162d1d427e0bc2e64a81668d"
+  },
+  {
+    "experiment": "composition",
+    "path": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test\\local-data\\corpres-b1-individual-arrays\\2026-11-18_full-development-capacity-composition-validation-predictions.npz",
+    "sha256": "ab8c7525998797a4b259e5c0328e2091c23b5ba0ffe23909ee251d79d4fc93d1",
+    "pairs_sha256": "7f7430b2fdff2bdf7b31ca4ab44a51db0f18132dbe5b51757bde93994a93fea7"
+  }
+]

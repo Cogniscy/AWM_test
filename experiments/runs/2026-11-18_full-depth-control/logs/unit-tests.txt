@@ -1,0 +1,51 @@
+.\.venv-awm\Scripts\python.exe : test_byte_conversion_and_final_marker (test_audited_b1.AuditedB1Tests.test_byte_conver
+sion_and_final_marker) ... ok
+строка:2 знак:304
++ ... PATH='src'; .\.venv-awm\Scripts\python.exe -m unittest discover -s te ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_byte_conve..._marker) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_short_segment_not_zero_and_half_open_selection (test_audited_b1.AuditedB1Tests.test_short_segment_not_zero_and_hal
+f_open_selection) ... ok
+test_interruption_between_array_and_marker_recomputes (test_b1_cache.CacheTests.test_interruption_between_array_and_mar
+ker_recomputes) ... ok
+test_partial_junk_ignored_and_nonfinite_rejected (test_b1_cache.CacheTests.test_partial_junk_ignored_and_nonfinite_reje
+cted) ... ok
+test_restart_preserves_valid_and_rejects_changed_protocol (test_b1_cache.CacheTests.test_restart_preserves_valid_and_re
+jects_changed_protocol) ... ok
+test_transient_windows_rename_denial_is_retried (test_b1_cache.CacheTests.test_transient_windows_rename_denial_is_retri
+ed) ... ok
+test_count_grid_and_order_checks (test_b1_design.DesignTests.test_count_grid_and_order_checks) ... ok
+test_text_families_ignore_case_punctuation_and_annotations (test_b1_design.DesignTests.test_text_families_ignore_case_p
+unctuation_and_annotations) ... ok
+test_holdout_never_occurs_in_train_edges_and_codes_are_shared (test_b1_graph.GraphTests.test_holdout_never_occurs_in_tr
+ain_edges_and_codes_are_shared) ... ok
+test_intermediate_truth_is_derived_from_first_action (test_b1_graph.GraphTests.test_intermediate_truth_is_derived_from_
+first_action) ... ok
+test_conflicting_targets_preclude_zero_deterministic_loss (test_capacity_bounds.CapacityTests.test_conflicting_targets_
+preclude_zero_deterministic_loss) ... ok
+test_exact_rank_and_mean_translation (test_capacity_bounds.CapacityTests.test_exact_rank_and_mean_translation) ... ok
+test_invalid_inputs (test_capacity_bounds.CapacityTests.test_invalid_inputs) ... ok
+test_invalid_lookup_weights (test_capacity_bounds.CapacityTests.test_invalid_lookup_weights) ... ok
+test_no_action_and_empty_sequence (test_compositional.PredictorTests.test_no_action_and_empty_sequence) ... ok
+test_output_displacement_rank_is_bounded_by_width (test_compositional.PredictorTests.test_output_displacement_rank_is_b
+ounded_by_width) ... ok
+test_shared_rollout_and_terminal_gradient_reach_first_state (test_compositional.PredictorTests.test_shared_rollout_and_
+terminal_gradient_reach_first_state) ... ok
+test_changed_result_is_rejected (test_research_records.ResearchRecordTests.test_changed_result_is_rejected) ... ok
+test_completed_training_requires_model_identity_and_seed (test_research_records.ResearchRecordTests.test_completed_trai
+ning_requires_model_identity_and_seed) ... ok
+test_dirty_code_requires_retained_source (test_research_records.ResearchRecordTests.test_dirty_code_requires_retained_s
+ource) ... ok
+test_tex_change_invalidates_current_pdf (test_research_records.ResearchRecordTests.test_tex_change_invalidates_current_
+pdf) ... ok
+test_changed_settings_and_input (test_resume.ResumeTests.test_changed_settings_and_input) ... ok
+test_interrupted_and_corrupt_outputs (test_resume.ResumeTests.test_interrupted_and_corrupt_outputs) ... ok
+test_resume_and_compatible_subset (test_resume.ResumeTests.test_resume_and_compatible_subset) ... ok
+test_same_basename_is_not_same_record (test_resume.ResumeTests.test_same_basename_is_not_same_record) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.864s
+
+OK

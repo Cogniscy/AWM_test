@@ -1,0 +1,82 @@
+[
+  {
+    "experiment": "application",
+    "condition": "no_action",
+    "pairs": 22600,
+    "expanded_orders": 22600,
+    "empirical_lookup_mse_floor": 0.0002532031183619803,
+    "input_groups": 20761,
+    "groups_with_nonzero_target_variance": 1336,
+    "effective_weight_sum": 22600.0
+  },
+  {
+    "experiment": "application",
+    "condition": "fixed_path",
+    "pairs": 22600,
+    "expanded_orders": 22600,
+    "empirical_lookup_mse_floor": 1.5935410162768976e-05,
+    "input_groups": 22267,
+    "groups_with_nonzero_target_variance": 316,
+    "effective_weight_sum": 22600.0
+  },
+  {
+    "experiment": "application",
+    "condition": "variable_paths",
+    "pairs": 22600,
+    "expanded_orders": 33800,
+    "empirical_lookup_mse_floor": 1.5935410162768972e-05,
+    "input_groups": 33321,
+    "groups_with_nonzero_target_variance": 460,
+    "effective_weight_sum": 22600.0
+  },
+  {
+    "experiment": "application",
+    "condition": "action_only",
+    "pairs": 22600,
+    "expanded_orders": 22600,
+    "empirical_lookup_mse_floor": 0.0015162369057320063,
+    "input_groups": 154,
+    "groups_with_nonzero_target_variance": 154,
+    "effective_weight_sum": 22600.0
+  },
+  {
+    "experiment": "composition",
+    "condition": "no_action",
+    "pairs": 14000,
+    "expanded_orders": 14000,
+    "empirical_lookup_mse_floor": 0.00018784431275565712,
+    "input_groups": 13106,
+    "groups_with_nonzero_target_variance": 674,
+    "effective_weight_sum": 14000.0
+  },
+  {
+    "experiment": "composition",
+    "condition": "fixed_path",
+    "pairs": 14000,
+    "expanded_orders": 14000,
+    "empirical_lookup_mse_floor": 1.844987238711494e-05,
+    "input_groups": 13788,
+    "groups_with_nonzero_target_variance": 200,
+    "effective_weight_sum": 14000.0
+  },
+  {
+    "experiment": "composition",
+    "condition": "variable_paths",
+    "pairs": 14000,
+    "expanded_orders": 21700,
+    "empirical_lookup_mse_floor": 1.844987238711494e-05,
+    "input_groups": 21369,
+    "groups_with_nonzero_target_variance": 312,
+    "effective_weight_sum": 14000.0
+  },
+  {
+    "experiment": "composition",
+    "condition": "action_only",
+    "pairs": 14000,
+    "expanded_orders": 14000,
+    "empirical_lookup_mse_floor": 0.0015604512664858146,
+    "input_groups": 97,
+    "groups_with_nonzero_target_variance": 97,
+    "effective_weight_sum": 14000.0
+  }
+]

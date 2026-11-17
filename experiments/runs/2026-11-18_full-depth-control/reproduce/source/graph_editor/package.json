@@ -1,0 +1,15 @@
+{
+  "name": "phoneme-graph-editor",
+  "private": true,
+  "scripts": {
+    "build": "esbuild editor.jsx --bundle --format=esm --minify --legal-comments=linked --outfile=dist/editor.js"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

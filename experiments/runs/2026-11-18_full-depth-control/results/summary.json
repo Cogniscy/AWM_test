@@ -1,0 +1,166 @@
+{
+  "fits": 8,
+  "metrics": [
+    {
+      "experiment": "application",
+      "model": "identity",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.005776341073215008,
+      "phoneme_error": 0.9985713958740234,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.9878571033477783
+    },
+    {
+      "experiment": "application",
+      "model": "oracle_train_prototype",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.00100147002376616,
+      "phoneme_error": 0.0,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.0
+    },
+    {
+      "experiment": "application",
+      "model": "shared_action_shift",
+      "width": 0,
+      "seed": 0,
+      "parameters": 10752,
+      "mse": 0.0030481573194265366,
+      "phoneme_error": 0.272857129573822,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.1664285659790039
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path",
+      "width": 64,
+      "seed": 17,
+      "parameters": 52416,
+      "mse": 0.0017469694139435887,
+      "phoneme_error": 0.17000000178813934,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.12214285880327225
+    },
+    {
+      "experiment": "application",
+      "model": "fixed_path",
+      "width": 256,
+      "seed": 17,
+      "parameters": 405504,
+      "mse": 0.001377311535179615,
+      "phoneme_error": 0.23571428656578064,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.207857146859169
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths",
+      "width": 64,
+      "seed": 17,
+      "parameters": 52416,
+      "mse": 0.0016599195078015327,
+      "phoneme_error": 0.12642857432365417,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.09714285284280777
+    },
+    {
+      "experiment": "application",
+      "model": "variable_paths",
+      "width": 256,
+      "seed": 17,
+      "parameters": 405504,
+      "mse": 0.0013085652608424425,
+      "phoneme_error": 0.09714285284280777,
+      "real_target_phoneme_error": 0.07499999552965164,
+      "intermediate_phoneme_error": 0.12928570806980133
+    },
+    {
+      "experiment": "composition",
+      "model": "identity",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.006613497156649828,
+      "phoneme_error": 0.9983871579170227,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.9769355058670044
+    },
+    {
+      "experiment": "composition",
+      "model": "oracle_train_prototype",
+      "width": 0,
+      "seed": 0,
+      "parameters": 0,
+      "mse": 0.0011903150007128716,
+      "phoneme_error": 0.0,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.0
+    },
+    {
+      "experiment": "composition",
+      "model": "shared_action_shift",
+      "width": 0,
+      "seed": 0,
+      "parameters": 10752,
+      "mse": 0.0037795240059494972,
+      "phoneme_error": 0.2709677517414093,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.2454838752746582
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path",
+      "width": 64,
+      "seed": 17,
+      "parameters": 52416,
+      "mse": 0.0023396401666104794,
+      "phoneme_error": 0.2387096881866455,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.18677419424057007
+    },
+    {
+      "experiment": "composition",
+      "model": "fixed_path",
+      "width": 256,
+      "seed": 17,
+      "parameters": 405504,
+      "mse": 0.0019798078574240208,
+      "phoneme_error": 0.2387096881866455,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.1503225862979889
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths",
+      "width": 64,
+      "seed": 17,
+      "parameters": 52416,
+      "mse": 0.0022075630258768797,
+      "phoneme_error": 0.19870968163013458,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.15467742085456848
+    },
+    {
+      "experiment": "composition",
+      "model": "variable_paths",
+      "width": 256,
+      "seed": 17,
+      "parameters": 405504,
+      "mse": 0.0017394227907061577,
+      "phoneme_error": 0.16338710486888885,
+      "real_target_phoneme_error": 0.07241936028003693,
+      "intermediate_phoneme_error": 0.1135483905673027
+    }
+  ],
+  "final_test_evaluated": false,
+  "limitations": [
+    "Development subset; widths/steps are pilot choices, not a minimum-capacity proof.",
+    "Within-utterance observations are not counterfactual pairs.",
+    "New readout is an evaluator with its own errors, not ground truth.",
+    "Unsupported endpoint pairs excluded explicitly; coverage conditions scope of conclusions."
+  ]
+}

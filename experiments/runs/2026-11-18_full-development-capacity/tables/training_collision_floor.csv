@@ -1,0 +1,9 @@
+experiment,condition,pairs,expanded_orders,empirical_lookup_mse_floor,input_groups,groups_with_nonzero_target_variance,effective_weight_sum
+application,no_action,22600,22600,0.0002532031183619803,20761,1336,22600.0
+application,fixed_path,22600,22600,1.5935410162768976e-05,22267,316,22600.0
+application,variable_paths,22600,33800,1.5935410162768972e-05,33321,460,22600.0
+application,action_only,22600,22600,0.0015162369057320063,154,154,22600.0
+composition,no_action,14000,14000,0.00018784431275565712,13106,674,14000.0
+composition,fixed_path,14000,14000,1.844987238711494e-05,13788,200,14000.0
+composition,variable_paths,14000,21700,1.844987238711494e-05,21369,312,14000.0
+composition,action_only,14000,14000,0.0015604512664858146,97,97,14000.0

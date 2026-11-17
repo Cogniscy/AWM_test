@@ -1,0 +1,11 @@
+{
+  "readout_weights_sha256": "4fa76c8d060bf23e13b0792ea3fa0af550d58072d13eac6e84443b9b7c18b1f6",
+  "same_readout_weights": true,
+  "same_pairs_and_orders": true,
+  "main_executed_trainer_sha256": "d4a2ecf3a9abd176f26461b42fa705e6d6866ab2d1671c1467e86ec8317aef7c",
+  "equivalent_trainer_git_revision": "fbbcd2b",
+  "main_checkpoint_checks": 72,
+  "depth_checkpoint_checks": 8,
+  "metric_checks": 240,
+  "final_test_evaluated": false
+}

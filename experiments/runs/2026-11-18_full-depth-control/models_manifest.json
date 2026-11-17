@@ -1,0 +1,48 @@
+[
+  {
+    "id": "application-fixed_path-64-17",
+    "weights_sha256": "7ec1464fda2ac90953fc231a22941040971c21e802db4d52eb80487aa927931b",
+    "relative_path": "local-data/full-development-models-d2/application-fixed_path-64-17.pt"
+  },
+  {
+    "id": "application-fixed_path-256-17",
+    "weights_sha256": "e8517d8b9c5c86df07965d18b50c9ea1d5b9da3909d5a2c6bfc578d40a06ee78",
+    "relative_path": "local-data/full-development-models-d2/application-fixed_path-256-17.pt"
+  },
+  {
+    "id": "application-variable_paths-64-17",
+    "weights_sha256": "bfcfa87f63197e4648bb6dd1befc387715d079f8f4f5cd2fd7550a6f60dff734",
+    "relative_path": "local-data/full-development-models-d2/application-variable_paths-64-17.pt"
+  },
+  {
+    "id": "application-variable_paths-256-17",
+    "weights_sha256": "71341f2e196d75de2032e3115e267b8a4266f39852b3a18cd7e94f1bd4e35eb1",
+    "relative_path": "local-data/full-development-models-d2/application-variable_paths-256-17.pt"
+  },
+  {
+    "id": "composition-fixed_path-64-17",
+    "weights_sha256": "7e0265af14c42ad51338db627a63379e649ca027021284ecd15beb7cab55585b",
+    "relative_path": "local-data/full-development-models-d2/composition-fixed_path-64-17.pt"
+  },
+  {
+    "id": "composition-fixed_path-256-17",
+    "weights_sha256": "eac65763892bfaf1cb05edebd71ed22cf0d67da47fdb45c701427280ba5291aa",
+    "relative_path": "local-data/full-development-models-d2/composition-fixed_path-256-17.pt"
+  },
+  {
+    "id": "composition-variable_paths-64-17",
+    "weights_sha256": "7bc8068fb830b8b7385b4f5cdc12d9af33c5e841b38a699b862976c66544acdd",
+    "relative_path": "local-data/full-development-models-d2/composition-variable_paths-64-17.pt"
+  },
+  {
+    "id": "composition-variable_paths-256-17",
+    "weights_sha256": "8ecb93283f1a4a43ed3b8acdf060e2df91ea8713b59540855c312d83eb9cc316",
+    "relative_path": "local-data/full-development-models-d2/composition-variable_paths-256-17.pt"
+  },
+  {
+    "id": "frozen-phoneme-readout",
+    "weights_sha256": "4fa76c8d060bf23e13b0792ea3fa0af550d58072d13eac6e84443b9b7c18b1f6",
+    "relative_path": "local-data/full-development-models-d2/phoneme-readout.pt",
+    "role": "new train-only evaluator, frozen during T fits"
+  }
+]

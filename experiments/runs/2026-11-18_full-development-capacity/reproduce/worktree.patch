@@ -1,0 +1,551 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 088a3bf..2e559be 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,20 @@
+ # История проекта
+ 
++## 2026-11-18 — полные данные, ёмкость и отрицательные проверки
++
++- Завершены извлечение 36 839 B1-записей и повторная проверка всех входных/выходных SHA256: 1 794 504 сегментных средних; подготовлены независимые train/validation массивы.
++- Выполнены 72 capacity и 8 depth fits, повторная загрузка всех checkpoints и 240 сверок метрик. Сохранены конечные и промежуточные ошибки, matched-depth таблицы, learning curves и векторные графики.
++- Завершены controlled-VTL endpoint-only fits, проверка observer и аддитивная диагностика скрытых атомов. Усреднение эффектов скрывает слабое JA; новая ABC не подтверждает нужный перенос.
++- Обнаружены точные конфликты наблюдательных train-targets; добавлен эмпирический lookup floor и обоснование невозможности нулевого loss для таких пар.
++- Добавлен автоматический snapshot кода до обучения; обновление отчётов сохраняет execution provenance. Рукопись и текущий PDF расширены; final test закрыт, H4/H5 не объявлены подтверждёнными.
++
++## 2026-11-17 — воспроизводимый development-протокол
++
++- Получены публичные HuBERT-Soft weights и отдельное CUDA-окружение; зафиксированы различия с legacy fixture.
++- Проверены B1 center pooling, interrupted resume/повреждение кэша, максимальная длительность и независимые speaker/text-family split.
++- Введены broad feature graph и application/composition/order holdout; выполнены малые individual-segment и disjoint-WAV серии с новым frozen evaluator.
++- Проверены VocalTractLab 2.4, reset-only вариативность и экспериментальное управление общим шумом конкретной Windows-сборки.
++
+ ## 2026-11-16 — организация исследования
+ 
+ - Подключён OpenSpec 2.0.0 и Codex skills; записаны статус, дорожная карта и план последовательного benchmark.
+diff --git a/README.md b/README.md
+index 1b51a1b..9d68952 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Исследуем, может ли небольшой общий предиктор изменять фонетические признаки в пространстве замороженного encoder и переносить известные действия на новые фонемы и пути.
+ 
+-**Сейчас:** выполнены B1 pilot, resume/long-audio QA, независимый development split и individual-segment эксперименты с новыми применениями/составами. Полноразмерный кэш строится; VTL проверяется как интервенционный генератор. Подтверждающего результата H4 пока нет. [Отчёты и ограничения](experiments/INDEX.md); [развёрнутая рукопись](paper/current.pdf).
++**Сейчас:** полное B1-извлечение и проверка 36 839 записей завершены. Выполнены 72 прогона ёмкости, 8 контролей глубины и отдельная VTL-серия со скрытыми атомарными targets. Вариация путей помогает композициям, но сильный symbolic baseline остаётся лучше; обнаружены ограничения самой постановки случайных target-произнесений. Минимальная достаточная сеть и H4 пока не подтверждены, final test закрыт. [Отчёты и ограничения](experiments/INDEX.md); [развёрнутая рукопись](paper/current.pdf).
+ 
+ ## Начать здесь
+ 
+diff --git a/docs/PROJECT_MAP.md b/docs/PROJECT_MAP.md
+index 91c0747..b6f1530 100644
+--- a/docs/PROJECT_MAP.md
++++ b/docs/PROJECT_MAP.md
+@@ -8,7 +8,7 @@
+ | Что делать дальше? | [Дорожная карта](../openspec/ROADMAP.md) | Последовательность этапов и критерии |
+ | Как получать embeddings и проводить серию? | [План исполнения](../experiments/plans/EXECUTION_PLAN.md) | Зависимости, пилоты, обучение, H4 и анализ |
+ | Каким должно быть поведение? | [OpenSpec specs](../openspec/specs/) | Действующие требования |
+-| Как изменится benchmark? | [Активное изменение](../openspec/changes/compositional-phoneme-benchmark/) | Proposal, design, specs и tasks; ещё не реализация |
++| Как развивается benchmark? | [Активное изменение](../openspec/changes/compositional-phoneme-benchmark/) | Proposal, design, specs и задачи с отдельными development/confirmatory статусами |
+ | Откуда взялось число? | [Индекс экспериментов](../experiments/INDEX.md) | Запись результата, таблицы, provenance |
+ | Где текст для публикации? | [Статья](../paper/README.md) | TeX, BibTeX, источники, анализ, текущий PDF |
+ 
+@@ -17,11 +17,16 @@
+ | Область | Основные файлы | Граница ответственности |
+ |---|---|---|
+ | Чтение и извлечение | `src/phoneme_embeddings/audio.py`, `segmentation.py`, `extract.py` | WAV → frozen embeddings → разметка |
++| Новый B1-протокол | `audited_b1.py`, `b1_cache.py`, `scripts/extract_b1_dataset.py` | Геометрия центров, sample-aligned границы, атомарные внешние шарды и resume |
++| Исследовательские массивы | `scripts/build_individual_arrays.py`, `audit_full_b1_cache.py` | Полная проверка SHA256 и train/validation без final test |
+ | Временная привязка | `alignment.py`, `encoders/*` | Интервалы фреймов и pooling |
+ | Продолжение | `resume.py`, `tests/test_resume.py` | Проверка сохранённых результатов |
+ | Старые classifier | `classifier/`, `classifier/training/` | Архитектуры, словари, оценка и исторические исходники |
+ | Действия и граф | `transition_graph.py`, `configs/corpres_*.json` | Допустимые рёбра и пути |
+-| Predictor | `mlp_experiments.py` | Текущий одношаговый MLP над прототипами |
++| Legacy UI predictor | `mlp_experiments.py` | Исходный одношаговый MLP над прототипами |
++| Общий пошаговый predictor | `src/phoneme_embeddings/compositional.py`, `scripts/train_strict_pilot.py` | Настраиваемые width/depth, повторное применение T, terminal loss и intermediate diagnostics |
++| Проверки predictor | `scripts/analyze_strict_pilot.py`, `audit_predictor_pairs.py`, `audit_training_collisions.py` | Reload/shas, символический control, split/action audit и конфликты целей |
++| Интервенционный development | `src/phoneme_embeddings/vtl.py`, `scripts/*vtl*.py` | Coupled-noise синтез, endpoint-only обучение и независимые диагностики H4 |
+ | Интерфейс | `web_app.py`, `*_view.py`, `graph_editor/` | Обработка, просмотр, граф, экспериментальные формы |
+ | Исследовательские инструменты | `scripts/` | Записи экспериментов, рисунки, сборка и проверки |
+ 
+diff --git a/experiments/INDEX.md b/experiments/INDEX.md
+index 0f337d0..2d0a2dd 100644
+--- a/experiments/INDEX.md
++++ b/experiments/INDEX.md
+@@ -23,8 +23,10 @@
+ | Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
+ | Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
+ | Аддитивная идентифицируемость из составов | completed | [Контрастный oracle и слабый JA-эффект](runs/2026-11-18_vtl-factorization-diagnostic/README.md) |
++| Полная development-кривая ёмкости | completed | [72 fits, промежуточные фонемы и train-target collisions](runs/2026-11-18_full-development-capacity/README.md) |
++| Контроль depth2 | completed | [Восемь fits с теми же парами и порядками](runs/2026-11-18_full-depth-control/README.md) |
+ 
+-Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
++Полноразмерные capacity/depth серии завершены и проверены повторной загрузкой всех 80 checkpoints. Symbolic prototype control остаётся сильным конкурентом. Ни один результат выше не означает принятия C1–C4; H5 отложена, final test закрыт.
+ 
+ ## Индивидуальные сегменты и контролируемый генератор
+ 
+diff --git a/experiments/plans/EXECUTION_PLAN.md b/experiments/plans/EXECUTION_PLAN.md
+index def3f2a..4525f1a 100644
+--- a/experiments/plans/EXECUTION_PLAN.md
++++ b/experiments/plans/EXECUTION_PLAN.md
+@@ -81,7 +81,16 @@ Baselines: identity, action-only, train action shift, low-rank, symbolic class
+ 
+ ## Ближайшая очередь
+ 
+-Обновление 18 ноября: пункты 1–4 ниже исполнены для HuBERT-Soft и development VTL. Полное извлечение/аудит завершены; исходный план сохранён как последовательность зависимостей. Текущая очередь: полноразмерные capacity/depth development fits → reload/метрики промежуточных состояний → выбор следующего протокола. До final test нужны численные допуски и критерий минимальной сети. Исторические classifier weights остаются недоступны; новый readout не подменяет их.
++Обновление 18 ноября: пункты 1–4 ниже исполнены для HuBERT-Soft и development VTL. Полное извлечение/аудит, 72 capacity + 8 depth fits, проверка всех checkpoints и промежуточных метрик завершены; исходный план сохранён как последовательность зависимостей. До final test нужны численные допуски и критерий минимальной сети. Исторические classifier weights остаются недоступны; новый readout не подменяет их.
++
++### Следующий design по фактическим development-результатам
++
++1. **Сначала определённая цель.** Сохранить CORPRES как наблюдательный benchmark; исключить ожидание нулевой ошибки произвольных target-произнесений. Аудит точных train-collisions уже даёт положительный empirical floor. Для интервенционного утверждения использовать coupled-noise эталон либо явно предсказывать условное распределение. Не переносить train lookup floor на validation или популяцию.
++2. **Разделить оси VTL.** Новая геометрическая основа и новый noise seed должны иметь отдельные validation-страты, затем совместную. Новая композиция фиксированной длины отделяется от новой длины; при необходимости добавить действие только после проверки его физического смысла и достаточного эффекта. Повторить rank/coverage audit до fitting. Вмешательства и фактические параметры/ограничения генератора сохранять отдельно от фонологических кодов CORPRES.
++3. **Калибровать измеримость до H4-T.** Проверить каждый эффект отдельно: JA в pilot слабее нелинейных примесей контрастного oracle. По development выбрать область/масштабы, оценить повторяемость и чувствительность E; обосновать независимые акустические измерения. Новый observer должен пройти проверку на настоящих targets прежде, чем его применять к T. Увеличение readout ёмкости само по себе не заменяет независимую проверку.
++4. **Отделить идентификацию от оптимизации.** Сравнить terminal-only с разрешённым intermediate/atomic supervision как отдельную абляцию с явным бюджетом целевых меток. Supervised atoms помогают проверить обучаемость, но не являются H4-тестом восстановления скрытых атомов. Проверять сильный symbolic prototype, action-only, wrong-action и state-independent shift; сохранить matched pairs/compute и несколько seeds.
++5. **Затем confirmatory.** По отдельному pilot зафиксировать домен, epsilon/delta/eta, минимальную сеть среди изучаемых, независимые единицы/мощность и simultaneous intervals. Открывать новый test после commit/preregistration. Не подбирать пороги по текущим test-ответам и не считать текущее development-улучшение принятием C1–C4. H5 остаётся вне этого этапа.
++6. **Другие encoder.** После фиксации одной воспроизводимой цели повторить протокол с конкретными ContentVec/Whisper/другими checkpoint, их SHA256, слоем и геометрией фреймов. Не смешивать исходные E пространства или подменять их classifier weights из другой модели.
+ 
+ 1. Инвентаризация весов, кэшей и ресурсов; encoder smoke и точный реестр моделей.
+ 2. Реализация и проверка B1 alignment, политики коротких сегментов, версии признаков и split.
+diff --git a/openspec/ROADMAP.md b/openspec/ROADMAP.md
+index 03870f6..780113b 100644
+--- a/openspec/ROADMAP.md
++++ b/openspec/ROADMAP.md
+@@ -2,7 +2,7 @@
+ 
+ Исполняемый по этапам план от 17 ноября: [эмбеддинги → обучение → анализ](../experiments/plans/EXECUTION_PLAN.md). В нём определены зависимости P0–P6, отдельные H4-P/H4-T, артефакты и условия перехода. Выполненные development-этапы перечислены в [STATUS](STATUS.md) и [индексе](../experiments/INDEX.md); подтверждающие прогоны остаются planned.
+ 
+-Ближайшая очередь на 18 ноября: завершить полноразмерную development-кривую ёмкости и контроль глубины; проверить checkpoints, промежуточные фонемы и сильный symbolic baseline; разделить факторы VTL-переноса и валидировать независимый observer. Затем зафиксировать допуски и критерий минимальной сети до доступа к final test. Полное извлечение и проверка 36 839 шардов уже завершены.
++Обновление 18 ноября: полноразмерная development-кривая (72 fits), depth control (8 fits), reload всех checkpoints и pair audit завершены. Symbolic baseline сильнее исследованных MLP; нулевой loss некоторых наблюдательных пар невозможен из-за конфликтующих targets. Следующая очередь: разделить факторы VTL-переноса, откалибровать эффекты/observer и проверить условные распределения либо coupled-noise targets. Затем зафиксировать допуски и критерий минимальной сети до доступа к final test. Полное извлечение и проверка 36 839 шардов завершены.
+ 
+ ## 1. Воспроизводимое основание
+ 
+diff --git a/openspec/STATUS.md b/openspec/STATUS.md
+index c4284ca..a6d4e16 100644
+--- a/openspec/STATUS.md
++++ b/openspec/STATUS.md
+@@ -12,7 +12,9 @@
+ - Зафиксирован B1 sample-aligned inventory: 36 839 из 37 204 файлов; 40 структурных замечаний и отдельный консервативный фильтр 325 межотсчётных байтовых границ. Подготовлены exact-text/metadata-MD5 families и раздельные speaker/text folds.
+ - Новый broad graph содержит 42 метки и 142 ребра; минимальных двухпризнаковых путей 366. Application/composition/order holdout механически проверены. Это широкие исследовательские категории, не экспертная узкая ретранскрипция.
+ - Полное извлечение завершено и независимо проверено: 36 839 WAV/B1, 50,9824 часа, 9 158 465 фреймов и 1 794 504 сегментных средних. Все входные SHA256/шарды/метаданные проверены; ошибок нет. Отчёты: experiments/runs/2026-11-17_full-b1-extraction и 2026-11-18_full-b1-integrity.
+-- Полные train/validation массивы: 638 851 / 22 604 сегмента из 20 017 / 548 WAV; speaker/family overlap 0. Начата development-серия CUDA: ширины 64/128/256, depth1, четыре режима, три seeds; затем отдельный depth2 control. Source/target из разных WAV/семей, final test закрыт. Незавершённые fits не объявляются completed.
++- Полные train/validation массивы: 638 851 / 22 604 сегмента из 20 017 / 548 WAV; speaker/family overlap 0. Завершены 72 CUDA fits depth1 (width64/128/256, четыре режима, три seeds) и 8 depth2 controls. Все 80 checkpoint проверены по SHA256, конечным и промежуточным метрикам; пары и порядки двух серий совпадают. Source/target из разных WAV/семей, final test закрыт.
++- Width256/depth1: composition MSE fixed0.001978/variable0.001726; промежуточная ошибка15,32%/10,91%. Symbolic predicted-class prototype сильнее (MSE0.001483, phoneme error9,05%); минимальная достаточная сеть не установлена. Увеличение depth не улучшило обе задачи единообразно, depth2 проверен лишь на seed17.
++- Выявлены точные конфликты train-targets при одинаковом source+actions. Для variable composition 312 групп с ненулевой дисперсией, эмпирический train lookup floor MSE0.00001845. Нулевой loss всех наблюдательных пар невозможен для детерминированного T любого размера; это не популяционный noise floor.
+ - Posthoc VTL-контрасты по составным endpoints восстанавливают сильный TCY лучше identity, но их ошибка на слабом JA примерно в 17,9 раза выше identity. Полный ранг составов не гарантирует восстановления нелинейных атомов; per-action оценки и конечные разности сохранены отдельно.
+ 
+ - 17 ноября: получен публичный HuBERT-Soft v0.1, записан SHA256, работает CUDA inference на RTX 3070 Ti. Нормированный контроль ata1101 отличается от сохранённого fixture максимум на 0.000778; точная историческая идентичность не установлена.
+@@ -41,7 +43,7 @@ Legacy pipeline использует B2 и историческую сетку d
+ 
+ ## Организация исследования
+ 
+-Исполняется [план извлечения, обучения и анализа](../experiments/plans/EXECUTION_PLAN.md). Малый 500/100 development-пул, resume/long-audio QA и полный HuBERT-Soft B1-кэш завершены; выполняется полноразмерное development-сравнение. Final test закрыт. VTL feasibility и endpoint-only training pilot завершены; результаты и ограничения внесены в статью.
++Исполняется [план извлечения, обучения и анализа](../experiments/plans/EXECUTION_PLAN.md). Малый 500/100 development-пул, resume/long-audio QA, полный HuBERT-Soft B1-кэш и полноразмерные capacity/depth серии завершены. Final test закрыт. VTL feasibility, endpoint-only training и факторизационная диагностика завершены; результаты и ограничения внесены в статью. Дальше нужны переработка интервенционного design, валидированный observer и фиксированные численные критерии до подтверждающего test.
+ 
+ Согласована граница текущего исследования: H4 проверяется по проекту [критериев C1–C4](../docs/AWM_CRITERIA.md) для системы E+T; H5 отложена. Малый интервенционный development-набор готов; подтверждающий набор, численные допуски и тесты ещё нужны. CORPRES сам по себе не подтверждает H4.
+ 
+diff --git a/openspec/changes/compositional-phoneme-benchmark/tasks.md b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+index e893596..2dfe701 100644
+--- a/openspec/changes/compositional-phoneme-benchmark/tasks.md
++++ b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+@@ -65,7 +65,7 @@ H5 отложена до отдельного будущего change и не я
+ 
+ - [x] 8.1 Проверить все 36 839 шарда и подготовить полные train/validation массивы без доступа к final test.
+ - [x] 8.2 Завершить 24 controlled-VTL fits со скрытыми атомарными targets; сохранить отрицательные/неопределённые результаты и проверку независимого observer.
+-- [ ] 8.3 Выполнить полноразмерную development-кривую ёмкости на разных WAV/семьях и отдельный контроль глубины; проверить checkpoints и промежуточные фонемы.
+-- [ ] 8.4 По результатам development определить следующий протокол и ограничения; не открывать final test до фиксации численных допусков и критериев выбора.
++- [x] 8.3 Выполнить полноразмерную development-кривую ёмкости на разных WAV/семьях и отдельный контроль глубины; проверить checkpoints и промежуточные фонемы.
++- [x] 8.4 По результатам development определить следующий протокол и ограничения; не открывать final test до фиксации численных допусков и критериев выбора.
+ 
+ Выполнение раздела 6 не отмечает выполненными подтверждающие задачи разделов 1–5.
+diff --git a/paper/README.md b/paper/README.md
+index 79cdacf..3097fbe 100644
+--- a/paper/README.md
++++ b/paper/README.md
+@@ -1,6 +1,6 @@
+ # Статья AWM
+ 
+-`current.pdf` — актуальная развёрнутая исследовательская рукопись: постановка, аудит, протокол, пилот извлечения и 18 технических прогонов предиктора. Подтверждающих результатов переноса/H4 пока нет. Текст сначала ведётся подробно; сокращение под публикацию будет отдельной работой с сохранением полного отчёта.
++`current.pdf` — актуальная развёрнутая исследовательская рукопись: постановка, аудит, протокол, полное B1-извлечение, individual-segment и controlled-VTL серии, кривые ёмкости/глубины и ограничения идентифицируемости. Сохранены отрицательные результаты и точные ссылки на run ID; подтверждения H4 пока нет. Текст сначала ведётся подробно; сокращение под публикацию будет отдельной работой с сохранением полного отчёта.
+ 
+ ## Структура
+ 
+@@ -8,7 +8,7 @@
+ - `references.bib` — библиография.
+ - `sources/raw/` — исходные PDF публикаций; `sources/manifest.json` содержит URL, версию и SHA256.
+ - `sources/analysis/` — Markdown-анализ каждого источника: содержание, роль и ограничения для нашей гипотезы.
+-- `figures/` — лёгкие SVG и PDF; исходники построения — `scripts/generate_research_figures.py`.
++- `figures/` — лёгкие SVG и PDF; общие схемы строит `scripts/generate_research_figures.py`, экспериментальные — `scripts/render_*_report.py` по JSON/CSV соответствующих runs.
+ - `tables/` — TeX-таблицы, связанные с сохранёнными результатами экспериментов.
+ - `build_manifest.json` — хеши исходников и PDF. Временный `build/` исключён из Git.
+ 
+@@ -27,4 +27,6 @@
+ 
+ Для обновления рисунков: `.\scripts\research.ps1 figures`, затем повторить сборку. Для точного повторения используйте Python 3.13 и версии из requirements-research.lock.
+ 
++Эта команда обновляет общие схемы. Численные таблицы, экспериментальные рисунки и TeX-секции восстанавливаются командами `render_*` из commands.txt/commands.executed.txt нужной записи в experiments/runs. После генерации обновить inventory этой записи, сохраняя исходный execution snapshot, и пересобрать PDF.
++
+ Не редактировать current.pdf вручную. После изменения текста, библиографии, таблиц или рисунков выполнить сборку. `validate_research.py` отклоняет устаревший PDF.
+diff --git a/paper/build_manifest.json b/paper/build_manifest.json
+index cecfd3f..a5a0bbb 100644
+--- a/paper/build_manifest.json
++++ b/paper/build_manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schema_version": 1,
+-  "built_utc": "2026-11-17T21:51:22.208145+00:00",
++  "built_utc": "2026-11-17T22:12:57.809538+00:00",
+   "sources": {
+     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
+     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
+@@ -8,6 +8,10 @@
+     "figures/corpus_hours.svg": "141ac5621ccce7eb9ab5925c451791b4d672be55a47d99ad6527a461f404da1f",
+     "figures/development_capacity.pdf": "3b477b217243f65e73d9b6e73653959cc72f2341f41fe93ca52427df58ed8e06",
+     "figures/development_capacity.svg": "fa185fb6fe23330f390bf6ba0506e669d6a27f97ba6a9174e379b4996f62f7e2",
++    "figures/full_capacity.pdf": "76345e266476ce30153700be709ea3afa328f80fb68a7ec4fca2f2118c3e01bd",
++    "figures/full_capacity.svg": "ed93d97f0f9bf655c8adab514a4b0f4d8c7da5a1e4f729e0d83005fc6b517316",
++    "figures/full_intermediate.pdf": "685f3ab426242b5a890df1dfc6129da442bd3516b23040c1b6d4f4ccb5a4cede",
++    "figures/full_intermediate.svg": "cb33c8c2e714daeb85fb04507220d0c0afdfae18afcf0eb8e5c5ae6dd44fb13f",
+     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
+     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
+     "figures/strict_validation_capacity.pdf": "285a20295eb8eb76c10241b5fc79f5720cdf8339193fc697887a977aa2f40e46",
+@@ -16,7 +20,7 @@
+     "figures/vtl_additive_oracle.svg": "9ac61392abae683b437f13322534a00dfb25821881a667cf390937253f1e1c43",
+     "figures/vtl_sensitivity.pdf": "9f4a1ae8bfb585676ff4d3336b1e87d2bf0b82b51b3521ccbccd9f70ddd6b06b",
+     "figures/vtl_sensitivity.svg": "a150e3307092a8d84d0c240e40bd86c87c1c28a9a305446a4f2f551c9b9a8386",
+-    "main.tex": "2b63ee817e8f2b71cb6dc102e1ab99787c918c18f8367e71dbaf2ec569c660b2",
++    "main.tex": "bd622dda6f6a42885e973844b32f723782628e89e77e98bee43fcb5bd7fea0bf",
+     "references.bib": "0427d07d6532fe1db8892a93b36d97212194dd0e4c456177fd20f23519611ee2",
+     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
+     "sections/controlled_vtl_results.tex": "946c0801e2d488b68161ed6c804aa0ebc1fcc9cd8f89ee46c2e7d54b85530cb8",
+@@ -24,6 +28,7 @@
+     "sections/extraction_validation.tex": "9d36dfe5882410cc7a5febbf91ce231ae5ca0e954ba5339fefab0b8527a7065f",
+     "sections/followup_pilots.tex": "01ae65773e4b023b43002bf9835001d1035a820cce163a7e4156056abc125716",
+     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
++    "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
+     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
+     "sections/method.tex": "1f2808895da1a43c36c18206a20e916ae7e24e90d754691eef42c2c7310ae4ee",
+     "sections/research_protocol.tex": "6e2802bce5218425bf2f809610bd107a10c5cb12494fff9dc9562ed1e2e9785f",
+@@ -33,7 +38,7 @@
+     "tables/corpus_speakers.tex": "a9c466017c085a567e1a2dbcccc3843f4fb78a89047d52558528e29ae468b2e4"
+   },
+   "pdf": "current.pdf",
+-  "pdf_sha256": "713d887b3d2bb9a692178bc89c81be5ad7443b7afc852c8bb8dd70a3d87dfc8c",
++  "pdf_sha256": "09853d91dceaa911fcdcffdbe9de9f13799583b90747a6adeb0e215d22be4704",
+   "tools": {
+     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
+     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
+diff --git a/paper/current.pdf b/paper/current.pdf
+index 074b9290cf0e1c4275b07653da3515877e22f499..4c20a8b6cb4d0bb35659a0027f68032315141c0f 100644
+--- a/paper/current.pdf
++++ b/paper/current.pdf
+@@ -782,7 +782,259 @@ zA − zB + z0, а IABC = zABC − zAB − zAC − zBC + zA + zB + zC − z0. О
+ диагностике.
+ 
+                                                                               14
+-Список литературы
++13. Полноразмерная development-серия ёмкости
++
++    Завершены 72 CUDA fits depth1: ширины 64/128/256, четыре режима, seeds 17/42/2026, по 1500
++updates Adam lr0.001 с batch256. Дополнительно выполнены 8 fits depth2 на ширинах 64/256 для
++fixed/variable paths с seed17. Readout обучен 3000 updates только по train, затем заморожен; accuracy
++на настоящих validation-сегментах 91.95%, macro 90.69%. Это новый evaluator, а не исторический
++classifier магистерской.
++
++    Source/target имеют одного диктора, но разные WAV и text families. Конечные пары и бюджеты
++updates совпадают между режимами; variable-path меняет только допустимый порядок. Предиктор
++общий для шагов, loss только конечный, intermediate labels используются лишь в диагностике. При
++одинаковой ширине объявленное число параметров во всех режимах одинаково: no-action зануляет
++code, сохраняя ту же архитектуру; его входные веса действия не используются. Изменение depth
++меняет ёмкость; depth2 имеет только один seed.
++
++    Readout и все checkpoints повторно загружены, их SHA256 проверены, конечные и промежуточ-
++ные метрики сверены. Final test не загружен и не использован для выбора сети. Symbolic baseline
++берёт предсказанный исходный класс, применяет таблицу действий и возвращает train-прототип;
++истинная целевая метка ему не выдаётся.
++
++    Полный пул не означает, что T увидел каждый сегмент: из него детерминированно выбирают-
++ся до 100 пар на тип конечного перехода. Полные validation-массивы используются для проверки
++readout; для T оценивается отдельная выборка пар. Повторение допустимых порядков не добавляет
++независимых сегментных пар.
++
++Задача       Train pairs Validation pairs Validation с порядками
++
++application  22600      1400  1400
++composition  14000      4200  6200
++
++Таблица 9: Размеры выборок T; уникальные пары и family coverage сохранены в pair integrity report.
++
++13.1. Сильные controls и границы интерпретации
++
++    application: predicted-class symbolic prototype MSE 0.001135, phoneme error 7.57%, пар 1400,
++source families 360. Baseline добавлен на development-стадии; это не подтверждающее сравнение.
++
++    composition: predicted-class symbolic prototype MSE 0.001483, phoneme error 9.05%, пар 6200,
++source families 520. Baseline добавлен на development-стадии; это не подтверждающее сравнение.
++
++    Лучшая точечная средняя MSE условного MLP для application: variable paths width256, 273920
++параметров, 0.001346; отношение к symbolic baseline 1.185. Выбор по MSE не заменяет ограничения
++по фонемной и промежуточной ошибке.
++
++    Readout ошибается на 7.50% настоящих targets в парной выборке application. Это описание
++evaluator на этой выборке, не строгая нижняя граница ошибки синтетических предсказаний.
++Промежуточный classifier score также не исключает внераспределённых служебных векторов.
++
++    Лучшая точечная средняя MSE условного MLP для composition: variable paths width256, 273920
++параметров, 0.001726; отношение к symbolic baseline 1.164. Выбор по MSE не заменяет ограничения
++по фонемной и промежуточной ошибке.
++
++    Readout ошибается на 7.24% настоящих targets в парной выборке composition. Это описание
++evaluator на этой выборке, не строгая нижняя граница ошибки синтетических предсказаний. Про-
++межуточный classifier score также не исключает внераспределённых служебных векторов.
++
++13.2. Контроль depth2
++
++    Для сравнения глубин сохранена отдельная matched-таблица с одним и тем же seed17, теми же
++парами, порядками и байтово совпадающими readout weights. Увеличение depth при фиксированном
++
++                    15
++Задача  Режим            Width Параметры    MSE Phoneme error
++
++application action only  64          44096  0.001928           73.8%
++                                    104320  0.002025           81.0%
++application action only  128        273920  0.002008           88.1%
++                                            0.001713           16.6%
++application action only  256         44096  0.001523           17.2%
++                                    104320  0.001396           17.1%
++application fixed path   64         273920  0.002817           81.7%
++                                            0.002731           81.7%
++application fixed path   128         44096  0.002712           80.5%
++                                    104320  0.001656           16.0%
++application fixed path   256        273920  0.001495           16.2%
++                                            0.001346           17.5%
++application no action    64          44096  0.002505           54.8%
++                                    104320  0.002406           57.0%
++application no action    128        273920  0.002387           58.1%
++                                     44096  0.002331           21.7%
++application no action    256        104320  0.002197           21.8%
++                                    273920  0.001978           21.0%
++application variable paths 64        44096  0.003847           99.1%
++                                    104320  0.003746           99.3%
++application variable paths 128      273920  0.003746           99.1%
++                                     44096  0.002161           20.7%
++application variable paths 256      104320  0.001878           18.8%
++                                    273920  0.001726           18.1%
++composition action only  64          44096
++                                    104320
++composition action only  128        273920
++
++composition action only  256
++
++composition fixed path   64
++
++composition fixed path   128
++
++composition fixed path   256
++
++composition no action    64
++
++composition no action    128
++
++composition no action    256
++
++composition variable paths 64
++
++composition variable paths 128
++
++composition variable paths 256
++
++Таблица 10: Среднее трёх seeds, depth1. SD и полные per-endpoint метрики сохранены отдельно.
++
++width меняет число параметров и compute; это не чистое сравнение архитектур при равной ёмкости.
++Среднее трёх depth1 seeds нельзя непосредственно противопоставлять единственному depth2 seed
++как оценку эффекта глубины.
++
++    application, variable paths width256/seed17: depth1/2 MSE 0.001315/0.001309, конечная фонемная
++ошибка 5.9/9.7%, промежуточная 11.9/12.9%. Разные метрики могут меняться в разных направле-
++ниях; одного seed недостаточно для устойчивого ранжирования.
++
++    composition, variable paths width256/seed17: depth1/2 MSE 0.001732/0.001739, конечная фонем-
++ная ошибка 16.2/16.3%, промежуточная 10.6/11.4%. Разные метрики могут меняться в разных на-
++правлениях; одного seed недостаточно для устойчивого ранжирования.
++
++Задача  Режим            Width Параметры    MSE Phoneme error
++
++application fixed path   64          52416  0.001747           17.0%
++                                    405504  0.001377           23.6%
++application fixed path   256                0.001660           12.6%
++                                     52416  0.001309
++application variable paths 64       405504  0.002340            9.7%
++                                     52416  0.001980           23.9%
++application variable paths 256      405504  0.002208           23.9%
++                                     52416  0.001739           19.9%
++composition fixed path   64         405504                     16.3%
++
++composition fixed path   256
++
++composition variable paths 64
++
++composition variable paths 256
++
++        Таблица 11: Depth2, один seed17; бюджет 1500 updates.
++
++                                16
++                                                                       Full CORPRES development folds; mean +/- seed SD; final test sealed
++
++                                                                           application                                   0.0040                           composition
++                                                                                                                         0.0035
++                                0.00275                                Predicted-class symbolic prototype                0.0030
++                                0.00250                                True-class prototype (oracle)
++                                0.00225                                no_action
++                                0.00200                                fixed_path
++                                0.00175                                variable_paths
++                                0.00150                                action_only
++                                0.00125
++MSE                             0.00100                                                                             MSE  0.0025
++
++                                        80                                                                               0.0020
++                                        60
++                                        40                                                                               0.0015
++                                        20
++                                                              6 × 104           105          2 × 105       3 × 105                               6 × 104           105          2 × 105  3 × 105
++                                          0                            Trainable parameters                                                               Trainable parameters
++
++                                                                            application                                                                       composition
++
++                                                                                                                                            100
++
++                                           Phoneme error (%)                                                             Phoneme error (%)  80
++
++                                                                                                                                            60
++
++                                                                                                                                            40
++
++                                                                                                                                            20
++
++                                                                                                                                            0
++
++                                                              6 × 104  105                   2 × 105       3 × 105                               6 × 104  105                   2 × 105  3 × 105
++
++                                                                       Trainable parameters                                                               Trainable parameters
++
++Рис. 8: SD по seeds отражает вариативность обучения, не доверительный интервал популяции дик-
++торов.
++
++                                Free rollout; intermediate targets never used in training
++
++Intermediate phoneme error (%)  80
++
++                                60                                                                                                                                     no_action
++
++                                                                                                                                                                       fixed_path
++
++                                                                                                                                                                       variable_paths
++
++                                                                                                                                                                       action_only
++
++                                40
++
++                                20
++
++                                                                       6 × 104                                   105                                      2 × 105                        3 × 105
++                                                                                                           Trainable parameters
++
++                                                              Рис. 9: Промежуточная фонема в двухшаговых composition paths без teacher forcing.
++
++13.3. Может ли произвольно большая сеть решить эти пары идеально?
++
++    В наблюдательном pairing один и тот же исходный сегмент и одна последовательность действий
++иногда получают разные target-произнесения. Детерминированная сеть не может дать два разных
++
++                                                                                                           17
++точных ответа на один вход. Для групп одинаковых входов g неограниченный lookup oracle миними-
++зирует MSE в среднем цели y¯g; эмпирическая нижняя граница равна i wi∥yi − y¯g(i)∥2/(d i wi).
++Для variable paths вес пары распределяется поровну между допустимыми порядками. Это нижняя
++
++граница только для данного train objective; не популяционный noise floor и не граница validation.
++
++Задача       Условие         Группы с конфликтом целей Train lookup floor
++
++application  no action           1336   0.00025320
++application  fixed path           316   0.00001594
++application  variable paths       460   0.00001594
++application  action only          154   0.00151624
++composition  no action            674   0.00018784
++composition  fixed path           200   0.00001845
++composition  variable paths       312   0.00001845
++composition  action only            97  0.00156045
++
++Таблица 12: Точные повторения входных сегментов; разные ID с одинаковыми векторами дополни-
++тельно не объединялись.
++
++    Общий пошаговый T может иметь более высокую минимальную ошибку, чем неограниченный
++lookup. Положительная граница не доказывает недостаточную информацию encoder: источнику не
++выдана индивидуальная реализация независимого target-аудио. Для тезиса об идеальном предсказа-
++нии требуется определённый детерминированный эталон или сравнение условных распределений,
++а не просто увеличение числа параметров.
++
++    Один validation-диктор и повторяющиеся source/target families не дают популяционной оценки
++по людям. При pairing разных семей ошибки имеют перекрёстную зависимость по обоим концам;
++простой bootstrap только source-family не использовался. SD трёх seeds не подменяет эту неопреде-
++лённость. Все сравнения остаются development, без принятия C1–C4.
++
++    Минимальная достаточная сеть не объявляется: численные допуски по конечным/промежуточным
++ошибкам и выигрышам ещё не зафиксированы, а символический control является обязательным
++конкурентом. Перед final test нужно выбрать проверяемое семейство и критерий по validation,
++зарегистрировать пороги и мощность. Источники таблиц — отдельные runs/2026-11-18_full-
++development-capacity и runs/2026-11-18_full-depth-control.
++
++Список литературы
+ 
+ [1] Anastasia Ananeva, Anton Tomilov, and Marina Volkova. Revealing the hidden temporal structure of
+      hubertsoft embeddings based on the russian phonetic corpus. arXiv:2507.06794, 2025.
+@@ -803,7 +1055,8 @@ zA − zB + z0, а IABC = zABC − zAB − zAC − zBC + zA + zB + zC − z0. О
+      and Abdelrahman Mohamed. HuBERT: Self-supervised speech representation learning by masked
+      prediction of hidden units. arXiv:2106.07447, 2021.
+ 
+-[7] Pavel Skrelin, Nina Volskaya, Daniil Kocharov, Karina Evgrafova, Olga Glotova, and Vera
++                             18
++[7] Pavel Skrelin, Nina Volskaya, Daniil Kocharov, Karina Evgrafova, Olga Glotova, and Vera
+      Evdokimova. A fully annotated corpus of russian speech. In Proceedings of the Seventh International
+      Conference on Language Resources and Evaluation. European Language Resources Association,
+      2010.
+@@ -812,5 +1065,5 @@ zA − zB + z0, а IABC = zABC − zAB − zAC − zBC + zA + zB + zC − z0. О
+      Herman Kamper. A comparison of discrete and soft speech units for improved voice conversion.
+      arXiv:2111.02392, 2021.
+ 
+-                                                              15
++                                                              19
+ 
+\ No newline at end of file
+diff --git a/paper/main.tex b/paper/main.tex
+index 9ef9252..d924d41 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -34,6 +34,7 @@
+ \input{sections/additional_diagnostics}
+ \input{sections/controlled_vtl_results}
+ \input{sections/vtl_factorization}
++\input{sections/full_training}
+ \bibliographystyle{plain}
+ \bibliography{references}
+ \end{document}
+diff --git a/scripts/register_stage.py b/scripts/register_stage.py
+index 6fe7191..21cc0bc 100644
+--- a/scripts/register_stage.py
++++ b/scripts/register_stage.py
+@@ -39,10 +39,14 @@ def main():
+     seeds=args.seeds if args.seeds is not None else previous['randomness']['seeds'] if previous else [17] if models else []
+     if args.kind=='training' and (not models or not seeds):raise ValueError('Training requires explicit models and seeds')
+     data=json.loads(args.data_file.read_text(encoding='utf-8')) if args.data_file else previous['data'] if previous else [{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}]
++    randomness=previous['randomness'].copy() if previous else {'deterministic':False if models else True,
++        'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'}
++    randomness['seeds']=seeds
++    if args.kind=='training':
++        randomness.update(deterministic=False,note='Training seeds fixed; see config for evaluator and sampling seeds. GPU bit identity is not guaranteed.')
+     save_json(run/'manifest.json',{'schema_version':1,'run_id':run.name,'created_utc':utc_now(),'kind':args.kind,
+         'status':args.status,'code':code,'environment':env,'models':models,
+-        'randomness':{'seeds':seeds,'deterministic':False if models else True,
+-            'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'},
++        'randomness':randomness,
+         'data':data,
+         'commands':commands,'artifacts':artifact_inventory(run),
+         'reproducibility':{'level':'completed_stage_with_sources_and_exact_commands',

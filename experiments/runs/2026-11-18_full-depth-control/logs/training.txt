@@ -1,0 +1,20 @@
+.\.venv-awm\Scripts\python.exe : warning: LF will be replaced by CRLF in scripts/register_stage.py.
+строка:2 знак:694
++ ...  failed' }; .\.venv-awm\Scripts\python.exe scripts/train_strict_pilot ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: LF wil...ister_stage.py.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in scripts/train_controlled_vtl_pilot.py.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in scripts/train_strict_pilot.py.
+The file will have its original line endings in your working directory
+application fixed_path 64 17 0.0017469694139435887
+application fixed_path 256 17 0.001377311535179615
+application variable_paths 64 17 0.0016599195078015327
+application variable_paths 256 17 0.0013085652608424425
+composition fixed_path 64 17 0.0023396401666104794
+composition fixed_path 256 17 0.0019798078574240208
+composition variable_paths 64 17 0.0022075630258768797
+composition variable_paths 256 17 0.0017394227907061577

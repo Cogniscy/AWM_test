@@ -23,8 +23,10 @@
 | Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
 | Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
 | Аддитивная идентифицируемость из составов | completed | [Контрастный oracle и слабый JA-эффект](runs/2026-11-18_vtl-factorization-diagnostic/README.md) |
+| Полная development-кривая ёмкости | completed | [72 fits, промежуточные фонемы и train-target collisions](runs/2026-11-18_full-development-capacity/README.md) |
+| Контроль depth2 | completed | [Восемь fits с теми же парами и порядками](runs/2026-11-18_full-depth-control/README.md) |
 
-Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
+Полноразмерные capacity/depth серии завершены и проверены повторной загрузкой всех 80 checkpoints. Symbolic prototype control остаётся сильным конкурентом. Ни один результат выше не означает принятия C1–C4; H5 отложена, final test закрыт.
 
 ## Индивидуальные сегменты и контролируемый генератор
 

@@ -39,10 +39,14 @@ def main():
     seeds=args.seeds if args.seeds is not None else previous['randomness']['seeds'] if previous else [17] if models else []
     if args.kind=='training' and (not models or not seeds):raise ValueError('Training requires explicit models and seeds')
     data=json.loads(args.data_file.read_text(encoding='utf-8')) if args.data_file else previous['data'] if previous else [{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}]
+    randomness=previous['randomness'].copy() if previous else {'deterministic':False if models else True,
+        'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'}
+    randomness['seeds']=seeds
+    if args.kind=='training':
+        randomness.update(deterministic=False,note='Training seeds fixed; see config for evaluator and sampling seeds. GPU bit identity is not guaranteed.')
     save_json(run/'manifest.json',{'schema_version':1,'run_id':run.name,'created_utc':utc_now(),'kind':args.kind,
         'status':args.status,'code':code,'environment':env,'models':models,
-        'randomness':{'seeds':seeds,'deterministic':False if models else True,
-            'note':'Fixed extraction seed; GPU bit identity not guaranteed.' if models else 'Deterministic audit; no training.'},
+        'randomness':randomness,
         'data':data,
         'commands':commands,'artifacts':artifact_inventory(run),
         'reproducibility':{'level':'completed_stage_with_sources_and_exact_commands',

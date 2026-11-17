@@ -1,0 +1,5 @@
+.venv-awm/Scripts/python.exe scripts/train_strict_pilot.py --arrays local-data/corpres-b1-individual-arrays --run experiments/runs/<fresh-full-development> --model-directory local-data/<fresh-full-development-models> --device cuda --depth 1 --widths 64 128 256 --seeds 17 42 2026 --conditions no_action fixed_path variable_paths action_only --steps 1500 --readout-steps 3000 --pairs-per-endpoint 100 --pairing disjoint_utterance
+.venv-awm/Scripts/python.exe scripts/audit_predictor_pairs.py --arrays local-data/corpres-b1-individual-arrays --run experiments/runs/<fresh-full-development>
+.venv-awm/Scripts/python.exe scripts/analyze_strict_pilot.py --arrays local-data/corpres-b1-individual-arrays --run experiments/runs/<fresh-full-development>
+.venv-awm/Scripts/python.exe scripts/audit_training_collisions.py --arrays local-data/corpres-b1-individual-arrays --run experiments/runs/<fresh-full-development>
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_full_training_report.py --run experiments/runs/<fresh-full-development> --depth-run experiments/runs/<fresh-depth-control>

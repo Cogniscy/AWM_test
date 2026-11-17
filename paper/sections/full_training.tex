@@ -1,0 +1,153 @@
+\section{Полноразмерная development-серия ёмкости}
+
+Завершены 72 CUDA fits depth1: ширины 64/128/256, четыре режима, seeds 17/42/2026, по 1500 updates Adam lr0.001 с batch256. Дополнительно выполнены 8 fits depth2 на ширинах 64/256 для fixed/variable paths с seed17. Readout обучен 3000 updates только по train, затем заморожен; accuracy на настоящих validation-сегментах 91.95\%, macro 90.69\%. Это новый evaluator, а не исторический classifier магистерской.
+
+Source/target имеют одного диктора, но разные WAV и text families. Конечные пары и бюджеты updates совпадают между режимами; variable-path меняет только допустимый порядок. Предиктор общий для шагов, loss только конечный, intermediate labels используются лишь в диагностике. При одинаковой ширине объявленное число параметров во всех режимах одинаково: no-action зануляет code, сохраняя ту же архитектуру; его входные веса действия не используются. Изменение depth меняет ёмкость; depth2 имеет только один seed.
+
+Readout и все checkpoints повторно загружены, их SHA256 проверены, конечные и промежуточные метрики сверены. Final test не загружен и не использован для выбора сети. Symbolic baseline берёт предсказанный исходный класс, применяет таблицу действий и возвращает train-прототип; истинная целевая метка ему не выдаётся.
+
+Полный пул не означает, что T увидел каждый сегмент: из него детерминированно выбираются до 100 пар на тип конечного перехода. Полные validation-массивы используются для проверки readout; для T оценивается отдельная выборка пар. Повторение допустимых порядков не добавляет независимых сегментных пар.
+
+\begin{table}[!ht]\centering\begin{tabular}{lrrr}\toprule
+
+Задача & Train pairs & Validation pairs & Validation с порядками \\ \midrule
+
+application & 22600 & 1400 & 1400 \\
+
+composition & 14000 & 4200 & 6200 \\
+
+\bottomrule\end{tabular}\caption{Размеры выборок T; уникальные пары и family coverage сохранены в pair integrity report.}\end{table}
+
+\begin{table}[!ht]\centering\begin{tabular}{llrrrr}\toprule
+
+Задача & Режим & Width & Параметры & MSE & Phoneme error \\ \midrule
+
+application & action only & 64 & 44096 & 0.001928 & 73.8\% \\
+
+application & action only & 128 & 104320 & 0.002025 & 81.0\% \\
+
+application & action only & 256 & 273920 & 0.002008 & 88.1\% \\
+
+application & fixed path & 64 & 44096 & 0.001713 & 16.6\% \\
+
+application & fixed path & 128 & 104320 & 0.001523 & 17.2\% \\
+
+application & fixed path & 256 & 273920 & 0.001396 & 17.1\% \\
+
+application & no action & 64 & 44096 & 0.002817 & 81.7\% \\
+
+application & no action & 128 & 104320 & 0.002731 & 81.7\% \\
+
+application & no action & 256 & 273920 & 0.002712 & 80.5\% \\
+
+application & variable paths & 64 & 44096 & 0.001656 & 16.0\% \\
+
+application & variable paths & 128 & 104320 & 0.001495 & 16.2\% \\
+
+application & variable paths & 256 & 273920 & 0.001346 & 17.5\% \\
+
+composition & action only & 64 & 44096 & 0.002505 & 54.8\% \\
+
+composition & action only & 128 & 104320 & 0.002406 & 57.0\% \\
+
+composition & action only & 256 & 273920 & 0.002387 & 58.1\% \\
+
+composition & fixed path & 64 & 44096 & 0.002331 & 21.7\% \\
+
+composition & fixed path & 128 & 104320 & 0.002197 & 21.8\% \\
+
+composition & fixed path & 256 & 273920 & 0.001978 & 21.0\% \\
+
+composition & no action & 64 & 44096 & 0.003847 & 99.1\% \\
+
+composition & no action & 128 & 104320 & 0.003746 & 99.3\% \\
+
+composition & no action & 256 & 273920 & 0.003746 & 99.1\% \\
+
+composition & variable paths & 64 & 44096 & 0.002161 & 20.7\% \\
+
+composition & variable paths & 128 & 104320 & 0.001878 & 18.8\% \\
+
+composition & variable paths & 256 & 273920 & 0.001726 & 18.1\% \\
+
+\bottomrule\end{tabular}\caption{Среднее трёх seeds, depth1. SD и полные per-endpoint метрики сохранены отдельно.}\end{table}
+
+\begin{figure}[!ht]\centering\includegraphics[width=\linewidth]{figures/full_capacity.pdf}\caption{SD по seeds отражает вариативность обучения, не доверительный интервал популяции дикторов.}\end{figure}
+
+\begin{figure}[!ht]\centering\includegraphics[width=\linewidth]{figures/full_intermediate.pdf}\caption{Промежуточная фонема в двухшаговых composition paths без teacher forcing.}\end{figure}
+
+\subsection{Сильные controls и границы интерпретации}
+
+application: predicted-class symbolic prototype MSE 0.001135, phoneme error 7.57\%, пар 1400, source families 360. Baseline добавлен на development-стадии; это не подтверждающее сравнение.
+
+composition: predicted-class symbolic prototype MSE 0.001483, phoneme error 9.05\%, пар 6200, source families 520. Baseline добавлен на development-стадии; это не подтверждающее сравнение.
+
+Лучшая точечная средняя MSE условного MLP для application: variable paths width256, 273920 параметров, 0.001346; отношение к symbolic baseline 1.185. Выбор по MSE не заменяет ограничения по фонемной и промежуточной ошибке.
+
+Readout ошибается на 7.50\% настоящих targets в парной выборке application. Это описание evaluator на этой выборке, не строгая нижняя граница ошибки синтетических предсказаний. Промежуточный classifier score также не исключает внераспределённых служебных векторов.
+
+Лучшая точечная средняя MSE условного MLP для composition: variable paths width256, 273920 параметров, 0.001726; отношение к symbolic baseline 1.164. Выбор по MSE не заменяет ограничения по фонемной и промежуточной ошибке.
+
+Readout ошибается на 7.24\% настоящих targets в парной выборке composition. Это описание evaluator на этой выборке, не строгая нижняя граница ошибки синтетических предсказаний. Промежуточный classifier score также не исключает внераспределённых служебных векторов.
+
+\subsection{Контроль depth2}
+
+Для сравнения глубин сохранена отдельная matched-таблица с одним и тем же seed17, теми же парами, порядками и байтово совпадающими readout weights. Увеличение depth при фиксированном width меняет число параметров и compute; это не чистое сравнение архитектур при равной ёмкости. Среднее трёх depth1 seeds нельзя непосредственно противопоставлять единственному depth2 seed как оценку эффекта глубины.
+
+application, variable paths width256/seed17: depth1/2 MSE 0.001315/0.001309, конечная фонемная ошибка 5.9/9.7\%, промежуточная 11.9/12.9\%. Разные метрики могут меняться в разных направлениях; одного seed недостаточно для устойчивого ранжирования.
+
+composition, variable paths width256/seed17: depth1/2 MSE 0.001732/0.001739, конечная фонемная ошибка 16.2/16.3\%, промежуточная 10.6/11.4\%. Разные метрики могут меняться в разных направлениях; одного seed недостаточно для устойчивого ранжирования.
+
+\begin{table}[!ht]\centering\begin{tabular}{llrrrr}\toprule
+
+Задача & Режим & Width & Параметры & MSE & Phoneme error \\ \midrule
+
+application & fixed path & 64 & 52416 & 0.001747 & 17.0\% \\
+
+application & fixed path & 256 & 405504 & 0.001377 & 23.6\% \\
+
+application & variable paths & 64 & 52416 & 0.001660 & 12.6\% \\
+
+application & variable paths & 256 & 405504 & 0.001309 & 9.7\% \\
+
+composition & fixed path & 64 & 52416 & 0.002340 & 23.9\% \\
+
+composition & fixed path & 256 & 405504 & 0.001980 & 23.9\% \\
+
+composition & variable paths & 64 & 52416 & 0.002208 & 19.9\% \\
+
+composition & variable paths & 256 & 405504 & 0.001739 & 16.3\% \\
+
+\bottomrule\end{tabular}\caption{Depth2, один seed17; бюджет 1500 updates.}\end{table}
+
+\subsection{Может ли произвольно большая сеть решить эти пары идеально?}
+
+В наблюдательном pairing один и тот же исходный сегмент и одна последовательность действий иногда получают разные target-произнесения. Детерминированная сеть не может дать два разных точных ответа на один вход. Для групп одинаковых входов $g$ неограниченный lookup oracle минимизирует MSE в среднем цели $\bar y_g$; эмпирическая нижняя граница равна $\sum_i w_i\|y_i-\bar y_{g(i)}\|^2/(d\sum_iw_i)$. Для variable paths вес пары распределяется поровну между допустимыми порядками. Это нижняя граница только для данного train objective; не популяционный noise floor и не граница validation.
+
+\begin{table}[!ht]\centering\begin{tabular}{llrr}\toprule
+
+Задача & Условие & Группы с конфликтом целей & Train lookup floor \\ \midrule
+
+application & no action & 1336 & 0.00025320 \\
+
+application & fixed path & 316 & 0.00001594 \\
+
+application & variable paths & 460 & 0.00001594 \\
+
+application & action only & 154 & 0.00151624 \\
+
+composition & no action & 674 & 0.00018784 \\
+
+composition & fixed path & 200 & 0.00001845 \\
+
+composition & variable paths & 312 & 0.00001845 \\
+
+composition & action only & 97 & 0.00156045 \\
+
+\bottomrule\end{tabular}\caption{Точные повторения входных сегментов; разные ID с одинаковыми векторами дополнительно не объединялись.}\end{table}
+
+Общий пошаговый T может иметь более высокую минимальную ошибку, чем неограниченный lookup. Положительная граница не доказывает недостаточную информацию encoder: источнику не выдана индивидуальная реализация независимого target-аудио. Для тезиса об идеальном предсказании требуется определённый детерминированный эталон или сравнение условных распределений, а не просто увеличение числа параметров.
+
+Один validation-диктор и повторяющиеся source/target families не дают популяционной оценки по людям. При pairing разных семей ошибки имеют перекрёстную зависимость по обоим концам; простой bootstrap только source-family не использовался. SD трёх seeds не подменяет эту неопределённость. Все сравнения остаются development, без принятия C1--C4.
+
+Минимальная достаточная сеть не объявляется: численные допуски по конечным/промежуточным ошибкам и выигрышам ещё не зафиксированы, а символический control является обязательным конкурентом. Перед final test нужно выбрать проверяемое семейство и критерий по validation, зарегистрировать пороги и мощность. Источники таблиц --- отдельные runs/2026-11-18\_full-development-capacity и runs/2026-11-18\_full-depth-control.

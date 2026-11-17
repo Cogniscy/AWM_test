@@ -1,0 +1,6 @@
+{
+  "observed_after_training": "NVIDIA GeForce RTX 3070 Ti, 571.96, 8192 MiB",
+  "training_device": "cuda",
+  "cuda_build": "torch 2.8.0+cu128",
+  "note": "Device/driver recorded after this run; runtime package versions in environment.json."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "experiment": "application",
+    "model": "predicted_class_symbolic_prototype",
+    "mse": 0.0011354496236890554,
+    "phoneme_error": 0.07571428571428572,
+    "invalid_symbolic_states": 54,
+    "pairs": 1400,
+    "families": 360
+  },
+  {
+    "experiment": "composition",
+    "model": "predicted_class_symbolic_prototype",
+    "mse": 0.0014832187443971634,
+    "phoneme_error": 0.09048387096774194,
+    "invalid_symbolic_states": 420,
+    "pairs": 6200,
+    "families": 520
+  }
+]

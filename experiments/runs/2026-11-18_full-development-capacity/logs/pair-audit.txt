@@ -1,0 +1,58 @@
+[
+  {
+    "experiment": "application",
+    "fold": "train",
+    "pairs_including_orders": 22600,
+    "unique_segment_pairs": 22600,
+    "source_utterances": 11527,
+    "target_utterances": 10256,
+    "source_families": 7130,
+    "target_families": 6603,
+    "family_pairs": 22583,
+    "endpoint_types": 226,
+    "all_pairs_match_split": true,
+    "all_validation_actions_match_targets": null
+  },
+  {
+    "experiment": "application",
+    "fold": "validation",
+    "pairs_including_orders": 1400,
+    "unique_segment_pairs": 1398,
+    "source_utterances": 360,
+    "target_utterances": 338,
+    "source_families": 360,
+    "target_families": 338,
+    "family_pairs": 1384,
+    "endpoint_types": 14,
+    "all_pairs_match_split": true,
+    "all_validation_actions_match_targets": true
+  },
+  {
+    "experiment": "composition",
+    "fold": "train",
+    "pairs_including_orders": 14000,
+    "unique_segment_pairs": 13999,
+    "source_utterances": 8754,
+    "target_utterances": 8025,
+    "source_families": 5992,
+    "target_families": 5618,
+    "family_pairs": 13989,
+    "endpoint_types": 140,
+    "all_pairs_match_split": true,
+    "all_validation_actions_match_targets": null
+  },
+  {
+    "experiment": "composition",
+    "fold": "validation",
+    "pairs_including_orders": 6200,
+    "unique_segment_pairs": 4186,
+    "source_utterances": 521,
+    "target_utterances": 497,
+    "source_families": 520,
+    "target_families": 497,
+    "family_pairs": 4102,
+    "endpoint_types": 42,
+    "all_pairs_match_split": true,
+    "all_validation_actions_match_targets": true
+  }
+]
