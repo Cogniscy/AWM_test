@@ -1,0 +1,8 @@
+application no_action 64 17 0.0030258267652243376
+application fixed_path 64 17 0.0019994694739580154
+application variable_paths 64 17 0.0019193487241864204
+application action_only 64 17 0.002057587495073676
+composition no_action 64 17 0.004061346407979727
+composition fixed_path 64 17 0.0025659697130322456
+composition variable_paths 64 17 0.0024333465844392776
+composition action_only 64 17 0.002494905376806855

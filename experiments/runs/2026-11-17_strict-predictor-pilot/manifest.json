@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-17_strict-predictor-pilot",
-  "created_utc": "2026-11-17T21:03:57.394814+00:00",
+  "created_utc": "2026-11-17T21:39:57.318891+00:00",
   "kind": "training",
   "status": "completed",
   "code": {
@@ -504,6 +504,12 @@
       "sha256": "1541da3b680b4b88c2a7e3ebf0256bbf958a54bf5cf6f5216af0ed68b268ba67",
       "bytes": 82691,
       "kind": "svg"
+    },
+    {
+      "path": "logs/training.txt",
+      "sha256": "d2c53da97e63f2b6ee11d240d04090a0709815daecbd4acfa6e256c1bad1829f",
+      "bytes": 2590,
+      "kind": "txt"
     },
     {
       "path": "models_manifest.json",

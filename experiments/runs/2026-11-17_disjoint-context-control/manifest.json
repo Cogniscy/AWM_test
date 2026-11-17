@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-17_disjoint-context-control",
-  "created_utc": "2026-11-17T21:02:24.401032+00:00",
+  "created_utc": "2026-11-17T21:39:58.997108+00:00",
   "kind": "pipeline_failure",
   "status": "failed",
   "code": {
@@ -189,8 +189,8 @@
     },
     {
       "path": "diagnostic.txt",
-      "sha256": "b91b0789906f68e0ceca98e25c989ec6305f7077b7590a03349c3b76641e0014",
-      "bytes": 2648,
+      "sha256": "07f42201551e0db72a15ee08e0350d4be0656af235555a9ddfbff4bfc6f8e3f2",
+      "bytes": 1331,
       "kind": "txt"
     },
     {

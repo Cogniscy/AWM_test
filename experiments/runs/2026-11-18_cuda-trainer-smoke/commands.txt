@@ -1,0 +1,1 @@
+.venv-awm/Scripts/python.exe scripts/train_strict_pilot.py --arrays local-data/b1-strict-arrays --run experiments/runs/<fresh-cuda-smoke> --model-directory local-data/<fresh-cuda-smoke-models> --device cuda --depth 2 --widths 16 --seeds 17 --conditions fixed_path --steps 2

@@ -1,0 +1,37 @@
+[
+  {
+    "experiment": "application",
+    "train_pairs": 4480,
+    "validation_pairs": 280,
+    "train_endpoint_pairs_unsupported": [
+      [
+        "g'",
+        "h'"
+      ],
+      [
+        "h'",
+        "g'"
+      ]
+    ],
+    "validation_endpoint_pairs_unsupported": [],
+    "validation_source_utterances": 36
+  },
+  {
+    "experiment": "composition",
+    "train_pairs": 2780,
+    "validation_pairs": 820,
+    "train_endpoint_pairs_unsupported": [
+      [
+        "h'",
+        "g'"
+      ]
+    ],
+    "validation_endpoint_pairs_unsupported": [
+      [
+        "g'",
+        "h'"
+      ]
+    ],
+    "validation_source_utterances": 85
+  }
+]

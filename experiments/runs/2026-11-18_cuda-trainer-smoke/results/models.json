@@ -1,0 +1,12 @@
+[
+  {
+    "id": "application-fixed_path-16-17",
+    "weights_sha256": "bfa948964943f54203bb8f164d831bb9b667cb1a11986faf4638ba31a171fb3c",
+    "relative_path": "local-data/cuda-trainer-smoke-models/application-fixed_path-16-17.pt"
+  },
+  {
+    "id": "composition-fixed_path-16-17",
+    "weights_sha256": "b26fa3107cf2e91ed2b80455b7234159893ec2b587afdd56bace60315b9c5b0b",
+    "relative_path": "local-data/cuda-trainer-smoke-models/composition-fixed_path-16-17.pt"
+  }
+]

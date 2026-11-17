@@ -4,6 +4,18 @@ from pathlib import Path
 
 
 class GraphTests(unittest.TestCase):
+    def test_intermediate_truth_is_derived_from_first_action(self):
+        from phoneme_embeddings.feature_actions import apply_feature_action
+        root=Path(__file__).resolve().parents[1]
+        graph=json.loads((root/'configs/corpres_b1_graph_v1.json').read_text(encoding='utf-8'))
+        paths=json.loads((root/'configs/corpres_b1_benchmark_paths_v1.json').read_text(encoding='utf-8'))
+        for experiment in ['application','composition']:
+            for rows in paths[experiment].values():
+                for row in rows:
+                    intermediate=apply_feature_action(graph['labels'],row['source'],row['actions'][0])
+                    self.assertEqual(intermediate,row['intermediate'])
+                    self.assertEqual(apply_feature_action(graph['labels'],intermediate,row['actions'][1]),row['target'])
+
     def test_holdout_never_occurs_in_train_edges_and_codes_are_shared(self):
         root=Path(__file__).resolve().parents[1]
         graph=json.loads((root/'configs/corpres_b1_graph_v1.json').read_text(encoding='utf-8'))

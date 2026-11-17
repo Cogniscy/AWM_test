@@ -1,0 +1,29 @@
+{
+  "role": "development pilot, no final test",
+  "steps": 2,
+  "batch_size": 256,
+  "lr": 0.001,
+  "seeds": [
+    17
+  ],
+  "widths": [
+    16
+  ],
+  "depth": 2,
+  "conditions": [
+    "fixed_path"
+  ],
+  "experiments": [
+    "application",
+    "composition"
+  ],
+  "loss": "terminal MSE",
+  "pairing": "within_utterance",
+  "model_directory": "C:\\Users\\tomil\\Projects\\jepa_test\\AWM_test\\local-data\\cuda-trainer-smoke-models",
+  "array_index_sha256": "45f2b7f2f199cfd09f008ce5e5ca604c4d53d5f4f09362ec10d37f438e89be5d",
+  "path_design_sha256": "c039e3a5d94ec4c457adc837e6be6c3e44dee8aea9fcc764ca0845840f813bdd",
+  "readout": "new 256->128->42 GELU classifier, trained on train only, 600 updates; frozen thereafter",
+  "model_selection": "last update; no test or early stopping",
+  "training_device": "cuda",
+  "pairs_per_endpoint": 20
+}

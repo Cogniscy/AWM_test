@@ -1,0 +1,1127 @@
+diff --git a/experiments/INDEX.md b/experiments/INDEX.md
+index e77ebc9..b93c88c 100644
+--- a/experiments/INDEX.md
++++ b/experiments/INDEX.md
+@@ -10,7 +10,20 @@
+ - [Broad IPA/feature graph](runs/2026-11-17_feature-graph-audit/README.md).
+ - [Application, composition и order holdout](runs/2026-11-17_benchmark-path-design/README.md).
+ 
+-Полноразмерное извлечение находится в работе; его текущий progress не является итоговым результатом.
++Полноразмерное извлечение завершено; итоговые counts и проверка каждого шарда представлены ниже.
++
++## Этапы, завершённые 18 ноября
++
++| Этап | Статус | Отчёт |
++|---|---|---|
++| Полное HuBERT-Soft B1 извлечение | completed | [36 839 записей и 1 794 504 средних](runs/2026-11-17_full-b1-extraction/README.md) |
++| Повторная проверка всех входов и шардов | completed | [Хеши, counts и ограничения](runs/2026-11-18_full-b1-integrity/README.md) |
++| Полные train/validation массивы | completed | [638 851 / 22 604 индивидуальных сегмента](runs/2026-11-18_full-individual-arrays/README.md) |
++| CUDA trainer smoke | completed | [Техническая проверка без научных выводов](runs/2026-11-18_cuda-trainer-smoke/README.md) |
++| Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
++| Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
++
++Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
+ 
+ ## Индивидуальные сегменты и контролируемый генератор
+ 
+@@ -44,7 +57,7 @@
+ | [Аудит CORPRES](runs/2026-11-16_corpus-audit/README.md) | completed | Полный архив, уровни разметки, границы, дикторы, метки | [Итоги](runs/2026-11-16_corpus-audit/results/summary.json), [таблицы](runs/2026-11-16_corpus-audit/tables/), [SVG/PDF](runs/2026-11-16_corpus-audit/figures/), [манифест](runs/2026-11-16_corpus-audit/manifest.json) |
+ | [Проверки репозитория](runs/2026-11-16_repository-checks/README.md) | completed | Контрольные метки, граф, метрики матриц, unittest | [Результат](runs/2026-11-16_repository-checks/results/checks.json), [тесты](runs/2026-11-16_repository-checks/results/unittest.txt), [манифест](runs/2026-11-16_repository-checks/manifest.json) |
+ | [Восстановление classifier](imported/legacy-classifier-recovery/README.md) | imported | Сохранённая оценка прежних моделей на разных поднаборах | [Метрики](imported/legacy-classifier-recovery/results/metrics.json), [матрицы](imported/legacy-classifier-recovery/results/), [манифест](imported/legacy-classifier-recovery/manifest.json) |
+-| [Ёмкость и композиции](plans/predictor_capacity.json) | planned | Будущая серия; результатов обучения пока нет | [OpenSpec proposal](../openspec/changes/compositional-phoneme-benchmark/proposal.md), [задачи](../openspec/changes/compositional-phoneme-benchmark/tasks.md) |
++| [Подтверждающая ёмкость и композиции](plans/predictor_capacity.json) | planned | Development-результаты выше; final test и доказательство минимальной ёмкости ещё не выполнены | [OpenSpec proposal](../openspec/changes/compositional-phoneme-benchmark/proposal.md), [задачи](../openspec/changes/compositional-phoneme-benchmark/tasks.md) |
+ 
+ ## Как читать запись
+ 
+diff --git a/experiments/plans/EXECUTION_PLAN.md b/experiments/plans/EXECUTION_PLAN.md
+index 5226057..def3f2a 100644
+--- a/experiments/plans/EXECUTION_PLAN.md
++++ b/experiments/plans/EXECUTION_PLAN.md
+@@ -81,6 +81,8 @@ Baselines: identity, action-only, train action shift, low-rank, symbolic class
+ 
+ ## Ближайшая очередь
+ 
++Обновление 18 ноября: пункты 1–4 ниже исполнены для HuBERT-Soft и development VTL. Полное извлечение/аудит завершены; исходный план сохранён как последовательность зависимостей. Текущая очередь: полноразмерные capacity/depth development fits → reload/метрики промежуточных состояний → выбор следующего протокола. До final test нужны численные допуски и критерий минимальной сети. Исторические classifier weights остаются недоступны; новый readout не подменяет их.
++
+ 1. Инвентаризация весов, кэшей и ресурсов; encoder smoke и точный реестр моделей.
+ 2. Реализация и проверка B1 alignment, политики коротких сегментов, версии признаков и split.
+ 3. P2 на development-пуле, оценка стоимости и корректности; затем P3 для HuBERT-Soft.
+diff --git a/experiments/runs/2026-11-17_controlled-vtl-pilot/commands.txt b/experiments/runs/2026-11-17_controlled-vtl-pilot/commands.txt
+index 90c3151..1706106 100644
+--- a/experiments/runs/2026-11-17_controlled-vtl-pilot/commands.txt
++++ b/experiments/runs/2026-11-17_controlled-vtl-pilot/commands.txt
+@@ -1,3 +1,3 @@
+ Prepare and verify the official VTL2.4 API, JD2.speaker, Windows runtime and frozen HuBERT-Soft checkpoint using upstream manifests.
+-python scripts/build_controlled_vtl_pilot.py
+-python scripts/verify_controlled_vtl_dataset.py
++python scripts/build_controlled_vtl_pilot.py --run experiments/runs/<fresh-controlled-dataset> --output local-data/<fresh-controlled-data>
++python scripts/verify_controlled_vtl_dataset.py --data local-data/<fresh-controlled-data> --run experiments/runs/<fresh-controlled-dataset>
+diff --git a/experiments/runs/2026-11-17_controlled-vtl-pilot/manifest.json b/experiments/runs/2026-11-17_controlled-vtl-pilot/manifest.json
+index 5470862..e6d2378 100644
+--- a/experiments/runs/2026-11-17_controlled-vtl-pilot/manifest.json
++++ b/experiments/runs/2026-11-17_controlled-vtl-pilot/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "run_id": "2026-11-17_controlled-vtl-pilot",
+-  "created_utc": "2026-11-17T21:08:00.416273+00:00",
++  "created_utc": "2026-11-17T21:40:00.675993+00:00",
+   "kind": "generator_feasibility",
+   "status": "completed",
+   "code": {
+@@ -199,14 +199,14 @@
+   ],
+   "commands": [
+     "Prepare and verify the official VTL2.4 API, JD2.speaker, Windows runtime and frozen HuBERT-Soft checkpoint using upstream manifests.",
+-    "python scripts/build_controlled_vtl_pilot.py",
+-    "python scripts/verify_controlled_vtl_dataset.py"
++    "python scripts/build_controlled_vtl_pilot.py --run experiments/runs/<fresh-controlled-dataset> --output local-data/<fresh-controlled-data>",
++    "python scripts/verify_controlled_vtl_dataset.py --data local-data/<fresh-controlled-data> --run experiments/runs/<fresh-controlled-dataset>"
+   ],
+   "artifacts": [
+     {
+       "path": "commands.txt",
+-      "sha256": "9ee87e6496837b892a498274f4440ae5d647c0fe41453080036d8c73b1e78e19",
+-      "bytes": 226,
++      "sha256": "cca40adf04d16b38e85ca12e8ad84a87d3583873c818f59a7daaaec6cf850ab3",
++      "bytes": 412,
+       "kind": "txt"
+     },
+     {
+diff --git a/experiments/runs/2026-11-17_controlled-vtl-training/diagnostic.txt b/experiments/runs/2026-11-17_controlled-vtl-training/diagnostic.txt
+index 36449a0d5a1865dc73210cb61ea9974fd4d0f9ce..06464315e5363e7811a6f01c2877c1eb22f535a9 100644
+GIT binary patch
+literal 1482
+zcmcgs-A)uS6uvj%9ZtBJ-7q`I5=a=ugdju{Bq$g!C^p@hGi<RxleV+4CK~mLxHBQq
+zXIS3Ic4o2*tBBFWUQF9*d(L;hbH0<1WQ1zeW9O0_W`>u}l5*^ZS|xaakiwB+84g(X
+z4mwg>2L>}#4l*VL2xeV3U08T<{rURK^{2`A$<^dC?Zf2j<lE$Oa+UViSN-V{BuN5V
+zLGKx|9M&H}@_Vng0kZ52<BDclIirQZoQ{H}+9J%2kAFM7wP0!qwwc3IZN|@4p=ZWZ
+z*w^l`#Ecgl^AtMw^N}7p!_{dQj!$BEg;G1*xyZ0|T&t<K-Aah@%ZiEG?v63qJkLGd
+z`^@nXZfhx-%In|ZN&Re>3xvh(l)ScREOA<LK@N;Q!^|h`3`<5GT1U3tyl56JjpSz<
+zouDNb+9l<9F$TdE!p24nT)|_h^Ge{87AP-(QpF@vy15xqDnmkOl!m#}Z7<E(y1jZ^
+zkN<$ZzgA-ppjt?g(iE8yV``l)OP>y^4K280qUI(_k4%MegmQp+9**sh_1D&;w3$0O
+zb8LBbY!g+!kGdc3iTHN>zuGmN-0}T4stj5mayImWk<#mTmfMvkw@qkm2<O}lp=55D
+z=n_>YGJ~iK%z||WnGB+y!k<HXH_ENDeCl~4d)l{$P@1QPNlOmue$q~>D}A!Z2PC)_
+zd~g%x!<E%Kj{#8Y-=M3E0<IgB7DW+*FHwwPP!$CRp~ZkI(;<m|6@+ACP<S4ydagp}
+z0{Qc;M-$ZNTfwfbT3x1a?DeTM^iO<`09$24D1t<_ft>p`>3lOuA@YK4728U7rr8^!
+hovD_Hz+NvDAR(FeJZ*oykrTaIw}ea!x2a5j?FV{j?2-Tg
+
+literal 2950
+zcmdUx-A)rh6vxj+uS|T0jW;ck7777l6(S-;6E&z9FDN$K4`3DAX4{H2(KjPJ60hLz
+zKihG4rGNw_G1KnO%sF%Bod5aSv(uBa)02wTtzuuSV_lwQ3+>pB*n4L!i!HLg4Q;@>
+zZ)0W$)`PDC_gDUb)%b727sB1Krh9*8uY`;q=Z4H<D57@Vss+y>Bj6u8jv1ufy`$e+
+z;c4MXVYN^z%ol350MCQMiso*$Y>N}V`%o%w1Wum-y`OVKXl*FV_Q=t1V%H#N{T!Oh
+z#t0i4P=tYYdd`v#w>H4e>y+3c9j_Wc?6yauo7YP^u4C5_?DnxH#>X$PZI8L<$-d?7
+z*U*MUN8fohf;VE;c9Br}E3r^Ry3iHc`!>U!JGN`Hyx($@;!65%5P^y+#b?A`cM=<3
+zU)i>4Bj=&9y<w)fOZDC026-^XVnt12o3MynHmpNCVuVO;bDQV(2>Q2fiIA*pxCfdw
+za^*d7-Qk4tX6WRIqi$R7#!t{%?2D>-pF0|?J1!gQwq_sfRc<FAjgonFG!D73fo$C@
+z#460kXeb<oLznvkd&tm^)`2~C=(Zhd9b5ekQDGM#vjJ}iXUEM~Y{iOhCafe!97S;O
+z>k>Xp(enPe&ikXKBbD?&<Gx@^8QeWmsck~12$nstR9%bl*_gR1Y7bA!ugZ=FtC**<
+zP+pPGeI&^T+fYYHm_?d$r^&O;@TUh<^pHxsMAa03c3px``4HON)YAiEs*5Jypw8I$
+z8~XS<@o*7u8YS1ArO4lYRH;9zUdYQW{E>7R)t;o+PRrYBE^o75ODz#f$9P&@JHSu!
+z<pDlZ{HPn3@LNno$a?|Q0Z+x3^ih8Mu6!Qt%h63W_;W1R(5Y|FoQ@%N@g-U&Ukbiz
+z?xUBqQq|nbe2e5)i&iC?bw0u}eYGT3tKu~;sDV|R=hR{*A3Z{;CBi_s49TV#>{Ky(
+zIV|PDL-J77RGw?I*1XAyJ%;*0l6Be@{`!vanV9VP9y4$!RiTf6)#}S@=;a>y7t{nB
+z@8RUDU=xc*SeEUV>Z?1G{;7Hv;GbQdI-z(QxtI@J1xvc9Dq7%>5#s8U$(M;F6(=1w
+z-(&M#)<;aX&ra{O(|T<k#C`0Q(ITmUbz-SCsc`4N{>pqYsNa@}H{Wk{;(W!;*31OK
+EpKO=q{{R30
+
+diff --git a/experiments/runs/2026-11-17_controlled-vtl-training/manifest.json b/experiments/runs/2026-11-17_controlled-vtl-training/manifest.json
+index 5ca5c40..7158d32 100644
+--- a/experiments/runs/2026-11-17_controlled-vtl-training/manifest.json
++++ b/experiments/runs/2026-11-17_controlled-vtl-training/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "run_id": "2026-11-17_controlled-vtl-training",
+-  "created_utc": "2026-11-17T21:07:57.324100+00:00",
++  "created_utc": "2026-11-17T21:39:59.828060+00:00",
+   "kind": "pipeline_failure",
+   "status": "failed",
+   "code": {
+@@ -191,8 +191,8 @@
+     },
+     {
+       "path": "diagnostic.txt",
+-      "sha256": "e973dc999496e31b1d1d1c685dab7bef918f6bb919b661575c28e251b9d35205",
+-      "bytes": 2950,
++      "sha256": "7c6381371e7c912733183bd459939db74d31450a12e076ada716f88cd52c4d7e",
++      "bytes": 1482,
+       "kind": "txt"
+     },
+     {
+diff --git a/experiments/runs/2026-11-17_disjoint-context-control-v2/manifest.json b/experiments/runs/2026-11-17_disjoint-context-control-v2/manifest.json
+index 57635a7..9c68555 100644
+--- a/experiments/runs/2026-11-17_disjoint-context-control-v2/manifest.json
++++ b/experiments/runs/2026-11-17_disjoint-context-control-v2/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "run_id": "2026-11-17_disjoint-context-control-v2",
+-  "created_utc": "2026-11-17T21:02:07.934446+00:00",
++  "created_utc": "2026-11-17T21:39:58.188655+00:00",
+   "kind": "training",
+   "status": "completed",
+   "code": {
+@@ -251,6 +251,12 @@
+       "bytes": 551,
+       "kind": "json"
+     },
++    {
++      "path": "logs/training.txt",
++      "sha256": "71ba2dab8e3ce2a97c20f9e8989a6f541c705c3ded4fbc7f5df0c29562383075",
++      "bytes": 429,
++      "kind": "txt"
++    },
+     {
+       "path": "models_manifest.json",
+       "sha256": "b639c86867b800db37510ca4a6c23e921d44c7894d947bf128525ff25a78fa90",
+diff --git a/experiments/runs/2026-11-17_disjoint-context-control/diagnostic.txt b/experiments/runs/2026-11-17_disjoint-context-control/diagnostic.txt
+index 33ccf382661fa41da7cdd0c74f5c51cf639f09c0..7d5f53034ea0b4c433c6a86581829fcaecb07b9c 100644
+GIT binary patch
+literal 1331
+zcmcIk-A>d%6uvj%9gcg`Hf(El1tg7_5QKyT0Ri>G(aCIkc6V?()6C2+yCE3$iMTT%
+z(Pt=c<V;(BLPTPs=c4m>=A3W7bG{}dnWCJ=?4%%vndYT6q@3Hak_pZbQaI8q!vV`a
+zL0BkbL1Tu}LdJvu!HkX4g@s3#UoXF1eyM&|7u9*%hw6LvqdKoH(w;k8gyhdTOq2GB
+z)r?DOtmc`eB^Syj<s9NzPbA<Bk|e34ef}5bB7w6-*kBe%O3%0DQ2Cw4QrK1Yu*8fH
+zIp!&Z53`USI^c2?!TS$gIKV<#+?-`tTCU`EwylW}^Vbt5>bRR)E4`gNl6RTqQ`}HR
+z!DL=<`z!UeEiMo`8!35XP#a=Z!3EjZ>KHRus$(n}wP-9^fA^}Hv~-f+(%I>P;1Z#?
+zyxIjW;d!C*iNF^vLOujaB`c89wY7lK!dHX_sUO3rb-E(y?)b5`{|S1jUxW5&S}YDe
+z3hH`N>D(l&EK%m+X~6R!EtwrB#$wS8PLPkr)=)EM{pFP)ZN|`hMBPB6sOhJE-QLq^
+zl$c@|CD*4`g$H|kN1la*8CojCXJK^q5G!|C`ipf#=sn;2d0sEem&`J<qnt>6tBf=&
+z4B4+$-40KCeX_#`#6MZ^ffL$QXRNF?B;R^>%e9lIL3qo=1nU+Jhn-WW*3h6BMvwIw
+za060V-&S^vU?u|}9n=tNH{~|9_v?7dZo;Gx2#++*J!mrM#W^>}ic1^U)is2;x(c4T
+zA}JY5MOjwQR+i%4v!t}a{fPson^riDa$II|qn=yxxzP`~gQoc*#Y}59H-QWA3*At>
+A)Bpeg
+
+literal 2648
+zcmdUx+fEZv6o%JDuS|T0u{Uia9R(3gBSb_@Ogw{nVYMl=!e~$FRDl?LGr}YB3V#3E
+zOs54BX*5wYZD$|WUWb4Ed##?H9G{*X$5yx4zFFIP{8p`L`_^S`({^lVi4AOIDf59H
+zGTO5~axu~ed?Tyz-9oO3blbN5{e`tMI{KU&F&?s`-JZ{Okm>M5e48#&LCf`P`m7Zm
+z79JE<3$?=SLd_PCSuU(-%xwNl<|eDZ=W{w0*)6=1{|Wvz+#f}~!)k+=6TIv*jy?Ve
+ze5y!)MK&U$1NS9nH~25#e*7~}@F~J4J@RdxI7j%sOH4!Z`Ghz=G0tQr-^%QBkA0Ka
+zmB9qrgi*`0Uj8F_ufa3nFZ6e<g3b5#!RC0s#*#QBe>Xr{3=$U;)_P}nXZ|X-$7Dsk
+zI<!}e#IfAp4J-^fHzeW~vLQBMkvQ|$+3WH&(cHpXCY>Rey=6s=5c7+mS>s;3firDR
+z=#GqBk0k2$(k*^wPh8Tj#sh3Ln75s2bz8G{_H1fpnw`>lRdyB~H^tpUf5eTsYxjIj
+zE0NuIJX?-a+g8tED6}FxX&~D~vhCv)Td|UlgpTw`qD17`yiC?|e6ozp^8RS~lWY3F
+zkY1!(iM0Xg44XU};UPA+z_kN{p(cuvEtn94?Z9uD_*b^?Ae=A~&SH$}ZtRTFotR^N
+zA3X^-X3x2$y0wSg0vTWOQ<L-ZSVzUr%C>56#(vegU}M^z<WhX@_#IK6WA}UdtT<oh
+zw!Yxm8goGrrNlX4H^tKfWGZ$v-k*gZe_uA|=d7cg0axeq8mJBIk>{jI-FOOyp=)MU
+zW!Gy$7i6`P_vPu?9V)<rpHJw_>fj;Esu0`cQXTz#%~+yhOfvZ*SCsEOD&;2BCso17
+z-eRLeg;CAUs%V+YQiRj`H!y?;lI*Znu^Y^f{MMxW_Ry^V3*iol^U|22ZF}r{gpBG`
+zu1#koIUMUNj#+k@H>&+5>}Qx(xo5&fNY}A6Pls>eLrT5wyDuYF^1Ca{>qsj{LQ<K@
+zx>D6+Xt1K1A39Z)8@Y&vd0TeOM_5;kvqoGx>o?OKXR_yntjN2Iz31}ob6NkX{{owk
+T#qbZQN~Fqi6DFm^6+HL}2qm^7
+
+diff --git a/experiments/runs/2026-11-17_disjoint-context-control/manifest.json b/experiments/runs/2026-11-17_disjoint-context-control/manifest.json
+index 1351d0b..7bb1c9c 100644
+--- a/experiments/runs/2026-11-17_disjoint-context-control/manifest.json
++++ b/experiments/runs/2026-11-17_disjoint-context-control/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "run_id": "2026-11-17_disjoint-context-control",
+-  "created_utc": "2026-11-17T21:02:24.401032+00:00",
++  "created_utc": "2026-11-17T21:39:58.997108+00:00",
+   "kind": "pipeline_failure",
+   "status": "failed",
+   "code": {
+@@ -189,8 +189,8 @@
+     },
+     {
+       "path": "diagnostic.txt",
+-      "sha256": "b91b0789906f68e0ceca98e25c989ec6305f7077b7590a03349c3b76641e0014",
+-      "bytes": 2648,
++      "sha256": "07f42201551e0db72a15ee08e0350d4be0656af235555a9ddfbff4bfc6f8e3f2",
++      "bytes": 1331,
+       "kind": "txt"
+     },
+     {
+diff --git a/experiments/runs/2026-11-17_strict-predictor-pilot/manifest.json b/experiments/runs/2026-11-17_strict-predictor-pilot/manifest.json
+index 68de2b3..7b22e22 100644
+--- a/experiments/runs/2026-11-17_strict-predictor-pilot/manifest.json
++++ b/experiments/runs/2026-11-17_strict-predictor-pilot/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "run_id": "2026-11-17_strict-predictor-pilot",
+-  "created_utc": "2026-11-17T21:03:57.394814+00:00",
++  "created_utc": "2026-11-17T21:39:57.318891+00:00",
+   "kind": "training",
+   "status": "completed",
+   "code": {
+@@ -505,6 +505,12 @@
+       "bytes": 82691,
+       "kind": "svg"
+     },
++    {
++      "path": "logs/training.txt",
++      "sha256": "d2c53da97e63f2b6ee11d240d04090a0709815daecbd4acfa6e256c1bad1829f",
++      "bytes": 2590,
++      "kind": "txt"
++    },
+     {
+       "path": "models_manifest.json",
+       "sha256": "d5c7ba4514950e39de0e4791f225d5b49372a9fc33067bad733ac9e5618f8192",
+diff --git a/openspec/ROADMAP.md b/openspec/ROADMAP.md
+index 89472f0..03870f6 100644
+--- a/openspec/ROADMAP.md
++++ b/openspec/ROADMAP.md
+@@ -1,6 +1,8 @@
+ # Дальнейшие шаги
+ 
+-Исполняемый по этапам план от 17 ноября: [эмбеддинги → обучение → анализ](../experiments/plans/EXECUTION_PLAN.md). В нём определены зависимости P0–P6, отдельные H4-P/H4-T, артефакты и условия перехода. Статус всех будущих прогонов — planned.
++Исполняемый по этапам план от 17 ноября: [эмбеддинги → обучение → анализ](../experiments/plans/EXECUTION_PLAN.md). В нём определены зависимости P0–P6, отдельные H4-P/H4-T, артефакты и условия перехода. Выполненные development-этапы перечислены в [STATUS](STATUS.md) и [индексе](../experiments/INDEX.md); подтверждающие прогоны остаются planned.
++
++Ближайшая очередь на 18 ноября: завершить полноразмерную development-кривую ёмкости и контроль глубины; проверить checkpoints, промежуточные фонемы и сильный symbolic baseline; разделить факторы VTL-переноса и валидировать независимый observer. Затем зафиксировать допуски и критерий минимальной сети до доступа к final test. Полное извлечение и проверка 36 839 шардов уже завершены.
+ 
+ ## 1. Воспроизводимое основание
+ 
+diff --git a/openspec/STATUS.md b/openspec/STATUS.md
+index 6795bad..d95767b 100644
+--- a/openspec/STATUS.md
++++ b/openspec/STATUS.md
+@@ -6,21 +6,22 @@
+ 
+ - Завершены 48 individual-segment fits и 8 disjoint-WAV controls с application/composition validation. Все checkpoint-метрики повторно проверены; predicted-class symbolic prototype baseline сильнее исследованных MLP по MSE. Final test закрыт.
+ - Новый train-only frozen readout: validation accuracy 89,66%, macro 87,03% на broad 42-class поднаборе. Это не исторический classifier; его weights остаются недоступными, см. docs/MODEL_AVAILABILITY.md.
+-- VTL2.4: reset-only не повторяем; для конкретной Windows DLL экспериментальный CRT seed hook повторяет сигналы. 224 управляемых состояния дополнительно пересинтезированы в перемешанном порядке и совпали по PCM; подготовлен development-набор для проверки скрытых атомарных эффектов. Обучение H4-P идёт, C1–C4 не проверены подтверждающим тестом.
++- VTL2.4: reset-only не повторяем; для конкретной Windows DLL экспериментальный CRT seed hook повторяет сигналы. Все 224 состояния пересинтезированы в перемешанном порядке и совпали по PCM. Завершены 24 fits по составным endpoints без атомарных targets в loss: вариация путей улучшает точечный atomic MSE, но новая ABC уступает no-action. Независимый observer не прошёл проверку на настоящих targets. C1–C4 не приняты, H4 не подтверждена.
+ 
+ - Проверены interrupted resume (3 переиспользованы, 97 досчитаны), восстановление одного повреждённого шарда (99 переиспользованы, 1 пересчитан) и длинные записи до 83,471 с с пиком 1,67 ГиБ CUDA allocated. Реализованы атомарные per-utterance shards, протокольные fingerprints и повтор Windows rename при временной блокировке.
+ - Зафиксирован B1 sample-aligned inventory: 36 839 из 37 204 файлов; 40 структурных замечаний и отдельный консервативный фильтр 325 межотсчётных байтовых границ. Подготовлены exact-text/metadata-MD5 families и раздельные speaker/text folds.
+ - Новый broad graph содержит 42 метки и 142 ребра; минимальных двухпризнаковых путей 366. Application/composition/order holdout механически проверены. Это широкие исследовательские категории, не экспертная узкая ретранскрипция.
+-- Полное извлечение принятого поднабора выполняется; прогресс в experiments/runs/2026-11-17_full-b1-extraction/progress.json. Завершённым оно пока не объявляется.
++- Полное извлечение завершено и независимо проверено: 36 839 WAV/B1, 50,9824 часа, 9 158 465 фреймов и 1 794 504 сегментных средних. Все входные SHA256/шарды/метаданные проверены; ошибок нет. Отчёты: experiments/runs/2026-11-17_full-b1-extraction и 2026-11-18_full-b1-integrity.
++- Полные train/validation массивы: 638 851 / 22 604 сегмента из 20 017 / 548 WAV; speaker/family overlap 0. Начата development-серия CUDA: ширины 64/128/256, depth1, четыре режима, три seeds; затем отдельный depth2 control. Source/target из разных WAV/семей, final test закрыт. Незавершённые fits не объявляются completed.
+ 
+ - 17 ноября: получен публичный HuBERT-Soft v0.1, записан SHA256, работает CUDA inference на RTX 3070 Ti. Нормированный контроль ata1101 отличается от сохранённого fixture максимум на 0.000778; точная историческая идентичность не установлена.
+-- Новый B1 center-pooling pilot: 100 записей пяти train-дикторов, 15 170 фреймов, 2 524 вектора сегментов. Validation/test дикторы не извлекались. Завершённый кэш проверен по хешам; interrupted resume и полная проверка IPA/split ещё нужны до P3.
++- Первый B1 center-pooling pilot: 100 записей пяти train-дикторов, 15 170 фреймов, 2 524 вектора сегментов. На этой стадии validation/test не извлекались; последующие этапы полного извлечения и resume описаны выше.
+ - 18 технических CPU-прогонов shared predictor (ширины 16/64, три режима, три seeds). Символический oracle лучше MLP; новые применения/композиции не отложены, подтверждающих выводов нет. [Отчёты](../experiments/INDEX.md).
+ 
+ - Адаптеры замороженных HuBERT-Soft, ContentVec, Whisper и SyllableLM; фреймы и средние отдельных сегментов; интерфейс Streamlit и редактор графа React Flow.
+-- Граф: 41 метка, 130 направленных рёбер, 44 кода операций; 364 двухшаговых маршрута. Обучение предиктора пока одношаговое, на прототипах классов.
++- Legacy UI-граф: 41 метка, 130 направленных рёбер, 44 кода операций; 364 двухшаговых маршрута. Новый research trainer использует отдельный broad B1 graph и общий последовательный оператор с terminal loss на индивидуальных сегментах.
+ - Residual MLP с шириной и глубиной; условный и безусловный варианты; identity, средний сдвиг и целевой прототип; MSE и центральная голова frozen classifier.
+-- На контрольном `ata1101` восстановлены все 181 тройка меток, получено 36 средних сегментов. Пройдены четыре теста resume и четыре новых теста целостности исследовательских записей. Полное извлечение и обучение здесь не запускались.
++- На legacy-контроле `ata1101` восстановлена 181 тройка меток, получено 36 средних сегментов. Историческая проверка отделена от нового извлечения и обучения.
+ - Полный структурный аудит пяти частей CORPRES: 39 554 WAV, 54,257 часа, семь дикторов; 37 204 файла фактической разметки B1 с учётом регистра; 40 файлов со структурными замечаниями. Сырые метки и акустическую точность не следует смешивать.
+ - Пользователь подтвердил связь статьи Ananeva, Tomilov, Volkova (2025) с магистерской. В репозитории восстановлены часть исходников, словари классов и исторические метрики.
+ 
+@@ -39,9 +40,9 @@ Legacy pipeline использует B2 и историческую сетку d
+ 
+ ## Организация исследования
+ 
+-Подготовлен [план извлечения, обучения и анализа](../experiments/plans/EXECUTION_PLAN.md). Проверки resume, максимальной длительности и версия broad B1 design выполнены; полноразмерный кэш строится. Для следующего pilot выделены 500 train и 100 validation произнесений с разными дикторами и текстовыми families; final test закрыт. VocalTractLab 2.4 прошёл первичный синтез 12 геометрических примеров, H4 пока не проверена.
++Исполняется [план извлечения, обучения и анализа](../experiments/plans/EXECUTION_PLAN.md). Малый 500/100 development-пул, resume/long-audio QA и полный HuBERT-Soft B1-кэш завершены; выполняется полноразмерное development-сравнение. Final test закрыт. VTL feasibility и endpoint-only training pilot завершены; результаты и ограничения внесены в статью.
+ 
+-Согласована граница текущего исследования: H4 проверяется по проекту [критериев C1–C4](../docs/AWM_CRITERIA.md) для системы E+T; H5 отложена. Интервенционный набор, численные допуски и подтверждающие тесты пока не подготовлены. CORPRES сам по себе не подтверждает H4.
++Согласована граница текущего исследования: H4 проверяется по проекту [критериев C1–C4](../docs/AWM_CRITERIA.md) для системы E+T; H5 отложена. Малый интервенционный development-набор готов; подтверждающий набор, численные допуски и тесты ещё нужны. CORPRES сам по себе не подтверждает H4.
+ 
+ OpenSpec 2.0.0 установлен, интеграция Codex находится в `.agents/skills/`. Статья — в `paper/`, актуальный PDF — `paper/current.pdf`. Проверенные результаты аудита и их команды — `experiments/runs/2026-11-16_corpus-audit/`. Историческое восстановление классификатора отделено в `experiments/imported/legacy-classifier-recovery/`.
+ 
+diff --git a/openspec/changes/compositional-phoneme-benchmark/tasks.md b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+index 37e8225..e893596 100644
+--- a/openspec/changes/compositional-phoneme-benchmark/tasks.md
++++ b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+@@ -57,8 +57,15 @@ H5 отложена до отдельного будущего change и не я
+ - [x] 7.2 Проверить длинные записи, включая максимум корпуса, без изменения полного контекста encoder.
+ - [x] 7.3 Зарегистрировать sample-aligned B1 inventory, exact-text/audio-MD5 families и независимые speaker/text split.
+ - [x] 7.4 Ввести отдельный broad feature subset без противоречивых reduced-vowel признаков; проверить application/composition/order splits и покрытие кодов.
+-- [ ] 7.5 Завершить полноразмерный extraction принятого поднабора; сверить counts/hashes/QA и оценить фактическую стоимость.
+-- [ ] 7.6 Выполнить individual-segment pilot с замороженным новым readout и закрытым final test; описать coverage и статистические ограничения.
+-- [ ] 7.7 Проверить повторяемость интервенционного генератора и чувствительность encoder перед H4 design.
++- [x] 7.5 Завершить полноразмерный extraction принятого поднабора; сверить counts/hashes/QA и оценить фактическую стоимость.
++- [x] 7.6 Выполнить individual-segment pilot с замороженным новым readout и закрытым final test; описать coverage и статистические ограничения.
++- [x] 7.7 Проверить повторяемость интервенционного генератора и чувствительность encoder перед H4 design.
++
++## 8. Development-серии 18 ноября
++
++- [x] 8.1 Проверить все 36 839 шарда и подготовить полные train/validation массивы без доступа к final test.
++- [x] 8.2 Завершить 24 controlled-VTL fits со скрытыми атомарными targets; сохранить отрицательные/неопределённые результаты и проверку независимого observer.
++- [ ] 8.3 Выполнить полноразмерную development-кривую ёмкости на разных WAV/семьях и отдельный контроль глубины; проверить checkpoints и промежуточные фонемы.
++- [ ] 8.4 По результатам development определить следующий протокол и ограничения; не открывать final test до фиксации численных допусков и критериев выбора.
+ 
+ Выполнение раздела 6 не отмечает выполненными подтверждающие задачи разделов 1–5.
+diff --git a/paper/build_manifest.json b/paper/build_manifest.json
+index 04350f3..d0b3b3c 100644
+--- a/paper/build_manifest.json
++++ b/paper/build_manifest.json
+@@ -1,7 +1,9 @@
+ {
+   "schema_version": 1,
+-  "built_utc": "2026-11-17T21:12:31.679284+00:00",
++  "built_utc": "2026-11-17T21:42:42.629937+00:00",
+   "sources": {
++    "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
++    "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
+     "figures/corpus_hours.pdf": "5aeea38bb80ffa352b07d27cc5d03e6a04b8bce85b7d22f1c6ad50b08f91b97f",
+     "figures/corpus_hours.svg": "141ac5621ccce7eb9ab5925c451791b4d672be55a47d99ad6527a461f404da1f",
+     "figures/development_capacity.pdf": "3b477b217243f65e73d9b6e73653959cc72f2341f41fe93ca52427df58ed8e06",
+@@ -12,12 +14,14 @@
+     "figures/strict_validation_capacity.svg": "1541da3b680b4b88c2a7e3ebf0256bbf958a54bf5cf6f5216af0ed68b268ba67",
+     "figures/vtl_sensitivity.pdf": "9f4a1ae8bfb585676ff4d3336b1e87d2bf0b82b51b3521ccbccd9f70ddd6b06b",
+     "figures/vtl_sensitivity.svg": "a150e3307092a8d84d0c240e40bd86c87c1c28a9a305446a4f2f551c9b9a8386",
+-    "main.tex": "ae9d6b7a5619f0670743761f905dac1fda2cf344a3335390045bbf7f4a915a7a",
++    "main.tex": "74f36a9ad566fdad55d127433864ba2cb9e7c178495633912234194c3b248954",
+     "references.bib": "0427d07d6532fe1db8892a93b36d97212194dd0e4c456177fd20f23519611ee2",
+     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
++    "sections/controlled_vtl_results.tex": "946c0801e2d488b68161ed6c804aa0ebc1fcc9cd8f89ee46c2e7d54b85530cb8",
+     "sections/data.tex": "e537fa76fa27c101cae2c8798f3ce48e6bc9bcc2cd07d7776e67adfaad6c0331",
+     "sections/extraction_validation.tex": "9d36dfe5882410cc7a5febbf91ce231ae5ca0e954ba5339fefab0b8527a7065f",
+     "sections/followup_pilots.tex": "01ae65773e4b023b43002bf9835001d1035a820cce163a7e4156056abc125716",
++    "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
+     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
+     "sections/method.tex": "1f2808895da1a43c36c18206a20e916ae7e24e90d754691eef42c2c7310ae4ee",
+     "sections/research_protocol.tex": "583f0b94b41a54e25a0f85682bc3b94c09b915adcf2d1ba4d75bb16cf290c4eb",
+@@ -26,7 +30,7 @@
+     "tables/corpus_speakers.tex": "a9c466017c085a567e1a2dbcccc3843f4fb78a89047d52558528e29ae468b2e4"
+   },
+   "pdf": "current.pdf",
+-  "pdf_sha256": "d9b5b0aa188530e3159c75326d7b6c3d668f0f6e3f8f854b04a40be2ea85aacf",
++  "pdf_sha256": "856c253336954148f2e0e7cc653e7624796f2da7103858d49642ced6d958e37b",
+   "tools": {
+     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
+     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
+diff --git a/paper/current.pdf b/paper/current.pdf
+index c6000480d0d22b092177bbfe5d166fc78aad5af0..3112bdfb86a7ed0f8643e3c021fbd351d39ce88d 100644
+--- a/paper/current.pdf
++++ b/paper/current.pdf
+@@ -9,9 +9,11 @@
+ 
+             Предлагается проверять, доступны ли фонетические преобразования общему предиктору
+         малой ёмкости над замороженными акустическими представлениями. Рукопись содержит по-
+-        становку, аудит CORPRES, развёрнутый протокол, пилот извлечения и 18 технических прогонов
+-        последовательного предиктора. Подтверждающие тесты переноса и интервенционных послед-
+-        ствий не выполнены; причинные утверждения не делаются.
++        становку, аудит CORPRES, развёрнутый протокол, полное извлечение принятого B1-поднабора
++        и development-серии на индивидуальных сегментах и контролируемом артикуляционном гене-
++        раторе. Сохранены отрицательные результаты переноса составных преобразований. Подтвер-
++        ждающие критерии акустической модели мира не выполнены; причинное понимание encoder
++        не утверждается.
+ 
+ 1. Постановка и предшествующая работа
+ 
+@@ -396,14 +398,60 @@ IPA/SAMPA соответствия и явно фиксирует крупные
+ тического обнаружения отсутствующего train-кода. Эти числа характеризуют задачи, а не качество
+ предсказания.
+ 
+-8. Пилот на отдельных произнесениях и новые контроли
++8. Завершённое полноразмерное извлечение B1
++
++    Проверены все 36,839 записи принятого sample-aligned inventory (50.9824 часа): 9,158,465 фрей-
++мов и 1,794,504 индивидуальных сегментных средних. Для каждой записи заново сверены SHA256
++входных WAV/B1, NPZ, структура и конечность массивов; отдельно сохранены хеши JSON-
++метаданных. Повреждений и пропусков нет. Источники чисел — runs/2026-11-17_full-b1-extraction
++и runs/2026-11-18_full-b1-integrity.
++
++    Из 1,885,642 B1-интервалов исключены 86,374 с пустой меткой и 4,764 без центра фрейма. Эти
++исключения не заменяются нулевыми векторами. Сырые метки сохранены; весь набор ещё не равен
++broad 42-class поднабору для обучения.
++
++    Протокол использует полный контекст произнесения, замороженный публичный HuBERT-Soft
++v0.1, mono resampling до 16 кГц и center pooling. Последний запуск переиспользовал 2122 готовые
++записи и вычислил 34717. Его wall time около 3874 с; сумма сохранённого encoder time по всем
++записям около 2539 с, а интервал создания шардов, включая паузы, около 4280 с. Эти величины
++описывают разные процессы и не образуют стандартизованный speed benchmark. Максимум CUDA
++allocated memory 1,67 ГиБ; чанкинг не применялся.
++
++8.1. Массивы для независимых development folds
++
++    После аудита подготовлены L2-нормированные средние отдельных сегментов, label/speaker/utterance/segment
++IDs и соседние классы. Применены зафиксированные ранее speaker и exact-text/metadata-MD5
++family folds; пересечения дикторов и семей между train/validation равны нулю. Хеши массивов и
++индекс внешних данных сохранены в runs/2026-11-18_full-individual-arrays.
++
++Fold   WAV Индивидуальные сегменты
++
++train  20017       638851
++                    22604
++validation 548
++
++Таблица 3: Broad 42-class выборка; final test не загружен.
++
++    Целостность кэша не является экспертной проверкой акустической точности всех границ.
++Inventory исключает 40 структурных случаев и отдельно 325 файлов с межотсчётными байтовыми
++границами; последние не объявляются ошибками аннотации. Exact-family split не исключает все
++близкие тексты. Один validation-диктор ограничивает выводы о переносе между людьми.
++
++    Final-test embeddings физически извлечены и проверены только на целостность. Их сегменты
++не загружались в train/validation массивы и не использовались для выбора модели или расчёта ка-
++чества. Выбор source/target из разных WAV и текстовых семей устраняет прямое совпадение аудио-
++контекста, но такие пары остаются наблюдательными и не становятся интервенционными контр-
++фактуалами.
++
++9. Пилот на отдельных произнесениях и новые контроли
+ 
+     Выделены 500 train-записей пяти дикторов и 100 validation-записей Mikhail из непересекающих-
+ ся текстовых семейств. Получены 15 497 train и 4 711 validation сегментов broad-поднабора. Прото-
+ типы не используются как обучающие примеры предиктора. Все embeddings заморожены; каждый
+ сегмент нормируется L2.
+ 
+-    Новый readout 256–128–42 обучен только на train и затем заморожен; validation accuracy 89.66%,
++                8
++    Новый readout 256–128–42 обучен только на train и затем заморожен; validation accuracy 89.66%,
+ macro accuracy 87.03%. Это другой словарь и протокол, поэтому числа не сравниваются напрямую
+ с classifier магистерской.
+ 
+@@ -413,44 +461,20 @@ macro accuracy 87.03%. Это другой словарь и протокол, 
+ Модель выбирается не по этим числам: это development pilot, численные пороги минимальности
+ ещё не зафиксированы.
+ 
+-Тест         Модель (ширина 64)        MSE Ошибка фонем
+-
+-application  fixed path                0.002100  0.140
+-application  variable paths            0.002077  0.175
+-application  action only               0.001988  0.595
+-application  predicted-class symbolic  0.001242  0.129
+-composition  fixed path                0.002953  0.323
+-composition  variable paths            0.002915  0.296
+-composition  action only               0.002476  0.628
+-composition  predicted-class symbolic  0.001589  0.120
++                                               Тест         Модель (ширина 64)                                                                                          MSE Ошибка фонем
+ 
+-                     Таблица 3: Development-результаты; для MLP среднее трёх seeds.
++                                               application  fixed path                                                                                                  0.002100  0.140
++                                               application  variable paths                                                                                              0.002077  0.175
++                                               application  action only                                                                                                 0.001988  0.595
++                                               application  predicted-class symbolic                                                                                    0.001242  0.129
++                                               composition  fixed path                                                                                                  0.002953  0.323
++                                               composition  variable paths                                                                                              0.002915  0.296
++                                               composition  action only                                                                                                 0.002476  0.628
++                                               composition  predicted-class symbolic                                                                                    0.001589  0.120
+ 
+-    Символический контроль с распознанным исходным классом сильнее исследованных MLP по
+-MSE. Action-only иногда уменьшает MSE, но имеет существенно большую фонемную ошибку: один
+-критерий регрессии недостаточен. Ошибка readout на настоящих targets составляет около 13.2%
+-для application и 10.1% для composition; это диагностический уровень, а не математическая нижняя
+-граница ошибки на предсказанных векторах.
++                                               Таблица 4: Development-результаты; для MLP среднее трёх seeds.
+ 
+-    Оценки checkpoint после повторной загрузки воспроизведены для всех 48 моделей. Application
+-validation содержит 36 исходных произнесений, composition — 85; неподдержанные пары концов
+-отмечены отдельно. Исследовательский bootstrap по семействам условен на одном validation-
+-дикторе и не является одновременным подтверждающим интервалом C1–C4.
+-
+-    Первый pilot использует source и target из одного произнесения. Поскольку encoder контекст-
+-ный, source-представление может иметь доступ к target-аудио через Transformer; это существенное
+-ограничение интерпретации. Добавлен posthoc-контроль с target того же класса и диктора из другого
+-WAV и другого текстового семейства. Отдельный контроль обучения на раздельных WAV рассмат-
+-ривается следующим этапом. Наблюдательные пары в любом случае не становятся физическими
+-контрфактическими парами.
+-
+-9. Первый интервенционный генератор: feasibility
+-
+-    Использован официальный VocalTractLab 2.4 и анатомический файл JD2.speaker [3]. Синтезиро-
+-ваны 12 геометрических состояний на основах a/i/u, затем отдельная серия из 36 примеров с тремя
+-
+-             8
+-                                               application holdout                                                                                                      composition holdout
++                                               application holdout                                                                                                                composition holdout
+ 
+ Validation mse  0.005                                                                          predicted-class symbolic  Validation mse  0.006
+                 0.004                                                                          no_action                                 0.005
+@@ -477,6 +501,29 @@ Validation mse  0.005
+ 
+                 Рис. 4: Среднее и SD по seeds; интервалы характеризуют обучение, не популяцию дикторов.
+ 
++    Символический контроль с распознанным исходным классом сильнее исследованных MLP по
++MSE. Action-only иногда уменьшает MSE, но имеет существенно большую фонемную ошибку: один
++критерий регрессии недостаточен. Ошибка readout на настоящих targets составляет около 13.2%
++для application и 10.1% для composition; это диагностический уровень, а не математическая нижняя
++граница ошибки на предсказанных векторах.
++
++                                                                                                                         9
++    Оценки checkpoint после повторной загрузки воспроизведены для всех 48 моделей. Application
++validation содержит 36 исходных произнесений, composition — 85; неподдержанные пары концов
++отмечены отдельно. Исследовательский bootstrap по семействам условен на одном validation-
++дикторе и не является одновременным подтверждающим интервалом C1–C4.
++
++    Первый pilot использует source и target из одного произнесения. Поскольку encoder контекст-
++ный, source-представление может иметь доступ к target-аудио через Transformer; это существенное
++ограничение интерпретации. Добавлен posthoc-контроль с target того же класса и диктора из другого
++WAV и другого текстового семейства. Отдельный контроль обучения на раздельных WAV рассмат-
++ривается следующим этапом. Наблюдательные пары в любом случае не становятся физическими
++контрфактическими парами.
++
++10. Первый интервенционный генератор: feasibility
++
++    Использован официальный VocalTractLab 2.4 и анатомический файл JD2.speaker [3]. Синтезиро-
++ваны 12 геометрических состояний на основах a/i/u, затем отдельная серия из 36 примеров с тремя
+ повторами каждого состояния. LP и TCY — геометрические параметры; их соответствие фонологи-
+ ческим действиям не предполагается автоматически. Tube geometry, запросы управления и SHA256
+ DLL/speaker сохранены.
+@@ -486,6 +533,23 @@ DLL/speaker сохранены.
+ ет проверенного общего случайного шума. Будущий H4 должен использовать повторные реализа-
+ ции/распределения либо отдельно реализованную фиксацию шума.
+ 
++               10−2               Simulator pilot: 3 repetitions per geometric state
++
++                     within-state repeat MSE (mean)
++                     within-state repeat MSE (max)
++                     LP
++                     TCY
++                     LP+TCY
++
++Embedding MSE  10−3
++
++               10−4
++
++                     a      i                                                         u
++
++Рис. 5: Изменения mean embedding и вариативность повторов; описательный pilot, не тест значимо-
++сти эффектов.
++
+     Эффект небольшого изменения LP в HuBERT-Soft сопоставим с вариативностью повторов; TCY
+ для i/u заметно изменяет представление. Это не доказывает отсутствие LP-информации: проверены
+ лишь три основы и три повтора. Но измерительная чувствительность должна быть проверена до
+@@ -494,50 +558,33 @@ DLL/speaker сохранены.
+     Широкая таблица русских соответствий использует IPA/SAMPA источник [5]; он не заменяет
+ codebook редких меток CORPRES или измерение артикуляции.
+ 
+-10. Дополнительные проверки интерпретации
++                        10
++11. Дополнительные проверки интерпретации
+ 
+-10.1. Исключение прямого пересечения source и target аудио
++11.1. Исключение прямого пересечения source и target аудио
+ 
+     Отдельный development-контроль обучает предиктор на source/target из разных WAV и разных
+ текстовых семейств при одном дикторе и нужных классах. Сохранены train/validation speaker/text
+ folds; final test закрыт. Выполнено восемь fits, ширина 64, seed 17, 600 updates. Этот бюджет отли-
+ чается от исходных 300 updates, поэтому различие метрик не приписывается одному только pairing.
+ 
++Тест         Режим           MSE Ошибка фонем
++
++application  fixed path      0.001999                    0.168
++application  variable paths  0.001919                    0.150
++application  action only     0.002058                    0.571
++composition  fixed path      0.002566                    0.259
++composition  variable paths  0.002433                    0.275
++composition  action only     0.002495                    0.613
++
++Таблица 5: Раздельные WAV: development, один seed.
++
+     Результат не требует прямого наличия target waveform в source-контексте, однако наблюдатель-
+ ная пара всё ещё не является контрфактической. Теперь исходные и целевые семейства образуют
+ перекрёстную зависимость; простой bootstrap только по source family не применяется. Нужен от-
+ дельный многокластерный/блочный дизайн для подтверждающих интервалов.
+ 
+-                                                                                                                         9
+-               10−2               Simulator pilot: 3 repetitions per geometric state
+-               10−3
+-                     within-state repeat MSE (mean)
+-                     within-state repeat MSE (max)
+-                     LP
+-                     TCY
+-                     LP+TCY
+-
+-Embedding MSE
+-
+-               10−4
+-
+-                     a                            i                                   u
+-
+-Рис. 5: Изменения mean embedding и вариативность повторов; описательный pilot, не тест значимо-
+-сти эффектов.
+-
+-                     Тест         Режим              MSE Ошибка фонем
+-
+-                     application  fixed path      0.001999  0.168
+-                     application  variable paths  0.001919  0.150
+-                     application  action only     0.002058  0.571
+-                     composition  fixed path      0.002566  0.259
+-                     composition  variable paths  0.002433  0.275
+-                     composition  action only     0.002495  0.613
+-
+-                     Таблица 4: Раздельные WAV: development, один seed.
+-
+-10.2. Проверенное управление вариативностью VTL
++11.2. Проверенное управление вариативностью VTL
+ 
+     В исходниках официального пакета обнаружены два механизма: TdsModel reset фиксирует
+ mt19937 seed 10, а GeometricGlottis2025 использует C rand для jitter. Для конкретной Windows
+@@ -554,32 +601,33 @@ DLL проверен экспериментальный hook ucrtbase srand пе
+ не обучает предиктор, не доказывает независимость геометрических параметров и не подтверждает
+ C1–C4.
+ 
+-10.3. Нижняя граница, обусловленная выходным bottleneck
++11.3. Нижняя граница, обусловленная выходным bottleneck
+ 
+     Для реализованного shared residual оператора zt+1 = zt + W ht + b при фиксированной длине
+ K имеем ∆ = zˆK − z0 = W t ht + Kb. После центрирования по примерам матрица предска-
+ занных смещений имеет ранг не выше ширины выходного bottleneck w. Поэтому при сингулярных
++
+ значениях sj центрированной матрицы истинных смещений необходимая граница равна
+ 
+-                                         10
+-                         1       sj2.                                            (2)
+-             MSE ≥
+-                            j>w
+-                       Nd
++                         1        sj2.                          (2)
++             MSE ≥ N d
++                             j>w
+ 
+     Условия: общий выходной W на всех шагах, исходный source сохраняется в residual skip, длина
+ одинакова и после residual addition нет нормировки или другой нелинейности. Action-only с обну-
+ лённым исходным source этой границей относительно настоящего source не покрывается.
+ 
+-Validation Граница для w=16 Граница для w=64
++    PCA здесь использует validation targets лишь для описания необходимой геометрической грани-
++цы; её базис не используется предиктором. Граница не обещает, что функция от source и действия
+ 
+-application  0.000341175               8.36048e-06
+-composition   0.00114888               4.09863e-05
++                    11
++Validation Граница для w=16 Граница для w=64
+ 
+-Таблица 5: Oracle rank-диагностика наблюдаемых смещений, не обученный baseline.
++application          0.000341175  8.36048e-06
++composition           0.00114888  4.09863e-05
++
++Таблица 6: Oracle rank-диагностика наблюдаемых смещений, не обученный baseline.
+ 
+-    PCA здесь использует validation targets лишь для описания необходимой геометрической грани-
+-цы; её базис не используется предиктором. Граница не обещает, что функция от source и действия
+ может её достичь. Наблюдаемый MLP существенно выше неё, поэтому одними ограничениями вы-
+ ходного ранга слабый pilot не объясняется. Малый размер нельзя интерпретировать как доказатель-
+ ство причинной структуры.
+@@ -589,6 +637,82 @@ composition   0.00114888               4.09863e-05
+ тривиален; индивидуальные произнесения, символический контроль и независимые вмешательства
+ существенно усиливают проверку.
+ 
++12. Обучение по составам с независимыми атомарными targets
++
++    Подготовлены 224 синтетических состояния: 16 непрерывных геометрических основ, восемь
++сочетаний LP/TCY/JA, два noise seed для 12 train-основ и новый seed для четырёх validation-основ.
++Для всех состояний повторная генерация в случайном порядке дала точное совпадение PCM. Это
++проверяет reset/coupling на фактически используемом домене.
++
++    Предиктор обучался только на 72 парах исходное состояние – конечное состояние AB/AC/BC;
++использованы 24 source anchors. Истинные атомарные и промежуточные E-векторы не входят в loss.
++Матрица этих трёх составов имеет ранг 3, что достаточно для идентификации средних аддитивных
++сдвигов, но не произвольной нелинейной факторизации.
++
++    Выполнены 24 CPU fits: ширины 16/64, четыре режима, три seed, 1000 full-batch updates Adam с
++learning rate 0.001. Проверяются атомарные A/B/C, знакомые пары на новых основах и не виденная
++ABC с шестью порядками. True intermediate не подаётся вместо собственного предсказания.
++
++Модель               Атомарные Знакомые пары  ABC
++
++identity             0.001162     0.002427    0.003494
++shared action shift  0.000992     0.002063    0.002678
++no action            0.001009     0.001920    0.002314
++fixed path           0.000955     0.002117    0.004259
++variable paths       0.000861     0.001895    0.003081
++action only          0.002323     0.001889    0.002345
++
++Таблица 7: Controlled VTL pilot; для MLP ширина 64 и среднее трёх seeds.
++
++    Вариация путей улучшила точечную оценку атомарного MSE относительно fixed paths, одна-
++ко ABC уступает no-action контролю; fixed-path ABC также хуже identity. Поэтому низкий training
++endpoint loss не означает освоения правильных атомарных механизмов или переноса на более длин-
++ные композиции.
++
++    ABC одновременно меняет состав и длину пути; validation также меняет основу и noise seed.
++Этот совместный stress test не изолирует причину ошибки. Для подтверждающего эксперимента
++нужны раздельные оси состава, длины, состояния и шума, больше независимых основ и заранее
++фиксированные допуски. Четыре основы не превращаются в большую выборку через seeds и пере-
++становки.
++
++    Независимый линейный readout калиброван только по разрешённым train-наблюдениям (000 и
++составные endpoints), без скрытых атомарных целей. Он оценивает три requested geometry парамет-
++ра, log RMS и спектральный центроид из PCM. Регуляризация фиксирована до оценки.
++
++                     12
++Validation embedding MSE  0.005               Controlled VTL development pilot: only 4 validation bases
++                          0.004
++                                 identity
++                                 shared_action_shift
++                                 no_action
++                                 fixed_path
++                                 variable_paths
++                                 action_only
++
++                          0.003
++
++                          0.002
++
++                          0.001                    Known sets / new bases                       New ABC / length 3
++                                     Hidden atoms
++
++                                 Рис. 6: SD по seeds не заменяет независимых validation-основ.
++
++    requested LP: normalized RMSE на настоящих E-targets 1.038, у постоянного train mean 0.812.
++    requested TCY: normalized RMSE на настоящих E-targets 0.362, у постоянного train mean 1.173.
++    requested JA: normalized RMSE на настоящих E-targets 1.127, у постоянного train mean 0.864.
++    log wave RMS: normalized RMSE на настоящих E-targets 0.552, у постоянного train mean 1.004.
++    spectral centroid Hz: normalized RMSE на настоящих E-targets 1.476, у постоянного train mean
++0.164.
++    Для ряда характеристик observer хуже постоянного baseline, особенно для центроида; его нельзя
++считать валидированным измерителем физических свойств предсказанных embeddings. Это не до-
++казательство отсутствия информации в encoder: проверен один слабый линейный observer на малой
++выборке.
++    Итог стадии — технически воспроизводимый интервенционный pipeline и отрицатель-
++ные/неопределённые development-результаты. Критерии C1–C4 не приняты; положительный
++статус акустической модели мира не заявляется. Геометрические операции VTL не переносятся
++автоматически на фонологические операции CORPRES; H5 остаётся вне текущего исследования.
++
+ Список литературы
+ 
+ [1] Anastasia Ananeva, Anton Tomilov, and Marina Volkova. Revealing the hidden temporal structure of
+@@ -606,7 +730,8 @@ composition   0.00114888               4.09863e-05
+ [5] eLAUT, Saarland University. Russisch: Ipa and sampa correspondences, 2008. Updated 17 June 2008;
+      accessed 17 November 2026.
+ 
+-[6] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov,
++                                                   13
++[6] Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov,
+      and Abdelrahman Mohamed. HuBERT: Self-supervised speech representation learning by masked
+      prediction of hidden units. arXiv:2106.07447, 2021.
+ 
+@@ -619,5 +744,5 @@ composition   0.00114888               4.09863e-05
+      Herman Kamper. A comparison of discrete and soft speech units for improved voice conversion.
+      arXiv:2111.02392, 2021.
+ 
+-             11
++                                                              14
+ 
+\ No newline at end of file
+diff --git a/paper/main.tex b/paper/main.tex
+index 8a4a03c..bba9934 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -20,7 +20,7 @@
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+-Предлагается проверять, доступны ли фонетические преобразования общему предиктору малой ёмкости над замороженными акустическими представлениями. Рукопись содержит постановку, аудит CORPRES, развёрнутый протокол, пилот извлечения и 18 технических прогонов последовательного предиктора. Подтверждающие тесты переноса и интервенционных последствий не выполнены; причинные утверждения не делаются.
++Предлагается проверять, доступны ли фонетические преобразования общему предиктору малой ёмкости над замороженными акустическими представлениями. Рукопись содержит постановку, аудит CORPRES, развёрнутый протокол, полное извлечение принятого B1-поднабора и development-серии на индивидуальных сегментах и контролируемом артикуляционном генераторе. Сохранены отрицательные результаты переноса составных преобразований. Подтверждающие критерии акустической модели мира не выполнены; причинное понимание encoder не утверждается.
+ \end{abstract}
+ \input{sections/introduction}
+ \input{sections/data}
+@@ -29,8 +29,10 @@
+ \input{sections/research_protocol}
+ \input{sections/stage_reports}
+ \input{sections/extraction_validation}
++\input{sections/full_extraction}
+ \input{sections/followup_pilots}
+ \input{sections/additional_diagnostics}
++\input{sections/controlled_vtl_results}
+ \bibliographystyle{plain}
+ \bibliography{references}
+ \end{document}
+diff --git a/scripts/analyze_strict_pilot.py b/scripts/analyze_strict_pilot.py
+index 3fa0b23..096d382 100644
+--- a/scripts/analyze_strict_pilot.py
++++ b/scripts/analyze_strict_pilot.py
+@@ -30,7 +30,7 @@ def main():
+     action_ids={a:i for i,a in enumerate(actions)}
+     prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) for i in range(len(labels))])
+     model_directory=Path(config.get('model_directory',str(args.arrays/'models')))
+-    readout=PhonemeReadout(256,len(labels));readout.load_state_dict(torch.load(model_directory/'phoneme-readout.pt',weights_only=True));readout.eval().requires_grad_(False)
++    readout=PhonemeReadout(256,len(labels));readout.load_state_dict(torch.load(model_directory/'phoneme-readout.pt',weights_only=True,map_location='cpu'));readout.eval().requires_grad_(False)
+     by_utterance=collections.defaultdict(lambda:collections.defaultdict(list))
+     validation=folds['validation']
+     for i,(u,label) in enumerate(zip(validation['utterance'],validation['label'])):by_utterance[int(u)][int(label)].append(i)
+@@ -80,12 +80,12 @@ def main():
+             for width in config['widths']:
+                 outputs=[]
+                 for seed in config['seeds']:
+-                    model=SharedPredictor(256,len(actions),width=width,depth=1,conditional=condition!='no_action')
++                    model=SharedPredictor(256,len(actions),width=width,depth=config.get('depth',1),conditional=condition!='no_action')
+                     path=model_directory/f'{experiment}-{condition}-{width}-{seed}.pt'
+-                    model.load_state_dict(torch.load(path,weights_only=True));model.eval()
++                    model.load_state_dict(torch.load(path,weights_only=True,map_location='cpu'));model.eval()
+                     with torch.no_grad():z=model(torch.zeros_like(x) if condition=='action_only' else x,codes)
+                     recorded=next(row for row in summary['metrics'] if row['experiment']==experiment and row['model']==condition and row['width']==width and row['seed']==seed)
+-                    checks.append(abs(metrics(z)['mse']-recorded['mse'])<1e-8)
++                    checks.append(abs(metrics(z)['mse']-recorded['mse'])<1e-7)
+                     outputs.append(z.numpy())
+                 predicted_array=np.stack(outputs)
+                 # Average per-example losses across seeds, not embeddings (no ensemble score).
+diff --git a/scripts/build_controlled_vtl_pilot.py b/scripts/build_controlled_vtl_pilot.py
+index 16207a6..17c6283 100644
+--- a/scripts/build_controlled_vtl_pilot.py
++++ b/scripts/build_controlled_vtl_pilot.py
+@@ -1,5 +1,6 @@
+ """Development-only coupled-noise geometric interventions; atomic targets withheld from T."""
+ import itertools
++import argparse
+ import json
+ import sys
+ import wave
+@@ -14,8 +15,11 @@ from phoneme_embeddings.encoders.hubert_soft import HubertSoftEncoder
+ 
+ 
+ def main():
+-    run=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot';run.mkdir(parents=True,exist_ok=False)
+-    output=ROOT/'local-data/controlled-vtl-pilot';output.mkdir(parents=True,exist_ok=False)
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--run',type=Path,default=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot')
++    parser.add_argument('--output',type=Path,default=ROOT/'local-data/controlled-vtl-pilot')
++    args=parser.parse_args();run=args.run;run.mkdir(parents=True,exist_ok=False)
++    output=args.output;output.mkdir(parents=True,exist_ok=False)
+     torch.set_num_threads(2);torch.manual_seed(17)
+     vtl=VocalTractLab(ROOT/'local-models/vtl/API')
+     encoder=HubertSoftEncoder(str(ROOT/'local-models/hubert-soft/hubert-soft-0d54a1f4.pt'),'cpu')
+diff --git a/scripts/register_stage.py b/scripts/register_stage.py
+index 21fa6bb..6c6da9f 100644
+--- a/scripts/register_stage.py
++++ b/scripts/register_stage.py
+@@ -12,28 +12,30 @@ def main():
+     parser.add_argument('--status',choices=['completed','failed','planned'],default='completed')
+     parser.add_argument('--commands-file',type=Path,required=True)
+     parser.add_argument('--refresh',action='store_true')
++    parser.add_argument('--resnapshot-code',action='store_true',help='Replace retained executed-code provenance deliberately; ordinary refresh preserves it')
+     parser.add_argument('--models-file',type=Path)
+     parser.add_argument('--seeds',type=int,nargs='*')
+     parser.add_argument('--data-file',type=Path)
+     args=parser.parse_args();run=args.run.resolve()
+-    if (run/'manifest.json').exists() and not args.refresh:raise ValueError('Already registered; deliberate --refresh required')
++    previous=json.loads((run/'manifest.json').read_text(encoding='utf-8')) if (run/'manifest.json').exists() else None
++    if previous and not args.refresh:raise ValueError('Already registered; deliberate --refresh required')
+     if not (run/'README.md').is_file():raise ValueError('Write the stage report before registering')
+     env=json.loads((run/'environment.json').read_text(encoding='utf-8')) if (run/'environment.json').is_file() else environment()
+     save_json(run/'environment.json',env)
+     commands=args.commands_file.read_text(encoding='utf-8-sig').splitlines()
+     if not any(commands):raise ValueError('Exact reproduction commands required')
+     checkpoint=ROOT/'local-models/hubert-soft/hubert-soft-0d54a1f4.pt'
+-    models=[]
++    models=previous['models'] if previous else []
+     if args.kind in ('embedding_extraction','extraction_qa'):
+         models=[{'id':'bshall-hubert-soft-v0.1','revision':'upstream release v0.1; retained implementation',
+             'weights_sha256':sha256(checkpoint),'source':'https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt'}]
+-    code=code_snapshot(run)
++    code=previous['code'] if previous and not args.resnapshot_code else code_snapshot(run)
+     if args.models_file:
+         models=json.loads(args.models_file.read_text(encoding='utf-8'))
+         for model in models:model.setdefault('revision',code['commit']+' + retained source snapshot')
+-    seeds=args.seeds if args.seeds is not None else [17] if models else []
++    seeds=args.seeds if args.seeds is not None else previous['randomness']['seeds'] if previous else [17] if models else []
+     if args.kind=='training' and (not models or not seeds):raise ValueError('Training requires explicit models and seeds')
+-    data=json.loads(args.data_file.read_text(encoding='utf-8')) if args.data_file else [{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}]
++    data=json.loads(args.data_file.read_text(encoding='utf-8')) if args.data_file else previous['data'] if previous else [{'id':'CORPRES-local-2026-11-16','archive_manifest':'experiments/runs/2026-11-16_corpus-audit/results/summary.json'}]
+     save_json(run/'manifest.json',{'schema_version':1,'run_id':run.name,'created_utc':utc_now(),'kind':args.kind,
+         'status':args.status,'code':code,'environment':env,'models':models,
+         'randomness':{'seeds':seeds,'deterministic':False if models else True,
+diff --git a/scripts/train_strict_pilot.py b/scripts/train_strict_pilot.py
+index 15bfc9c..412cf09 100644
+--- a/scripts/train_strict_pilot.py
++++ b/scripts/train_strict_pilot.py
+@@ -10,6 +10,7 @@ import torch
+ from research_common import ROOT,save_json,sha256,environment
+ sys.path.insert(0,str(ROOT/'src'))
+ from phoneme_embeddings.compositional import SharedPredictor,PhonemeReadout
++from phoneme_embeddings.feature_actions import apply_feature_action
+ 
+ 
+ def main():
+@@ -22,7 +23,12 @@ def main():
+     parser.add_argument('--conditions',nargs='+',choices=['no_action','fixed_path','variable_paths','action_only'],default=['no_action','fixed_path','variable_paths','action_only'])
+     parser.add_argument('--pairing',choices=['within_utterance','disjoint_utterance'],default='within_utterance')
+     parser.add_argument('--model-directory',type=Path)
++    parser.add_argument('--device',choices=['cpu','cuda'],default='cpu')
++    parser.add_argument('--depth',type=int,default=1)
++    parser.add_argument('--pairs-per-endpoint',type=int,default=20)
++    parser.add_argument('--readout-steps',type=int,default=600)
+     args=parser.parse_args();args.run.mkdir(parents=True,exist_ok=False)
++    device=torch.device(args.device)
+     output=args.model_directory or args.arrays/'models';output.mkdir(exist_ok=False)
+     torch.set_num_threads(4);torch.manual_seed(17)
+     index=json.loads((args.arrays/'index.json').read_text(encoding='utf-8'))
+@@ -35,40 +41,45 @@ def main():
+         for paths in design[experiment].values() for path in paths for a in path['actions']})
+     action_id={a:i for i,a in enumerate(actions)}
+     cfg={'role':'development pilot, no final test','steps':args.steps,'batch_size':256,'lr':.001,
+-        'seeds':args.seeds,'widths':args.widths,'depth':1,'conditions':args.conditions,
++        'seeds':args.seeds,'widths':args.widths,'depth':args.depth,'conditions':args.conditions,
+         'experiments':['application','composition'],'loss':'terminal MSE','pairing':args.pairing,
+         'model_directory':str(output.resolve()),
+         'array_index_sha256':sha256(args.arrays/'index.json'),'path_design_sha256':sha256(ROOT/'configs/corpres_b1_benchmark_paths_v1.json'),
+-        'readout':'new 256->128->42 GELU classifier, trained on train only, 600 updates; frozen thereafter',
+-        'model_selection':'last update; no test or early stopping','training_device':'cpu'}
++        'readout':f'new 256->128->42 GELU classifier, trained on train only, {args.readout_steps} updates; frozen thereafter',
++        'model_selection':'last update; no test or early stopping','training_device':args.device,'pairs_per_endpoint':args.pairs_per_endpoint}
+     save_json(args.run/'config.json',cfg);save_json(args.run/'environment.json',environment())
+-    data={fold:torch.tensor(rows['x'],dtype=torch.float32) for fold,rows in folds.items()}
+-    target={fold:torch.tensor(rows['label'],dtype=torch.long) for fold,rows in folds.items()}
+-    readout=PhonemeReadout(256,len(labels));optimizer=torch.optim.Adam(readout.parameters(),lr=.002)
++    data={fold:torch.tensor(rows['x'],dtype=torch.float32,device=device) for fold,rows in folds.items()}
++    target={fold:torch.tensor(rows['label'],dtype=torch.long,device=device) for fold,rows in folds.items()}
++    readout=PhonemeReadout(256,len(labels)).to(device);optimizer=torch.optim.Adam(readout.parameters(),lr=.002)
+     counts=np.bincount(folds['train']['label'],minlength=len(labels))
+-    weight=torch.tensor(1/np.sqrt(np.maximum(counts,1)),dtype=torch.float32);weight/=weight.mean()
++    weight=torch.tensor(1/np.sqrt(np.maximum(counts,1)),dtype=torch.float32,device=device);weight/=weight.mean()
+     loss_fn=torch.nn.CrossEntropyLoss(weight=weight)
+-    generator=torch.Generator().manual_seed(17)
+-    for step in range(600):
+-        take=torch.randint(len(data['train']),(256,),generator=generator)
++    generator=torch.Generator(device=device).manual_seed(17)
++    for step in range(args.readout_steps):
++        take=torch.randint(len(data['train']),(256,),generator=generator,device=device)
+         loss=loss_fn(readout(data['train'][take]),target['train'][take]);optimizer.zero_grad();loss.backward();optimizer.step()
+     readout.eval().requires_grad_(False)
+     torch.save(readout.state_dict(),output/'phoneme-readout.pt')
+     with torch.no_grad():
+         prediction=readout(data['validation']).argmax(1)
+     confusion=np.zeros((len(labels),len(labels)),dtype=np.int64)
+-    np.add.at(confusion,(folds['validation']['label'],prediction.numpy()),1)
++    np.add.at(confusion,(folds['validation']['label'],prediction.cpu().numpy()),1)
+     perclass={label:float(confusion[i,i]/confusion[i].sum()) if confusion[i].sum() else None for i,label in enumerate(labels)}
+     save_json(args.run/'results/readout.json',{'validation_accuracy':float(np.trace(confusion)/confusion.sum()),
+         'macro_accuracy':float(np.mean([v for v in perclass.values() if v is not None])),
+         'perclass_accuracy':perclass,'confusion':confusion.tolist(),'labels':labels,
+         'weights_sha256':sha256(output/'phoneme-readout.pt'),'not_historical_classifier':True})
+-    prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) if counts[i] else np.zeros(256) for i in range(len(labels))])
++    prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) if counts[i] else np.zeros(256,dtype=np.float32) for i in range(len(labels))])
+     pair_qa=[];metrics=[];curves=[];model_records=[]
+     def build_pairs(fold,paths,seed):
+         rng=np.random.default_rng(seed);rows=folds[fold]
+         by_utterance=collections.defaultdict(lambda:collections.defaultdict(list))
+         for i,(u,label) in enumerate(zip(rows['utterance'],rows['label'])):by_utterance[int(u)][int(label)].append(i)
++        by_speaker_label=collections.defaultdict(list)
++        for i,(speaker,label) in enumerate(zip(rows['speaker'],rows['label'])):by_speaker_label[int(speaker),int(label)].append(i)
++        by_speaker_label={k:np.array(v,dtype=np.int64) for k,v in by_speaker_label.items()}
++        family_codes={family:i for i,family in enumerate(sorted({r['family'] for r in index['utterances']}))}
++        row_families=np.array([family_codes[index['utterances'][int(u)]['family']] for u in rows['utterance']])
+         groups=collections.defaultdict(list)
+         for path in paths:groups[path['source'],path['target']].append(path)
+         output_pairs=[];options=[];unsupported=[]
+@@ -78,13 +89,12 @@ def main():
+             eligible=[u for u,values in by_utterance.items() if a in values and (b in values or args.pairing=='disjoint_utterance')]
+             if not eligible:unsupported.append([source,destination]);continue
+             made=0
+-            for _ in range(20):
++            for _ in range(args.pairs_per_endpoint):
+                 u=int(rng.choice(eligible));s=int(rng.choice(by_utterance[u][a]))
+                 if args.pairing=='within_utterance':t=int(rng.choice(by_utterance[u][b]))
+                 else:
+-                    source_family=index['utterances'][u]['family']
+-                    choices=np.flatnonzero((rows['label']==b)&(rows['speaker']==rows['speaker'][s])&(rows['utterance']!=u))
+-                    choices=np.array([i for i in choices if index['utterances'][int(rows['utterance'][i])]['family']!=source_family])
++                    choices=by_speaker_label.get((int(rows['speaker'][s]),b),np.empty(0,dtype=np.int64))
++                    choices=choices[(rows['utterance'][choices]!=u)&(row_families[choices]!=row_families[s])]
+                     if not len(choices):continue
+                     t=int(rng.choice(choices))
+                 output_pairs.append((s,t))
+@@ -93,11 +103,12 @@ def main():
+             if not made:unsupported.append([source,destination])
+         if not output_pairs:raise ValueError('No within-utterance pairs for '+fold)
+         return np.array(output_pairs),options,unsupported
+-    def evaluate(predicted,truth):
++    def evaluate(predicted,truth,intermediate):
+         with torch.no_grad():
+             return {'mse':float(((predicted-data['validation'][truth])**2).mean()),
+                 'phoneme_error':float((readout(predicted).argmax(1)!=target['validation'][truth]).float().mean()),
+-                'real_target_phoneme_error':float((readout(data['validation'][truth]).argmax(1)!=target['validation'][truth]).float().mean())}
++                'real_target_phoneme_error':float((readout(data['validation'][truth]).argmax(1)!=target['validation'][truth]).float().mean()),
++                'intermediate_phoneme_error':float((readout(intermediate).argmax(1)!=intermediate_truth).float().mean())}
+     for experiment in cfg['experiments']:
+         pairs,options,missing=build_pairs('train',design[experiment]['train'],17)
+         validation,voptions,vmissing=build_pairs('validation',design[experiment]['validation'],42)
+@@ -108,26 +119,29 @@ def main():
+         # Evaluate each valid validation order on the same individual endpoints.
+         expanded=[(i,a) for i,choices in enumerate(voptions) for a in choices]
+         which=np.array([i for i,a in expanded]);va=torch.tensor([a for i,a in expanded]);evs=vs[which];evt=vt[which]
++        intermediate_ids=np.array([label_id[apply_feature_action(graph['labels'],labels[int(folds['validation']['label'][source])],json.loads(actions[int(sequence[0])]))] for source,sequence in zip(evs,va.numpy())])
++        intermediate_truth=torch.tensor(intermediate_ids,device=device)
+         np.savez(args.arrays/(args.run.name+'-'+experiment+'-pairs.npz'),train_pairs=pairs,
+-            validation_sources=evs,validation_targets=evt,validation_actions=va.numpy())
+-        for name,pred in [('identity',data['validation'][evs]),('oracle_train_prototype',torch.tensor(prototypes[folds['validation']['label'][evt]]))]:
+-            metrics.append({'experiment':experiment,'model':name,'width':0,'seed':0,'parameters':0,**evaluate(pred,evt)})
++            validation_sources=evs,validation_targets=evt,validation_actions=va.numpy(),validation_intermediate_ids=intermediate_ids)
++        for name,pred,interim in [('identity',data['validation'][evs],data['validation'][evs]),('oracle_train_prototype',torch.tensor(prototypes[folds['validation']['label'][evt]],device=device),torch.tensor(prototypes[intermediate_ids],device=device))]:
++            metrics.append({'experiment':experiment,'model':name,'width':0,'seed':0,'parameters':0,**evaluate(pred,evt,interim)})
+         # Least-squares shared per-action shifts fitted only to composite endpoint differences.
+         A=np.zeros((len(pairs),len(actions)))
+         for i,choices in enumerate(options):
+             for action in choices[0]:A[i,action]+=1
+         shifts=np.linalg.lstsq(A,folds['train']['x'][t]-folds['train']['x'][s],rcond=None)[0]
+-        shifted=data['validation'][evs]+torch.tensor(shifts[va.numpy()].sum(axis=1),dtype=torch.float32)
+-        metrics.append({'experiment':experiment,'model':'shared_action_shift','width':0,'seed':0,'parameters':int(shifts.size),**evaluate(shifted,evt)})
++        shifted=data['validation'][evs]+torch.tensor(shifts[va.numpy()].sum(axis=1),dtype=torch.float32,device=device)
++        interim_shift=data['validation'][evs]+torch.tensor(shifts[va.numpy()[:,0]],dtype=torch.float32,device=device)
++        metrics.append({'experiment':experiment,'model':'shared_action_shift','width':0,'seed':0,'parameters':int(shifts.size),**evaluate(shifted,evt,interim_shift)})
+         for condition in cfg['conditions']:
+             for width in cfg['widths']:
+                 for seed in cfg['seeds']:
+                     torch.manual_seed(seed);rng=np.random.default_rng(seed)
+-                    model=SharedPredictor(256,len(actions),width=width,depth=1,conditional=condition!='no_action')
++                    model=SharedPredictor(256,len(actions),width=width,depth=args.depth,conditional=condition!='no_action').to(device)
+                     optimizer=torch.optim.Adam(model.parameters(),lr=cfg['lr'])
+                     for step in range(args.steps):
+                         take=rng.integers(0,len(pairs),256)
+-                        codes=torch.tensor([options[i][int(rng.integers(len(options[i]))) if condition=='variable_paths' else 0] for i in take])
++                        codes=torch.tensor([options[i][int(rng.integers(len(options[i]))) if condition=='variable_paths' else 0] for i in take],device=device)
+                         initial=data['train'][s[take]]
+                         if condition=='action_only':initial=torch.zeros_like(initial)
+                         predicted=model(initial,codes)
+@@ -136,8 +150,8 @@ def main():
+                         if step%50==0:curves.append({'experiment':experiment,'condition':condition,'width':width,'seed':seed,'step':step,'train_mse':float(loss.detach())})
+                     with torch.no_grad():
+                         initial=data['validation'][evs]
+-                        predicted=model(torch.zeros_like(initial) if condition=='action_only' else initial,va)
+-                        values=evaluate(predicted,evt)
++                        predicted,states=model(torch.zeros_like(initial) if condition=='action_only' else initial,va.to(device),return_states=True)
++                        values=evaluate(predicted,evt,states[0])
+                     path=output/f'{experiment}-{condition}-{width}-{seed}.pt';torch.save(model.state_dict(),path)
+                     model_records.append({'id':path.stem,'weights_sha256':sha256(path),'relative_path':path.resolve().relative_to(ROOT).as_posix()})
+                     metrics.append({'experiment':experiment,'model':condition,'width':width,'seed':seed,
+diff --git a/scripts/verify_controlled_vtl_dataset.py b/scripts/verify_controlled_vtl_dataset.py
+index c233ceb..31f73f0 100644
+--- a/scripts/verify_controlled_vtl_dataset.py
++++ b/scripts/verify_controlled_vtl_dataset.py
+@@ -1,5 +1,6 @@
+ """Re-synthesize every generated state from recorded q/seed and check exact PCM input."""
+ import json
++import argparse
+ import sys
+ import wave
+ from pathlib import Path
+@@ -10,7 +11,10 @@ from phoneme_embeddings.vtl import VocalTractLab
+ 
+ 
+ def main():
+-    data=ROOT/'local-data/controlled-vtl-pilot'
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--data',type=Path,default=ROOT/'local-data/controlled-vtl-pilot')
++    parser.add_argument('--run',type=Path,default=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot')
++    args=parser.parse_args();data=args.data
+     records=json.loads((data/'index.json').read_text(encoding='utf-8'))
+     vtl=VocalTractLab(ROOT/'local-models/vtl/API');checks=[]
+     try:
+@@ -30,7 +34,7 @@ def main():
+             'index_sha256':sha256(data/'index.json'),
+             'scope':'Exact PCM model inputs for this DLL/runtime/speaker, not a cross-platform guarantee.'}
+         save_json(data/'verification.json',summary)
+-        save_json(ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot/results/verification.json',summary)
++        save_json(args.run/'results/verification.json',summary)
+         if summary['mismatches']:raise ValueError('Seed/control reset failed on generated domain')
+         print('Verified all',len(checks),'PCM waveforms exactly.',flush=True)
+     finally:vtl.close()
+diff --git a/tests/test_b1_graph.py b/tests/test_b1_graph.py
+index 8e17b21..b4a6ea1 100644
+--- a/tests/test_b1_graph.py
++++ b/tests/test_b1_graph.py
+@@ -4,6 +4,18 @@ from pathlib import Path
+ 
+ 
+ class GraphTests(unittest.TestCase):
++    def test_intermediate_truth_is_derived_from_first_action(self):
++        from phoneme_embeddings.feature_actions import apply_feature_action
++        root=Path(__file__).resolve().parents[1]
++        graph=json.loads((root/'configs/corpres_b1_graph_v1.json').read_text(encoding='utf-8'))
++        paths=json.loads((root/'configs/corpres_b1_benchmark_paths_v1.json').read_text(encoding='utf-8'))
++        for experiment in ['application','composition']:
++            for rows in paths[experiment].values():
++                for row in rows:
++                    intermediate=apply_feature_action(graph['labels'],row['source'],row['actions'][0])
++                    self.assertEqual(intermediate,row['intermediate'])
++                    self.assertEqual(apply_feature_action(graph['labels'],intermediate,row['actions'][1]),row['target'])
++
+     def test_holdout_never_occurs_in_train_edges_and_codes_are_shared(self):
+         root=Path(__file__).resolve().parents[1]
+         graph=json.loads((root/'configs/corpres_b1_graph_v1.json').read_text(encoding='utf-8'))

@@ -30,7 +30,7 @@ def main():
     action_ids={a:i for i,a in enumerate(actions)}
     prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) for i in range(len(labels))])
     model_directory=Path(config.get('model_directory',str(args.arrays/'models')))
-    readout=PhonemeReadout(256,len(labels));readout.load_state_dict(torch.load(model_directory/'phoneme-readout.pt',weights_only=True));readout.eval().requires_grad_(False)
+    readout=PhonemeReadout(256,len(labels));readout.load_state_dict(torch.load(model_directory/'phoneme-readout.pt',weights_only=True,map_location='cpu'));readout.eval().requires_grad_(False)
     by_utterance=collections.defaultdict(lambda:collections.defaultdict(list))
     validation=folds['validation']
     for i,(u,label) in enumerate(zip(validation['utterance'],validation['label'])):by_utterance[int(u)][int(label)].append(i)
@@ -80,12 +80,12 @@ def main():
             for width in config['widths']:
                 outputs=[]
                 for seed in config['seeds']:
-                    model=SharedPredictor(256,len(actions),width=width,depth=1,conditional=condition!='no_action')
+                    model=SharedPredictor(256,len(actions),width=width,depth=config.get('depth',1),conditional=condition!='no_action')
                     path=model_directory/f'{experiment}-{condition}-{width}-{seed}.pt'
-                    model.load_state_dict(torch.load(path,weights_only=True));model.eval()
+                    model.load_state_dict(torch.load(path,weights_only=True,map_location='cpu'));model.eval()
                     with torch.no_grad():z=model(torch.zeros_like(x) if condition=='action_only' else x,codes)
                     recorded=next(row for row in summary['metrics'] if row['experiment']==experiment and row['model']==condition and row['width']==width and row['seed']==seed)
-                    checks.append(abs(metrics(z)['mse']-recorded['mse'])<1e-8)
+                    checks.append(abs(metrics(z)['mse']-recorded['mse'])<1e-7)
                     outputs.append(z.numpy())
                 predicted_array=np.stack(outputs)
                 # Average per-example losses across seeds, not embeddings (no ensemble score).

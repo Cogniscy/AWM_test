@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-17_disjoint-context-control-v2",
-  "created_utc": "2026-11-17T21:02:07.934446+00:00",
+  "created_utc": "2026-11-17T21:39:58.188655+00:00",
   "kind": "training",
   "status": "completed",
   "code": {
@@ -250,6 +250,12 @@
       "sha256": "b0f9c90487c2171e39f9fde5d640974d12e0d430c1de1afc082cda795f8ffdd1",
       "bytes": 551,
       "kind": "json"
+    },
+    {
+      "path": "logs/training.txt",
+      "sha256": "71ba2dab8e3ce2a97c20f9e8989a6f541c705c3ded4fbc7f5df0c29562383075",
+      "bytes": 429,
+      "kind": "txt"
     },
     {
       "path": "models_manifest.json",
