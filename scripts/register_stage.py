@@ -29,7 +29,10 @@ def main():
     if args.kind in ('embedding_extraction','extraction_qa'):
         models=[{'id':'bshall-hubert-soft-v0.1','revision':'upstream release v0.1; retained implementation',
             'weights_sha256':sha256(checkpoint),'source':'https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt'}]
-    code=previous['code'] if previous and not args.resnapshot_code else code_snapshot(run)
+    execution=run/'execution_code.json'
+    if previous and not args.resnapshot_code:code=previous['code']
+    elif execution.exists() and not args.resnapshot_code:code=json.loads(execution.read_text(encoding='utf-8'))
+    else:code=code_snapshot(run)
     if args.models_file:
         models=json.loads(args.models_file.read_text(encoding='utf-8'))
         for model in models:model.setdefault('revision',code['commit']+' + retained source snapshot')

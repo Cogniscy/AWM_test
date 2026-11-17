@@ -10,7 +10,7 @@ import csv
 from pathlib import Path
 import numpy as np
 import torch
-from research_common import ROOT,save_json,sha256,environment
+from research_common import ROOT,save_json,sha256,environment,code_snapshot
 sys.path.insert(0,str(ROOT/'src'))
 from phoneme_embeddings.compositional import SharedPredictor
 
@@ -35,6 +35,7 @@ def main():
         'train_sets':[[0,1],[0,2],[1,2]],'heldout_atomic_sets':[[0],[1],[2]],'heldout_composition':[0,1,2],
         'no_early_stopping_or_final_test':True,'embedding_sha256':sha256(data/'embeddings.npz')}
     save_json(run/'config.json',cfg);save_json(run/'environment.json',environment())
+    save_json(run/'execution_code.json',code_snapshot(run))
     archive=np.load(data/'embeddings.npz',allow_pickle=False)
     records=json.loads((data/'index.json').read_text());by_id={r['id']:r for r in records}
     def tag(base,seed,actions):

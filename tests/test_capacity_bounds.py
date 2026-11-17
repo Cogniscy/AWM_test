@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from phoneme_embeddings.capacity_bounds import displacement_bounds
+from phoneme_embeddings.capacity_bounds import displacement_bounds,grouped_mse_floor
 
 
 class CapacityTests(unittest.TestCase):
@@ -13,3 +13,11 @@ class CapacityTests(unittest.TestCase):
 
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):displacement_bounds([[float('nan')]], [1])
+
+    def test_conflicting_targets_preclude_zero_deterministic_loss(self):
+        self.assertAlmostEqual(grouped_mse_floor([[0.],[1.]],[7,7])['empirical_lookup_mse_floor'],.25)
+        self.assertAlmostEqual(grouped_mse_floor([[0.],[1.]],[7,7],[1,3])['empirical_lookup_mse_floor'],.1875)
+        self.assertEqual(grouped_mse_floor([[0.],[1.]],[7,8])['empirical_lookup_mse_floor'],0)
+
+    def test_invalid_lookup_weights(self):
+        with self.assertRaises(ValueError):grouped_mse_floor([[0.]],[0],[0])

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import torch
-from research_common import ROOT,save_json,sha256,environment
+from research_common import ROOT,save_json,sha256,environment,code_snapshot
 sys.path.insert(0,str(ROOT/'src'))
 from phoneme_embeddings.compositional import SharedPredictor,PhonemeReadout
 from phoneme_embeddings.feature_actions import apply_feature_action
@@ -48,6 +48,7 @@ def main():
         'readout':f'new 256->128->42 GELU classifier, trained on train only, {args.readout_steps} updates; frozen thereafter',
         'model_selection':'last update; no test or early stopping','training_device':args.device,'pairs_per_endpoint':args.pairs_per_endpoint}
     save_json(args.run/'config.json',cfg);save_json(args.run/'environment.json',environment())
+    save_json(args.run/'execution_code.json',code_snapshot(args.run))
     data={fold:torch.tensor(rows['x'],dtype=torch.float32,device=device) for fold,rows in folds.items()}
     target={fold:torch.tensor(rows['label'],dtype=torch.long,device=device) for fold,rows in folds.items()}
     readout=PhonemeReadout(256,len(labels)).to(device);optimizer=torch.optim.Adam(readout.parameters(),lr=.002)
