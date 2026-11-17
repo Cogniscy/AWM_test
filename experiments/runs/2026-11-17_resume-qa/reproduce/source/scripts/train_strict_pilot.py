@@ -1,0 +1,140 @@
+"""Individual-segment development benchmark; heldout applications/compositions on validation only."""
+import argparse
+import collections
+import csv
+import json
+import sys
+from pathlib import Path
+import numpy as np
+import torch
+from research_common import ROOT,save_json,sha256,environment
+sys.path.insert(0,str(ROOT/'src'))
+from phoneme_embeddings.compositional import SharedPredictor,PhonemeReadout
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--arrays',type=Path,default=ROOT/'local-data/b1-strict-arrays')
+    parser.add_argument('--run',type=Path,default=ROOT/'experiments/runs/2026-11-17_strict-predictor-pilot')
+    parser.add_argument('--steps',type=int,default=300)
+    args=parser.parse_args();args.run.mkdir(parents=True,exist_ok=False)
+    output=args.arrays/'models';output.mkdir(exist_ok=True)
+    torch.set_num_threads(4);torch.manual_seed(17)
+    index=json.loads((args.arrays/'index.json').read_text(encoding='utf-8'))
+    labels=index['labels'];label_id={label:i for i,label in enumerate(labels)}
+    folds={fold:{name:np.load(args.arrays/fold/(name+'.npy')) for name in ['x','label','speaker','utterance']}
+           for fold in ['train','validation']}
+    graph=json.loads((ROOT/'configs/corpres_b1_graph_v1.json').read_text(encoding='utf-8'))
+    design=json.loads((ROOT/'configs/corpres_b1_benchmark_paths_v1.json').read_text(encoding='utf-8'))
+    actions=sorted({json.dumps(a,sort_keys=True) for experiment in ['application','composition']
+        for paths in design[experiment].values() for path in paths for a in path['actions']})
+    action_id={a:i for i,a in enumerate(actions)}
+    cfg={'role':'development pilot, no final test','steps':args.steps,'batch_size':256,'lr':.001,
+        'seeds':[17,42,2026],'widths':[16,64],'depth':1,'conditions':['no_action','fixed_path','variable_paths','action_only'],
+        'experiments':['application','composition'],'loss':'terminal MSE','pairing':'source and target within same utterance; fixed pairs across conditions',
+        'array_index_sha256':sha256(args.arrays/'index.json'),'path_design_sha256':sha256(ROOT/'configs/corpres_b1_benchmark_paths_v1.json'),
+        'readout':'new 256->128->42 GELU classifier, trained on train only, 600 updates; frozen thereafter',
+        'model_selection':'last update; no test or early stopping','training_device':'cpu'}
+    save_json(args.run/'config.json',cfg);save_json(args.run/'environment.json',environment())
+    data={fold:torch.tensor(rows['x'],dtype=torch.float32) for fold,rows in folds.items()}
+    target={fold:torch.tensor(rows['label'],dtype=torch.long) for fold,rows in folds.items()}
+    readout=PhonemeReadout(256,len(labels));optimizer=torch.optim.Adam(readout.parameters(),lr=.002)
+    counts=np.bincount(folds['train']['label'],minlength=len(labels))
+    weight=torch.tensor(1/np.sqrt(np.maximum(counts,1)),dtype=torch.float32);weight/=weight.mean()
+    loss_fn=torch.nn.CrossEntropyLoss(weight=weight)
+    generator=torch.Generator().manual_seed(17)
+    for step in range(600):
+        take=torch.randint(len(data['train']),(256,),generator=generator)
+        loss=loss_fn(readout(data['train'][take]),target['train'][take]);optimizer.zero_grad();loss.backward();optimizer.step()
+    readout.eval().requires_grad_(False)
+    torch.save(readout.state_dict(),output/'phoneme-readout.pt')
+    with torch.no_grad():
+        prediction=readout(data['validation']).argmax(1)
+    confusion=np.zeros((len(labels),len(labels)),dtype=np.int64)
+    np.add.at(confusion,(folds['validation']['label'],prediction.numpy()),1)
+    perclass={label:float(confusion[i,i]/confusion[i].sum()) if confusion[i].sum() else None for i,label in enumerate(labels)}
+    save_json(args.run/'results/readout.json',{'validation_accuracy':float(np.trace(confusion)/confusion.sum()),
+        'macro_accuracy':float(np.mean([v for v in perclass.values() if v is not None])),
+        'perclass_accuracy':perclass,'confusion':confusion.tolist(),'labels':labels,
+        'weights_sha256':sha256(output/'phoneme-readout.pt'),'not_historical_classifier':True})
+    prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) if counts[i] else np.zeros(256) for i in range(len(labels))])
+    pair_qa=[];metrics=[];curves=[];model_records=[]
+    def build_pairs(fold,paths,seed):
+        rng=np.random.default_rng(seed);rows=folds[fold]
+        by_utterance=collections.defaultdict(lambda:collections.defaultdict(list))
+        for i,(u,label) in enumerate(zip(rows['utterance'],rows['label'])):by_utterance[int(u)][int(label)].append(i)
+        groups=collections.defaultdict(list)
+        for path in paths:groups[path['source'],path['target']].append(path)
+        output_pairs=[];options=[];unsupported=[]
+        for (source,destination),routes in sorted(groups.items()):
+            if source not in label_id or destination not in label_id:continue
+            a,b=label_id[source],label_id[destination]
+            eligible=[u for u,values in by_utterance.items() if a in values and b in values]
+            if not eligible:unsupported.append([source,destination]);continue
+            for _ in range(20):
+                u=int(rng.choice(eligible));s=int(rng.choice(by_utterance[u][a]));t=int(rng.choice(by_utterance[u][b]))
+                output_pairs.append((s,t))
+                options.append([[action_id[json.dumps(action,sort_keys=True)] for action in route['actions']] for route in routes])
+        if not output_pairs:raise ValueError('No within-utterance pairs for '+fold)
+        return np.array(output_pairs),options,unsupported
+    def evaluate(predicted,truth):
+        with torch.no_grad():
+            return {'mse':float(((predicted-data['validation'][truth])**2).mean()),
+                'phoneme_error':float((readout(predicted).argmax(1)!=target['validation'][truth]).float().mean()),
+                'real_target_phoneme_error':float((readout(data['validation'][truth]).argmax(1)!=target['validation'][truth]).float().mean())}
+    for experiment in cfg['experiments']:
+        pairs,options,missing=build_pairs('train',design[experiment]['train'],17)
+        validation,voptions,vmissing=build_pairs('validation',design[experiment]['validation'],42)
+        s,t=pairs.T;vs,vt=validation.T
+        pair_qa.append({'experiment':experiment,'train_pairs':len(pairs),'validation_pairs':len(validation),
+            'train_endpoint_pairs_unsupported':missing,'validation_endpoint_pairs_unsupported':vmissing,
+            'validation_source_utterances':len(set(folds['validation']['utterance'][vs].tolist()))})
+        # Evaluate each valid validation order on the same individual endpoints.
+        expanded=[(i,a) for i,choices in enumerate(voptions) for a in choices]
+        which=np.array([i for i,a in expanded]);va=torch.tensor([a for i,a in expanded]);evs=vs[which];evt=vt[which]
+        for name,pred in [('identity',data['validation'][evs]),('oracle_train_prototype',torch.tensor(prototypes[folds['validation']['label'][evt]]))]:
+            metrics.append({'experiment':experiment,'model':name,'width':0,'seed':0,'parameters':0,**evaluate(pred,evt)})
+        # Least-squares shared per-action shifts fitted only to composite endpoint differences.
+        A=np.zeros((len(pairs),len(actions)))
+        for i,choices in enumerate(options):
+            for action in choices[0]:A[i,action]+=1
+        shifts=np.linalg.lstsq(A,folds['train']['x'][t]-folds['train']['x'][s],rcond=None)[0]
+        shifted=data['validation'][evs]+torch.tensor(shifts[va.numpy()].sum(axis=1),dtype=torch.float32)
+        metrics.append({'experiment':experiment,'model':'shared_action_shift','width':0,'seed':0,'parameters':int(shifts.size),**evaluate(shifted,evt)})
+        for condition in cfg['conditions']:
+            for width in cfg['widths']:
+                for seed in cfg['seeds']:
+                    torch.manual_seed(seed);rng=np.random.default_rng(seed)
+                    model=SharedPredictor(256,len(actions),width=width,depth=1,conditional=condition!='no_action')
+                    optimizer=torch.optim.Adam(model.parameters(),lr=cfg['lr'])
+                    for step in range(args.steps):
+                        take=rng.integers(0,len(pairs),256)
+                        codes=torch.tensor([options[i][int(rng.integers(len(options[i]))) if condition=='variable_paths' else 0] for i in take])
+                        initial=data['train'][s[take]]
+                        if condition=='action_only':initial=torch.zeros_like(initial)
+                        predicted=model(initial,codes)
+                        loss=((predicted-data['train'][t[take]])**2).mean()
+                        optimizer.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1.);optimizer.step()
+                        if step%50==0:curves.append({'experiment':experiment,'condition':condition,'width':width,'seed':seed,'step':step,'train_mse':float(loss.detach())})
+                    with torch.no_grad():
+                        initial=data['validation'][evs]
+                        predicted=model(torch.zeros_like(initial) if condition=='action_only' else initial,va)
+                        values=evaluate(predicted,evt)
+                    path=output/f'{experiment}-{condition}-{width}-{seed}.pt';torch.save(model.state_dict(),path)
+                    model_records.append({'id':path.stem,'weights_sha256':sha256(path),'relative_path':path.relative_to(args.arrays).as_posix()})
+                    metrics.append({'experiment':experiment,'model':condition,'width':width,'seed':seed,
+                        'parameters':sum(p.numel() for p in model.parameters()),**values})
+                    print(experiment,condition,width,seed,values['mse'],flush=True)
+    for name,records in [('metrics',metrics),('learning_curves',curves)]:
+        (args.run/'tables').mkdir(exist_ok=True)
+        with (args.run/f'tables/{name}.csv').open('w',encoding='utf-8',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
+    save_json(args.run/'results/pair_qa.json',pair_qa)
+    save_json(args.run/'results/models.json',model_records)
+    save_json(args.run/'results/summary.json',{'fits':len(model_records),'metrics':metrics,'final_test_evaluated':False,
+        'limitations':['Development subset; widths/steps are pilot choices, not a minimum-capacity proof.',
+            'Within-utterance observations are not counterfactual pairs.', 'New readout is an evaluator with its own errors, not ground truth.',
+            'Unsupported endpoint pairs excluded explicitly; coverage conditions scope of conclusions.']})
+
+
+if __name__=='__main__':main()

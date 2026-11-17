@@ -1,0 +1,31 @@
+{
+  "version": "exact-text-md5-families-v1",
+  "family_assignment": "sha256(sorted family members) first8hex mod10: 0..7 train,8 validation,9 test; pilot families development",
+  "speaker_axes": {
+    "train": [
+      "Alexander",
+      "Galina",
+      "Maria",
+      "Petr",
+      "Vladimir"
+    ],
+    "validation": [
+      "Mikhail"
+    ],
+    "test": [
+      "Victoria"
+    ]
+  },
+  "train_rule": "speaker=train AND family=train; development families reserved for pilot",
+  "validation_rule": "speaker=validation AND family=validation",
+  "final_joint_rule": "speaker=test AND family=test",
+  "diagnostics": [
+    "speaker=train,family=test: new text",
+    "speaker=test,family=train: new speaker, known text family"
+  ],
+  "limitations": [
+    "Exact normalized transcripts and metadata MD5 only; near-duplicate sentences not automatically removed.",
+    "Speaker population n=7; validation/test each one speaker.",
+    "Split frozen before new benchmark training; no causal claim."
+  ]
+}

@@ -1,0 +1,1702 @@
+[
+  {
+    "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1006",
+    "sha256": "862b4e5659464d8d4b3fe08a2f182077145effebb71028a575223ec6d7e86e4b",
+    "inputs": {
+      "wav": "61fa9304e199d609c95dfd625a6d01123cf584026aadb3a98d4ca9f01f3c53e3",
+      "b1": "1e97fe1fec7475470bf22379feadb529e8f1eab5dd276447cfe58e0b328ef978"
+    },
+    "metrics": {
+      "duration": 4.278639455782313,
+      "seconds": 0.4717748999828473,
+      "frames": 213,
+      "pooled": 42,
+      "segments": 45,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 452747264
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/obmen/mta1001-1500/mta1264",
+    "sha256": "a444515959c3a2a0986fc6fd09c824aa97e801211c688f144540ac0294a1265d",
+    "inputs": {
+      "wav": "e7c3a50e617f615eb07ecd7123b85b042461093819b6422a2cf0631f51eff07a",
+      "b1": "b5d9b07d780a148bc443a9e4fce110bf9708b9a9e4d0aef3a7ce3d7b40de941d"
+    },
+    "metrics": {
+      "duration": 3.9286621315192742,
+      "seconds": 0.03935769997769967,
+      "frames": 196,
+      "pooled": 29,
+      "segments": 32,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 487229952
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb2001-2500/mtb2138",
+    "sha256": "efd4444905a42880851c8e068825f6563d8f636b48dda82a77d3fcea0ba5f5d3",
+    "inputs": {
+      "wav": "6bae680611c19b14bb9e5849111ed54e5e9307e71fc829f24e78a91358259450",
+      "b1": "fffa4c59e870933f2020ecdafc7d06d983fdd7b10317f43ad7d87c655431565f"
+    },
+    "metrics": {
+      "duration": 1.8540589569160997,
+      "seconds": 0.04687670001294464,
+      "frames": 92,
+      "pooled": 15,
+      "segments": 16,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 447166464
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/zakaz/mza0001-0500/mza0043",
+    "sha256": "188cc756358b5ed9c01e81031ceac52865aea2c347a98bb3c29ef13818addfc0",
+    "inputs": {
+      "wav": "ceefe05af699e7bc95ed6c992887174f536ebb35ba22d591319b081f9a0d3e94",
+      "b1": "72849a31c92c9fcc42f70fea0ba38756e99f7c6d1591266b6060d639f9da21a2"
+    },
+    "metrics": {
+      "duration": 4.80077097505669,
+      "seconds": 0.6168319999997038,
+      "frames": 240,
+      "pooled": 32,
+      "segments": 33,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 462142976
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0661",
+    "sha256": "81b26edc6b0705601f1d3ca2fef99171b079b6f2731b2ba74e467c44b1f26cd5",
+    "inputs": {
+      "wav": "8f5d8f5c26da7b8eaaadc58e11ed249c25eda717ca8a8a56f48920ae07e835af",
+      "b1": "7a592ea339d0d683ae114de2082ba92d1e4c1fd198f778f95af735b7c806a27b"
+    },
+    "metrics": {
+      "duration": 3.8387755102040817,
+      "seconds": 0.06134620000375435,
+      "frames": 191,
+      "pooled": 34,
+      "segments": 36,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 486249472
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0501-1000/mts0644",
+    "sha256": "be8152191cc6da563661dbfd870cc68130310f602ab533549551c6dc57e5a7cc",
+    "inputs": {
+      "wav": "06b2784c6ce2d809008e977a2e1aecd3f974b313c61577a9185a03bacd61686a",
+      "b1": "eea6d68b044e8d0c39c173539c907e3086d0318c6f70987d82db5b724766689f"
+    },
+    "metrics": {
+      "duration": 2.6504761904761907,
+      "seconds": 0.05256389998248778,
+      "frames": 132,
+      "pooled": 14,
+      "segments": 15,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 462782464
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-poezda/mtp0001-0500/mtp0141",
+    "sha256": "f7d09da02bade02abc8bc46a9419fccfa2a3367cd27f0bd103328fc6c3a4acc5",
+    "inputs": {
+      "wav": "d7ddb399fd5359d407958ff0a41011c5ceb2a4c1b9f3818f97f1c532fc5a0852",
+      "b1": "057b4d9539a6601327645a6f31d149544fc698d40098eb545987d670a0b1f11c"
+    },
+    "metrics": {
+      "duration": 1.1609977324263039,
+      "seconds": 0.05193509999662638,
+      "frames": 58,
+      "pooled": 11,
+      "segments": 12,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 432996352
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1754",
+    "sha256": "9d87ab853f52268c4bcf45a6f8ef117dd143bfaa2b618db2679680002ba4acc3",
+    "inputs": {
+      "wav": "873383f82166653df2698f578cba799b86ea649c76afc7facaa414a479a4d0b0",
+      "b1": "3c3b0fe21e24acf7433fbd136562dd5e69975daefd76f97e492876b385036268"
+    },
+    "metrics": {
+      "duration": 4.107755102040817,
+      "seconds": 0.0584757000033278,
+      "frames": 205,
+      "pooled": 41,
+      "segments": 43,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 491025408
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1165",
+    "sha256": "261693edea92c487399ee089821b9b05e5075d56b6ff2f47bfa22df61042f83d",
+    "inputs": {
+      "wav": "a13fa4935f7423fd759437558a84dc4f0ae9b513d8392326930530449dd3d83c",
+      "b1": "28a5cdee2dff4e4a36470889bdeaaf6c1d1473937b78cd2654f006afdbf84977"
+    },
+    "metrics": {
+      "duration": 2.1946938775510203,
+      "seconds": 0.04362109999055974,
+      "frames": 109,
+      "pooled": 14,
+      "segments": 15,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 452834304
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb1001-1500/mtb1156",
+    "sha256": "3e63d3cbad392560fe79ba9eaa28440fd4d3c37392aff685ee8bbe9700d73a82",
+    "inputs": {
+      "wav": "7f09e6ba840aa57625062cb67a1dfca1c36311e85e6c287cf083b54571326bfb",
+      "b1": "ccf98c2ffef19834ef51a207c8781a0cc9a677bd584b33a05289222f6d93e9f7"
+    },
+    "metrics": {
+      "duration": 4.039863945578231,
+      "seconds": 0.045567299996037036,
+      "frames": 201,
+      "pooled": 34,
+      "segments": 36,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 490346496
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1178",
+    "sha256": "23eaa9e4c221ed4da0956d9f906999f010a77f5a394b0f87000d8e932c950ec2",
+    "inputs": {
+      "wav": "be3a57bf7bc216472ba8f7ab506ba6729de42fb4da1a7e092fb4509c3bd51880",
+      "b1": "67312928077d5607fb724e7bf4879b7c81c3fe719b69ad8ad8a7b7b026a65781"
+    },
+    "metrics": {
+      "duration": 2.3482086167800453,
+      "seconds": 0.05095499998424202,
+      "frames": 117,
+      "pooled": 17,
+      "segments": 19,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 455893504
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb0501-1000/mtb0757",
+    "sha256": "635c0b9124831013423993c4bf3ecc359dbf188f2452465638b5f46764c5eb0e",
+    "inputs": {
+      "wav": "70b81c21d18a609080c953b514edf42db14cd36da6afe95df6a06ee6391fb66e",
+      "b1": "ed794c6333a7bda805704159e509557f569cc1a259cfaf93e96a2172ba0bf539"
+    },
+    "metrics": {
+      "duration": 2.7080725623582764,
+      "seconds": 0.06735840000328608,
+      "frames": 135,
+      "pooled": 30,
+      "segments": 31,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 462980608
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0501-1000/mts0549",
+    "sha256": "df0a005a1d4278441c9c436555e0da398c09d1eb062548d2ef8891a3b66c51e0",
+    "inputs": {
+      "wav": "ecb701cb8daa3701c443922ee4fe56797e4269d1c972f1b77e698ecd253827f1",
+      "b1": "769e4b51698defbb24bd5cd78dbb9440e3f73472502b3c47500246496af8288a"
+    },
+    "metrics": {
+      "duration": 3.442176870748299,
+      "seconds": 0.05209750001085922,
+      "frames": 172,
+      "pooled": 10,
+      "segments": 11,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 477627904
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/ohota/mtc1501-2000/mtc1764",
+    "sha256": "0f0775b550945127d362581591afd1df2107c2a68307d3f0eb7c3d6f187c94c5",
+    "inputs": {
+      "wav": "57722b9c0eb2e5e4e35966d000567e7aafc878b85644cde14404c60ab1d6338e",
+      "b1": "14e05fac63be3656f710e35eccec6c1350e5ebdc2eb524be2bc59c95533d931b"
+    },
+    "metrics": {
+      "duration": 1.748390022675737,
+      "seconds": 0.05418040000949986,
+      "frames": 87,
+      "pooled": 14,
+      "segments": 15,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 443892736
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/abbrev/mab0001-0500/mab0221",
+    "sha256": "5d626672a76cf82d9fd23b17b2eebbca53982ede52d144351da890f56f4f6166",
+    "inputs": {
+      "wav": "23046553f2b952b61b69a19e48f01af689f7d167c64ffb96c16ae61d87a0c069",
+      "b1": "5d0a8819fedd35e66495efa614654e970c42f5a06107b5df4ddb07a7c237aa2a"
+    },
+    "metrics": {
+      "duration": 2.174013605442177,
+      "seconds": 0.03700129999197088,
+      "frames": 108,
+      "pooled": 7,
+      "segments": 8,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 452493824
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0241",
+    "sha256": "d7b615190d4b6c1f4d7fba47c3b9a3770ce2622491db36a054fe65cd897bdf68",
+    "inputs": {
+      "wav": "e4bf47121094fc9214d2c0720bea1316e7dff8592ddfdf6282ee97b755e79e63",
+      "b1": "1bbd7e2c7758a3a45862009c98250acde699247c107130771d7d76dc83847935"
+    },
+    "metrics": {
+      "duration": 5.514784580498866,
+      "seconds": 0.05406380002386868,
+      "frames": 275,
+      "pooled": 48,
+      "segments": 49,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 500313088
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/obmen/mta0501-1000/mta0902",
+    "sha256": "6115c27aa3a70207ee33ec1817145906f1be3629daf2eca99b44a0aac7fefb3b",
+    "inputs": {
+      "wav": "017c22ef758f91c54a0cbe15f52ffa169ae71f679dcdcfc78dbe78f93deafdc9",
+      "b1": "1fca6d4e18999ac699d40ad7908b7fe1359dbdd9dc97733e9b10652e17aae818"
+    },
+    "metrics": {
+      "duration": 3.611337868480726,
+      "seconds": 0.04900130000896752,
+      "frames": 180,
+      "pooled": 41,
+      "segments": 43,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 480945152
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/rebenok/mtb1501-2000/mtb1568",
+    "sha256": "af8d7a154f6963b571ed8e435f1669a5c67659c6f182b02a2dff15cc97dc7524",
+    "inputs": {
+      "wav": "e8c2cd1f8d655dc03d8e6869cb5b56b44d63f9a0ad17b7402af4ee70e17dc694",
+      "b1": "6920fef6477ce7c26bd66e7c27b6eb33c49baf61584a515d765961ec18c4e457"
+    },
+    "metrics": {
+      "duration": 4.785804988662131,
+      "seconds": 0.04526569999870844,
+      "frames": 239,
+      "pooled": 46,
+      "segments": 47,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 488275968
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/ohota/mtc0001-0500/mtc0019",
+    "sha256": "39abdee80123ea7604530bea2337fcb4c4089f215282e5178d8bd5116914a7f7",
+    "inputs": {
+      "wav": "431b826a050d99febe5b3678fc35c06e6d0e836c322ba349e22fa636315fe115",
+      "b1": "3dcb8c094de1de7ddc8f887db0807c40785bff1bc30f9eef06eb02d1da6674c2"
+    },
+    "metrics": {
+      "duration": 1.6212698412698412,
+      "seconds": 0.0532383999961894,
+      "frames": 81,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 442364928
+    }
+  },
+  {
+    "stem": "CORPRES/Alexander/Base/a_corr/sot/mts0001-0500/mts0269",
+    "sha256": "2a24c83acbb2c0e6ce6f4126ebf94f2c6f9cc96328cdea07ce47bd65f4e32fa9",
+    "inputs": {
+      "wav": "c8b6a8624fc12699e327b717755fa4790af19b7c5f881dbd91921bfdd1dd3515",
+      "b1": "f3037c71a1fe75f043a1eb8d0a2b591c3b1a0a994350e5bc67db58474ad73a1f"
+    },
+    "metrics": {
+      "duration": 2.9838095238095237,
+      "seconds": 0.13514020000002347,
+      "frames": 149,
+      "pooled": 15,
+      "segments": 16,
+      "speaker": "Alexander",
+      "cuda_peak_allocated": 468485632
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0746",
+    "sha256": "43824804795b675b9d7acf240bedc978f21608716799e5c0286d43420fee560e",
+    "inputs": {
+      "wav": "f047e1b43b61efa9a8ca3cf8f54ea05ba34d84731a57f4a4eb83c8702ddc2e14",
+      "b1": "018007dab64bd40aeac3d42d8a84946d5a0b76f066b50b94e03fcd429f1038a3"
+    },
+    "metrics": {
+      "duration": 5.441179138321996,
+      "seconds": 0.12738469999749213,
+      "frames": 272,
+      "pooled": 63,
+      "segments": 64,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 499095552
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr03436",
+    "sha256": "6d6aa7ad397035fb678eb09a3c40a99f2e086017d322c9e519cbe30464b23586",
+    "inputs": {
+      "wav": "8d78d96f9c23b991040dbe31b25e253a4b94f2b7ae28b28857cb68e1b8903a7d",
+      "b1": "b098daa956ea127688e956eef0c43d1e0e95643cf394e9ef0d179d4c917e4fad"
+    },
+    "metrics": {
+      "duration": 4.142902494331066,
+      "seconds": 0.05302660001325421,
+      "frames": 207,
+      "pooled": 35,
+      "segments": 38,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 491373568
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0469",
+    "sha256": "ea7a2e0edae412d37b198e146881a2cefa8e8b4919439027f05247e415b7f995",
+    "inputs": {
+      "wav": "858128674f25a8c2ca5a30824cba9101c8f748651d0c816bba2ae67f1773c797",
+      "b1": "5c38514c2c6df2adfe770aa77d8a5df8527cfd08a26d8aaa6893aa77682bad32"
+    },
+    "metrics": {
+      "duration": 2.6886621315192745,
+      "seconds": 0.05446670000674203,
+      "frames": 134,
+      "pooled": 20,
+      "segments": 21,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 462912512
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr02559",
+    "sha256": "68ec3a4c5447a7de7e7f2411d42c031b77a9607ebf290e60b3671644522d4e86",
+    "inputs": {
+      "wav": "19288706e0cd481f8bd9f53a84f9da10f5b304c594ee018955efc0577e08b4f7",
+      "b1": "556929880ee7f3549ba6fc7d94017b9bcae2174abb08723961c8f483164f266f"
+    },
+    "metrics": {
+      "duration": 3.749750566893424,
+      "seconds": 0.042595500010065734,
+      "frames": 187,
+      "pooled": 39,
+      "segments": 41,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 483921920
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0093",
+    "sha256": "234eb4184323ff2543d3e1b5bb94e38dbe6497b906fef3c290fbac6bf6041f90",
+    "inputs": {
+      "wav": "c3ab41c8092e42bc6c21d6aad6a5b77ad8657cdbf542d40585acdefd095e9ed4",
+      "b1": "0924c3be7e098adb53f1358b8212465fef1f5dd0ef8eb4b2ba5d7dcd0d5eae3e"
+    },
+    "metrics": {
+      "duration": 5.8459410430839,
+      "seconds": 0.05610740001429804,
+      "frames": 292,
+      "pooled": 65,
+      "segments": 67,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 505782784
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0686",
+    "sha256": "138dcf62d44d6dea33c05da02d885c1e3a00f31732e81332f972514ed041448e",
+    "inputs": {
+      "wav": "6bd8a5edf0fdced30115d5825b9015a5bc590859524f577f9c40e30926ddd139",
+      "b1": "754cabd0df2830891ca451e638a305c46b90440a6afbd3deab442e5d31aee787"
+    },
+    "metrics": {
+      "duration": 3.8535147392290248,
+      "seconds": 0.0689309999870602,
+      "frames": 192,
+      "pooled": 39,
+      "segments": 40,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 486394880
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0385",
+    "sha256": "d9e409fbbe2149c5aea52af62e68a048bcdae50aaa1ec57fab27b399bb4fc82e",
+    "inputs": {
+      "wav": "628e2fe234a7fab76e1c6a90f59d3d25bcf587ed9a6b8b588edb7315d6f33b45",
+      "b1": "7de1e1eb7c18d65e280b6bff1f1df7f7425cef08be059075b46339f7f09f2412"
+    },
+    "metrics": {
+      "duration": 1.5796825396825396,
+      "seconds": 0.05817979999119416,
+      "frames": 78,
+      "pooled": 11,
+      "segments": 12,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 441552896
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0097",
+    "sha256": "b723992fe498a9fa9c006399d19ac388191ef0ff4dd172b60a15a8f4daf0cc06",
+    "inputs": {
+      "wav": "611d1b5378ee6e34d0f9f9c9a14f82d3ad1c9c8cc07c40328b3dc8311869696a",
+      "b1": "da82cf5203ea428a70fa792eacf34240e76720ba767a05a3c09a8440d176a44d"
+    },
+    "metrics": {
+      "duration": 4.166575963718821,
+      "seconds": 0.052458700025454164,
+      "frames": 208,
+      "pooled": 47,
+      "segments": 49,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 492961792
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr02946",
+    "sha256": "6d6ecaf936ddff79594054b1f23ffbbb41f05960f8e796706bfd9d06c5291337",
+    "inputs": {
+      "wav": "df199c0484f518883c5c158e7d4bf8bfb067491c22c6a9fa87343b4da5767f57",
+      "b1": "aff23f45077a429bc28f8fac5a79239c003efc6803c9b705f04b78b79b77f71f"
+    },
+    "metrics": {
+      "duration": 3.809433106575964,
+      "seconds": 0.048826899990672246,
+      "frames": 190,
+      "pooled": 42,
+      "segments": 46,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 484740608
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr01503",
+    "sha256": "e60f0805101ad80bea00ef58100a5525062de2a47bb1317aaa4e95524dbea38d",
+    "inputs": {
+      "wav": "e762abd334bb1aea6bebed880fc554aee32efdbc78863a7706ab11370d442068",
+      "b1": "ed6ef20eb876483ff66bc25b3fc8a533fa084bc1d294975bfe1b0ece93e8e3ac"
+    },
+    "metrics": {
+      "duration": 3.051156462585034,
+      "seconds": 0.056046700017759576,
+      "frames": 152,
+      "pooled": 30,
+      "segments": 32,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 469856768
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr03676",
+    "sha256": "c982dfd4a432764ed37f6c69e4d8dc9f7483c19ea9867c50ebf8bf48118379b3",
+    "inputs": {
+      "wav": "b235036f6415a37b88a46affcdb96e6382c49ed83f9acdcfe04f778c2ee95858",
+      "b1": "9a600bbf9c6c389e3cdcbb8e34cce7137dcec875e1ff07134617389f29cdfcac"
+    },
+    "metrics": {
+      "duration": 3.883265306122449,
+      "seconds": 0.066129999991972,
+      "frames": 194,
+      "pooled": 35,
+      "segments": 37,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 486691840
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr00900",
+    "sha256": "f9b9dddb332c09cd74ebe86a81743175efc4004d9bba65e9de0f5d4ddc72cff2",
+    "inputs": {
+      "wav": "8977d9c3a866c1cf1a541ea0c0cfeac9ee7f35372b027e12096bc38b89dde9f5",
+      "b1": "d73be6d92246af1319b0e95eea5cf5f982e2998f10eb370b119bb05b6548a204"
+    },
+    "metrics": {
+      "duration": 5.3277551020408165,
+      "seconds": 0.06428229997982271,
+      "frames": 266,
+      "pooled": 53,
+      "segments": 56,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 497931776
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr01529",
+    "sha256": "96101301b205ec8c2185fa0b053d74aad54903a6ff9a1843bb13a6b36a12ab53",
+    "inputs": {
+      "wav": "161654c1ac36497795f08552692bf6839aea6b577d893c7e58efb761583d4237",
+      "b1": "4eeac4c361727ec03dc15a60ec486c3014451b25e617bd2b0df08e38c7285826"
+    },
+    "metrics": {
+      "duration": 4.299682539682539,
+      "seconds": 0.07678740000119433,
+      "frames": 214,
+      "pooled": 36,
+      "segments": 38,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 480251392
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0501-1000/stb0518",
+    "sha256": "f6686c106d1187999f8900c153ceca942a99f6d8f7c6c20f58fafc2e35816ec2",
+    "inputs": {
+      "wav": "c82718c05999a1a5a9390103dfbca43f1d5442b95fb1571c9ea7c0aaacaa4c53",
+      "b1": "69ba9be912b48e83c963ef89801bc10f3e2eb28136288c74e694bee658c0ee30"
+    },
+    "metrics": {
+      "duration": 2.767301587301587,
+      "seconds": 0.07713750001857989,
+      "frames": 138,
+      "pooled": 33,
+      "segments": 34,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 464122368
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0417",
+    "sha256": "51bf7e2d1cae939aa3349f85bf415cae053c438b409fba1a6fa3d46dffc9d918",
+    "inputs": {
+      "wav": "0292c62ecaacc4c4fe78d5ea7011cbee9f185f669ce694748ec38e54167330b2",
+      "b1": "35735935c4136e0c8ae6b33fc6ea59556e485a414e4626a85ac96c2a5a4822a9"
+    },
+    "metrics": {
+      "duration": 1.2695238095238095,
+      "seconds": 0.04336899999179877,
+      "frames": 63,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 434672128
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr01914",
+    "sha256": "a63595df2ad03fdd0e4603061f5f8ad7d651eb8805d66c3156875b3a899bcb8a",
+    "inputs": {
+      "wav": "3967c55cb0d456cf60eb725f3c07d8efbf2d97a44c76519b3aed1d8761751bcf",
+      "b1": "b5ad3ee9056e1041cda775eeb7ed31d80a2b551089a0d356c28154a8415b8b31"
+    },
+    "metrics": {
+      "duration": 4.837732426303855,
+      "seconds": 0.04153190000215545,
+      "frames": 241,
+      "pooled": 42,
+      "segments": 45,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 489132544
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr01617",
+    "sha256": "bf0bc4987dad6345b7491f8e17101105b4dbde4d1a27250dba4d525f7ba1e152",
+    "inputs": {
+      "wav": "efd66215499e80aba1f5ae8a215aca5f8819e5e4bad411f16343613b01576769",
+      "b1": "b2cc882ab870b924b3ae834cdeedd53b86316726c58b9cb5dee640fe1d675feb"
+    },
+    "metrics": {
+      "duration": 2.4761451247165533,
+      "seconds": 0.0458321999758482,
+      "frames": 123,
+      "pooled": 22,
+      "segments": 25,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 458265088
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/hand/rebenok/stb0001-0500/stb0005",
+    "sha256": "3d97c24ad5b1c27aba380a23b03fed7ff2f7f9c28159754eccf20b7d1df9563e",
+    "inputs": {
+      "wav": "b42ceff26853d96c0f3f3142e55dd1f73d0eb48c93e7d8b8596181cd616af51a",
+      "b1": "8bd63aba01c14cc1be0bca038fe485ae8841f64c0efe11c376e9ea588027b156"
+    },
+    "metrics": {
+      "duration": 1.6449433106575964,
+      "seconds": 0.05398870000499301,
+      "frames": 82,
+      "pooled": 11,
+      "segments": 12,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 441923584
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr03588",
+    "sha256": "21050baf666ab2f3f54e0a936ebc7d5d58a073276942c28bf8e135ba73711128",
+    "inputs": {
+      "wav": "7f005f6a1062909982b1b13144827130af36938cd18a9283f879c34f67a261f6",
+      "b1": "bfc206cf06db7a719382b15ce90e88441212d9b82713df4f1a9b9bc87cc076bc"
+    },
+    "metrics": {
+      "duration": 3.7891156462585034,
+      "seconds": 0.06176480001886375,
+      "frames": 189,
+      "pooled": 43,
+      "segments": 45,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 484404224
+    }
+  },
+  {
+    "stem": "CORPRES/Galina/Base/auto/usr03714",
+    "sha256": "f8bbb2c095cee6fadf1494eb6b39c6fc883ce5a2f2f9f872a32aa949ef1108e6",
+    "inputs": {
+      "wav": "3fba5315bffa2a8df0075aa7385977941fa6a1c469f9cb4fad1469120275bf55",
+      "b1": "4f82c8858323ece489357efe0fbbcbe176fe6011392ee8c0031b08820292879b"
+    },
+    "metrics": {
+      "duration": 2.7686621315192745,
+      "seconds": 0.0375363000202924,
+      "frames": 138,
+      "pooled": 29,
+      "segments": 30,
+      "speaker": "Galina",
+      "cuda_peak_allocated": 464143360
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/obmen/cta1001-1500/cta1348",
+    "sha256": "877c784a7221cfbd426b23f4c35651fa5a3372bb1e0a6b46d1a7ace541ae2af9",
+    "inputs": {
+      "wav": "231508b3ecd004e9cac410d486b735b96ca1cff2d7041c73d38518cf358e88eb",
+      "b1": "9724a82d759eda6cd089d92c4830dfb9b8305e0762f50e63ec50555ad08b175b"
+    },
+    "metrics": {
+      "duration": 1.3055328798185941,
+      "seconds": 0.03512260000570677,
+      "frames": 65,
+      "pooled": 9,
+      "segments": 10,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 435264512
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0261",
+    "sha256": "e7e9312ddb146aeb0fa88f596a6361b8ed0e81072efece871f6a9a1b4f9b007f",
+    "inputs": {
+      "wav": "51428ead8d7bfc04b304045c640195d8301b73240268fa9405a4d2accd2cea44",
+      "b1": "fb88779961e80eacf0f84b5dbd67e94c414aec339d9718401ca0da53cb50f57b"
+    },
+    "metrics": {
+      "duration": 3.335011337868481,
+      "seconds": 0.039575800008606166,
+      "frames": 166,
+      "pooled": 14,
+      "segments": 15,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 475334144
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0146",
+    "sha256": "4897858572ed9eecb468ed9001f4058186961d3acfeef1dbacb0e440312be870",
+    "inputs": {
+      "wav": "308d4ff8cb7b86408859e929623ce7f3ddc578012bd2fdd4539572e5f4444a08",
+      "b1": "a7b50a79296e98c0afb618716b524fac4e96d489d2eddaf2a8ab02aba95ddd6f"
+    },
+    "metrics": {
+      "duration": 2.517687074829932,
+      "seconds": 0.03773619999992661,
+      "frames": 125,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 459214336
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/alph/cal0001-0500/cal0050",
+    "sha256": "4932de7837b60afa7d33f75bbfd366ec6be9fb50531c707fbe035bf198b8b10b",
+    "inputs": {
+      "wav": "977a7696585429452ada35bdb7baf9be4c4432ad50484bfeba2a9f2c7502894f",
+      "b1": "b2747f9eb7ca23e14b537be1c3ab14f7072a9258d3b423dbd5ba9425a24796ef"
+    },
+    "metrics": {
+      "duration": 1.087437641723356,
+      "seconds": 0.02883049999945797,
+      "frames": 54,
+      "pooled": 2,
+      "segments": 3,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 431668736
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0157",
+    "sha256": "b7df138d299688aa93ebcffa2405ca3e5a3685bd2192ed40ad7bac7188dc6b7b",
+    "inputs": {
+      "wav": "7232ddb195a1ad1c93976037d33e37f74d12737cd5590506a71def85efb94b47",
+      "b1": "3d1b01c230d3568486f4024f8214ad57dad9d2bf77de381ce01f70aa4b4ab258"
+    },
+    "metrics": {
+      "duration": 3.680408163265306,
+      "seconds": 0.03306099999463186,
+      "frames": 184,
+      "pooled": 17,
+      "segments": 18,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 482346496
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/tur/ctu0001-0500/ctu0005",
+    "sha256": "60707498c0214193c867f89c9a7364c2962ee5a44b972f8a766776746fd96f44",
+    "inputs": {
+      "wav": "5fe55c6207a8dee5b514ffcbcaed944c021ef1f0a34d0c8079aa462f8563fe8a",
+      "b1": "d2ea2d300f0b80d45a4cf9cbacc86c18373ca2aaec89daf84cee658e22449d9e"
+    },
+    "metrics": {
+      "duration": 3.3412698412698414,
+      "seconds": 0.04831220000050962,
+      "frames": 167,
+      "pooled": 12,
+      "segments": 13,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 475437568
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/bank/cbn0001-0500/cbn0057",
+    "sha256": "6f3a368cb38be9e90a844c3f9784c1fa929b7f1a55599632cba95fda4ca21475",
+    "inputs": {
+      "wav": "0ceeaeaf470b3df107a8340f04358026655bc140d83e02d494774afc53e7f691",
+      "b1": "0826a91fcafe8e42f11a429d7d5cdb1dfb16f66957bef6ad2c5eafeed83458b7"
+    },
+    "metrics": {
+      "duration": 4.615646258503402,
+      "seconds": 0.03845229998114519,
+      "frames": 230,
+      "pooled": 34,
+      "segments": 36,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 485468672
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0463",
+    "sha256": "0e1a1b8bcdfe1dd61877fd10fc1fe48964408880099485891fc92a059b696c73",
+    "inputs": {
+      "wav": "359f5c02a519ac50c2ee56b9ba83fbc24487aedfcbae5761dfc481a4894d1b7a",
+      "b1": "a85252caf81a8aac48c57a802b70175bd66e260d97c3132f704d02da0e161db4"
+    },
+    "metrics": {
+      "duration": 3.7248979591836733,
+      "seconds": 0.04254750002291985,
+      "frames": 186,
+      "pooled": 40,
+      "segments": 42,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 483673088
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0275",
+    "sha256": "b8e1eecca8fb1e91e9b19ec733e7e0b1d260bbdb41d7fcb2aa7f92333961c079",
+    "inputs": {
+      "wav": "00d251c32abc705ae998960606bef66673ef68d8a1305b6f0813b4cd2e00d7c2",
+      "b1": "f4dddada3995e890790c2b7bf0e8a4bf9addf81551e5503644439de55110a187"
+    },
+    "metrics": {
+      "duration": 5.744671201814059,
+      "seconds": 0.0553799000044819,
+      "frames": 287,
+      "pooled": 65,
+      "segments": 67,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 504111104
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/frazy/cf0001-0500/cf0221",
+    "sha256": "cf343a788b96bc7a481166569487e22a8e8d59ed8192a286aaabfaa29dc06b9e",
+    "inputs": {
+      "wav": "d894c16c20ea39ba7e46055e9e0be1e1639f844979d926f6265d85024c20d0fb",
+      "b1": "93cc671302eb1ad13e317f52888e0f028e2aeda53e0a8a9cbb1fcdbbabb2ef43"
+    },
+    "metrics": {
+      "duration": 1.9168707482993197,
+      "seconds": 0.03290970000671223,
+      "frames": 95,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 447461376
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0677",
+    "sha256": "dc37bd9700aed5fce3e5a68dec9975d3fc334419b0b1a7ea8c0797bd44711a77",
+    "inputs": {
+      "wav": "dcfcc14e41771a61e75e83512b35cb482e407561fa446cab129c25bc967e5f48",
+      "b1": "e69c4de30bdd6e9ecd37a8548fd736e7c23882263440647f186099b4726c1ffd"
+    },
+    "metrics": {
+      "duration": 4.021541950113379,
+      "seconds": 0.05738689997815527,
+      "frames": 201,
+      "pooled": 19,
+      "segments": 20,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 489029632
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0457",
+    "sha256": "bb8669e2a44df508878894f8ecafb36c430f9c0d879a6fb96541d82b1ee3a6f4",
+    "inputs": {
+      "wav": "4b5060a9db908b869587331ee89a97124f0dcff7079c00b8228cbaa9a51c0649",
+      "b1": "41a2848c3379b3838d150f6cd88a461472ce6de8416f9e8d7fc5e4c384b803b0"
+    },
+    "metrics": {
+      "duration": 3.207074829931973,
+      "seconds": 0.06814660000964068,
+      "frames": 160,
+      "pooled": 38,
+      "segments": 39,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 473665536
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0290",
+    "sha256": "505cf5054786c8d27b0af64ec8ac88faa2b949653c8983b701f91ca423dff956",
+    "inputs": {
+      "wav": "4ee3122b12139efdeda6e867a791ac7c85586d2f3b2b1899a06be8f409cbc89d",
+      "b1": "d864445902f73ff091a2ff484371b3e832c5d988fb5177a2a89a6c9a76dba4af"
+    },
+    "metrics": {
+      "duration": 4.951700680272109,
+      "seconds": 0.053750300023239106,
+      "frames": 247,
+      "pooled": 37,
+      "segments": 38,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 491014656
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0074",
+    "sha256": "bb096212e1dbe83e0fb3ab573a0e043d5a2670d329f9af075ed9de242bee7c2c",
+    "inputs": {
+      "wav": "66f4d034dc6c82df6fb20e1c06dbe9b4033132e3e530df94d310cb877aac184f",
+      "b1": "0fedcd3ab661cd6899425c0d582914b17ae12d70b418774a4edfa26dd5d8aa51"
+    },
+    "metrics": {
+      "duration": 1.8271655328798186,
+      "seconds": 0.053747500001918525,
+      "frames": 91,
+      "pooled": 6,
+      "segments": 7,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 446479360
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/zakaz/cza0001-0500/cza0075",
+    "sha256": "634c24d06d2851eb0717e6c8575bfbdeb29ab427929577bb8845c2eae70b30a9",
+    "inputs": {
+      "wav": "40b9409b13acd21cf5385a32ad0bc044881d3a42dabb067be6519fca17b03171",
+      "b1": "6b283c50081d5563f003d5ad2caf22fe537f80d8ab23ef39ec35e6ff2c81be3d"
+    },
+    "metrics": {
+      "duration": 5.168934240362812,
+      "seconds": 0.05316780001157895,
+      "frames": 258,
+      "pooled": 33,
+      "segments": 34,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 494602240
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0501-1000/cts0525",
+    "sha256": "a800fa8468146116cfdd492244b7967d7432f882c787bea5951b32ca131ac9fd",
+    "inputs": {
+      "wav": "7a983408cd17318999345e2b807717fef756cf77c8537da5f9a2441e8396c6f3",
+      "b1": "3240a58fc600675e3d67f78139c2ccd4c1ec293ab533a926586ecf3a372a4795"
+    },
+    "metrics": {
+      "duration": 4.138321995464852,
+      "seconds": 0.055695599992759526,
+      "frames": 206,
+      "pooled": 21,
+      "segments": 22,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 491328000
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0213",
+    "sha256": "2115168042f0e7f633eb9a1561821edc6ffaf8e9db23effa6c777c4cf49db9e9",
+    "inputs": {
+      "wav": "fa0d50b4cc1f1776a2c7f457a7be5a9bae5769d46641951534dfa9d87a48f2af",
+      "b1": "8070d6a03c2639e81822aa8862e785c2f9980eb4e1b369b84e036daea976e2ba"
+    },
+    "metrics": {
+      "duration": 1.9040816326530612,
+      "seconds": 0.047745399991981685,
+      "frames": 95,
+      "pooled": 6,
+      "segments": 7,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 446986752
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/sot/cts0001-0500/cts0433",
+    "sha256": "8a8997bd3d8e8d0bc92a055d60223def39cb799cdf960b1956158739ac2e4bb7",
+    "inputs": {
+      "wav": "4b00caf14ecdd4282a23342df42ea5af7d6b37202936cf7391e8978981d2c74f",
+      "b1": "3d3997f6c6d717ad2659254e11550ee458bbc0dbb1f79b1b804b3d32858e82f9"
+    },
+    "metrics": {
+      "duration": 4.937641723356009,
+      "seconds": 0.05398510000668466,
+      "frames": 246,
+      "pooled": 23,
+      "segments": 24,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 490783744
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/a_corr/abbrev/cab0001-0500/cab0208",
+    "sha256": "c9262887df4f2911787434b88017cae817c1c48a240a982e302b1969367f0cc6",
+    "inputs": {
+      "wav": "6f474b117bf312f3bdb10f3721d62975921c1b47d512cb3860cba7ba38b01327",
+      "b1": "9afc4d45d7ee10b549f494286a235a41980accc909002da4cdf13ec0c6dab78d"
+    },
+    "metrics": {
+      "duration": 1.8532879818594103,
+      "seconds": 0.06776440000976436,
+      "frames": 92,
+      "pooled": 6,
+      "segments": 7,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 446220288
+    }
+  },
+  {
+    "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0298",
+    "sha256": "ab26f8463c42ccb1faa8b82e8c1d58101922cb5c7131e2de5c9d14845962e152",
+    "inputs": {
+      "wav": "7f81c091b36c3a7b1d0268418449a52e2f1aa2c1d4b7912d021e83189bbdd9cd",
+      "b1": "3b147afcc644bc918403c944151f870319d46a77d91095809576699d1e250702"
+    },
+    "metrics": {
+      "duration": 2.552290249433107,
+      "seconds": 0.052805099985562265,
+      "frames": 127,
+      "pooled": 22,
+      "segments": 24,
+      "speaker": "Maria",
+      "cuda_peak_allocated": 459786240
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0045",
+    "sha256": "dcfb64669945b56fd1a3bb789248e142e3685f34fb7e530c132e406e2a4a5a49",
+    "inputs": {
+      "wav": "8726b9e717589ff6a2c35cccd402fe7afea3914e29663d272c5c57569df00687",
+      "b1": "58f77ac2029a82cb0044d3668e06e496396b94221f60273f87f189df328555d8"
+    },
+    "metrics": {
+      "duration": 1.6750113378684808,
+      "seconds": 0.10905739999725483,
+      "frames": 83,
+      "pooled": 14,
+      "segments": 15,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 443076608
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0043",
+    "sha256": "b693b94245a93189309249384f5448d7db0c9c3ca12cc72616c40c66a4f1b082",
+    "inputs": {
+      "wav": "4f25f9e7e5172d4607e7926ae5a0b22f61341585309f51df7fe210df3ee5b050",
+      "b1": "81beb323005589f77527bc7777e8932aaa6dee4d7d319143e51c00d50efff6fb"
+    },
+    "metrics": {
+      "duration": 3.2901133786848074,
+      "seconds": 0.03638250002404675,
+      "frames": 164,
+      "pooled": 32,
+      "segments": 34,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 474591232
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/rebenok/utb0001-0500/utb0198",
+    "sha256": "cf8b2647a55456aeafad06f4f87f667977a7f8cf97165fe4a7ad5f0466653f96",
+    "inputs": {
+      "wav": "461efe95f989cef9be8cf628237f08b288cb21bc16b829d5bb0a92a2bab89d7d",
+      "b1": "5052ee43e13ee3ee44a73686f1b18f30daff9d33076d356fdd0f9ad5946a1abc"
+    },
+    "metrics": {
+      "duration": 2.0038095238095237,
+      "seconds": 0.03464830000302754,
+      "frames": 100,
+      "pooled": 21,
+      "segments": 23,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 449158144
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0867",
+    "sha256": "9c7ad043528319536b3a82fd1b59d3829c989c2db07afbedddd07bf6bb22e719",
+    "inputs": {
+      "wav": "953346d306251ce1c8773b1dff4b9447a4368a77478afc6fb371a4edd0e87d07",
+      "b1": "fef0e5b37026a9c8fc43a6e32e5b0e1763122f5393d48cf9e501e53457c0de5b"
+    },
+    "metrics": {
+      "duration": 2.800861678004535,
+      "seconds": 0.062325800012331456,
+      "frames": 140,
+      "pooled": 22,
+      "segments": 25,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 464937984
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0172",
+    "sha256": "5b9911b2779a007750147fddde051d072a44b24a947752ff697e3b68c8544b4e",
+    "inputs": {
+      "wav": "ac92977af40213950d2f9147ecc455a6b94099549049771ac17661c6414a3770",
+      "b1": "5f86031e73c6a5244ca22b8d675c4535e487da55ea78a3be5f619cec388628c0"
+    },
+    "metrics": {
+      "duration": 2.030204081632653,
+      "seconds": 0.06086030000005849,
+      "frames": 101,
+      "pooled": 9,
+      "segments": 10,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 449591296
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0702",
+    "sha256": "1a96b0721d09d00c1a189d492578913b95dd9aefb8228d505dad677a82b19337",
+    "inputs": {
+      "wav": "aa41c04e0cf851e25f2ffcbcb6be69b6b0dfe58ec984121d5b7c4a5aa2b159b3",
+      "b1": "2bd2767c8c487430f85fbb526607be00d94c59f987506b4a30e588245c06dd68"
+    },
+    "metrics": {
+      "duration": 2.3248979591836734,
+      "seconds": 0.04545959999086335,
+      "frames": 116,
+      "pooled": 22,
+      "segments": 23,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 455505408
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0939",
+    "sha256": "8c9e3889aa8a4d1027b53a3759432227df4426fbca99cd534e394802552af826",
+    "inputs": {
+      "wav": "91eb0e7ca9f0b75b731bb6c3e6ae6f92854a57e4c718a217e12d9ded2c803f3e",
+      "b1": "bd4bf5172a0fbea9d60de590256a82f13fc1fb297278c17d5febde8f838a64db"
+    },
+    "metrics": {
+      "duration": 3.155736961451247,
+      "seconds": 0.039916700014146045,
+      "frames": 157,
+      "pooled": 39,
+      "segments": 41,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 471848448
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/rebenok/utb0501-1000/utb0783",
+    "sha256": "c41b5cb6aebe03819190eee5e4dd548e118c8b278902b1b8b515695196e5778c",
+    "inputs": {
+      "wav": "264117d07c9d689b4594d3e9fcd01eba0fa03609018c54915bcd8f09f07254a2",
+      "b1": "87b972726fdea1f782bd2281ea4f217b0ec8ec9c482fe3ea8c9181b7ed4b77bc"
+    },
+    "metrics": {
+      "duration": 2.9373242630385485,
+      "seconds": 0.042789500002982095,
+      "frames": 146,
+      "pooled": 33,
+      "segments": 34,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 467453952
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1501-2000/utc1567",
+    "sha256": "04d7f30461c473e288d96fee7bbf33519f0fc9e71f11b17328860fb6952033ea",
+    "inputs": {
+      "wav": "e783e5484b7d3c43f715ed3cd289c921a78588c752376c1464135bfa494599b3",
+      "b1": "5da99a4c62427f552d26975302de65cc662607112049a15273d0c76df1cc1319"
+    },
+    "metrics": {
+      "duration": 1.1685714285714286,
+      "seconds": 0.04026989999692887,
+      "frames": 58,
+      "pooled": 6,
+      "segments": 7,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 433095680
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0374",
+    "sha256": "6c56a2224d8200c6e47ed410041c04e2f3cad0f183413473e99bbc19cd86b6af",
+    "inputs": {
+      "wav": "21d3dcb3126343d53f3940624364be390060e8ce795b093920ef4b1c73eac5bb",
+      "b1": "e222da15e4e5508fa60d3554c15c00bb502002d9ee463c95395734061c339aa9"
+    },
+    "metrics": {
+      "duration": 1.6382312925170068,
+      "seconds": 0.06238290001056157,
+      "frames": 81,
+      "pooled": 19,
+      "segments": 20,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 441809920
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1054",
+    "sha256": "c800770e303d2841aeaaff7e1b925e384091d20ad2309af893f576c8d2ad829c",
+    "inputs": {
+      "wav": "5375b6be7edd1b086b6e20413fffc4c2801d5005fb50f81439965bdb971d2832",
+      "b1": "e446ecec0e3e059c6a427b6da87e95592499b06be92ca71db76bd54e370037e4"
+    },
+    "metrics": {
+      "duration": 1.0921088435374149,
+      "seconds": 0.05679760000202805,
+      "frames": 54,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 431741440
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0409",
+    "sha256": "08fd7a6a8f480023265dde3b42cca1c137603a28f46d605b56dbbe1f4517bac1",
+    "inputs": {
+      "wav": "97b1dfd8eebf38912389c7a9045f1eb970bf9f445c1f74fae5b91dc14f9075d6",
+      "b1": "2c37b02cce32f9a601b620af9ca3f2aa87ddcde92344c8ff7f6a58248bd14c06"
+    },
+    "metrics": {
+      "duration": 3.4117913832199545,
+      "seconds": 0.05517909998889081,
+      "frames": 170,
+      "pooled": 33,
+      "segments": 36,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 476860416
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1100",
+    "sha256": "22ec36bcc6a86f347e04e7bb6632c9adc5adf2fa3be6d5837e42a11fc3b0310f",
+    "inputs": {
+      "wav": "fc2eae422448fb5ff031961648120dd560cf4ca9155e091c08602fb9150308d8",
+      "b1": "6b42e926e974199f8135f5c14c8bc7558ddd6dbed53e16ac7ad3d29d948999e3"
+    },
+    "metrics": {
+      "duration": 1.3216326530612246,
+      "seconds": 0.047001900005852804,
+      "frames": 66,
+      "pooled": 12,
+      "segments": 13,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 435532800
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0585",
+    "sha256": "338140316f4e043710e8b724f84a1067b76adf3dc3ededea852d6d8422dd069d",
+    "inputs": {
+      "wav": "09e25d9803523c970c965c1b211d6f66795c2d4a5be105b9a2d43f5b90d2e4cf",
+      "b1": "001ad0231250e4776b2af1297ab095e3aae7263c264943e1c39aef6b03246973"
+    },
+    "metrics": {
+      "duration": 5.020861678004535,
+      "seconds": 0.04941740000504069,
+      "frames": 251,
+      "pooled": 56,
+      "segments": 60,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 492156416
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0236",
+    "sha256": "9125ece20f2a12c0826e49e34a86b49efaea1ecee795ad63e5a08234375133b3",
+    "inputs": {
+      "wav": "af656760054aa823d6e9b5c5784d861032111adde392a7bd4c1d7e18b6369da6",
+      "b1": "5953acc63934110a61d167d1fabcb42bd41b94f3e37423890b759226c0df5d03"
+    },
+    "metrics": {
+      "duration": 1.414920634920635,
+      "seconds": 0.06369430001359433,
+      "frames": 70,
+      "pooled": 12,
+      "segments": 13,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 437262848
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0501-1000/utc0948",
+    "sha256": "c8a042c58aa09dd763bf6778debc9595ee99f1c7dd9b2ab0e98a6ae95ffc70f4",
+    "inputs": {
+      "wav": "1a2f81d05c1a739099168c2de0f764e438aa66ef42cb838597c4322b00e9ff3d",
+      "b1": "456ab977e01377ffcf4c115504c2274eea89083d95d36fa460cfe86c2f94ba71"
+    },
+    "metrics": {
+      "duration": 2.8444444444444446,
+      "seconds": 0.06393400000524707,
+      "frames": 142,
+      "pooled": 30,
+      "segments": 32,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 465660416
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1279",
+    "sha256": "7e2477aaf085133d9bd3237c9a29b55741420a5dfccc51f1ea29b6e4861db137",
+    "inputs": {
+      "wav": "6bcfdcd7f620d9c3b233227cff49d028a0025e1c7526205f40bf614ef24dddb2",
+      "b1": "9f9b5748e4f02aa1bdef9b7157531e63846f631f7a627a4b9b9d25143d515b21"
+    },
+    "metrics": {
+      "duration": 2.712471655328798,
+      "seconds": 0.046923099987907335,
+      "frames": 135,
+      "pooled": 19,
+      "segments": 21,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 462995456
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1500",
+    "sha256": "666fc257e00706c2a81bd9378efee079022e221e1633bb1f7fe27fe1b5f9635f",
+    "inputs": {
+      "wav": "eff0426188c404ad344d7bd8d3a47b489ff97316171aadc6dab3a2f7e48ae850",
+      "b1": "30f70573e79737b5e0a167702243a4d250843f67da59eb2a31cc6fa45d9a4bf7"
+    },
+    "metrics": {
+      "duration": 1.0015873015873016,
+      "seconds": 0.051993200002470985,
+      "frames": 50,
+      "pooled": 6,
+      "segments": 7,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 429087744
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc1001-1500/utc1342",
+    "sha256": "2c4afb3ab99e79bd241df99b623d979629dbc29cb8f8498d88201b3cc8731892",
+    "inputs": {
+      "wav": "36d4488f463d4361447588a943ef692af060b76b3281cb795616487429df7215",
+      "b1": "1c1bf8a229d00225aadbb908b7adb79c2d132d53c834826030ffdd657db829e9"
+    },
+    "metrics": {
+      "duration": 4.515510204081632,
+      "seconds": 0.05994729997473769,
+      "frames": 225,
+      "pooled": 26,
+      "segments": 27,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 483811840
+    }
+  },
+  {
+    "stem": "CORPRES/Petr/Base/ohota/utc0001-0500/utc0450",
+    "sha256": "a223360da84f731905280339ec382a6cb5adfd31ece05263f4aa241419bed2bc",
+    "inputs": {
+      "wav": "3b40b66dc66a6f6faa9cfe380dfdfea3965ea7c5e5c3906a3ae577e25ec72f57",
+      "b1": "a4e101891ea0961f1cc4eabb258dde1194234b59bbf65aa5c6262f069084983c"
+    },
+    "metrics": {
+      "duration": 2.5020861678004533,
+      "seconds": 0.04355030000442639,
+      "frames": 125,
+      "pooled": 32,
+      "segments": 33,
+      "speaker": "Petr",
+      "cuda_peak_allocated": 458956288
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0868",
+    "sha256": "5eb5853b79e2e5df0725a545737cdc8f108a1bb5f62cc01fa05346a4e9ba7ed5",
+    "inputs": {
+      "wav": "74ac6ba237fa658f2bb8e73efd63c5ff55f290b9218d5c1a6495d35505d21e79",
+      "b1": "98edc8b3b8ce286d4cac7d2c598986a249700032a4cbff9625dc83661e5b6d90"
+    },
+    "metrics": {
+      "duration": 2.1331972789115645,
+      "seconds": 0.045640199998160824,
+      "frames": 106,
+      "pooled": 20,
+      "segments": 21,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 451556864
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1501-2000/ata1626",
+    "sha256": "dfb23d9109676e2f444d9357ca6e2ee65d9b606b184cc7a0a35aa9c685dcd8a6",
+    "inputs": {
+      "wav": "16b4eae3baef369dac4dc8b5929b01e429e41ee27f49c0aa23fad5b60ac2625b",
+      "b1": "e0c93ac830b13b2d8128273e13b0d0eaccfb1bd5c81bcdd9cc8501c66b98133e"
+    },
+    "metrics": {
+      "duration": 5.2817687074829935,
+      "seconds": 0.06008319999091327,
+      "frames": 264,
+      "pooled": 39,
+      "segments": 42,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 497471488
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0937",
+    "sha256": "19dca8a45f2594c75ff8e02791ca4f8c73006ff3ac77c6ddc66a30c5194983cc",
+    "inputs": {
+      "wav": "5339a27c453ca10d2962c664ca65bc3fa77d017534eb36dbb6d3bc26224cc45f",
+      "b1": "6cb0da3f9ab243c209207eb3c150dcaf21f96734c2db58f64d3ddbfe5ffbbccc"
+    },
+    "metrics": {
+      "duration": 3.954421768707483,
+      "seconds": 0.05546260002302006,
+      "frames": 197,
+      "pooled": 32,
+      "segments": 35,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 487659008
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb0501-1000/atb0958",
+    "sha256": "f0a2b5ff37e31067539b5c1829e5d844e5e667d785f12bd72784cc4c0940ef00",
+    "inputs": {
+      "wav": "b741ede1db8ee2e31ca3cd5d850e9802dafb47ee49412acce1d0f8119aed6e02",
+      "b1": "9348b40df2fc44a1cd82dfff9d4b788130d34b8025ac17149ae17eaf207b66ed"
+    },
+    "metrics": {
+      "duration": 3.337278911564626,
+      "seconds": 0.050717399979475886,
+      "frames": 166,
+      "pooled": 27,
+      "segments": 30,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 475369472
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1973",
+    "sha256": "1f81e22196f36bb4bbf7592f655854b40840c38acb7bd0dc4f41687cda7ffb76",
+    "inputs": {
+      "wav": "166ab6ad679a39a2ca9d8a08692c887a0c9e35b5a03c052506d8e1f421b2370b",
+      "b1": "3e57be2cc8740cbf1f46783b41f2bab02171f633cb292b890edcb77ac58e7fbb"
+    },
+    "metrics": {
+      "duration": 2.660362811791383,
+      "seconds": 0.04075929999817163,
+      "frames": 133,
+      "pooled": 26,
+      "segments": 28,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 462816768
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0473",
+    "sha256": "9b497c633f216944e2db7bcdf7ab368ed187ea841d9172a4f6dd20dcae70a0bc",
+    "inputs": {
+      "wav": "4a7d847c64e250c90c3ccf5239e22b2fdbc926ebf5a06c70a869c9108a929bdc",
+      "b1": "f028909790fb5a2b8ca4196cbeea26e447407ef499b1d031158f09f878233b39"
+    },
+    "metrics": {
+      "duration": 3.3058956916099773,
+      "seconds": 0.05279149999842048,
+      "frames": 165,
+      "pooled": 22,
+      "segments": 24,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 474853376
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0889",
+    "sha256": "637aea5b8eb791fde920e36a692de51e5051714d865eee6e5127fdd3a8f95994",
+    "inputs": {
+      "wav": "e0c95f116cb6a3559a66f3c74756301768484125d5cd2141f8411fb6e6986b0c",
+      "b1": "0b4bc7a53ec8c91c26d3d9385f2c07639df3657d4057b3568307ed0d6dc2b5bc"
+    },
+    "metrics": {
+      "duration": 1.022766439909297,
+      "seconds": 0.044336199993267655,
+      "frames": 51,
+      "pooled": 10,
+      "segments": 11,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 429508096
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1162",
+    "sha256": "d66f5789ca4d4da73eca7a87fa6e969554515b9d0536df080068b372877f8cb1",
+    "inputs": {
+      "wav": "6a30ace7862a6c990fb1ae7f5de9995366e0d06fcf2917b076ab124c16a9e004",
+      "b1": "7b26eb67e905ad5e9008f72ce1e09406647e513bc33124c085c25b329bf82b27"
+    },
+    "metrics": {
+      "duration": 3.453424036281179,
+      "seconds": 0.044971800001803786,
+      "frames": 172,
+      "pooled": 28,
+      "segments": 30,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 477813760
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1409",
+    "sha256": "7ef31bb9900afdf0bfb6c3fb2d79985f46f726dc38eec2fd7d918a7ddb6bc094",
+    "inputs": {
+      "wav": "e3c3d265df75304e05ab53b854ac59af162328c319d21e7fc6e293bbb0b4c5f4",
+      "b1": "1d6b8927b21a8796357e941e3e7ccf562760e11bb67cafc7e7059a3d615a5516"
+    },
+    "metrics": {
+      "duration": 1.640907029478458,
+      "seconds": 0.04247499999473803,
+      "frames": 82,
+      "pooled": 15,
+      "segments": 16,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 442625536
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1834",
+    "sha256": "a5a62d719cd7d48f5029ee9576762a2871a25c9dd5c0bdfc03d41e19b1adb1b8",
+    "inputs": {
+      "wav": "b7b1f3a2f5a86aed71a967faf0f8105a7c06d32a1f7076562d9e8d3e48866f29",
+      "b1": "cbd210fd10d0268bf6264113d7cb5cd4a182c8c62fad1894bd6cf14787cc7ec8"
+    },
+    "metrics": {
+      "duration": 2.3948299319727893,
+      "seconds": 0.04455459999735467,
+      "frames": 119,
+      "pooled": 4,
+      "segments": 5,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 456660992
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0974",
+    "sha256": "dbfe8aedfefcabcc5773fbc84c2030b74f89c02defd3308fbc579612674b61b5",
+    "inputs": {
+      "wav": "b09027a2aa6cb998a10aabeb03460e02b06847c81e31f23789b5cd282a6e25de",
+      "b1": "88596c82d28348db5431d46886d8013c90dbb944debf77339288aa213f465e53"
+    },
+    "metrics": {
+      "duration": 5.829387755102041,
+      "seconds": 0.06305820000125095,
+      "frames": 291,
+      "pooled": 62,
+      "segments": 65,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 505510400
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1220",
+    "sha256": "7ef1630904d7d48863b3749ca3235eb6ec48335242208c7ea32e5b776624e5f5",
+    "inputs": {
+      "wav": "da47b0f8bf9510f398efd7aa156619fbabb4290079a898aa69fd286d93489423",
+      "b1": "cfd5a5bb349b85330c54b9fe5c4a08871ebaadaf03553140908e5bd09f7e7c13"
+    },
+    "metrics": {
+      "duration": 1.9139682539682539,
+      "seconds": 0.04047010000795126,
+      "frames": 95,
+      "pooled": 18,
+      "segments": 19,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 447147520
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0393",
+    "sha256": "bb272d80f55a1e73b9c3c88dbd4754ebcb3d0d166c55688b40a54a9a8fa3ace9",
+    "inputs": {
+      "wav": "32e4a4bc399ef353bd65a3a8e68e45044c25224df57d111e9b335580e5cc00c1",
+      "b1": "e461f794a75c242446443d48cc15335b9fba3eb3e03cc0b3ada35cb39059d0c1"
+    },
+    "metrics": {
+      "duration": 2.3669387755102043,
+      "seconds": 0.050226999999722466,
+      "frames": 118,
+      "pooled": 25,
+      "segments": 27,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 456202752
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1793",
+    "sha256": "adc9270f6e38b8ec85247e14c6efa469bba5264b989fae6e5d12493372661958",
+    "inputs": {
+      "wav": "dd71c981e51cec9197a71e61de966252a12963c4497fd7210c841ceeb97c44f4",
+      "b1": "94c57430569775d399b44736caf61cb19184cb342bb0c26276e20e42d19d69ce"
+    },
+    "metrics": {
+      "duration": 2.644580498866213,
+      "seconds": 0.0411659000092186,
+      "frames": 132,
+      "pooled": 25,
+      "segments": 26,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 462763520
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb0001-0500/atb0424",
+    "sha256": "f209123b83ca89cd68fdb4aab6dc16681e720092451e77b17de77cc2ae094e90",
+    "inputs": {
+      "wav": "e2549851547ceabd62840383a3f17a16c39dde7eb58c47ee51bae0a9c7f7b7dc",
+      "b1": "63ea4d61449595ed8ef1f99e64a5e8c8138382a8e359a4bd984ee0bddc834456"
+    },
+    "metrics": {
+      "duration": 2.0131972789115644,
+      "seconds": 0.04848249998758547,
+      "frames": 100,
+      "pooled": 12,
+      "segments": 13,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 449312768
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb1001-1500/atb1208",
+    "sha256": "d5d1665bb273d0f5c99b6dfdadc3470bfa2e32a5a13762bb2d375ef7c97e1948",
+    "inputs": {
+      "wav": "6f6e6c4fff419f419e30dc5418c6b589224ad914af7d183194dbd62294591146",
+      "b1": "99b00686c5b007b989f009f3329880c722965b511d50b0c51119ed83a347f450"
+    },
+    "metrics": {
+      "duration": 1.91718820861678,
+      "seconds": 0.03573010000400245,
+      "frames": 95,
+      "pooled": 13,
+      "segments": 14,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 447465472
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1425",
+    "sha256": "38357201837775941da133921f7e3b2f5efea8ae3e93461865db4c28c62de75a",
+    "inputs": {
+      "wav": "7afd466751f0b5388036d83a4d1301ae13d0ae89709e78d2ed18afed8a9ff57c",
+      "b1": "aefe75625c98d7973a38bbbb9c10dfa99188dc2ddfb2d36b94c7585046f7f611"
+    },
+    "metrics": {
+      "duration": 1.366530612244898,
+      "seconds": 0.05521330001647584,
+      "frames": 68,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 436310528
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/rebenok/atb1501-2000/atb1717",
+    "sha256": "cecca740b1199dfb04db2708fed0861d130ed659ea9d8e21969477880cb8b3c9",
+    "inputs": {
+      "wav": "c6db69bcd5f45209d0792a343196e9f68482f8c7f572ea589ee9d2db3c6db14e",
+      "b1": "3973d5d01ccad4e71547acea5b954694eed0081d4b2da71b853488eaa475e501"
+    },
+    "metrics": {
+      "duration": 1.459501133786848,
+      "seconds": 0.0609861999982968,
+      "frames": 72,
+      "pooled": 8,
+      "segments": 9,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 438438400
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0030",
+    "sha256": "f3ce193a8b365c32dd6f38e23c08cb597d5233e7e3591b9fe0a6d22d619fce5e",
+    "inputs": {
+      "wav": "288ce9797475f0302b8540cf44b5996d0c305a083f5fcca56df2356922d76d06",
+      "b1": "bb7230e834b2a8dc82a074343e7e5ff3faab2894648f89198ec4715068ff9707"
+    },
+    "metrics": {
+      "duration": 1.9957369614512472,
+      "seconds": 0.060567200009245425,
+      "frames": 99,
+      "pooled": 21,
+      "segments": 22,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 448761856
+    }
+  },
+  {
+    "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0694",
+    "sha256": "fc7b90b5fe2775470a1da997b45d475a61ec3aa0720509bc6641cc95cffd556e",
+    "inputs": {
+      "wav": "a80a650437fc8704ae8f1c94d177efdad96a1e4696b12a654829f4f1148e2beb",
+      "b1": "e3964fbad73bcb492ebd556089e2c8230cc5c8907405880d3a2bff4b3e23ba14"
+    },
+    "metrics": {
+      "duration": 3.782675736961451,
+      "seconds": 0.06609379997826181,
+      "frames": 189,
+      "pooled": 33,
+      "segments": 35,
+      "speaker": "Vladimir",
+      "cuda_peak_allocated": 484511744
+    }
+  }
+]

@@ -1,0 +1,2 @@
+python scripts/prepare_selected_audio.py --selection experiments/runs/2026-11-17_b1-design-audit/long_selection.json --parts <CORPRES_PARTS_DIR> --output local-data/b1-long-qa
+python scripts/extract_b1_dataset.py --data local-data/b1-long-qa --output local-data/b1-long-cache --run experiments/runs/<fresh-long-qa>

@@ -1,0 +1,23 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9dee11a..4b3404a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -27,4 +27,6 @@
+ 
+ ## Проверка
+ 
++Коммитить завершённые этапы после проверок; разделять подготовку данных, изменения обучения и полученные результаты. Текущий незавершённый прогон не обозначать завершённым ради коммита. Перед коммитом проверить, что результаты и source snapshots сохраняют хеши при Git checkout.
++
+ В Windows использовать `scripts/research.ps1 build|check|test|figures`: обёртка выбирает Python 3.13 и requirements-research.lock. В подготовленном окружении `python scripts/validate_research.py` проверяет структуру, хеши результатов и свежесть PDF; `openspec validate --all --strict --no-interactive` — спецификации. Тесты: `PYTHONPATH=src python -m unittest discover -s tests -v`.
+diff --git a/paper/main.tex b/paper/main.tex
+index 1a981b9..67b5e4a 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -28,6 +28,7 @@
+ \input{sections/status}
+ \input{sections/research_protocol}
+ \input{sections/stage_reports}
++\input{sections/extraction_validation}
+ \bibliographystyle{plain}
+ \bibliography{references}
+ \end{document}

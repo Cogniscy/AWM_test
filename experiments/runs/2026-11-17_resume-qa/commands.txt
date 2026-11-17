@@ -1,0 +1,4 @@
+python scripts/extract_b1_dataset.py --data local-data/b1-pilot --output local-data/b1-resume-v2 --run experiments/runs/<fresh-resume-qa> --stop-after 3
+python scripts/extract_b1_dataset.py --data local-data/b1-pilot --output local-data/b1-resume-v2 --run experiments/runs/<fresh-resume-qa>
+python -c "from pathlib import Path; Path('local-data/b1-resume-v2/utterances/CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1006.npz').write_bytes(b'controlled corruption for recovery QA')"
+python scripts/extract_b1_dataset.py --data local-data/b1-pilot --output local-data/b1-resume-v2 --run experiments/runs/<fresh-resume-qa>

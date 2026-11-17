@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "total": 15,
+  "visited": 15,
+  "computed": 15,
+  "reused": 0,
+  "wall_seconds": 5.783254899986787,
+  "utterance_ids": [
+    "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-spravochnik/msp0001-0500/msp0111",
+    "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0077",
+    "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0020",
+    "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0005",
+    "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0046",
+    "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0270",
+    "CORPRES/Maria/Base/obmen/cta0001-0500/cta0154",
+    "CORPRES/Maria/Base/obmen/cta0001-0500/cta0014",
+    "CORPRES/Maria/Base/a_corr/alloph/caf0001-0500/caf0011",
+    "CORPRES/Petr/Base/obmen/uta0001-0500/uta0164",
+    "CORPRES/Petr/Base/obmen/uta0001-0500/uta0201",
+    "CORPRES/Petr/Base/obmen/uta0001-0500/uta0072",
+    "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1193",
+    "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0909",
+    "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0270"
+  ],
+  "audio_seconds": 439.4231746031746,
+  "frames": 21963,
+  "pooled_segments": 3767,
+  "inference_seconds_stored": 2.8660283000208437,
+  "max_cuda_allocated": 1787815424
+}

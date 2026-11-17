@@ -1,0 +1,80 @@
+{
+  "selection": [
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-spravochnik/msp0001-0500/msp0111",
+      "speaker": "Alexander",
+      "duration": 15.059410430839002
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/rzhd/rzhd-texts/mtt0001-0500/mtt0077",
+      "speaker": "Alexander",
+      "duration": 18.99424036281179
+    },
+    {
+      "stem": "CORPRES/Alexander/Base/a_corr/alloph/maf0001-0500/maf0020",
+      "speaker": "Alexander",
+      "duration": 50.18725623582766
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0005",
+      "speaker": "Galina",
+      "duration": 15.034240362811792
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0046",
+      "speaker": "Galina",
+      "duration": 17.494467120181405
+    },
+    {
+      "stem": "CORPRES/Galina/Base/hand/obmen/sta0001-0500/sta0270",
+      "speaker": "Galina",
+      "duration": 45.735510204081635
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0154",
+      "speaker": "Maria",
+      "duration": 15.156916099773243
+    },
+    {
+      "stem": "CORPRES/Maria/Base/obmen/cta0001-0500/cta0014",
+      "speaker": "Maria",
+      "duration": 20.215873015873015
+    },
+    {
+      "stem": "CORPRES/Maria/Base/a_corr/alloph/caf0001-0500/caf0011",
+      "speaker": "Maria",
+      "duration": 83.47083900226757
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0164",
+      "speaker": "Petr",
+      "duration": 15.108072562358277
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0201",
+      "speaker": "Petr",
+      "duration": 19.987709750566893
+    },
+    {
+      "stem": "CORPRES/Petr/Base/obmen/uta0001-0500/uta0072",
+      "speaker": "Petr",
+      "duration": 46.780907029478456
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/a_corr/obmen/ata1001-1500/ata1193",
+      "speaker": "Vladimir",
+      "duration": 15.009387755102042
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0501-1000/ata0909",
+      "speaker": "Vladimir",
+      "duration": 18.3
+    },
+    {
+      "stem": "CORPRES/Vladimir/Base/obmen/ata0001-0500/ata0270",
+      "speaker": "Vladimir",
+      "duration": 42.888344671201814
+    }
+  ],
+  "role": "development-only long utterance QA"
+}

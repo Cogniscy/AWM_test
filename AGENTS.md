@@ -27,4 +27,6 @@
 
 ## Проверка
 
+Коммитить завершённые этапы после проверок; разделять подготовку данных, изменения обучения и полученные результаты. Текущий незавершённый прогон не обозначать завершённым ради коммита. Перед коммитом проверить, что результаты и source snapshots сохраняют хеши при Git checkout.
+
 В Windows использовать `scripts/research.ps1 build|check|test|figures`: обёртка выбирает Python 3.13 и requirements-research.lock. В подготовленном окружении `python scripts/validate_research.py` проверяет структуру, хеши результатов и свежесть PDF; `openspec validate --all --strict --no-interactive` — спецификации. Тесты: `PYTHONPATH=src python -m unittest discover -s tests -v`.

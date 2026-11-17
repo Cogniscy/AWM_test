@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "application": {
+      "train": 338,
+      "validation": 14,
+      "test": 14
+    },
+    "composition": {
+      "train": 217,
+      "validation": 62,
+      "test": 59
+    },
+    "order": {
+      "train": 226,
+      "test": 112
+    }
+  },
+  "checks": {
+    "no_heldout_application_inside_application_train": true,
+    "composition_groups_disjoint": true,
+    "composition_test_action_codes_seen": true,
+    "composition_validation_action_codes_seen": true,
+    "order_test_action_codes_seen": true
+  }
+}

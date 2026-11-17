@@ -2,6 +2,16 @@
 
 ## Выполнено 17 ноября
 
+Следующие завершённые этапы:
+
+- [Interrupted resume и восстановление повреждения](runs/2026-11-17_resume-qa/README.md).
+- [Длинные записи до максимума корпуса](runs/2026-11-17_long-utterance-qa/README.md).
+- [B1 inventory и независимые speaker/text families](runs/2026-11-17_b1-design-audit/README.md).
+- [Broad IPA/feature graph](runs/2026-11-17_feature-graph-audit/README.md).
+- [Application, composition и order holdout](runs/2026-11-17_benchmark-path-design/README.md).
+
+Полноразмерное извлечение находится в работе; его текущий progress не является итоговым результатом.
+
 | Этап | Статус | Материалы |
 |---|---|---|
 | Encoder preflight | completed | [Отчёт](runs/2026-11-17_encoder-preflight/README.md), [измерения](runs/2026-11-17_encoder-preflight/results/summary.json) |

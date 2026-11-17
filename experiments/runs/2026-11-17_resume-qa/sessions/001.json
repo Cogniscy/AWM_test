@@ -1,0 +1,18 @@
+{
+  "complete": false,
+  "total": 100,
+  "visited": 3,
+  "computed": 3,
+  "reused": 0,
+  "wall_seconds": 2.4399261999933515,
+  "utterance_ids": [
+    "CORPRES/Alexander/Base/ohota/mtc1001-1500/mtc1006",
+    "CORPRES/Alexander/Base/obmen/mta1001-1500/mta1264",
+    "CORPRES/Alexander/Base/rebenok/mtb2001-2500/mtb2138"
+  ],
+  "audio_seconds": 10.061360544217687,
+  "frames": 501,
+  "pooled_segments": 86,
+  "inference_seconds_stored": 0.8548760999692604,
+  "max_cuda_allocated": 487229952
+}

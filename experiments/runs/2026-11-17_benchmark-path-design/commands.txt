@@ -1,0 +1,1 @@
+python scripts/build_benchmark_paths.py --run experiments/runs/<fresh-path-design>
