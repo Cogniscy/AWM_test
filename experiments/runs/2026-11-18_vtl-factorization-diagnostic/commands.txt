@@ -1,0 +1,2 @@
+.venv-awm/Scripts/python.exe scripts/analyze_vtl_factorization.py --data local-data/controlled-vtl-pilot --run experiments/runs/<fresh-factorization-run>
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_vtl_factorization_report.py --run experiments/runs/<fresh-factorization-run>

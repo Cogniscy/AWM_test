@@ -1,0 +1,36 @@
+diff --git a/experiments/INDEX.md b/experiments/INDEX.md
+index b93c88c..0f337d0 100644
+--- a/experiments/INDEX.md
++++ b/experiments/INDEX.md
+@@ -22,6 +22,7 @@
+ | CUDA trainer smoke | completed | [Техническая проверка без научных выводов](runs/2026-11-18_cuda-trainer-smoke/README.md) |
+ | Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
+ | Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
++| Аддитивная идентифицируемость из составов | completed | [Контрастный oracle и слабый JA-эффект](runs/2026-11-18_vtl-factorization-diagnostic/README.md) |
+ 
+ Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
+ 
+diff --git a/openspec/STATUS.md b/openspec/STATUS.md
+index d95767b..c4284ca 100644
+--- a/openspec/STATUS.md
++++ b/openspec/STATUS.md
+@@ -13,6 +13,7 @@
+ - Новый broad graph содержит 42 метки и 142 ребра; минимальных двухпризнаковых путей 366. Application/composition/order holdout механически проверены. Это широкие исследовательские категории, не экспертная узкая ретранскрипция.
+ - Полное извлечение завершено и независимо проверено: 36 839 WAV/B1, 50,9824 часа, 9 158 465 фреймов и 1 794 504 сегментных средних. Все входные SHA256/шарды/метаданные проверены; ошибок нет. Отчёты: experiments/runs/2026-11-17_full-b1-extraction и 2026-11-18_full-b1-integrity.
+ - Полные train/validation массивы: 638 851 / 22 604 сегмента из 20 017 / 548 WAV; speaker/family overlap 0. Начата development-серия CUDA: ширины 64/128/256, depth1, четыре режима, три seeds; затем отдельный depth2 control. Source/target из разных WAV/семей, final test закрыт. Незавершённые fits не объявляются completed.
++- Posthoc VTL-контрасты по составным endpoints восстанавливают сильный TCY лучше identity, но их ошибка на слабом JA примерно в 17,9 раза выше identity. Полный ранг составов не гарантирует восстановления нелинейных атомов; per-action оценки и конечные разности сохранены отдельно.
+ 
+ - 17 ноября: получен публичный HuBERT-Soft v0.1, записан SHA256, работает CUDA inference на RTX 3070 Ti. Нормированный контроль ata1101 отличается от сохранённого fixture максимум на 0.000778; точная историческая идентичность не установлена.
+ - Первый B1 center-pooling pilot: 100 записей пяти train-дикторов, 15 170 фреймов, 2 524 вектора сегментов. На этой стадии validation/test не извлекались; последующие этапы полного извлечения и resume описаны выше.
+diff --git a/paper/main.tex b/paper/main.tex
+index bba9934..9ef9252 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -33,6 +33,7 @@
+ \input{sections/followup_pilots}
+ \input{sections/additional_diagnostics}
+ \input{sections/controlled_vtl_results}
++\input{sections/vtl_factorization}
+ \bibliographystyle{plain}
+ \bibliography{references}
+ \end{document}

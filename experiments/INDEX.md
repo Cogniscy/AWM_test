@@ -22,6 +22,7 @@
 | CUDA trainer smoke | completed | [Техническая проверка без научных выводов](runs/2026-11-18_cuda-trainer-smoke/README.md) |
 | Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
 | Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
+| Аддитивная идентифицируемость из составов | completed | [Контрастный oracle и слабый JA-эффект](runs/2026-11-18_vtl-factorization-diagnostic/README.md) |
 
 Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
 

@@ -1,0 +1,86 @@
+{
+  "groups": 28,
+  "signals": 224,
+  "aggregate": [
+    {
+      "fold": "train",
+      "target": "LP",
+      "independent_bases": 12,
+      "contrast_oracle_mse": 0.00027340085220943543,
+      "identity_mse": 0.0005693879059002649,
+      "oracle_sd_across_bases": 0.0002558532411325558,
+      "ratio_of_mean_mse": 0.48016624409533004
+    },
+    {
+      "fold": "train",
+      "target": "TCY",
+      "independent_bases": 12,
+      "contrast_oracle_mse": 0.0003246097906110174,
+      "identity_mse": 0.003374688500563379,
+      "oracle_sd_across_bases": 0.0002496103723349707,
+      "ratio_of_mean_mse": 0.09618955662332278
+    },
+    {
+      "fold": "train",
+      "target": "JA",
+      "independent_bases": 12,
+      "contrast_oracle_mse": 0.0002812674997783355,
+      "identity_mse": 6.762525822685863e-05,
+      "oracle_sd_across_bases": 0.00026736493377139487,
+      "ratio_of_mean_mse": 4.159207774627394
+    },
+    {
+      "fold": "train",
+      "target": "ABC",
+      "independent_bases": 12,
+      "contrast_oracle_mse": 0.00032534298138839807,
+      "identity_mse": 0.0038484001207272542,
+      "oracle_sd_across_bases": 0.00024844587178226543,
+      "ratio_of_mean_mse": 0.08453980126341856
+    },
+    {
+      "fold": "validation",
+      "target": "LP",
+      "independent_bases": 4,
+      "contrast_oracle_mse": 0.0002883841554464156,
+      "identity_mse": 0.00035460612640623193,
+      "oracle_sd_across_bases": 0.00042345781536471495,
+      "ratio_of_mean_mse": 0.8132520392951323
+    },
+    {
+      "fold": "validation",
+      "target": "TCY",
+      "independent_bases": 4,
+      "contrast_oracle_mse": 0.0004219756121870054,
+      "identity_mse": 0.0031131885858945284,
+      "oracle_sd_across_bases": 0.0006763526823201715,
+      "ratio_of_mean_mse": 0.13554450703658769
+    },
+    {
+      "fold": "validation",
+      "target": "JA",
+      "independent_bases": 4,
+      "contrast_oracle_mse": 0.00031063891375023364,
+      "identity_mse": 1.7392942200866822e-05,
+      "oracle_sd_across_bases": 0.0005079764688043226,
+      "ratio_of_mean_mse": 17.860055542227478
+    },
+    {
+      "fold": "validation",
+      "target": "ABC",
+      "independent_bases": 4,
+      "contrast_oracle_mse": 0.0005491990764431108,
+      "identity_mse": 0.0034941660928682673,
+      "oracle_sd_across_bases": 0.0008950905338800096,
+      "ratio_of_mean_mse": 0.15717600762140305
+    }
+  ],
+  "model_fitting_performed": false,
+  "hidden_atoms_used_for_diagnostics_only": true,
+  "final_test_evaluated": false,
+  "limitations": [
+    "Oracle uses true composite endpoints of the evaluated base; no generalization score.",
+    "Interaction magnitudes depend on intervention size, embedding coordinates and L2 normalization.",
+    "Only four validation bases, one anatomy; no confirmatory confidence intervals or H4 acceptance."
+  ]
+}

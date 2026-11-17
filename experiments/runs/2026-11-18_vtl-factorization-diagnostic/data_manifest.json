@@ -1,0 +1,9 @@
+[
+  {
+    "id": "controlled-vtl-224",
+    "corpres_used": false,
+    "upstream_run": "experiments/runs/2026-11-17_controlled-vtl-pilot/manifest.json",
+    "embedding_sha256": "31f8e8d13d2c304f21888c6ebf3a4493610f0416ab6a441025ab3eb1ea489df6",
+    "index_sha256": "d4a525bc22c5795f591ebe9c6b2968fbccb1122120939e51693a07f63a1b092c"
+  }
+]
