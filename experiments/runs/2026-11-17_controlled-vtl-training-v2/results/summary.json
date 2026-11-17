@@ -1,0 +1,8 @@
+{
+  "fits": 24,
+  "validation_base_count": 4,
+  "train_endpoint_pairs": 72,
+  "atomic_targets_used_for_T_training": false,
+  "final_test_evaluated": false,
+  "scope": "Latent endpoint and atomic recovery pilot only; no validated independent acoustic readout or preregistered C1-C4 decision."
+}

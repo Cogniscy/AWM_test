@@ -1,0 +1,5 @@
+# Separate from document tooling. Python 3.12; Windows CUDA 12.8 wheels.
+# uv pip install --python .venv-awm/Scripts/python.exe --index-url https://download.pytorch.org/whl/cu128 -r requirements-gpu.txt
+torch==2.8.0
+torchaudio==2.8.0
+numpy==2.3.5

@@ -1,5 +1,6 @@
 """Re-synthesize every generated state from recorded q/seed and check exact PCM input."""
 import json
+import argparse
 import sys
 import wave
 from pathlib import Path
@@ -10,7 +11,10 @@ from phoneme_embeddings.vtl import VocalTractLab
 
 
 def main():
-    data=ROOT/'local-data/controlled-vtl-pilot'
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data',type=Path,default=ROOT/'local-data/controlled-vtl-pilot')
+    parser.add_argument('--run',type=Path,default=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot')
+    args=parser.parse_args();data=args.data
     records=json.loads((data/'index.json').read_text(encoding='utf-8'))
     vtl=VocalTractLab(ROOT/'local-models/vtl/API');checks=[]
     try:
@@ -30,7 +34,7 @@ def main():
             'index_sha256':sha256(data/'index.json'),
             'scope':'Exact PCM model inputs for this DLL/runtime/speaker, not a cross-platform guarantee.'}
         save_json(data/'verification.json',summary)
-        save_json(ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot/results/verification.json',summary)
+        save_json(args.run/'results/verification.json',summary)
         if summary['mismatches']:raise ValueError('Seed/control reset failed on generated domain')
         print('Verified all',len(checks),'PCM waveforms exactly.',flush=True)
     finally:vtl.close()

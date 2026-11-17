@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-17_controlled-vtl-pilot",
-  "created_utc": "2026-11-17T21:08:00.416273+00:00",
+  "created_utc": "2026-11-17T21:40:00.675993+00:00",
   "kind": "generator_feasibility",
   "status": "completed",
   "code": {
@@ -199,14 +199,14 @@
   ],
   "commands": [
     "Prepare and verify the official VTL2.4 API, JD2.speaker, Windows runtime and frozen HuBERT-Soft checkpoint using upstream manifests.",
-    "python scripts/build_controlled_vtl_pilot.py",
-    "python scripts/verify_controlled_vtl_dataset.py"
+    "python scripts/build_controlled_vtl_pilot.py --run experiments/runs/<fresh-controlled-dataset> --output local-data/<fresh-controlled-data>",
+    "python scripts/verify_controlled_vtl_dataset.py --data local-data/<fresh-controlled-data> --run experiments/runs/<fresh-controlled-dataset>"
   ],
   "artifacts": [
     {
       "path": "commands.txt",
-      "sha256": "9ee87e6496837b892a498274f4440ae5d647c0fe41453080036d8c73b1e78e19",
-      "bytes": 226,
+      "sha256": "cca40adf04d16b38e85ca12e8ad84a87d3583873c818f59a7daaaec6cf850ab3",
+      "bytes": 412,
       "kind": "txt"
     },
     {

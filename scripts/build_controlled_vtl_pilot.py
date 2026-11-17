@@ -1,5 +1,6 @@
 """Development-only coupled-noise geometric interventions; atomic targets withheld from T."""
 import itertools
+import argparse
 import json
 import sys
 import wave
@@ -14,8 +15,11 @@ from phoneme_embeddings.encoders.hubert_soft import HubertSoftEncoder
 
 
 def main():
-    run=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot';run.mkdir(parents=True,exist_ok=False)
-    output=ROOT/'local-data/controlled-vtl-pilot';output.mkdir(parents=True,exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run',type=Path,default=ROOT/'experiments/runs/2026-11-17_controlled-vtl-pilot')
+    parser.add_argument('--output',type=Path,default=ROOT/'local-data/controlled-vtl-pilot')
+    args=parser.parse_args();run=args.run;run.mkdir(parents=True,exist_ok=False)
+    output=args.output;output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2);torch.manual_seed(17)
     vtl=VocalTractLab(ROOT/'local-models/vtl/API')
     encoder=HubertSoftEncoder(str(ROOT/'local-models/hubert-soft/hubert-soft-0d54a1f4.pt'),'cpu')

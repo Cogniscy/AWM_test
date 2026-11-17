@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-17_controlled-vtl-training",
-  "created_utc": "2026-11-17T21:07:57.324100+00:00",
+  "created_utc": "2026-11-17T21:39:59.828060+00:00",
   "kind": "pipeline_failure",
   "status": "failed",
   "code": {
@@ -191,8 +191,8 @@
     },
     {
       "path": "diagnostic.txt",
-      "sha256": "e973dc999496e31b1d1d1c685dab7bef918f6bb919b661575c28e251b9d35205",
-      "bytes": 2950,
+      "sha256": "7c6381371e7c912733183bd459939db74d31450a12e076ada716f88cd52c4d7e",
+      "bytes": 1482,
       "kind": "txt"
     },
     {

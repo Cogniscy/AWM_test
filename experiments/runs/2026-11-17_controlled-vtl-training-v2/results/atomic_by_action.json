@@ -1,0 +1,182 @@
+[
+  {
+    "model": "action_only",
+    "width": 16,
+    "action": "0",
+    "mse": 0.0029292529992138347
+  },
+  {
+    "model": "action_only",
+    "width": 16,
+    "action": "1",
+    "mse": 0.00366077694343403
+  },
+  {
+    "model": "action_only",
+    "width": 16,
+    "action": "2",
+    "mse": 0.0029176499228924513
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "action": "0",
+    "mse": 0.0020666830629731217
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "action": "1",
+    "mse": 0.003066698719824975
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "action": "2",
+    "mse": 0.0018355810219266762
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "action": "0",
+    "mse": 0.0019313112255379867
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "action": "1",
+    "mse": 0.0027714605239452794
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "action": "2",
+    "mse": 0.0002200066483055707
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "action": "0",
+    "mse": 0.00033391099956740317
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "action": "1",
+    "mse": 0.0023337287166214082
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "action": "2",
+    "mse": 0.00019776956408653254
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "action": "0",
+    "mse": 0.0003546061307133641
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "action": "1",
+    "mse": 0.0031131885043578222
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "action": "2",
+    "mse": 1.739294270919345e-05
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "action": "0",
+    "mse": 0.00035347424757977325
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "action": "1",
+    "mse": 0.0027600244526790143
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "action": "2",
+    "mse": 0.00013880160622647963
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "action": "0",
+    "mse": 0.0003171784768104165
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "action": "1",
+    "mse": 0.0025139119849579097
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "action": "2",
+    "mse": 0.00019472457521866696
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "action": "0",
+    "mse": 0.0003111748919764068
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "action": "1",
+    "mse": 0.0026162200956605375
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "action": "2",
+    "mse": 4.992484264221275e-05
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "action": "0",
+    "mse": 0.00036230217180370045
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "action": "1",
+    "mse": 0.0025369989355870834
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "action": "2",
+    "mse": 0.00017182689286225164
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "action": "0",
+    "mse": 0.00023075560238794424
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "action": "1",
+    "mse": 0.002258623509987956
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "action": "2",
+    "mse": 9.45289005661228e-05
+  }
+]

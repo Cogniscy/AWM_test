@@ -1,0 +1,9 @@
+{
+  "H4_claim": false,
+  "H5_claim": false,
+  "C1": "not preregistered or confirmatory; development latent errors only",
+  "C2": "independent readout not validated; several fields worse than constant baseline",
+  "C3": "joint new-base/new-seed pilot with only four independent validation bases",
+  "C4": "ABC new-set/new-length pilot worse than no-action; axes confounded; no confirmatory CI",
+  "next": "Separate composition and length axes, increase independent bases, validate acoustic observer, then preregister margins and sample size."
+}

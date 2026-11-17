@@ -1,0 +1,20 @@
+.\.venv-awm\Scripts\python.exe : C:\Users\tomil\Projects\jepa_test\AWM_test\.venv-awm\Lib\site-packages\torch\nn\utils\
+weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizati
+ons.weight_norm`.
+строка:2 знак:1
++ .\.venv-awm\Scripts\python.exe scripts/extract_b1_dataset.py --data l ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\tomil\...s.weight_norm`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  WeightNorm.apply(module, name, dim)
+Traceback (most recent call last):
+  File "C:\Users\tomil\Projects\jepa_test\AWM_test\scripts\extract_b1_dataset.py", line 89, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\tomil\Projects\jepa_test\AWM_test\scripts\extract_b1_dataset.py", line 68, in main
+    atomic_json(args.run/'progress.json',{'total':len(selection),'visited':len(records),'computed':computed,
+  File "C:\Users\tomil\Projects\jepa_test\AWM_test\src\phoneme_embeddings\b1_cache.py", line 24, in atomic_json
+    os.replace(temporary,path)
+PermissionError: [WinError 5] �������� � �������: 'experiments\\runs\\2026-11-17_full-b1-extraction\\progress.json.e573
+1d18f5b1430c81e9e65b0a972c01.partial' -> 'experiments\\runs\\2026-11-17_full-b1-extraction\\progress.json'

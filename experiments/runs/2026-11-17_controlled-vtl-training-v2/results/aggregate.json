@@ -1,0 +1,242 @@
+[
+  {
+    "model": "action_only",
+    "width": 16,
+    "kind": "atomic",
+    "mse_mean": 0.0031692266218467714,
+    "mse_sd_over_seeds": 0.00017769968868596746,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "action_only",
+    "width": 16,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0019435391699921135,
+    "mse_sd_over_seeds": 4.228974282592944e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "action_only",
+    "width": 16,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.002475701920047868,
+    "mse_sd_over_seeds": 5.7768606129422315e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "kind": "atomic",
+    "mse_mean": 0.0023229876015749243,
+    "mse_sd_over_seeds": 1.427861612486241e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0018893579714737523,
+    "mse_sd_over_seeds": 3.357406207786311e-06,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "action_only",
+    "width": 64,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.0023449132317586593,
+    "mse_sd_over_seeds": 5.7548924488834856e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "kind": "atomic",
+    "mse_mean": 0.0016409261325962792,
+    "mse_sd_over_seeds": 0.0008435912591514044,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0031504005322252246,
+    "mse_sd_over_seeds": 0.0016028717326356675,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 16,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.004487597117582078,
+    "mse_sd_over_seeds": 0.002446573874094799,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "kind": "atomic",
+    "mse_mean": 0.000955136426758448,
+    "mse_sd_over_seeds": 0.00011318504367191244,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.002116642269862091,
+    "mse_sd_over_seeds": 0.0001263188890057554,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "fixed_path",
+    "width": 64,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.0042585976688213935,
+    "mse_sd_over_seeds": 0.0009108555986096067,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "kind": "atomic",
+    "mse_mean": 0.0011617291925934599,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.002426636216114275,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "identity",
+    "width": 0,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.003494166099699214,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "kind": "atomic",
+    "mse_mean": 0.0010841001021617558,
+    "mse_sd_over_seeds": 1.0830929221683622e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.002140689317861365,
+    "mse_sd_over_seeds": 7.898671047621941e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 16,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.002814099978422746,
+    "mse_sd_over_seeds": 0.0001838211671070198,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "kind": "atomic",
+    "mse_mean": 0.001008605012328998,
+    "mse_sd_over_seeds": 4.7444205401344735e-06,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0019197902947780676,
+    "mse_sd_over_seeds": 4.85141584097668e-06,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "no_action",
+    "width": 64,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.0023140195213879147,
+    "mse_sd_over_seeds": 1.3930654535751681e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "kind": "atomic",
+    "mse_mean": 0.0009924399434263857,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0020632480300264433,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "shared_action_shift",
+    "width": 0,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.0026784319197759032,
+    "mse_sd_over_seeds": 0.0,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "kind": "atomic",
+    "mse_mean": 0.0010237093334176783,
+    "mse_sd_over_seeds": 2.1739578844240958e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.002098946129182069,
+    "mse_sd_over_seeds": 2.6346157282109847e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 16,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.003066664201065174,
+    "mse_sd_over_seeds": 0.00029685080816853094,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "kind": "atomic",
+    "mse_mean": 0.0008613026709806743,
+    "mse_sd_over_seeds": 6.081462512921563e-06,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "kind": "known_set_new_base",
+    "mse_mean": 0.0018952165334364206,
+    "mse_sd_over_seeds": 3.736725542296873e-05,
+    "independent_validation_bases": 4
+  },
+  {
+    "model": "variable_paths",
+    "width": 64,
+    "kind": "unseen_ABC",
+    "mse_mean": 0.003081447895965539,
+    "mse_sd_over_seeds": 0.00023966589147556583,
+    "independent_validation_bases": 4
+  }
+]

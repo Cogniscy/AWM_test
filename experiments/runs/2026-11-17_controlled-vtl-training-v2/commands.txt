@@ -1,0 +1,5 @@
+python scripts/build_controlled_vtl_pilot.py --run experiments/runs/<fresh-dataset-run> --output local-data/<fresh-controlled-data>
+python scripts/verify_controlled_vtl_dataset.py --data local-data/<fresh-controlled-data> --run experiments/runs/<fresh-dataset-run>
+python scripts/train_controlled_vtl_pilot.py --run experiments/runs/<fresh-training-run> --data local-data/<fresh-controlled-data> --model-directory local-data/<fresh-models>
+python scripts/analyze_controlled_vtl_pilot.py --run experiments/runs/<fresh-training-run> --data local-data/<fresh-controlled-data> --model-directory local-data/<fresh-models>
+python scripts/render_controlled_vtl_report.py --run experiments/runs/<fresh-training-run>

@@ -1,0 +1,3 @@
+python scripts/prepare_selected_audio.py --selection experiments/runs/2026-11-17_b1-design-audit/full_selection.json --parts <CORPRES_PARTS_DIR> --output local-data/corpres-b1-full
+python scripts/extract_b1_dataset.py --data local-data/corpres-b1-full --output local-data/corpres-b1-cache-v2 --run experiments/runs/<fresh-full-extraction>
+Repeat the same extraction command after interruption; completed validated shards are reused.

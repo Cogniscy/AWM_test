@@ -1,0 +1,70 @@
+Verified 1000 / 36839
+Verified 2000 / 36839
+Verified 3000 / 36839
+Verified 4000 / 36839
+Verified 5000 / 36839
+Verified 6000 / 36839
+Verified 7000 / 36839
+Verified 8000 / 36839
+Verified 9000 / 36839
+Verified 10000 / 36839
+Verified 11000 / 36839
+Verified 12000 / 36839
+Verified 13000 / 36839
+Verified 14000 / 36839
+Verified 15000 / 36839
+Verified 16000 / 36839
+Verified 17000 / 36839
+Verified 18000 / 36839
+Verified 19000 / 36839
+Verified 20000 / 36839
+Verified 21000 / 36839
+Verified 22000 / 36839
+Verified 23000 / 36839
+Verified 24000 / 36839
+Verified 25000 / 36839
+Verified 26000 / 36839
+Verified 27000 / 36839
+Verified 28000 / 36839
+Verified 29000 / 36839
+Verified 30000 / 36839
+Verified 31000 / 36839
+Verified 32000 / 36839
+Verified 33000 / 36839
+Verified 34000 / 36839
+Verified 35000 / 36839
+Verified 36000 / 36839
+{
+  "expected": 36839,
+  "verified": 36839,
+  "invalid_or_missing": [],
+  "all_verified": true,
+  "audio_seconds": 183536.69065759733,
+  "audio_hours": 50.982414071554814,
+  "frames": 9158465,
+  "pooled_segments": 1794504,
+  "segments": 1885642,
+  "exclusion_counts": {
+    "empty_label": 86374,
+    "no_frame_center": 4764
+  },
+  "speaker_utterances": {
+    "Alexander": 9166,
+    "Galina": 5521,
+    "Maria": 2614,
+    "Mikhail": 5486,
+    "Petr": 2900,
+    "Victoria": 5708,
+    "Vladimir": 5444
+  },
+  "encoder_seconds_stored": 2538.767085698695,
+  "max_cuda_allocated_bytes": 1787815424,
+  "artifact_mtime_span_seconds_including_pauses": 4279.677753210068,
+  "post_audit_seconds": 652.0992936999828,
+  "protocol_sha256": "3771ea060f44f67f13e6fce9eafff95f0b45fddd8967571f32403a65b908ba26",
+  "limitations": [
+    "Input and data integrity audit; no expert acoustic boundary validation.",
+    "mtime span is an observed file-generation span including pauses, not a controlled speed benchmark.",
+    "Final-test embeddings verified for integrity only, not used for model evaluation."
+  ]
+}

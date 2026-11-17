@@ -1,0 +1,5 @@
+{
+  "failure": "Transient PermissionError replacing progress.json on Windows; array shards remained intact.",
+  "fix": "Bounded retry of atomic replace; progress writes batched every 50 utterances.",
+  "validation": "Unit test retries first two rename denials; full run resumed from existing completed shards."
+}

@@ -1,0 +1,56 @@
+{
+  "role": "H4-P engineering pilot; not confirmatory",
+  "widths": [
+    16,
+    64
+  ],
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "conditions": [
+    "no_action",
+    "fixed_path",
+    "variable_paths",
+    "action_only"
+  ],
+  "steps": 1000,
+  "lr": 0.001,
+  "depth": 1,
+  "loss": "composite endpoint MSE only",
+  "train_bases": 12,
+  "validation_bases": 4,
+  "train_sets": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "heldout_atomic_sets": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "heldout_composition": [
+    0,
+    1,
+    2
+  ],
+  "no_early_stopping_or_final_test": true,
+  "embedding_sha256": "31f8e8d13d2c304f21888c6ebf3a4493610f0416ab6a441025ab3eb1ea489df6"
+}

@@ -10,7 +10,20 @@
 - [Broad IPA/feature graph](runs/2026-11-17_feature-graph-audit/README.md).
 - [Application, composition и order holdout](runs/2026-11-17_benchmark-path-design/README.md).
 
-Полноразмерное извлечение находится в работе; его текущий progress не является итоговым результатом.
+Полноразмерное извлечение завершено; итоговые counts и проверка каждого шарда представлены ниже.
+
+## Этапы, завершённые 18 ноября
+
+| Этап | Статус | Отчёт |
+|---|---|---|
+| Полное HuBERT-Soft B1 извлечение | completed | [36 839 записей и 1 794 504 средних](runs/2026-11-17_full-b1-extraction/README.md) |
+| Повторная проверка всех входов и шардов | completed | [Хеши, counts и ограничения](runs/2026-11-18_full-b1-integrity/README.md) |
+| Полные train/validation массивы | completed | [638 851 / 22 604 индивидуальных сегмента](runs/2026-11-18_full-individual-arrays/README.md) |
+| CUDA trainer smoke | completed | [Техническая проверка без научных выводов](runs/2026-11-18_cuda-trainer-smoke/README.md) |
+| Coupled-noise VTL dataset | completed | [224 состояния, проверенные повторным синтезом](runs/2026-11-17_controlled-vtl-pilot/README.md) |
+| Controlled endpoint-only training | completed | [24 fits; отрицательный ABC-перенос и слабый observer](runs/2026-11-17_controlled-vtl-training-v2/README.md) |
+
+Начато полноразмерное development-сравнение ёмкости и отдельный depth control. Итоговые метрики незавершённых запусков не зарегистрированы. Ни один результат выше не означает принятия C1–C4; H5 отложена.
 
 ## Индивидуальные сегменты и контролируемый генератор
 
@@ -44,7 +57,7 @@
 | [Аудит CORPRES](runs/2026-11-16_corpus-audit/README.md) | completed | Полный архив, уровни разметки, границы, дикторы, метки | [Итоги](runs/2026-11-16_corpus-audit/results/summary.json), [таблицы](runs/2026-11-16_corpus-audit/tables/), [SVG/PDF](runs/2026-11-16_corpus-audit/figures/), [манифест](runs/2026-11-16_corpus-audit/manifest.json) |
 | [Проверки репозитория](runs/2026-11-16_repository-checks/README.md) | completed | Контрольные метки, граф, метрики матриц, unittest | [Результат](runs/2026-11-16_repository-checks/results/checks.json), [тесты](runs/2026-11-16_repository-checks/results/unittest.txt), [манифест](runs/2026-11-16_repository-checks/manifest.json) |
 | [Восстановление classifier](imported/legacy-classifier-recovery/README.md) | imported | Сохранённая оценка прежних моделей на разных поднаборах | [Метрики](imported/legacy-classifier-recovery/results/metrics.json), [матрицы](imported/legacy-classifier-recovery/results/), [манифест](imported/legacy-classifier-recovery/manifest.json) |
-| [Ёмкость и композиции](plans/predictor_capacity.json) | planned | Будущая серия; результатов обучения пока нет | [OpenSpec proposal](../openspec/changes/compositional-phoneme-benchmark/proposal.md), [задачи](../openspec/changes/compositional-phoneme-benchmark/tasks.md) |
+| [Подтверждающая ёмкость и композиции](plans/predictor_capacity.json) | planned | Development-результаты выше; final test и доказательство минимальной ёмкости ещё не выполнены | [OpenSpec proposal](../openspec/changes/compositional-phoneme-benchmark/proposal.md), [задачи](../openspec/changes/compositional-phoneme-benchmark/tasks.md) |
 
 ## Как читать запись
 

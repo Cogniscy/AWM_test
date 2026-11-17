@@ -1,0 +1,14 @@
+{
+  "version": "audited-b1-center-full-utterance-v2",
+  "model": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "encoder": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+  "adapter": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+  "b1": "ccd660fa23b569974181116fdb9d9b1fdc3f7b78e02ff4674f6b13b6e54392bc",
+  "selection": "5e62670cb890214406272289dc322073ec8d8100e2db2bd7e81d13fa69fadbdd",
+  "torch": "2.8.0+cu128",
+  "torchaudio": "2.8.0+cu128",
+  "device": "cuda",
+  "dtype": "float32",
+  "normalization": "none",
+  "resample_sr": 16000
+}
