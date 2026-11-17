@@ -31,10 +31,13 @@ def main():
     prototypes=np.stack([folds['train']['x'][folds['train']['label']==i].mean(axis=0) for i in range(len(labels))])
     model_directory=Path(config.get('model_directory',str(args.arrays/'models')))
     readout=PhonemeReadout(256,len(labels));readout.load_state_dict(torch.load(model_directory/'phoneme-readout.pt',weights_only=True,map_location='cpu'));readout.eval().requires_grad_(False)
+    readout_record=json.loads((args.run/'results/readout.json').read_text(encoding='utf-8'))
+    assert sha256(model_directory/'phoneme-readout.pt')==readout_record['weights_sha256']
+    model_digests={r['id']:r['weights_sha256'] for r in json.loads((args.run/'results/models.json').read_text(encoding='utf-8'))}
     by_utterance=collections.defaultdict(lambda:collections.defaultdict(list))
     validation=folds['validation']
     for i,(u,label) in enumerate(zip(validation['utterance'],validation['label'])):by_utterance[int(u)][int(label)].append(i)
-    results=[];intervals=[];checks=[];cross_utterance=[]
+    results=[];intervals=[];checks=[];cross_utterance=[];endpoint_rows=[];external_records=[]
     for experiment in ['application','composition']:
         groups=collections.defaultdict(list)
         for path in design[experiment]['validation']:groups[path['source'],path['target']].append(path)
@@ -49,9 +52,11 @@ def main():
                     sources.append(s);targets.append(t);codes.append([action_ids[json.dumps(action,sort_keys=True)] for action in route['actions']])
         sources=np.array(sources);targets=np.array(targets);codes=torch.tensor(codes)
         saved_pairs=args.arrays/(args.run.name+'-'+experiment+'-pairs.npz')
+        intermediate_truth=None
         if saved_pairs.is_file():
             with np.load(saved_pairs,allow_pickle=False) as pairs:
                 sources=pairs['validation_sources'];targets=pairs['validation_targets'];codes=torch.tensor(pairs['validation_actions'])
+                if 'validation_intermediate_ids' in pairs:intermediate_truth=pairs['validation_intermediate_ids']
         x=torch.tensor(validation['x'][sources]);y=torch.tensor(validation['x'][targets]);truth=validation['label'][targets]
         families=np.array([index['utterances'][int(u)]['family'] for u in validation['utterance'][sources]])
         unique=sorted(set(families));predictions={}
@@ -82,10 +87,23 @@ def main():
                 for seed in config['seeds']:
                     model=SharedPredictor(256,len(actions),width=width,depth=config.get('depth',1),conditional=condition!='no_action')
                     path=model_directory/f'{experiment}-{condition}-{width}-{seed}.pt'
+                    assert sha256(path)==model_digests[path.stem], 'Changed checkpoint: '+str(path)
                     model.load_state_dict(torch.load(path,weights_only=True,map_location='cpu'));model.eval()
-                    with torch.no_grad():z=model(torch.zeros_like(x) if condition=='action_only' else x,codes)
+                    with torch.no_grad():
+                        z,states=model(torch.zeros_like(x) if condition=='action_only' else x,codes,return_states=True)
+                        classes=readout(z).argmax(1).numpy();mid_classes=readout(states[0]).argmax(1).numpy()
                     recorded=next(row for row in summary['metrics'] if row['experiment']==experiment and row['model']==condition and row['width']==width and row['seed']==seed)
                     checks.append(abs(metrics(z)['mse']-recorded['mse'])<1e-7)
+                    checks.append(abs(float(np.mean(classes!=truth))-recorded['phoneme_error'])<1e-6)
+                    if intermediate_truth is not None:
+                        checks.append(abs(float(np.mean(mid_classes!=intermediate_truth))-recorded['intermediate_phoneme_error'])<1e-6)
+                    for a,b in sorted(set(zip(validation['label'][sources].tolist(),truth.tolist()))):
+                        take=(validation['label'][sources]==a)&(truth==b)
+                        endpoint_rows.append({'experiment':experiment,'model':condition,'width':width,'seed':seed,
+                            'source':labels[a],'target':labels[b],'pairs':int(take.sum()),
+                            'mse':float(((z.numpy()[take]-y.numpy()[take])**2).mean()),
+                            'phoneme_error':float(np.mean(classes[take]!=truth[take])),
+                            'intermediate_phoneme_error':float(np.mean(mid_classes[take]!=intermediate_truth[take])) if intermediate_truth is not None else ''})
                     outputs.append(z.numpy())
                 predicted_array=np.stack(outputs)
                 # Average per-example losses across seeds, not embeddings (no ensemble score).
@@ -98,8 +116,10 @@ def main():
                         'exploratory_ci_high':float(np.quantile(bootstrap,.975)),
                         'scope':'single validation speaker; family bootstrap, mean losses across seeds; unadjusted exploratory interval'})
                 predictions[f'{condition}-{width}']=predicted_array
-        external=args.arrays/f'{experiment}-validation-predictions.npz'
+        external=args.arrays/f'{args.run.name}-{experiment}-validation-predictions.npz'
         np.savez(external,sources=sources,targets=targets,actions=codes.numpy(),**predictions)
+        external_records.append({'experiment':experiment,'path':str(external.resolve()),'sha256':sha256(external),
+            'pairs_sha256':sha256(saved_pairs) if saved_pairs.is_file() else None})
         # Context leakage diagnostic: targets from a different WAV and text family,
         # with the same target class and validation speaker. No refitting or test access.
         different_targets=[];valid=[];random=np.random.default_rng(67)
@@ -115,10 +135,13 @@ def main():
                 'note':'Same target classes and speaker; different waveform and text family. Descriptive posthoc control.'})
     if not all(checks):raise ValueError('Reloaded checkpoint metrics disagree')
     save_json(args.run/'results/posthoc_controls.json',{'controls':results,'exploratory_intervals':intervals,
-        'checkpoint_metrics_reproduced':all(checks),'checked_models':len(checks),'final_test_evaluated':False,
+        'checkpoint_metrics_reproduced':all(checks),'checked_models':len(model_digests),'metric_checks':len(checks),'final_test_evaluated':False,
         'cross_utterance_control':cross_utterance,
         'context_warning':'Same-utterance sources can attend to target audio. Disjoint-utterance mode avoids that direct overlap but is still observational; no single-family CI for two-way target dependence.',
         'note':'Symbolic predicted-class control added after initial pilot fits; no confirmatory decisions or threshold selection.'})
+    save_json(args.run/'results/external_predictions.json',external_records)
+    with (args.run/'tables/endpoint_diagnostics.csv').open('w',encoding='utf-8',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(endpoint_rows[0]));writer.writeheader();writer.writerows(endpoint_rows)
     print(json.dumps(results,indent=2))
 
 
