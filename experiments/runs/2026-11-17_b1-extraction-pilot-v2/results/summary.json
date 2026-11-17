@@ -1,0 +1,23 @@
+{
+  "utterances": 100,
+  "audio_seconds": 304.35369614512473,
+  "inference_seconds": 4.913361299957614,
+  "real_time_factor": 0.01614359004733355,
+  "frames": 15170,
+  "segments": 2680,
+  "pooled_segments": 2524,
+  "no_frame_center": 5,
+  "empty_labels": 151,
+  "cuda_peak_allocated_bytes": 505782784,
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "checkpoint_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "external_segments_sha256": "2da21ce1829e2d2d569e3c7b22f04390b7dbfbf128a37ea6085eee2d87b74fb6",
+  "full_54h_inference_seconds_linear_estimate": 3153.2499547134344,
+  "full_frame_f32_bytes_formula": 10000650240.0,
+  "limitations": [
+    "Training-speaker development subset only; no final test accessed.",
+    "No acoustic boundary validation; no classifier checkpoint inference.",
+    "Estimate excludes archive I/O and long-utterance attention cost; not a full-run budget approval.",
+    "No resume implementation or complete split/IPA review yet; P3 gate remains closed."
+  ]
+}

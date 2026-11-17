@@ -6,6 +6,7 @@
 |---|---|---|
 | Что известно сейчас? | [Статус](../openspec/STATUS.md) | Факты, проверки, отсутствующие артефакты |
 | Что делать дальше? | [Дорожная карта](../openspec/ROADMAP.md) | Последовательность этапов и критерии |
+| Как получать embeddings и проводить серию? | [План исполнения](../experiments/plans/EXECUTION_PLAN.md) | Зависимости, пилоты, обучение, H4 и анализ |
 | Каким должно быть поведение? | [OpenSpec specs](../openspec/specs/) | Действующие требования |
 | Как изменится benchmark? | [Активное изменение](../openspec/changes/compositional-phoneme-benchmark/) | Proposal, design, specs и tasks; ещё не реализация |
 | Откуда взялось число? | [Индекс экспериментов](../experiments/INDEX.md) | Запись результата, таблицы, provenance |

@@ -1,5 +1,18 @@
 # Индекс экспериментов
 
+## Выполнено 17 ноября
+
+| Этап | Статус | Материалы |
+|---|---|---|
+| Encoder preflight | completed | [Отчёт](runs/2026-11-17_encoder-preflight/README.md), [измерения](runs/2026-11-17_encoder-preflight/results/summary.json) |
+| B1 extraction pilot | completed | [Отчёт](runs/2026-11-17_b1-extraction-pilot-v2/README.md), [итоги](runs/2026-11-17_b1-extraction-pilot-v2/results/summary.json) |
+| Предиктор: 18 технических прогонов | completed | [Анализ](runs/2026-11-17_predictor-development-pilot/README.md), [таблицы](runs/2026-11-17_predictor-development-pilot/tables/), [график](runs/2026-11-17_predictor-development-pilot/figures/capacity.svg) |
+| Первая попытка extraction | failed | [Причина и исправление](runs/2026-11-17_b1-extraction-pilot/README.md) |
+
+Эти development-прогоны не являются final test и не подтверждают H4.
+
+Порядок будущей работы и условия запуска: [план извлечения, обучения и анализа](plans/EXECUTION_PLAN.md), 17 ноября 2026.
+
 Статус **completed** означает выполненную проверку; **imported** — сохранённый исторический результат; **planned** — только план. Числа разных задач не объединяются в одну таблицу качества predictor.
 
 | Запись | Статус | Что проверено | Основные материалы |

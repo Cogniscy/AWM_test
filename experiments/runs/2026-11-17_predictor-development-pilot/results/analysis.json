@@ -1,0 +1,67 @@
+{
+  "aggregates": [
+    {
+      "condition": "fixed_path",
+      "width": 16,
+      "parameters": 9168,
+      "seeds": 3,
+      "mean_mse": 0.0032656968105584383,
+      "sd_over_seeds": 9.729176889439467e-05,
+      "min_mse": 0.003158144885674119,
+      "max_mse": 0.0033475819509476423
+    },
+    {
+      "condition": "fixed_path",
+      "width": 64,
+      "parameters": 35904,
+      "seeds": 3,
+      "mean_mse": 0.0010452489368617535,
+      "sd_over_seeds": 1.06174497607843e-05,
+      "min_mse": 0.0010346630588173866,
+      "max_mse": 0.0010558976791799068
+    },
+    {
+      "condition": "no_action",
+      "width": 16,
+      "parameters": 8464,
+      "seeds": 3,
+      "mean_mse": 0.003978868170330922,
+      "sd_over_seeds": 1.075770937069072e-06,
+      "min_mse": 0.003977817017585039,
+      "max_mse": 0.003979966975748539
+    },
+    {
+      "condition": "no_action",
+      "width": 64,
+      "parameters": 33088,
+      "seeds": 3,
+      "mean_mse": 0.002417015532652537,
+      "sd_over_seeds": 1.3602312718419496e-05,
+      "min_mse": 0.0024027093313634396,
+      "max_mse": 0.002429783111438155
+    },
+    {
+      "condition": "variable_paths",
+      "width": 16,
+      "parameters": 9168,
+      "seeds": 3,
+      "mean_mse": 0.0032480791366348663,
+      "sd_over_seeds": 0.00010014777077846682,
+      "min_mse": 0.003136660438030958,
+      "max_mse": 0.0033306023105978966
+    },
+    {
+      "condition": "variable_paths",
+      "width": 64,
+      "parameters": 35904,
+      "seeds": 3,
+      "mean_mse": 0.0009623258180605868,
+      "sd_over_seeds": 5.1699996613784755e-06,
+      "min_mse": 0.0009572185226716101,
+      "max_mse": 0.0009675563196651638
+    }
+  ],
+  "identity_mse": 0.0048142424784600735,
+  "symbolic_oracle_mse": 0.00034842098830267787,
+  "uncertainty": "SD across three seeds is descriptive training variability; no population CI or confirmatory test."
+}

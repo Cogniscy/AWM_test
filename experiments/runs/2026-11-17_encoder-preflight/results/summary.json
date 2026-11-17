@@ -1,0 +1,33 @@
+{
+  "checkpoint": "local-models\\hubert-soft\\hubert-soft-0d54a1f4.pt",
+  "sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "origin": "https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt",
+  "historical_identity": "not established; no historical full encoder hash available",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "cuda": "12.8",
+  "torch": "2.8.0+cu128",
+  "vram_bytes": 8589279232,
+  "disk_free_bytes": 1247781601280,
+  "fixture_shape": [
+    181,
+    256
+  ],
+  "reference_shape": [
+    181,
+    256
+  ],
+  "max_absolute_error": 1.2231525182724,
+  "mse": 0.12347595393657684,
+  "l2_normalized_max_absolute_error": 0.0007779970765113831,
+  "l2_normalized_mse": 1.5891448157390187e-08,
+  "output_norm_mean": 6.601810455322266,
+  "reference_norm_mean": 1.0,
+  "finite": true,
+  "frozen": true,
+  "legacy_reproduction": "raw vectors differ by normalization; use normalized comparison, not raw MSE, for fixture reproduction; this is one fixture, not full historical inference",
+  "classifiers": {
+    "VACXUXVEXO": "absent in repository checkpoint directory",
+    "RGCAIQYZHB": "absent in repository checkpoint directory"
+  },
+  "scope": "public checkpoint smoke and resource measurement; not predictor evaluation"
+}

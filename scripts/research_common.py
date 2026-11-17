@@ -50,7 +50,7 @@ def code_snapshot(run: Path) -> dict:
         candidates.extend((ROOT / directory).rglob('*'))
     candidates.extend(ROOT.glob('*.py'))
     candidates.extend(ROOT.glob('*.toml'))
-    candidates.extend(ROOT.glob('requirements-research*'))
+    candidates.extend(ROOT.glob('requirements-*'))
     hashes = {}
     for source in sorted(set(candidates)):
         if not source.is_file() or any(p in ('node_modules', '__pycache__', 'dist', 'build') for p in source.parts):

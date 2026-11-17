@@ -1,21 +1,25 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-16T15:45:27.959168+00:00",
+  "built_utc": "2026-11-17T06:54:57.629804+00:00",
   "sources": {
     "figures/corpus_hours.pdf": "5aeea38bb80ffa352b07d27cc5d03e6a04b8bce85b7d22f1c6ad50b08f91b97f",
     "figures/corpus_hours.svg": "141ac5621ccce7eb9ab5925c451791b4d672be55a47d99ad6527a461f404da1f",
+    "figures/development_capacity.pdf": "3b477b217243f65e73d9b6e73653959cc72f2341f41fe93ca52427df58ed8e06",
+    "figures/development_capacity.svg": "fa185fb6fe23330f390bf6ba0506e669d6a27f97ba6a9174e379b4996f62f7e2",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
-    "main.tex": "99313e57a4c8576e97ca3dfb727bc442d43aef762e1c7e7510acdf7aa22292c8",
+    "main.tex": "ec662984f8e64d26b43ebbaf0f6781d63d06804b766aae6541273c244e18c788",
     "references.bib": "45d23b1189518ff0a0cfd818069072cf7a59ad77c480a00ad15f0d7f4558c72c",
     "sections/data.tex": "e537fa76fa27c101cae2c8798f3ce48e6bc9bcc2cd07d7776e67adfaad6c0331",
     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
     "sections/method.tex": "1f2808895da1a43c36c18206a20e916ae7e24e90d754691eef42c2c7310ae4ee",
-    "sections/status.tex": "61ddc6801b636cd77d65e483d5399bd3334f9751d7c2e7e5285a4910527403f7",
+    "sections/research_protocol.tex": "583f0b94b41a54e25a0f85682bc3b94c09b915adcf2d1ba4d75bb16cf290c4eb",
+    "sections/stage_reports.tex": "7fd55ae22a79e91203c7e79e0418455e9d9be994436eac8ab246bf6c9c71696f",
+    "sections/status.tex": "26eca47224afd785c3a28c1b75ae6a3fbeb276a642f3c3135d1f599fc4e6295e",
     "tables/corpus_speakers.tex": "a9c466017c085a567e1a2dbcccc3843f4fb78a89047d52558528e29ae468b2e4"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "552d54fe117a95c534987e37a60a9b60a33d2f1e741cee5b35b926ecb97c68ad",
+  "pdf_sha256": "7166d3959bbf21bc6a36d8a8b0ff7dfde1dcb47d041eaa7aced59bbc4f198f2d",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
