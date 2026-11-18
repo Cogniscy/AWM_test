@@ -1,0 +1,31 @@
+{
+  "selection_score": 3.9805341981144022,
+  "selected_tcy_pct": -8,
+  "selected_measure": "centroid_100_5000_hz",
+  "old_bases_sha256": "74e5b0de43482c45a3a4c123c56d3d324ea304435ae28e7577ea62da62b45161",
+  "old_paired_effects_sha256": "bf37bbecea7e00f079496058cfa98852cbf222227ab06272c0513ec6b1f8e2e2",
+  "noise_seeds": [
+    17,
+    42
+  ],
+  "doses_pct": [
+    -8,
+    -4,
+    -2,
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "practical_floors": {
+    "centroid_100_5000_hz": 8.0,
+    "low_high_db": 0.5,
+    "rms_dbfs": 0.2
+  },
+  "final_test_loaded": false,
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "runtime_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9",
+  "states_verified": 344
+}

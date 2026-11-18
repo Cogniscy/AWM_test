@@ -1,0 +1,35 @@
+{
+  "version": "signed-tcy-v2",
+  "dose_sweep_sha256": "1cacf679b9ccdc52ac3f7629662053737891da85094c8cd1c996cb5ae7d8e2a2",
+  "tcy_pct": -8,
+  "sampling_seed": 7351,
+  "noise_seeds": [
+    137,
+    173,
+    8101,
+    8107
+  ],
+  "bases_per_category": 10,
+  "fit_per_category": 6,
+  "tau": {
+    "centroid_100_5000_hz": {
+      "LP": 2.0,
+      "TCY": 9.1979,
+      "JA": 2.0,
+      "JA_double": 2.0
+    },
+    "low_high_db": {
+      "LP": 0.125,
+      "TCY": 0.273,
+      "JA": 0.125,
+      "JA_double": 0.1566
+    },
+    "rms_dbfs": {
+      "LP": 0.05,
+      "TCY": 0.0571,
+      "JA": 0.05,
+      "JA_double": 0.05
+    }
+  },
+  "final_test_generated": false
+}

@@ -1,0 +1,2 @@
+.venv-awm/Scripts/python.exe scripts/sweep_vtl_tcy.py --previous experiments/runs/2026-11-19_vtl-calibration --run experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output local-data/vtl-tcy-dose-sweep --workers 6
+.venv-awm/Scripts/python.exe scripts/freeze_vtl_tcy_protocol.py --sweep experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output configs/vtl_signed_tcy_v2.json

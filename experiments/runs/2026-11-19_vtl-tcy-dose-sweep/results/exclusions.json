@@ -1,0 +1,42 @@
+[
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      8,
+      0
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      8,
+      0
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      0,
+      4,
+      0
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      0,
+      4,
+      0
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  }
+]

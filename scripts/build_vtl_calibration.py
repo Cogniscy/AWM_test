@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import itertools
+import json
 import sys
 import wave
 from concurrent.futures import ProcessPoolExecutor
@@ -85,39 +86,51 @@ def main():
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--protocol", type=Path, help="Frozen protocol for a fresh panel")
     args = parser.parse_args()
     args.run.mkdir(parents=True, exist_ok=False)
     args.output.mkdir(parents=True, exist_ok=False)
     api = ROOT / "local-models/vtl/API"
     vtl = VocalTractLab(api)
-    rng = np.random.default_rng(7349)
+    protocol = json.loads(args.protocol.read_text(encoding="utf-8")) if args.protocol else {}
+    sampling_seed = protocol.get("sampling_seed", 7349)
+    rng = np.random.default_rng(sampling_seed)
     states, bases, pairs, exclusions, jobs = [], [], [], [], []
     try:
         anchors = np.stack([vtl.shape(vowel) for vowel in "aiu"])
         minimum, maximum = np.asarray(vtl.minimum), np.asarray(vtl.maximum)
         span = maximum - minimum
         coords = [vtl.names.index(name) for name in ("LP", "TCY", "JA")]
-        scales = np.array([.15, .08, .05])
+        scales = np.array([.15, protocol.get("tcy_pct", 8) / 100, .05])
         edits = span[coords] * scales
-        noise_seeds = (17, 42, 2026, 1009)
-        grid = list(itertools.product(range(2), range(2), range(3)))
-        cfg = {"shape_categories": list("aiu"), "bases_per_category": 8, "calibration_per_category": 6,
-               "sampling_seed": 7349, "noise_train": list(noise_seeds[:2]),
+        noise_seeds = tuple(protocol.get("noise_seeds", (17, 42, 2026, 1009)))
+        bases_per_category = protocol.get("bases_per_category", 8)
+        fit_per_category = protocol.get("fit_per_category", 6)
+        grid = (list(itertools.product(range(2), repeat=3)) + [(0, 0, 2)]
+                if protocol else list(itertools.product(range(2), range(2), range(3))))
+        cfg = {"shape_categories": list("aiu"), "bases_per_category": bases_per_category,
+               "calibration_per_category": fit_per_category,
+               "sampling_seed": sampling_seed, "noise_train": list(noise_seeds[:2]),
                "noise_held": list(noise_seeds[2:]), "parameter_indices": dict(zip(("LP", "TCY", "JA"), coords)),
                "base_step": dict(zip(("LP", "TCY", "JA"), edits.tolist())),
                "levels": grid, "duration_seconds": .5, "pressure_pa": 8000,
                "min_tube_area_cm2": .01, "features_window": "last 250 ms",
                "final_test_generated": False}
+        if args.protocol:
+            cfg["protocol_sha256"] = sha256(args.protocol)
         save_json(args.run / "config.json", cfg)
         for category, vowel in enumerate("aiu"):
-            for ordinal in range(8):
-                base = f"{vowel}{ordinal:02d}"
+            for ordinal in range(bases_per_category):
+                base = f"{vowel}{ordinal:02d}" if not protocol else f"{sampling_seed}-{vowel}{ordinal:02d}"
                 concentration = np.repeat(1., 3)
                 concentration[category] = 12
                 weights = rng.dirichlet(concentration)
                 q = weights @ anchors
-                q[coords] = np.minimum(q[coords], maximum[coords] - edits * [1, 1, 2] - .001)
-                initial_fold = "fit" if ordinal < 6 else "held_base"
+                excursion = edits * [1, 1, 2]
+                q[coords] = np.minimum(q[coords], maximum[coords] - np.maximum(excursion, 0) - .001)
+                if protocol:
+                    q[coords] = np.maximum(q[coords], minimum[coords] - np.minimum(excursion, 0) + .001)
+                initial_fold = "fit" if ordinal < fit_per_category else "held_base"
                 bases.append({"base": base, "category": vowel, "fold": initial_fold,
                               "weights": weights.tolist(), "q": q.tolist()})
                 geometry = {}
