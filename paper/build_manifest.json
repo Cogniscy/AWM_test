@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-18T20:23:04.843540+00:00",
+  "built_utc": "2026-11-18T20:30:01.297745+00:00",
   "sources": {
     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
@@ -32,7 +32,7 @@
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
-    "sections/research_protocol.tex": "0fce89ad8dc4cbda4954354474472964ed1513aa55e1637e35deb9d284031492",
+    "sections/research_protocol.tex": "ff33d99d578f47bbf98cbc0cbcf8c67f10d06501c3d285083168c88bfc23c7f0",
     "sections/stage_reports.tex": "7fd55ae22a79e91203c7e79e0418455e9d9be994436eac8ab246bf6c9c71696f",
     "sections/status.tex": "26eca47224afd785c3a28c1b75ae6a3fbeb276a642f3c3135d1f599fc4e6295e",
     "sections/vtl_factorization.tex": "c8de48a91948f8471f2e1b74107c2107e3d9fa831fb9193d7048fe4bdbc76006",
@@ -40,7 +40,7 @@
     "tables/formal_transition_catalog.tex": "d0d815a636445158258a06a363850225a35a238a5b0b313c2d5da82945ec73a2"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "f3aaecd1d678302e329b6292ae1ecc0cc652b69d9ff15bf248337b353d6982eb",
+  "pdf_sha256": "71af7b10cdb59d4325aad58465dfed71948a8c3c6315d3a6f2a1190918399d00",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
