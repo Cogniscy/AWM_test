@@ -1,0 +1,1002 @@
+{
+  "order": {
+    "train": [
+      {
+        "length": 1,
+        "endpoints": 138,
+        "routes": 138,
+        "virtual_routes": 0,
+        "real_routes": 138,
+        "codes": 42,
+        "acoustic_pairs": 8832,
+        "speakers": 5,
+        "wavs": 9030,
+        "families": 6121
+      },
+      {
+        "length": 2,
+        "endpoints": 240,
+        "routes": 452,
+        "virtual_routes": 114,
+        "real_routes": 338,
+        "codes": 42,
+        "acoustic_pairs": 15360,
+        "speakers": 5,
+        "wavs": 11639,
+        "families": 7124
+      },
+      {
+        "length": 3,
+        "endpoints": 204,
+        "routes": 1114,
+        "virtual_routes": 616,
+        "real_routes": 498,
+        "codes": 34,
+        "acoustic_pairs": 13056,
+        "speakers": 5,
+        "wavs": 10696,
+        "families": 6800
+      },
+      {
+        "length": 4,
+        "endpoints": 68,
+        "routes": 1436,
+        "virtual_routes": 1116,
+        "real_routes": 320,
+        "codes": 32,
+        "acoustic_pairs": 4352,
+        "speakers": 5,
+        "wavs": 5666,
+        "families": 4305
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "validation": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 26,
+        "routes": 26,
+        "virtual_routes": 14,
+        "real_routes": 12,
+        "codes": 20,
+        "acoustic_pairs": 1664,
+        "speakers": 1,
+        "wavs": 454,
+        "families": 454
+      },
+      {
+        "length": 4,
+        "endpoints": 16,
+        "routes": 24,
+        "virtual_routes": 16,
+        "real_routes": 8,
+        "codes": 20,
+        "acoustic_pairs": 1024,
+        "speakers": 1,
+        "wavs": 409,
+        "families": 409
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "known_reference": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 204,
+        "routes": 1114,
+        "virtual_routes": 616,
+        "real_routes": 498,
+        "codes": 34,
+        "acoustic_pairs": 13056,
+        "speakers": 1,
+        "wavs": 545,
+        "families": 543
+      },
+      {
+        "length": 4,
+        "endpoints": 68,
+        "routes": 1436,
+        "virtual_routes": 1116,
+        "real_routes": 320,
+        "codes": 32,
+        "acoustic_pairs": 4352,
+        "speakers": 1,
+        "wavs": 533,
+        "families": 531
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "unsupported_codes": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ]
+  },
+  "composition": {
+    "train": [
+      {
+        "length": 1,
+        "endpoints": 138,
+        "routes": 138,
+        "virtual_routes": 0,
+        "real_routes": 138,
+        "codes": 42,
+        "acoustic_pairs": 8832,
+        "speakers": 5,
+        "wavs": 9030,
+        "families": 6121
+      },
+      {
+        "length": 2,
+        "endpoints": 240,
+        "routes": 452,
+        "virtual_routes": 114,
+        "real_routes": 338,
+        "codes": 42,
+        "acoustic_pairs": 15360,
+        "speakers": 5,
+        "wavs": 11639,
+        "families": 7124
+      },
+      {
+        "length": 3,
+        "endpoints": 174,
+        "routes": 964,
+        "virtual_routes": 534,
+        "real_routes": 430,
+        "codes": 32,
+        "acoustic_pairs": 11136,
+        "speakers": 5,
+        "wavs": 10008,
+        "families": 6545
+      },
+      {
+        "length": 4,
+        "endpoints": 44,
+        "routes": 828,
+        "virtual_routes": 658,
+        "real_routes": 170,
+        "codes": 30,
+        "acoustic_pairs": 2816,
+        "speakers": 5,
+        "wavs": 4198,
+        "families": 3398
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "validation": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 30,
+        "routes": 176,
+        "virtual_routes": 96,
+        "real_routes": 80,
+        "codes": 26,
+        "acoustic_pairs": 1920,
+        "speakers": 1,
+        "wavs": 489,
+        "families": 488
+      },
+      {
+        "length": 4,
+        "endpoints": 24,
+        "routes": 556,
+        "virtual_routes": 412,
+        "real_routes": 144,
+        "codes": 24,
+        "acoustic_pairs": 1536,
+        "speakers": 1,
+        "wavs": 467,
+        "families": 467
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "known_reference": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 174,
+        "routes": 964,
+        "virtual_routes": 534,
+        "real_routes": 430,
+        "codes": 32,
+        "acoustic_pairs": 11136,
+        "speakers": 1,
+        "wavs": 544,
+        "families": 542
+      },
+      {
+        "length": 4,
+        "endpoints": 44,
+        "routes": 980,
+        "virtual_routes": 774,
+        "real_routes": 206,
+        "codes": 30,
+        "acoustic_pairs": 2816,
+        "speakers": 1,
+        "wavs": 514,
+        "families": 512
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "unsupported_codes": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ]
+  },
+  "length2": {
+    "train": [
+      {
+        "length": 1,
+        "endpoints": 138,
+        "routes": 138,
+        "virtual_routes": 0,
+        "real_routes": 138,
+        "codes": 42,
+        "acoustic_pairs": 8832,
+        "speakers": 5,
+        "wavs": 9030,
+        "families": 6121
+      },
+      {
+        "length": 2,
+        "endpoints": 240,
+        "routes": 452,
+        "virtual_routes": 114,
+        "real_routes": 338,
+        "codes": 42,
+        "acoustic_pairs": 15360,
+        "speakers": 5,
+        "wavs": 11639,
+        "families": 7124
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "validation": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 204,
+        "routes": 1140,
+        "virtual_routes": 630,
+        "real_routes": 510,
+        "codes": 34,
+        "acoustic_pairs": 13056,
+        "speakers": 1,
+        "wavs": 545,
+        "families": 543
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "known_reference": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "unsupported_codes": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ]
+  },
+  "length3": {
+    "train": [
+      {
+        "length": 1,
+        "endpoints": 138,
+        "routes": 138,
+        "virtual_routes": 0,
+        "real_routes": 138,
+        "codes": 42,
+        "acoustic_pairs": 8832,
+        "speakers": 5,
+        "wavs": 9030,
+        "families": 6121
+      },
+      {
+        "length": 2,
+        "endpoints": 240,
+        "routes": 452,
+        "virtual_routes": 114,
+        "real_routes": 338,
+        "codes": 42,
+        "acoustic_pairs": 15360,
+        "speakers": 5,
+        "wavs": 11639,
+        "families": 7124
+      },
+      {
+        "length": 3,
+        "endpoints": 204,
+        "routes": 1140,
+        "virtual_routes": 630,
+        "real_routes": 510,
+        "codes": 34,
+        "acoustic_pairs": 13056,
+        "speakers": 5,
+        "wavs": 10696,
+        "families": 6800
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "validation": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 68,
+        "routes": 1536,
+        "virtual_routes": 1186,
+        "real_routes": 350,
+        "codes": 32,
+        "acoustic_pairs": 4352,
+        "speakers": 1,
+        "wavs": 533,
+        "families": 531
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "known_reference": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ],
+    "unsupported_codes": [
+      {
+        "length": 1,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 2,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 3,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 4,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      },
+      {
+        "length": 5,
+        "endpoints": 0,
+        "routes": 0,
+        "virtual_routes": 0,
+        "real_routes": 0,
+        "codes": 0,
+        "acoustic_pairs": 0,
+        "speakers": 0,
+        "wavs": 0,
+        "families": 0
+      }
+    ]
+  }
+}

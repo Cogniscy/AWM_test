@@ -1,0 +1,2 @@
+.venv-awm/Scripts/python.exe scripts/analyze_b1_saved_predictions.py --arrays local-data/corpres-b1-individual-arrays --run experiments/runs/2026-11-18_b1-saved-distributions
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_formal_b1_report.py --run experiments/runs/2026-11-18_b1-saved-distributions

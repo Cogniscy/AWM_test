@@ -1,0 +1,145 @@
+"""Render vector diagnostics from saved distributions or a formal B1 training run."""
+import argparse
+import csv
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from research_common import save_json, sha256
+
+
+def read_rows(path):
+    with path.open(encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
+def save_figure(fig, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for extension in ("svg", "pdf"):
+        fig.savefig(path.with_suffix(f".{extension}"), bbox_inches="tight")
+    plt.close(fig)
+
+
+def saved(run):
+    curves = read_rows(run / "tables/quantile_curves.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    conditions = {"no_action": "Без действия", "fixed_path": "Один порядок",
+                  "variable_paths": "Разные порядки", "action_only": "Только действие"}
+    for ax, task in zip(axes, ("application", "composition")):
+        for condition, title in conditions.items():
+            rows = [r for r in curves if r["axis"] == task and r["depth"] == "1"
+                    and r["width"] == "256" and r["condition"] == condition]
+            grid = sorted({float(r["fraction"]) for r in rows})
+            for i, seed in enumerate(sorted({r["seed"] for r in rows})):
+                values = [float(r["mse"]) for r in sorted((r for r in rows if r["seed"] == seed),
+                                                         key=lambda r: float(r["fraction"]))]
+                handle, = ax.plot(values, grid, alpha=.8, lw=1.1, label=title if i == 0 else None,
+                                  color=handle.get_color() if i else None)
+        ax.set(title={"application": "Применение", "composition": "Состав"}[task],
+               xlabel="MSE пары", xscale="log")
+        ax.grid(alpha=.18)
+    axes[0].set_ylabel("Накопленная доля пар")
+    axes[0].legend(frameon=False, fontsize=8)
+    save_figure(fig, run / "figures/terminal_distribution")
+
+
+def mean(rows, field, **filters):
+    values = [float(r[field]) for r in rows if all(r[key] == value for key, value in filters.items())]
+    return float(np.mean(values)) if values else None
+
+
+def bootstrap_gain(path, widths, n_bootstrap=1000):
+    blocks = {"fixed_path": {}, "variable_paths": {}}
+    with path.open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if (row["axis"], row["scope"], row["suite"], row["length"], row["depth"]) != ("order", "all", "held", "3", "1"):
+                continue
+            model = row["model"]
+            if model not in blocks:
+                continue
+            key = (row["width"], row["source"], row["target"], row["source_family"], row["target_family"])
+            acc = blocks[model].setdefault(key, [])
+            acc.append([float(row["mse"]), float(row["error"]), float(row["symbolic_mse_gain"]),
+                        float(row["symbolic_error_gain"])])
+    assert blocks["fixed_path"].keys() == blocks["variable_paths"].keys()
+    rng = np.random.default_rng(3126)
+    records = []
+    for width in widths:
+        keys = sorted(key for key in blocks["fixed_path"] if key[0] == width)
+        fixed = np.array([np.mean(blocks["fixed_path"][key], axis=0) for key in keys])
+        variable = np.array([np.mean(blocks["variable_paths"][key], axis=0) for key in keys])
+        gains = np.concatenate((fixed[:, :2] - variable[:, :2], variable[:, 2:]), axis=1)
+        families, fam = np.unique(np.array([key[3:] for key in keys]), return_inverse=True)
+        left, right = fam.reshape(-1, 2).T
+        weights = rng.multinomial(len(families), np.full(len(families), 1 / len(families)), size=n_bootstrap)
+        pair_weights = weights[:, left] * weights[:, right]
+        distribution = pair_weights @ gains / pair_weights.sum(axis=1)[:, None]
+        for column, label in enumerate(("fixed_mse", "fixed_error", "symbolic_mse", "symbolic_error")):
+            lower, upper = np.quantile(distribution[:, column], [.025, .975])
+            records.append(dict(width=int(width), comparison=label, mean=float(gains[:, column].mean()),
+                                lower=float(lower), upper=float(upper), pairs=len(keys), families=len(families)))
+    return records
+
+
+def formal(run, paired):
+    from json import loads
+    external = loads((run / "results/external.json").read_text(encoding="utf-8"))
+    assert sha256(paired) == external["paired_metrics_sha256"]
+    metrics = read_rows(run / "tables/metrics.csv")
+    rows = [r for r in metrics if r["stratum"] == "all" and r["scope"] == "all" and r["suite"] == "held"]
+    widths = sorted({r["width"] for r in rows if r["model"] == "variable_paths"}, key=int)
+    selection = []
+    for width in widths:
+        out = {}
+        for axis in ("order", "composition"):
+            selected = [r for r in rows if r["axis"] == axis and r["length"] == "3"]
+            for model in ("variable_paths", "fixed_path", "symbolic_prototype", "real_target"):
+                filters = {"model": model, "width": width, "depth": "1"} if model.endswith("path") or model.endswith("paths") else {"model": model}
+                out[axis, model] = [mean(selected, field, **filters) for field in ("mean", "phoneme_error")]
+        var, fixed, sym, real = (out["order", model] for model in ("variable_paths", "fixed_path", "symbolic_prototype", "real_target"))
+        cv, cs = (out["composition", model] for model in ("variable_paths", "symbolic_prototype"))
+        checks = {"order_gain_mse": var[0] <= .99 * min(fixed[0], sym[0]),
+                  "order_phoneme_error": var[1] <= min(fixed[1], sym[1], real[1] + .05),
+                  "composition_mse": cv[0] <= cs[0],
+                  "composition_phoneme_error": cv[1] <= cs[1]}
+        selection.append(dict(width=int(width), passed=all(checks.values()), checks=checks,
+                              order_variable=var, order_fixed=fixed, order_symbolic=sym, order_real=real,
+                              composition_variable=cv, composition_symbolic=cs))
+    intervals = bootstrap_gain(paired, widths)
+    save_json(run / "results" / "selection.json",
+              {"tested": selection, "selected_width": next((r["width"] for r in selection if r["passed"]), None),
+               "descriptive_intervals": intervals, "final_test_loaded": False})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+    tasks = [("order", "3"), ("order", "4"), ("composition", "3"), ("composition", "4"),
+             ("length2", "3"), ("length3", "4")]
+    names = ["Порядок 3", "Порядок 4", "Состав 3", "Состав 4", "Длина 2→3", "Длина 3→4"]
+    for ax, field, title, scale in zip(axes, ("mean", "phoneme_error"), ("MSE × 1000", "Ошибка фонемы, %"), (1000, 100)):
+        for model, label in (("fixed_path", "Один порядок"), ("variable_paths", "Разные порядки"),
+                             ("symbolic_prototype", "Символический контроль"), ("no_action", "Без действия")):
+            filters = {"width": widths[-1], "depth": "1"} if model != "symbolic_prototype" else {}
+            values = [mean(rows, field, model=model, axis=axis, length=length, **filters) * scale
+                      for axis, length in tasks]
+            ax.plot(names, values, marker="o", label=label)
+        ax.tick_params(axis="x", rotation=37)
+        ax.set_ylabel(title)
+        ax.grid(alpha=.2)
+    axes[0].legend(frameon=False, fontsize=8)
+    save_figure(fig, run / "figures/held_transfer")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--paired", type=Path)
+    args = parser.parse_args()
+    if args.paired:
+        formal(args.run, args.paired)
+    else:
+        saved(args.run)
+
+
+if __name__ == "__main__":
+    main()
