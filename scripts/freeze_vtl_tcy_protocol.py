@@ -1,10 +1,11 @@
 """Freeze signed TCY and acoustic tolerances using the completed dose sweep."""
 import argparse
 import csv
+import json
 from pathlib import Path
 
 from build_formal_b1_design import load_json
-from research_common import save_json, sha256
+from research_common import sha256
 
 
 def main():
@@ -31,10 +32,11 @@ def main():
             tau[measure][action] = round(max(floor, min(effects)) / 4, 4)
     if args.output.exists():
         raise FileExistsError(args.output)
-    save_json(args.output, {"version": "signed-tcy-v2", "dose_sweep_sha256": sha256(source),
-                            "tcy_pct": dose, "sampling_seed": 7351,
-                            "noise_seeds": [137, 173, 8101, 8107], "bases_per_category": 10,
-                            "fit_per_category": 6, "tau": tau, "final_test_generated": False})
+    protocol = {"version": "signed-tcy-v2", "dose_sweep_sha256": sha256(source),
+                "tcy_pct": dose, "sampling_seed": 7351, "noise_seeds": [137, 173, 8101, 8107],
+                "bases_per_category": 10, "fit_per_category": 6, "tau": tau, "final_test_generated": False}
+    args.output.write_text(json.dumps(protocol, ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
