@@ -99,7 +99,7 @@ def main():
                                     native_hit_gain_pp=100 * float(np.mean(native_hits.astype(int) - hits))))
             for j, record in enumerate(records):
                 predictions.append(dict(action=action, measure=field, base=record["base"],
-                                        category=record["category"], seed=record["noise_seed"], effect=truth[j],
+                                        source_category=record["category"], seed=record["noise_seed"], effect=truth[j],
                                         **{key: value[j, field_idx] for key, value in values.items()}))
     args.output.mkdir(parents=True, exist_ok=False)
     np.savez(args.output / "source_probe.npz", fields=fields, **weights_archive)

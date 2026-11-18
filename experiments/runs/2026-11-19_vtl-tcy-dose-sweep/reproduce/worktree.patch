@@ -1,86 +1,116 @@
-diff --git a/.gitattributes b/.gitattributes
-index 433c3c1..78fd08e 100644
---- a/.gitattributes
-+++ b/.gitattributes
-@@ -1,6 +1,7 @@
- # Preserve archived bytes: manifests record SHA256 of these exact files.
- # Git must not convert their line endings on Windows or CI checkouts.
- experiments/** -text -whitespace
-+configs/vtl_signed_tcy_v2.json text eol=lf
- paper/** -text whitespace=cr-at-eol
- # Matplotlib emits intentional whitespace inside generated SVG path data.
- paper/figures/*.svg -whitespace
-diff --git a/scripts/build_vtl_calibration.py b/scripts/build_vtl_calibration.py
-index 360f997..99c2acc 100644
---- a/scripts/build_vtl_calibration.py
-+++ b/scripts/build_vtl_calibration.py
-@@ -3,6 +3,7 @@ import argparse
- import csv
- import hashlib
- import itertools
-+import json
- import sys
- import wave
- from concurrent.futures import ProcessPoolExecutor
-@@ -85,39 +86,51 @@ def main():
-     parser.add_argument("--run", required=True, type=Path)
-     parser.add_argument("--output", required=True, type=Path)
-     parser.add_argument("--workers", type=int, default=6)
-+    parser.add_argument("--protocol", type=Path, help="Frozen protocol for a fresh panel")
-     args = parser.parse_args()
-     args.run.mkdir(parents=True, exist_ok=False)
+diff --git a/experiments/INDEX.md b/experiments/INDEX.md
+index f04a0db..2c4d6b5 100644
+--- a/experiments/INDEX.md
++++ b/experiments/INDEX.md
+@@ -4,6 +4,8 @@
+ 
+ - [Формальные цепочки B1 и перенос на удержанные порядки, составы и длины](runs/2026-11-18_formal-b1-transfer/README.md).
+ - [Калибровка VTL на 24 основах и проверка акустического observer](runs/2026-11-19_vtl-calibration/README.md).
++- [Выбор знакового шага TCY](runs/2026-11-19_vtl-tcy-dose-sweep/README.md).
++- [Независимая панель TCY и прогноз акустического контраста из исходного эмбеддинга](runs/2026-11-19_vtl-signed-tcy-validation/README.md).
+ 
+ ## Выполнено 17 ноября
+ 
+diff --git a/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/README.md b/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/README.md
+index 6302b43..c68f0b5 100644
+--- a/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/README.md
++++ b/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/README.md
+@@ -1,5 +1,5 @@
+ # Выбор направления и масштаба TCY
+ 
+-Сравнили восемь уровней TCY от −8% до +8% диапазона на прежних 24 основах VTL JD2 и двух одинаковых шумах для каждой пары. Из 384 запланированных состояний геометрический фильтр пропустил 344. Все 344 PCM проверены повторным синтезом в переставленном порядке. Исходные координаты взяты из [предыдущей калибровки](../2026-11-19_vtl-calibration/README.md). В results/states.json сохранены изменённые координаты и хеши внешних WAV, которые воспроизводятся по commands.txt.
++Сравнили восемь уровней TCY от −8% до +8% диапазона на прежних 24 основах VTL JD2 и двух одинаковых шумах для каждой пары. Из 384 запланированных состояний геометрический фильтр пропустил 348. Фильтр акустической измеримости исключил ещё четыре. Все 344 принятых PCM проверены повторным синтезом в переставленном порядке. Исходные координаты взяты из [предыдущей калибровки](../2026-11-19_vtl-calibration/README.md). В results/states.json сохранены изменённые координаты и хеши внешних WAV, которые воспроизводятся по commands.txt.
+ 
+ Наибольшее отношение типичного эффекта к рабочему минимуму в самой слабой категории получилось для TCY −8% и центроида. Оценка составила 3,98. При этом масштабе доступны 48 из 48 пар, по 16 пар на a, i и u. При прежнем +8% геометрия допустима для 9 из 24 основ. Для новой панели выбран шаг −8%. Допуски получены из прежних пар и зафиксированы до синтеза новых основ. Для TCY они составляют 9,1979 Гц по центроиду, 0,273 дБ по отношению полос и 0,0571 dBFS по RMS. [Правило выбора](../../plans/VTL_SIGNED_TCY.md).
+diff --git a/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/commands.txt b/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/commands.txt
+index 7671ec0..8622afe 100644
+--- a/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/commands.txt
++++ b/experiments/runs/2026-11-19_vtl-tcy-dose-sweep/commands.txt
+@@ -1,2 +1,3 @@
+ .venv-awm/Scripts/python.exe scripts/sweep_vtl_tcy.py --previous experiments/runs/2026-11-19_vtl-calibration --run experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output local-data/vtl-tcy-dose-sweep --workers 6
+ .venv-awm/Scripts/python.exe scripts/freeze_vtl_tcy_protocol.py --sweep experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output configs/vtl_signed_tcy_v2.json
++uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_vtl_signed_tcy.py --kind sweep --run experiments/runs/2026-11-19_vtl-tcy-dose-sweep
+diff --git a/openspec/ROADMAP.md b/openspec/ROADMAP.md
+index 4fec55d..3fa8b8c 100644
+--- a/openspec/ROADMAP.md
++++ b/openspec/ROADMAP.md
+@@ -31,7 +31,7 @@
+ 
+ Отдельный этап H4 проверяет скрытые атомарные результаты при составном обучении и перенос на новые цепочки. Основная шкала — доля эффектов в акустическом допуске, выигрыш над контролями в процентных пунктах и одновременные доверительные границы. H5 отложена. [Критерии C1–C4](../docs/AWM_CRITERIA.md).
+ 
+-VTL-калибровка показала ограничение применимости TCY и ошибки observer для LP и JA. Перед основным сравнением H4 нужно квалифицировать совместный перенос на новой панели. Для TCY проверяются допустимые масштабы и покрытие по исходным конфигурациям. Для LP и JA проверяется разрешение акустического observer. [Данные калибровки](../experiments/runs/2026-11-19_vtl-calibration/README.md).
++Шаг TCY −8% дал полное покрытие свежей VTL-панели. Прямая диагностика центроида показала выигрыш родного эмбеддинга над подменой. Перед основным сравнением H4 нужно воспроизвести прямой эффект на новой панели, квалифицировать observer по акустическим контрастам и проверить наблюдаемость промежуточных состояний. [Данные калибровки](../experiments/runs/2026-11-19_vtl-signed-tcy-validation/README.md).
+ 
+ 1. Эффект и неопределённость оценивать по независимым speaker/application группам. Семь дикторов ограничивают точность; миллион фреймов не заменяет независимые единицы.
+ 2. Сохранять отрицательные результаты, описания, CSV/JSON, таблицы и SVG/PDF вместе с provenance.
+diff --git a/openspec/STATUS.md b/openspec/STATUS.md
+index e80abc7..82fb1e2 100644
+--- a/openspec/STATUS.md
++++ b/openspec/STATUS.md
+@@ -47,6 +47,8 @@ Legacy pipeline использует B2 и историческую сетку d
+ 
+ Калибровочный VTL-набор использует 24 исходные конфигурации. 768 принятых сигналов повторены с точностью PCM. TCY доступен лишь части конфигураций, а LP и JA превышают допуск observer по измеримым контрастам. Ни один акустический показатель действия не прошёл квалификацию совместного переноса на новую основу и новый шум. [Отчёт](../experiments/runs/2026-11-19_vtl-calibration/README.md).
+ 
++Повторная калибровка выбрала TCY −8%. Все 1 080 состояний новой панели допустимы и побайтно воспроизводимы. Observer по-прежнему превышает допуск на новых основах и новом шуме. Прямой прогноз с родным HuBERT-Soft эмбеддингом соответствует допуску для 20 из 24 пар TCY по центроиду. Подмена внутри категории и её средний эффект дают по 13 из 24. Результат относится к прямому PCM-контрасту, развитие пошагового E+T остаётся открытым. [Новая панель](../experiments/runs/2026-11-19_vtl-signed-tcy-validation/README.md).
++
+ Исполняется [план извлечения, обучения и анализа](../experiments/plans/EXECUTION_PLAN.md). Малый 500/100 development-пул, resume/long-audio QA, полный HuBERT-Soft B1-кэш и полноразмерные capacity/depth серии завершены. Final test закрыт. VTL feasibility, endpoint-only training и факторизационная диагностика завершены; результаты и ограничения внесены в статью. Дальше нужны переработка интервенционного design, валидированный observer и фиксированные численные критерии до подтверждающего test.
+ 
+ Согласована граница текущего исследования: H4 проверяется по проекту [критериев C1–C4](../docs/AWM_CRITERIA.md) для системы E+T; H5 отложена. Малый интервенционный development-набор готов; подтверждающий набор, численные допуски и тесты ещё нужны. CORPRES сам по себе не подтверждает H4.
+diff --git a/openspec/changes/compositional-phoneme-benchmark/tasks.md b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+index b09bb05..63ba48a 100644
+--- a/openspec/changes/compositional-phoneme-benchmark/tasks.md
++++ b/openspec/changes/compositional-phoneme-benchmark/tasks.md
+@@ -80,6 +80,8 @@ H5 отложена до отдельного будущего change и не я
+ - [ ] 9.6 Сравнить режимы надзора и ёмкости на development/validation. Сохранить кривые попаданий в допуск, хвосты ошибок и точность скрытых шагов вместе с бюджетами и provenance.
+ - [ ] 9.7 Зафиксировать домен, пороги, модель, группы зависимости, объём выборки и одновременное правило решения. Проверить протокол на development-данных и закоммитить preregistration до открытия итогового теста.
+ - [ ] 9.8 Зарегистрировать итог по C1–C4 с доверительными границами и областью применимости. Сохранить таблицу решений, векторные графики, манифесты и актуальный PDF.
++- [x] 9.9 Сравнить знаковые масштабы TCY, зафиксировать численные допуски на старой панели и проверить observer на новых основах и новом шуме.
++- [x] 9.10 Выполнить прямую диагностику исходного эмбеддинга для измеренного PCM-контраста с контролями подмены, категории и действия. Сохранить парные выигрыши и оценку по исходным основам.
+ 
+ ## 10. Формальные пути B1 на замороженных эмбеддингах
+ 
+diff --git a/paper/sections/formal_b1_results.tex b/paper/sections/formal_b1_results.tex
+index 1d389f5..6508c4b 100644
+--- a/paper/sections/formal_b1_results.tex
++++ b/paper/sections/formal_b1_results.tex
+@@ -49,3 +49,27 @@ Ridge observer обучен по 96 исходным и двухдействий
+ \includegraphics[width=\textwidth]{figures/vtl_observer_qualification.pdf}
+ \caption{Промах observer относительно типичного акустического эффекта для трёх осей переноса. Пунктир соответствует рабочему порогу разрешения. Для TCY покрытие оценок ограничено.}
+ \end{figure}
++
++\subsection{Направление и масштаб TCY}
++
++В \textenglish{\texttt{2026-11-19\_vtl-tcy-dose-sweep}} сравнивались восемь знаковых приращений TCY от $-8\%$ до $+8\%$ диапазона на прежних 24 основах. На каждом уровне сравнивались пары с общим шумом. При $+8\%$ геометрический фильтр прошли 9 из 24 основ. При $-8\%$ измеримы все 48 пар, по 16 на каждую из трёх окрестностей. Медианные модули изменения центроида для a, i и u составили соответственно 39,41, 36,79 и 51,55 Гц. $-8\%$ выбран по отношению эффекта к практическому минимуму и изменчивости между шумами в самой слабой категории. Повторный синтез воспроизвёл PCM для всех 344 принятых состояний перебора.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=.9\textwidth]{figures/vtl_tcy_dose.pdf}
++\caption{Покрытие пар и медианный по исходным основам модуль изменения центроида при разных шагах TCY. Для расчёта эффекта сначала усреднялись две реализации шума.}
++\end{figure}
++
++\subsection{Удержанные основы и прямой прогноз эффекта}
++
++На 30 новых основах и четырёх новых шумах зарегистрированы все 1\,080 состояний с побайтным повтором. Для атомарных действий на совместно удержанном сочетании основы и шума покрытие составило 24 из 24 пар. Допуски зафиксированы по предыдущей панели. Новый observer обучен на 288 парах из 18 основ регрессией измеренного акустического контраста по разности замороженных HuBERT-Soft эмбеддингов. Для TCY P90 абсолютного промаха центроида составил 21,50 Гц при допуске 9,20 Гц. В допуск попали 11 из 24 пар. Для отношения полос соответствующие значения составили 1,59 и 0,273 дБ. Ни один показатель действия не прошёл критерий совместного переноса.
++
++Прямая диагностика использовала эмбеддинг исходной записи для прогноза измеренного PCM-контраста. Ridge обучался поправке к среднему эффекту исходной категории. На TCY со шкалой центроида родной эмбеддинг дал 20 попаданий в допуск из 24 и MAE 4,51 Гц. Подмена другой основой той же категории при том же шуме дала 13 попаданий и MAE 9,15 Гц. Среднее по категории дало 13 попаданий и MAE 7,55 Гц, среднее по действию --- 2 попадания и MAE 31,75 Гц. Парный выигрыш над подменой равен 29,2 процентного пункта. Описательный 95-процентный интервал bootstrap по 12 исходным основам составляет 4,2--54,2 пункта при фиксированных шумах. Для среднего по категории интервал того же точечного выигрыша составляет 0,0--62,5 пункта.
++
++Эффект характеризует прямой прогноз изменения центроида в исследованном синтетическом домене. Акустические контрасты использовались как прямые обучающие цели. Для вывода о пошаговом операторе нужны квалифицированный observer и проверка промежуточных вмешательств. Результаты, графики и конфигурация сохранены в \textenglish{\texttt{2026-11-19\_vtl-signed-tcy-validation}}.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\textwidth]{figures/vtl_signed_tcy_source_probe.pdf}
++\caption{Попадания прямого прогноза акустического контраста в заранее зафиксированный допуск при одновременной смене основы и шума.}
++\end{figure}
+diff --git a/scripts/probe_vtl_source_contrast.py b/scripts/probe_vtl_source_contrast.py
+index 2c2d2c0..276e49e 100644
+--- a/scripts/probe_vtl_source_contrast.py
++++ b/scripts/probe_vtl_source_contrast.py
+@@ -99,7 +99,7 @@ def main():
+                                     native_hit_gain_pp=100 * float(np.mean(native_hits.astype(int) - hits))))
+             for j, record in enumerate(records):
+                 predictions.append(dict(action=action, measure=field, base=record["base"],
+-                                        category=record["category"], seed=record["noise_seed"], effect=truth[j],
++                                        source_category=record["category"], seed=record["noise_seed"], effect=truth[j],
+                                         **{key: value[j, field_idx] for key, value in values.items()}))
      args.output.mkdir(parents=True, exist_ok=False)
-     api = ROOT / "local-models/vtl/API"
-     vtl = VocalTractLab(api)
--    rng = np.random.default_rng(7349)
-+    protocol = json.loads(args.protocol.read_text(encoding="utf-8")) if args.protocol else {}
-+    sampling_seed = protocol.get("sampling_seed", 7349)
-+    rng = np.random.default_rng(sampling_seed)
-     states, bases, pairs, exclusions, jobs = [], [], [], [], []
-     try:
-         anchors = np.stack([vtl.shape(vowel) for vowel in "aiu"])
-         minimum, maximum = np.asarray(vtl.minimum), np.asarray(vtl.maximum)
-         span = maximum - minimum
-         coords = [vtl.names.index(name) for name in ("LP", "TCY", "JA")]
--        scales = np.array([.15, .08, .05])
-+        scales = np.array([.15, protocol.get("tcy_pct", 8) / 100, .05])
-         edits = span[coords] * scales
--        noise_seeds = (17, 42, 2026, 1009)
--        grid = list(itertools.product(range(2), range(2), range(3)))
--        cfg = {"shape_categories": list("aiu"), "bases_per_category": 8, "calibration_per_category": 6,
--               "sampling_seed": 7349, "noise_train": list(noise_seeds[:2]),
-+        noise_seeds = tuple(protocol.get("noise_seeds", (17, 42, 2026, 1009)))
-+        bases_per_category = protocol.get("bases_per_category", 8)
-+        fit_per_category = protocol.get("fit_per_category", 6)
-+        grid = (list(itertools.product(range(2), repeat=3)) + [(0, 0, 2)]
-+                if protocol else list(itertools.product(range(2), range(2), range(3))))
-+        cfg = {"shape_categories": list("aiu"), "bases_per_category": bases_per_category,
-+               "calibration_per_category": fit_per_category,
-+               "sampling_seed": sampling_seed, "noise_train": list(noise_seeds[:2]),
-                "noise_held": list(noise_seeds[2:]), "parameter_indices": dict(zip(("LP", "TCY", "JA"), coords)),
-                "base_step": dict(zip(("LP", "TCY", "JA"), edits.tolist())),
-                "levels": grid, "duration_seconds": .5, "pressure_pa": 8000,
-                "min_tube_area_cm2": .01, "features_window": "last 250 ms",
-                "final_test_generated": False}
-+        if args.protocol:
-+            cfg["protocol_sha256"] = sha256(args.protocol)
-         save_json(args.run / "config.json", cfg)
-         for category, vowel in enumerate("aiu"):
--            for ordinal in range(8):
--                base = f"{vowel}{ordinal:02d}"
-+            for ordinal in range(bases_per_category):
-+                base = f"{vowel}{ordinal:02d}" if not protocol else f"{sampling_seed}-{vowel}{ordinal:02d}"
-                 concentration = np.repeat(1., 3)
-                 concentration[category] = 12
-                 weights = rng.dirichlet(concentration)
-                 q = weights @ anchors
--                q[coords] = np.minimum(q[coords], maximum[coords] - edits * [1, 1, 2] - .001)
--                initial_fold = "fit" if ordinal < 6 else "held_base"
-+                excursion = edits * [1, 1, 2]
-+                q[coords] = np.minimum(q[coords], maximum[coords] - np.maximum(excursion, 0) - .001)
-+                if protocol:
-+                    q[coords] = np.maximum(q[coords], minimum[coords] - np.minimum(excursion, 0) + .001)
-+                initial_fold = "fit" if ordinal < fit_per_category else "held_base"
-                 bases.append({"base": base, "category": vowel, "fold": initial_fold,
-                               "weights": weights.tolist(), "q": q.tolist()})
-                 geometry = {}
+     np.savez(args.output / "source_probe.npz", fields=fields, **weights_archive)

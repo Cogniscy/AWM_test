@@ -1,0 +1,8 @@
+{
+  "weights_sha256": "074c8aea969dd11c0b2f3311223a6179984acd28fdd8848de1479e706726ede0",
+  "external_path": "local-data/vtl-signed-tcy-source-probe",
+  "embedding_sha256": "73e5dda33520ee0a10edd4a9f1c98f308a5dc8848f64c45ff445927cbb8db05c",
+  "uses_encoder_measurement_observer": false,
+  "scope": "direct PCM contrast from source; no latent rollout",
+  "final_test_loaded": false
+}

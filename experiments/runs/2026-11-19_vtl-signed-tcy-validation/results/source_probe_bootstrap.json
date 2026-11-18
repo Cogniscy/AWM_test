@@ -1,0 +1,7 @@
+{
+  "seed": 7352,
+  "replicates": 5000,
+  "group": "base stratified by source category",
+  "noise": "conditional on the fixed held seeds",
+  "simultaneous_intervals": false
+}

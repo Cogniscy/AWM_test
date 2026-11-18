@@ -16,6 +16,8 @@ RIDGES = (.0001, .001, .01, .1, 1.)
 
 
 def ridge(x, y, penalty):
+    if x.shape[0] < x.shape[1]:
+        return x.T @ np.linalg.solve(x @ x.T + np.eye(x.shape[0]) * penalty, y)
     return np.linalg.solve(x.T @ x + np.eye(x.shape[-1]) * penalty, x.T @ y)
 
 
@@ -55,6 +57,13 @@ def main():
     source, target = (np.array([state_ids[r[key]] for r in pairs]) for key in ("source", "target"))
     assert all(states[i]["noise_seed"] == states[j]["noise_seed"] and states[i]["base"] == states[j]["base"]
                for i, j in zip(source, target))
+    assert not set(cfg["noise_train"]) & set(cfg["noise_held"])
+    assert all(states[i]["flags"] == [0, 0, 0] for i in source)
+    for i, j in zip(source, target):
+        expected = np.zeros(len(states[i]["q"]))
+        for action, flag in zip(("LP", "TCY", "JA"), states[j]["flags"], strict=True):
+            expected[cfg["parameter_indices"][action]] = flag * cfg["base_step"][action]
+        np.testing.assert_allclose(np.subtract(states[j]["q"], states[i]["q"]), expected, atol=1e-12)
     checkpoint = ROOT / "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
     z = encode(states, args.audio, checkpoint, args.device).astype(np.float64)
     x = z[target] - z[source]

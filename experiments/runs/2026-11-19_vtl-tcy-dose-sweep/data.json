@@ -1,0 +1,10 @@
+[
+  {
+    "id": "VTL-JD2-prior-calibration-bases",
+    "source": "experiments\\runs\\2026-11-19_vtl-calibration\\results\\bases.json",
+    "sha256": "74e5b0de43482c45a3a4c123c56d3d324ea304435ae28e7577ea62da62b45161",
+    "wav_state_manifest": "results/states.json",
+    "audio": "local-data/vtl-tcy-dose-sweep",
+    "acquisition": "commands.txt"
+  }
+]

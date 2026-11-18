@@ -1,0 +1,11 @@
+[
+  {
+    "id": "VTL-JD2-signed-TCY-v2",
+    "state_manifest": "results/states.json",
+    "sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+    "protocol": "configs/vtl_signed_tcy_v2.json",
+    "protocol_sha256": "b0da49e18145253562e67c8fa905119315457313c6e2b5ca3e6325f2448b4d80",
+    "audio": "local-data/vtl-signed-tcy-validation",
+    "acquisition": "commands.txt"
+  }
+]

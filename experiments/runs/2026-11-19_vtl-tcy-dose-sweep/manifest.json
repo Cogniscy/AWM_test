@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "run_id": "2026-11-19_vtl-tcy-dose-sweep",
-  "created_utc": "2026-11-18T21:28:11.640566+00:00",
+  "created_utc": "2026-11-18T21:38:09.017447+00:00",
   "kind": "calibration",
   "status": "completed",
   "code": {
     "repository": "https://github.com/Cogniscy/AWM_test",
-    "commit": "d3e8a850d92e456ef98884e9291e044ced16facd",
+    "commit": "18742d06fc5da7483bdd96a07bf8e7618713971d",
     "dirty": true,
     "source_files": {
       "reproduce/source/configs/contentvec_256_l9.json": "567024f02804453e93387386e2227ef19c5bedfb60fb73c610caf144dd2054a2",
@@ -19,7 +19,7 @@
       "reproduce/source/configs/corpres_hubert_soft_split.json": "ff0fe6a7e78199b181a55a884a8b0d839fe3f4856a86fcac75b1a102142e144b",
       "reproduce/source/configs/hubert_soft.json": "d98f1bd286d417c85e897f00198528172b23d25b8c3dfd9fd92e5a92833affe5",
       "reproduce/source/configs/syllablelm.json": "5151f3bf19366f0152940abc1c022ae7b2e4a90ce7790b14bc9319d660e657df",
-      "reproduce/source/configs/vtl_signed_tcy_v2.json": "1993663c583e4888801438b9f4b8f1539ad9d356883f45cf8a068eb6f01b5624",
+      "reproduce/source/configs/vtl_signed_tcy_v2.json": "b0da49e18145253562e67c8fa905119315457313c6e2b5ca3e6325f2448b4d80",
       "reproduce/source/configs/whisper_ppg.json": "a953cce416bcd57baad87eb97b26a7fb4aeb4f9c551be2ee9a383e6d2e4f1f8b",
       "reproduce/source/configs/whisper_ppg_base_en.json": "333caec5ed93a332bdb42358d1943359f04c001b60c37b9bc3853cdcebc2f2fc",
       "reproduce/source/graph_editor/editor.css": "7bc8818c8ecb9ef484a681ca2cc0450d3893bf773b27fcb59b43b3cc2c005d4c",
@@ -39,6 +39,7 @@
       "reproduce/source/scripts/analyze_development_pilot.py": "f1f7f01a376da530a07d408d5a2ed9223c8d9ad7ba8884c17ff3c6cfad54a0b7",
       "reproduce/source/scripts/analyze_strict_pilot.py": "0d24658ebd33a540583d6c85755049501c2ee2357dff0507e1b5e74e952e949e",
       "reproduce/source/scripts/analyze_vtl_factorization.py": "7517ce0a731584a794785c77ac07c3eb8b9a78f7a3b0801c95df4a26ab77e7e1",
+      "reproduce/source/scripts/analyze_vtl_source_gains.py": "4262ae621d665667e9a8f5938058225ee91219bfd732a97674a6877c569d0276",
       "reproduce/source/scripts/audit_formal_b1_expansion.py": "f99274fe7c41c92e1710fa5a6dab0150bc6b9eec4230cc49e40ff85f803ebdd8",
       "reproduce/source/scripts/audit_full_b1_cache.py": "c6e2cbf3cb2c64a314f441a1af38cd2ebe7a5d6b8b60eb5f5c5091d6373c57d3",
       "reproduce/source/scripts/audit_predictor_pairs.py": "350df4db5a4bff4731dfe86fd780c9e2479a9af7f903037d4ed4d8b254e5e2ad",
@@ -56,11 +57,12 @@
       "reproduce/source/scripts/check_vtl_repeatability.py": "985bc7685af0ae7d63dea6330029cad7f0d9d9b5d27072380e1d67090d2bc811",
       "reproduce/source/scripts/check_vtl_seed_control.py": "98f1de998190ab97adc5a37dac937672da69e44b9cca74f3da429514280397bd",
       "reproduce/source/scripts/extract_b1_dataset.py": "c29d31d9aaf18d730c81ec64d204a1eaa2f60ab11d9e938d523cbe60f796d54e",
-      "reproduce/source/scripts/freeze_vtl_tcy_protocol.py": "22b142826298d76e3ffa140444eecb4dac941e18e95fe3044abd7eae0282bb3e",
+      "reproduce/source/scripts/freeze_vtl_tcy_protocol.py": "29b2645f014b5fc902cb5ab070e26d90b8be262f6f9154cf2b7abc1a2d70a56a",
       "reproduce/source/scripts/generate_research_figures.py": "85daac57d1d0b4d709e70caeb6551618749b47f204de230c7b2832bd2594a25d",
       "reproduce/source/scripts/new_experiment.py": "27dab71f2bed03741ce85b0b6bbf3f778a85a6f5c32279036ec46af4b688566e",
       "reproduce/source/scripts/prepare_selected_audio.py": "47910cf38c940b3f8ba22f17a29470696b9dec9d3b4024b716320c6fdafacd3c",
-      "reproduce/source/scripts/qualify_vtl_observer_v2.py": "b610a71ffa5edcf8c5dfc7f089aac356ee031b380b675c4ac30e89e458ad62b2",
+      "reproduce/source/scripts/probe_vtl_source_contrast.py": "c7ee737325b92dd1d4fd922e137a73dfd5e9ea37359fa256d342a702e163c3ae",
+      "reproduce/source/scripts/qualify_vtl_observer_v2.py": "9321a9d4bbea3a883021607c1d17da135998fc7c703210eb5ee9a1d2277d095d",
       "reproduce/source/scripts/record_existing_results.py": "9c5e44789c0d3a08e74e5b64ff4893af98e925e3cb38281aee9e4f3a2a385d7a",
       "reproduce/source/scripts/register_execution_stages.py": "78201b973480b3206fcfb97b33d622d5c4f42d6018c5c362910ed87acba38463",
       "reproduce/source/scripts/register_stage.py": "7682d2a1fa9e0071d35b0200fa862332e021e3c55bd9a5a62739b528c007bf05",
@@ -72,6 +74,7 @@
       "reproduce/source/scripts/render_full_data_report.py": "818ea3c70fc7caa350f728b04f9ca9785515b3c65d06fa26f938717c704aa081",
       "reproduce/source/scripts/render_full_training_report.py": "9697c804de024c7ccfd2c4e58628a347c6734c930ccaaf0da4e372653da157cf",
       "reproduce/source/scripts/render_vtl_factorization_report.py": "ff1f561fe3af89ec60b0e460990214c88aa5c309846d7ea10ee20844c08f23dd",
+      "reproduce/source/scripts/render_vtl_signed_tcy.py": "dbf017ea060272fb278c6e986b577e7486b547860bf7fa2a7a9865c61baaea3a",
       "reproduce/source/scripts/repository_checks.py": "c1662cd52f45cdcd4db8075d1d1bc6492891d892561863b8822dd8d83bed7a41",
       "reproduce/source/scripts/research.ps1": "598b5fb36f6060fa6dcb84038a8e11e84cbf43cda432a742e28832633e780de0",
       "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
@@ -158,9 +161,9 @@
       "reproduce/source/visualization.py": "bee0eadffcfdf80c96374687feda5c6891bdff11688868a0426449ef221a95f3",
       "reproduce/source/web_app.py": "8f5375e43de70b99e3b82bf4393f4a3bd77713ac11ff57a167e5f7b3a4723bfb"
     },
-    "source_tree_sha256": "4217699b4e46f97b1ac25b18a52f378eb85d958e038e41e28ccc02449a1190c6",
+    "source_tree_sha256": "d8fe3a1952ceac3b4958787fe6d0cec6488b01c1275c911d6f2a4c832136cd31",
     "patch": "reproduce/worktree.patch",
-    "patch_sha256": "6aa52a68dfe3f6b7c65a18332e450c66a1706df254fd3eb9debdf4a6d9c1e11f"
+    "patch_sha256": "30c060fc03d636c81caf04a588bb903c00be8b3638eb186ffbe49017231f32b9"
   },
   "environment": {
     "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
@@ -193,20 +196,31 @@
   },
   "data": [
     {
-      "id": "CORPRES-local-2026-11-16",
-      "archive_manifest": "experiments/runs/2026-11-16_corpus-audit/results/summary.json"
+      "id": "VTL-JD2-prior-calibration-bases",
+      "source": "experiments\\runs\\2026-11-19_vtl-calibration\\results\\bases.json",
+      "sha256": "74e5b0de43482c45a3a4c123c56d3d324ea304435ae28e7577ea62da62b45161",
+      "wav_state_manifest": "results/states.json",
+      "audio": "local-data/vtl-tcy-dose-sweep",
+      "acquisition": "commands.txt"
     }
   ],
   "commands": [
     ".venv-awm/Scripts/python.exe scripts/sweep_vtl_tcy.py --previous experiments/runs/2026-11-19_vtl-calibration --run experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output local-data/vtl-tcy-dose-sweep --workers 6",
-    ".venv-awm/Scripts/python.exe scripts/freeze_vtl_tcy_protocol.py --sweep experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output configs/vtl_signed_tcy_v2.json"
+    ".venv-awm/Scripts/python.exe scripts/freeze_vtl_tcy_protocol.py --sweep experiments/runs/2026-11-19_vtl-tcy-dose-sweep --output configs/vtl_signed_tcy_v2.json",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_vtl_signed_tcy.py --kind sweep --run experiments/runs/2026-11-19_vtl-tcy-dose-sweep"
   ],
   "artifacts": [
     {
       "path": "commands.txt",
-      "sha256": "4bea8c88a5a0800ee1837331fa94379d47c3a1c673d31a4a576a4c9ef5f2dddd",
-      "bytes": 372,
+      "sha256": "a952db38565f6a82e794119735e43686ebd0d21fd300d023a55fa81c4de2a7a2",
+      "bytes": 580,
       "kind": "txt"
+    },
+    {
+      "path": "data.json",
+      "sha256": "e42f62dc45253a640b7a506dcea1f4c1800f616f7a67bf6674635c1bc7aff182",
+      "bytes": 362,
+      "kind": "json"
     },
     {
       "path": "environment.json",
@@ -215,9 +229,21 @@
       "kind": "json"
     },
     {
+      "path": "figures/tcy_dose.pdf",
+      "sha256": "c7b4209a6922c2dc8805fec7b486b4ff1802f29df6c26fc1ec0c49fb06187337",
+      "bytes": 21551,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/tcy_dose.svg",
+      "sha256": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
+      "bytes": 52983,
+      "kind": "svg"
+    },
+    {
       "path": "README.md",
-      "sha256": "770d99f0701428032640a47e43ec34c5926c6bdad33cccb139630b9c46eec076",
-      "bytes": 1682,
+      "sha256": "380de64e18c357b18c0b1ada21dee9e892e5d24dab419e775c535c3c9a16ab1e",
+      "bytes": 1798,
       "kind": "md"
     },
     {
@@ -282,8 +308,8 @@
     },
     {
       "path": "reproduce/source/configs/vtl_signed_tcy_v2.json",
-      "sha256": "1993663c583e4888801438b9f4b8f1539ad9d356883f45cf8a068eb6f01b5624",
-      "bytes": 696,
+      "sha256": "b0da49e18145253562e67c8fa905119315457313c6e2b5ca3e6325f2448b4d80",
+      "bytes": 661,
       "kind": "source"
     },
     {
@@ -401,6 +427,12 @@
       "kind": "source"
     },
     {
+      "path": "reproduce/source/scripts/analyze_vtl_source_gains.py",
+      "sha256": "4262ae621d665667e9a8f5938058225ee91219bfd732a97674a6877c569d0276",
+      "bytes": 2888,
+      "kind": "source"
+    },
+    {
       "path": "reproduce/source/scripts/audit_formal_b1_expansion.py",
       "sha256": "f99274fe7c41c92e1710fa5a6dab0150bc6b9eec4230cc49e40ff85f803ebdd8",
       "bytes": 2817,
@@ -504,8 +536,8 @@
     },
     {
       "path": "reproduce/source/scripts/freeze_vtl_tcy_protocol.py",
-      "sha256": "22b142826298d76e3ffa140444eecb4dac941e18e95fe3044abd7eae0282bb3e",
-      "bytes": 1909,
+      "sha256": "29b2645f014b5fc902cb5ab070e26d90b8be262f6f9154cf2b7abc1a2d70a56a",
+      "bytes": 1990,
       "kind": "source"
     },
     {
@@ -527,9 +559,15 @@
       "kind": "source"
     },
     {
+      "path": "reproduce/source/scripts/probe_vtl_source_contrast.py",
+      "sha256": "c7ee737325b92dd1d4fd922e137a73dfd5e9ea37359fa256d342a702e163c3ae",
+      "bytes": 6726,
+      "kind": "source"
+    },
+    {
       "path": "reproduce/source/scripts/qualify_vtl_observer_v2.py",
-      "sha256": "b610a71ffa5edcf8c5dfc7f089aac356ee031b380b675c4ac30e89e458ad62b2",
-      "bytes": 6976,
+      "sha256": "9321a9d4bbea3a883021607c1d17da135998fc7c703210eb5ee9a1d2277d095d",
+      "bytes": 7580,
       "kind": "source"
     },
     {
@@ -596,6 +634,12 @@
       "path": "reproduce/source/scripts/render_vtl_factorization_report.py",
       "sha256": "ff1f561fe3af89ec60b0e460990214c88aa5c309846d7ea10ee20844c08f23dd",
       "bytes": 5859,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/render_vtl_signed_tcy.py",
+      "sha256": "dbf017ea060272fb278c6e986b577e7486b547860bf7fa2a7a9865c61baaea3a",
+      "bytes": 4021,
       "kind": "source"
     },
     {
@@ -1110,8 +1154,8 @@
     },
     {
       "path": "reproduce/worktree.patch",
-      "sha256": "6aa52a68dfe3f6b7c65a18332e450c66a1706df254fd3eb9debdf4a6d9c1e11f",
-      "bytes": 4752,
+      "sha256": "30c060fc03d636c81caf04a588bb903c00be8b3638eb186ffbe49017231f32b9",
+      "bytes": 18686,
       "kind": "source"
     },
     {

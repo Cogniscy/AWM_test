@@ -1,0 +1,5 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/vtl_signed_tcy_v2.json --run experiments/runs/2026-11-19_vtl-signed-tcy-validation --output local-data/vtl-signed-tcy-validation --workers 6
+.venv-awm/Scripts/python.exe scripts/qualify_vtl_observer_v2.py --protocol configs/vtl_signed_tcy_v2.json --run experiments/runs/2026-11-19_vtl-signed-tcy-validation --audio local-data/vtl-signed-tcy-validation --output local-data/vtl-signed-tcy-observer
+.venv-awm/Scripts/python.exe scripts/probe_vtl_source_contrast.py --protocol configs/vtl_signed_tcy_v2.json --run experiments/runs/2026-11-19_vtl-signed-tcy-validation --embeddings local-data/vtl-signed-tcy-observer/embeddings.npz --output local-data/vtl-signed-tcy-source-probe
+.venv-awm/Scripts/python.exe scripts/analyze_vtl_source_gains.py --protocol configs/vtl_signed_tcy_v2.json --run experiments/runs/2026-11-19_vtl-signed-tcy-validation
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_vtl_signed_tcy.py --kind observer --run experiments/runs/2026-11-19_vtl-signed-tcy-validation

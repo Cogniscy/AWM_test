@@ -1,0 +1,81 @@
+{
+  "shape_categories": [
+    "a",
+    "i",
+    "u"
+  ],
+  "bases_per_category": 10,
+  "calibration_per_category": 6,
+  "sampling_seed": 7351,
+  "noise_train": [
+    137,
+    173
+  ],
+  "noise_held": [
+    8101,
+    8107
+  ],
+  "parameter_indices": {
+    "LP": 4,
+    "TCY": 9,
+    "JA": 3
+  },
+  "base_step": {
+    "LP": 0.3,
+    "TCY": -0.32,
+    "JA": 0.35000000000000003
+  },
+  "levels": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "duration_seconds": 0.5,
+  "pressure_pa": 8000,
+  "min_tube_area_cm2": 0.01,
+  "features_window": "last 250 ms",
+  "final_test_generated": false,
+  "protocol_sha256": "b0da49e18145253562e67c8fa905119315457313c6e2b5ca3e6325f2448b4d80"
+}

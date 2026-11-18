@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "contrast-ridge-observer-v2",
+    "revision": "signed-tcy-v2 + grouped ridge",
+    "weights_sha256": "8758f63538975535084f1a404b55049d9e20212520afdbfad082245f55afc19c",
+    "relative_path": "local-data/vtl-signed-tcy-observer/observer.npz"
+  },
+  {
+    "id": "vtl-source-contrast-ridge",
+    "revision": "signed-tcy-v2 + within-category ridge",
+    "weights_sha256": "074c8aea969dd11c0b2f3311223a6179984acd28fdd8848de1479e706726ede0",
+    "relative_path": "local-data/vtl-signed-tcy-source-probe/source_probe.npz"
+  }
+]
