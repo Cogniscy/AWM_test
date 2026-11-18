@@ -90,6 +90,23 @@ def formal(run, paired):
     assert sha256(paired) == external["paired_metrics_sha256"]
     metrics = read_rows(run / "tables/metrics.csv")
     rows = [r for r in metrics if r["stratum"] == "all" and r["scope"] == "all" and r["suite"] == "held"]
+    matched = [r for r in metrics if r["stratum"] == "all" and r["scope"] == "matched" and r["suite"] == "held"]
+    fit_keys = ("axis", "model", "width", "depth", "seed")
+    budget_keys = ("operator_calls", "terminal_draws", "draw_sha256")
+    budgets = {tuple(r[key] for key in fit_keys): tuple(r[key] for key in budget_keys)
+               for r in rows + matched if r["parameters"] != "0"}
+    for (axis, model, width, depth, seed), budget in budgets.items():
+        if model == "variable_paths":
+            assert budgets[axis, "fixed_path", width, depth, seed] == budget
+            if depth == "1":
+                assert budgets[axis, "no_action", width, depth, seed] == budget
+                for control in ("action_only", "class_input"):
+                    assert budgets.get((axis, control, width, depth, seed), budget) == budget
+        if model == "formal_training":
+            assert budgets[axis, "real_training", width, depth, seed] == budget
+    actual_fits = sum(r["id"] != "frozen-development-readout" for r in loads(
+        (run / "models.json").read_text(encoding="utf-8")))
+    assert len(budgets) - sum(key[1] in ("substituted", "native_matched") for key in budgets) == actual_fits
     widths = sorted({r["width"] for r in rows if r["model"] == "variable_paths"}, key=int)
     selection = []
     for width in widths:
@@ -112,6 +129,9 @@ def formal(run, paired):
     save_json(run / "results" / "selection.json",
               {"tested": selection, "selected_width": next((r["width"] for r in selection if r["passed"]), None),
                "descriptive_intervals": intervals, "final_test_loaded": False})
+    save_json(run / "results" / "budget_audit.json",
+              {"fits": actual_fits, "matched_budgets": True,
+               "updates_checked_in_trainer": True, "draw_signature_fields": list(budget_keys)})
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
     tasks = [("order", "3"), ("order", "4"), ("composition", "3"), ("composition", "4"),
              ("length2", "3"), ("length3", "4")]
@@ -128,6 +148,23 @@ def formal(run, paired):
         ax.grid(alpha=.2)
     axes[0].legend(frameon=False, fontsize=8)
     save_figure(fig, run / "figures/held_transfer")
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.2), sharey=True)
+    for ax, field, scale, label in zip(axes, ("mse", "error"), (1000, 100),
+                                      ("Выигрыш MSE × 1000", "Выигрыш, п. п.")):
+        positions = np.arange(len(widths))
+        for offset, control, title in ((-.12, "fixed", "Один порядок"),
+                                       (.12, "symbolic", "Символический контроль")):
+            selected = [r for r in intervals if r["comparison"] == f"{control}_{field}"]
+            values = np.array([[r["lower"], r["mean"], r["upper"]] for r in selected]) * scale
+            ax.errorbar(values[:, 1], positions + offset,
+                        xerr=[values[:, 1] - values[:, 0], values[:, 2] - values[:, 1]],
+                        fmt="o", capsize=3, label=title)
+        ax.axvline(0, color="0.4", lw=.8)
+        ax.set(xlabel=label, yticks=positions, yticklabels=widths)
+        ax.grid(alpha=.18, axis="x")
+    axes[0].set_ylabel("Ширина сети")
+    axes[1].legend(frameon=False, fontsize=8, loc="best")
+    save_figure(fig, run / "figures/order_gain")
 
 
 def main():
