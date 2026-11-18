@@ -6,7 +6,7 @@ context: |
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
   Project: Acoustic World Model, frozen acoustic embeddings and phonetic transformations.
   Read openspec/STATUS.md and openspec/ROADMAP.md before planning work.
-  Existing code implements one-step residual MLP over class prototypes, not path training.
+  Legacy UI implements a one-step MLP over class prototypes. The research trainer implements shared sequential prediction on individual B1 segments.
   Legacy reproduction uses B2 and the historical HuBERT-Soft frame grid.
   New scientific experiments must use an explicitly versioned annotation/timing protocol;
   the corpus audit distinguishes actual B1 from canonical B2.
