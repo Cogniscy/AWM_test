@@ -68,29 +68,31 @@ def evaluate(predictions, inputs, readout, truth, labels, records, metadata, dev
     with torch.inference_mode():
         cls = readout(torch.as_tensor(predictions, device=device)).argmax(1).cpu().numpy()
     errors = cls != labels[target]
-    groups, ids, inverse, counts = np.unique(acoustic, axis=0, return_index=True,
-                                            return_inverse=True, return_counts=True)
-    avg_mse = np.bincount(inverse, weights=mse) / counts
-    avg_error = np.bincount(inverse, weights=errors) / counts
-    base = np.bincount(inverse, weights=inputs) / counts
-    center = np.zeros((len(groups), predictions.shape[1]), dtype=np.float64)
-    np.add.at(center, inverse, predictions)
-    center /= counts[:, None]
-    squares = ((predictions - center[inverse]) ** 2).mean(1)
-    dispersion = np.bincount(inverse, weights=squares) * 2 / np.maximum(counts - 1, 1)
+    boundaries = np.r_[0, np.flatnonzero((acoustic[1:] != acoustic[:-1]).any(1)) + 1]
+    groups = acoustic[boundaries]
+    counts = np.diff(np.r_[boundaries, len(acoustic)])
+    avg_mse = np.add.reduceat(mse, boundaries, dtype=np.float64) / counts
+    avg_error = np.add.reduceat(errors, boundaries, dtype=np.int64) / counts
+    base = np.add.reduceat(inputs, boundaries) / counts
+    if (counts > 1).any():
+        centers = np.add.reduceat(predictions, boundaries, axis=0, dtype=np.float64) / counts[:, None]
+        squares = ((predictions - np.repeat(centers, counts, axis=0)) ** 2).mean(1)
+        dispersion = float((2 * np.add.reduceat(squares, boundaries)[counts > 1] / (counts[counts > 1] - 1)).mean())
+    else:
+        dispersion = None
     strata = [("all", np.ones(len(acoustic), dtype=bool)), ("virtual", virtual), ("real", ~virtual)]
     summary = []
     for name, mask in strata:
-        used = np.bincount(inverse[mask], minlength=len(counts))
+        used = np.add.reduceat(mask, boundaries, dtype=np.int64)
         keep = used > 0
         if not keep.any():
             continue
-        group_mse = (np.bincount(inverse[mask], weights=mse[mask], minlength=len(counts))[keep] / used[keep])
-        group_error = (np.bincount(inverse[mask], weights=errors[mask], minlength=len(counts))[keep] / used[keep])
+        group_mse = np.add.reduceat(mse * mask, boundaries, dtype=np.float64)[keep] / used[keep]
+        group_error = np.add.reduceat(errors & mask, boundaries, dtype=np.int64)[keep] / used[keep]
         summary.append(dict(stratum=name, orders=len(set(routes[mask])), route_rows=int(mask.sum()),
                             pairs=int(keep.sum()), families=len(set(metadata[acoustic[mask].ravel()])),
                             phoneme_error=float(group_error.mean()), **stats(group_mse),
-                            order_dispersion=float(dispersion[counts > 1].mean()) if name == "all" and (counts > 1).any() else None))
+                            order_dispersion=dispersion if name == "all" else None))
     return summary, (groups, avg_mse, avg_error, base)
 
 
@@ -104,17 +106,46 @@ def validation_batches(groups, routes, pairs, codes, device):
         yield length, (acoustic, route, virtual), torch.as_tensor(codes[route, :length], device=device)
 
 
+def optimizer_step(model, optimizer, initial, actions, target):
+    optimizer.zero_grad(set_to_none=True)
+    loss = (model(initial, actions) - target).square().mean()
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+    optimizer.step()
+    return loss
+
+
+def captured_step(cache, model, optimizer, initial, actions, target):
+    length = actions.shape[1]
+    if length not in cache:
+        inputs = tuple(value.clone() for value in (initial, actions, target))
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, stream=torch.cuda.current_stream()):
+            loss = optimizer_step(model, optimizer, *inputs)
+        cache[length] = (inputs, graph, loss)
+    inputs, graph, loss = cache[length]
+    for buffer, value in zip(inputs, (initial, actions, target)):
+        buffer.copy_(value)
+    graph.replay()
+    return loss
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("arrays", "design", "readout", "run", "output"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument("--steps", type=int, default=600)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--cuda-graphs", action="store_true")
     parser.add_argument("--axes", nargs="+", default=["order", "composition", "length2", "length3"])
     parser.add_argument("--widths", type=int, nargs="+", default=[64, 256])
     parser.add_argument("--seeds", type=int, nargs="+", default=[17, 42, 2026])
     args = parser.parse_args()
+    if args.cuda_graphs and args.device != "cuda":
+        parser.error("--cuda-graphs requires --device cuda")
     device = torch.device(args.device)
+    if args.cuda_graphs:
+        torch.cuda.set_stream(torch.cuda.Stream(device=device))
     torch.set_num_threads(4)
     design = load_json(args.design)
     assert sha256(args.arrays / "index.json") == design["array_index_sha256"]
@@ -210,7 +241,8 @@ def main():
                 model = SharedPredictor(x["train"].shape[1], len(vocabulary), width=width, depth=depth,
                                         conditional=condition != "no_action").to(device)
                 parameters = sum(p.numel() for p in model.parameters())
-                optimizer = torch.optim.Adam(model.parameters(), lr=.001)
+                optimizer = torch.optim.Adam(model.parameters(), lr=.001, capturable=args.cuda_graphs)
+                captured = {}
                 lengths = sorted(batches_for_fit)
                 weights = np.array([len(batches_for_fit[d][0]) for d in lengths])
                 for step in range(args.steps):
@@ -227,20 +259,23 @@ def main():
                     initial = class_input["train"][source] if condition == "class_input" else x["train"][source]
                     if condition == "action_only":
                         initial = torch.zeros_like(initial)
-                    terminal = model(initial, options[endpoint, order])
+                    sequence = options[endpoint, order]
                     if step == 0:
-                        independent = torch.cat([model(z[None], action[None])
-                                                 for z, action in zip(initial[:8], options[endpoint, order][:8])])
-                        torch.testing.assert_close(terminal[:8], independent, atol=1e-6, rtol=1e-5)
-                    loss = (terminal - x["train"][target]).square().mean()
-                    optimizer.zero_grad()
-                    loss.backward()
-                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
-                    optimizer.step()
+                        with torch.no_grad():
+                            terminal = model(initial[:8], sequence[:8])
+                            independent = torch.cat([model(z[None], action[None])
+                                                     for z, action in zip(initial[:8], sequence[:8])])
+                            torch.testing.assert_close(terminal, independent, atol=1e-6, rtol=1e-5)
+                    target_vectors = x["train"][target]
+                    if args.cuda_graphs and step >= 3:
+                        loss = captured_step(captured, model, optimizer, initial, sequence, target_vectors)
+                    else:
+                        loss = optimizer_step(model, optimizer, initial, sequence, target_vectors)
                     calls += length * len(source)
                     draws += len(source)
                     if step % 100 == 0 or step + 1 == args.steps:
                         learning.append({**info, "step": step + 1, "loss": float(loss.detach())})
+                assert all(int(state["step"].item()) == args.steps for state in optimizer.state.values())
                 model.eval()
                 output = args.output / f"{axis}-{condition}-{width}-d{depth}-{seed}.pt"
                 torch.save(model.state_dict(), output)
