@@ -1,0 +1,10 @@
+{
+  "fits": 110,
+  "matched_budgets": true,
+  "updates_checked_in_trainer": true,
+  "draw_signature_fields": [
+    "operator_calls",
+    "terminal_draws",
+    "draw_sha256"
+  ]
+}

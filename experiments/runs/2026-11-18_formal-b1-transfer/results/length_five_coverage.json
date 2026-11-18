@@ -1,0 +1,1099 @@
+{
+  "version": "formal-b1-length-five-expansion-v1",
+  "design_sha256": "14a7aaf1d5df29c8a2df0dd93e1299ff4f0a153482830b70e3275b2cfebb9752",
+  "final_test_loaded": false,
+  "endpoints": [
+    {
+      "source": "b'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "d'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "g'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "l'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "m'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "n'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "r'",
+      "target": "sc",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "b'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "d'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "g'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "l'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "m'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "n'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    },
+    {
+      "source": "sc",
+      "target": "r'",
+      "development_pairs": {
+        "train": 64,
+        "validation": 64
+      }
+    }
+  ],
+  "additional_actions": [
+    {
+      "edit": [
+        "length",
+        "long",
+        "short"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "sc",
+          "b"
+        ],
+        [
+          "sc",
+          "c"
+        ],
+        [
+          "sc",
+          "ch"
+        ],
+        [
+          "sc",
+          "d"
+        ],
+        [
+          "sc",
+          "f"
+        ],
+        [
+          "sc",
+          "f'"
+        ],
+        [
+          "sc",
+          "g"
+        ],
+        [
+          "sc",
+          "h"
+        ],
+        [
+          "sc",
+          "h'"
+        ],
+        [
+          "sc",
+          "j"
+        ],
+        [
+          "sc",
+          "k"
+        ],
+        [
+          "sc",
+          "k'"
+        ],
+        [
+          "sc",
+          "l"
+        ],
+        [
+          "sc",
+          "m"
+        ],
+        [
+          "sc",
+          "n"
+        ],
+        [
+          "sc",
+          "p"
+        ],
+        [
+          "sc",
+          "p'"
+        ],
+        [
+          "sc",
+          "r"
+        ],
+        [
+          "sc",
+          "s"
+        ],
+        [
+          "sc",
+          "s'"
+        ],
+        [
+          "sc",
+          "sh"
+        ],
+        [
+          "sc",
+          "t"
+        ],
+        [
+          "sc",
+          "t'"
+        ],
+        [
+          "sc",
+          "v"
+        ],
+        [
+          "sc",
+          "v'"
+        ],
+        [
+          "sc",
+          "z"
+        ],
+        [
+          "sc",
+          "z'"
+        ],
+        [
+          "sc",
+          "zh"
+        ]
+      ],
+      "count": 28
+    },
+    {
+      "edit": [
+        "length",
+        "short",
+        "long"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "b",
+          "sc"
+        ],
+        [
+          "c",
+          "sc"
+        ],
+        [
+          "ch",
+          "sc"
+        ],
+        [
+          "d",
+          "sc"
+        ],
+        [
+          "f",
+          "sc"
+        ],
+        [
+          "f'",
+          "sc"
+        ],
+        [
+          "g",
+          "sc"
+        ],
+        [
+          "h",
+          "sc"
+        ],
+        [
+          "h'",
+          "sc"
+        ],
+        [
+          "j",
+          "sc"
+        ],
+        [
+          "k",
+          "sc"
+        ],
+        [
+          "k'",
+          "sc"
+        ],
+        [
+          "l",
+          "sc"
+        ],
+        [
+          "m",
+          "sc"
+        ],
+        [
+          "n",
+          "sc"
+        ],
+        [
+          "p",
+          "sc"
+        ],
+        [
+          "p'",
+          "sc"
+        ],
+        [
+          "r",
+          "sc"
+        ],
+        [
+          "s",
+          "sc"
+        ],
+        [
+          "s'",
+          "sc"
+        ],
+        [
+          "sh",
+          "sc"
+        ],
+        [
+          "t",
+          "sc"
+        ],
+        [
+          "t'",
+          "sc"
+        ],
+        [
+          "v",
+          "sc"
+        ],
+        [
+          "v'",
+          "sc"
+        ],
+        [
+          "z",
+          "sc"
+        ],
+        [
+          "z'",
+          "sc"
+        ],
+        [
+          "zh",
+          "sc"
+        ]
+      ],
+      "count": 28
+    },
+    {
+      "edit": [
+        "manner",
+        "fricative",
+        "nasal"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "f",
+          "m"
+        ],
+        [
+          "f",
+          "m'"
+        ],
+        [
+          "f",
+          "n"
+        ],
+        [
+          "f",
+          "n'"
+        ],
+        [
+          "f'",
+          "m"
+        ],
+        [
+          "f'",
+          "m'"
+        ],
+        [
+          "f'",
+          "n"
+        ],
+        [
+          "f'",
+          "n'"
+        ],
+        [
+          "h",
+          "m"
+        ],
+        [
+          "h",
+          "m'"
+        ],
+        [
+          "h",
+          "n"
+        ],
+        [
+          "h",
+          "n'"
+        ],
+        [
+          "h'",
+          "m"
+        ],
+        [
+          "h'",
+          "m'"
+        ],
+        [
+          "h'",
+          "n"
+        ],
+        [
+          "h'",
+          "n'"
+        ],
+        [
+          "s",
+          "m"
+        ],
+        [
+          "s",
+          "m'"
+        ],
+        [
+          "s",
+          "n"
+        ],
+        [
+          "s",
+          "n'"
+        ],
+        [
+          "s'",
+          "m"
+        ],
+        [
+          "s'",
+          "m'"
+        ],
+        [
+          "s'",
+          "n"
+        ],
+        [
+          "s'",
+          "n'"
+        ],
+        [
+          "sc",
+          "m"
+        ],
+        [
+          "sc",
+          "n"
+        ],
+        [
+          "sh",
+          "m"
+        ],
+        [
+          "sh",
+          "m'"
+        ],
+        [
+          "sh",
+          "n"
+        ],
+        [
+          "sh",
+          "n'"
+        ],
+        [
+          "v",
+          "m"
+        ],
+        [
+          "v",
+          "m'"
+        ],
+        [
+          "v",
+          "n"
+        ],
+        [
+          "v",
+          "n'"
+        ],
+        [
+          "v'",
+          "m"
+        ],
+        [
+          "v'",
+          "m'"
+        ],
+        [
+          "v'",
+          "n"
+        ],
+        [
+          "v'",
+          "n'"
+        ],
+        [
+          "z",
+          "m"
+        ],
+        [
+          "z",
+          "m'"
+        ],
+        [
+          "z",
+          "n"
+        ],
+        [
+          "z",
+          "n'"
+        ],
+        [
+          "z'",
+          "m"
+        ],
+        [
+          "z'",
+          "m'"
+        ],
+        [
+          "z'",
+          "n"
+        ],
+        [
+          "z'",
+          "n'"
+        ],
+        [
+          "zh",
+          "m"
+        ],
+        [
+          "zh",
+          "m'"
+        ],
+        [
+          "zh",
+          "n"
+        ],
+        [
+          "zh",
+          "n'"
+        ]
+      ],
+      "count": 50
+    },
+    {
+      "edit": [
+        "manner",
+        "nasal",
+        "fricative"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "m",
+          "f"
+        ],
+        [
+          "m",
+          "f'"
+        ],
+        [
+          "m",
+          "h"
+        ],
+        [
+          "m",
+          "h'"
+        ],
+        [
+          "m",
+          "s"
+        ],
+        [
+          "m",
+          "s'"
+        ],
+        [
+          "m",
+          "sc"
+        ],
+        [
+          "m",
+          "sh"
+        ],
+        [
+          "m",
+          "v"
+        ],
+        [
+          "m",
+          "v'"
+        ],
+        [
+          "m",
+          "z"
+        ],
+        [
+          "m",
+          "z'"
+        ],
+        [
+          "m",
+          "zh"
+        ],
+        [
+          "m'",
+          "f"
+        ],
+        [
+          "m'",
+          "f'"
+        ],
+        [
+          "m'",
+          "h"
+        ],
+        [
+          "m'",
+          "h'"
+        ],
+        [
+          "m'",
+          "s"
+        ],
+        [
+          "m'",
+          "s'"
+        ],
+        [
+          "m'",
+          "sh"
+        ],
+        [
+          "m'",
+          "v"
+        ],
+        [
+          "m'",
+          "v'"
+        ],
+        [
+          "m'",
+          "z"
+        ],
+        [
+          "m'",
+          "z'"
+        ],
+        [
+          "m'",
+          "zh"
+        ],
+        [
+          "n",
+          "f"
+        ],
+        [
+          "n",
+          "f'"
+        ],
+        [
+          "n",
+          "h"
+        ],
+        [
+          "n",
+          "h'"
+        ],
+        [
+          "n",
+          "s"
+        ],
+        [
+          "n",
+          "s'"
+        ],
+        [
+          "n",
+          "sc"
+        ],
+        [
+          "n",
+          "sh"
+        ],
+        [
+          "n",
+          "v"
+        ],
+        [
+          "n",
+          "v'"
+        ],
+        [
+          "n",
+          "z"
+        ],
+        [
+          "n",
+          "z'"
+        ],
+        [
+          "n",
+          "zh"
+        ],
+        [
+          "n'",
+          "f"
+        ],
+        [
+          "n'",
+          "f'"
+        ],
+        [
+          "n'",
+          "h"
+        ],
+        [
+          "n'",
+          "h'"
+        ],
+        [
+          "n'",
+          "s"
+        ],
+        [
+          "n'",
+          "s'"
+        ],
+        [
+          "n'",
+          "sh"
+        ],
+        [
+          "n'",
+          "v"
+        ],
+        [
+          "n'",
+          "v'"
+        ],
+        [
+          "n'",
+          "z"
+        ],
+        [
+          "n'",
+          "z'"
+        ],
+        [
+          "n'",
+          "zh"
+        ]
+      ],
+      "count": 50
+    },
+    {
+      "edit": [
+        "place",
+        "alveolo-palatal",
+        "bilabial"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "ch",
+          "b"
+        ],
+        [
+          "ch",
+          "b'"
+        ],
+        [
+          "ch",
+          "m"
+        ],
+        [
+          "ch",
+          "m'"
+        ],
+        [
+          "ch",
+          "p"
+        ],
+        [
+          "ch",
+          "p'"
+        ],
+        [
+          "sc",
+          "b"
+        ],
+        [
+          "sc",
+          "m"
+        ],
+        [
+          "sc",
+          "p"
+        ],
+        [
+          "sc",
+          "p'"
+        ]
+      ],
+      "count": 10
+    },
+    {
+      "edit": [
+        "place",
+        "alveolo-palatal",
+        "dental"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "ch",
+          "d"
+        ],
+        [
+          "ch",
+          "d'"
+        ],
+        [
+          "ch",
+          "n"
+        ],
+        [
+          "ch",
+          "n'"
+        ],
+        [
+          "ch",
+          "t"
+        ],
+        [
+          "ch",
+          "t'"
+        ],
+        [
+          "sc",
+          "d"
+        ],
+        [
+          "sc",
+          "n"
+        ],
+        [
+          "sc",
+          "t"
+        ],
+        [
+          "sc",
+          "t'"
+        ]
+      ],
+      "count": 10
+    },
+    {
+      "edit": [
+        "place",
+        "alveolo-palatal",
+        "velar"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "ch",
+          "g"
+        ],
+        [
+          "ch",
+          "g'"
+        ],
+        [
+          "ch",
+          "h"
+        ],
+        [
+          "ch",
+          "h'"
+        ],
+        [
+          "ch",
+          "k"
+        ],
+        [
+          "ch",
+          "k'"
+        ],
+        [
+          "sc",
+          "g"
+        ],
+        [
+          "sc",
+          "h"
+        ],
+        [
+          "sc",
+          "h'"
+        ],
+        [
+          "sc",
+          "k"
+        ],
+        [
+          "sc",
+          "k'"
+        ]
+      ],
+      "count": 11
+    },
+    {
+      "edit": [
+        "place",
+        "bilabial",
+        "alveolo-palatal"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "b",
+          "ch"
+        ],
+        [
+          "b",
+          "sc"
+        ],
+        [
+          "b'",
+          "ch"
+        ],
+        [
+          "m",
+          "ch"
+        ],
+        [
+          "m",
+          "sc"
+        ],
+        [
+          "m'",
+          "ch"
+        ],
+        [
+          "p",
+          "ch"
+        ],
+        [
+          "p",
+          "sc"
+        ],
+        [
+          "p'",
+          "ch"
+        ],
+        [
+          "p'",
+          "sc"
+        ]
+      ],
+      "count": 10
+    },
+    {
+      "edit": [
+        "place",
+        "dental",
+        "alveolo-palatal"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "d",
+          "ch"
+        ],
+        [
+          "d",
+          "sc"
+        ],
+        [
+          "d'",
+          "ch"
+        ],
+        [
+          "n",
+          "ch"
+        ],
+        [
+          "n",
+          "sc"
+        ],
+        [
+          "n'",
+          "ch"
+        ],
+        [
+          "t",
+          "ch"
+        ],
+        [
+          "t",
+          "sc"
+        ],
+        [
+          "t'",
+          "ch"
+        ],
+        [
+          "t'",
+          "sc"
+        ]
+      ],
+      "count": 10
+    },
+    {
+      "edit": [
+        "place",
+        "velar",
+        "alveolo-palatal"
+      ],
+      "eligible_train_endpoint_pairs": [
+        [
+          "g",
+          "ch"
+        ],
+        [
+          "g",
+          "sc"
+        ],
+        [
+          "g'",
+          "ch"
+        ],
+        [
+          "h",
+          "ch"
+        ],
+        [
+          "h",
+          "sc"
+        ],
+        [
+          "h'",
+          "ch"
+        ],
+        [
+          "h'",
+          "sc"
+        ],
+        [
+          "k",
+          "ch"
+        ],
+        [
+          "k",
+          "sc"
+        ],
+        [
+          "k'",
+          "ch"
+        ],
+        [
+          "k'",
+          "sc"
+        ]
+      ],
+      "count": 11
+    }
+  ],
+  "length_five_routes_after_application_filter": 1620,
+  "assumptions": [
+    "Обучение до длины 4 допускает только train записи.",
+    "Поддержка правки в составных целях означает экспозицию.",
+    "Отдельно проверяются обобщение на новые классы и акустика промежуточных состояний."
+  ]
+}

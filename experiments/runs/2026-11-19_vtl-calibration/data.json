@@ -1,0 +1,10 @@
+[
+  {
+    "id": "VTL2.4-JD2-coupled-calibration-v1",
+    "sha256": "bf75ec64772b8bb541675de59e350d1a6e33be3a57a89d607aa94521149779ef",
+    "state_manifest": "results/states.json",
+    "acquisition": "commands.txt",
+    "audio": "local-data/vtl-calibration-v1",
+    "final_test_generated": false
+  }
+]

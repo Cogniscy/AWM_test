@@ -167,13 +167,41 @@ def formal(run, paired):
     save_figure(fig, run / "figures/order_gain")
 
 
+def vtl_observer(run):
+    rows = read_rows(run / "tables/observer_summary.csv")
+    ordered_actions = ("LP", "TCY", "JA", "JA_double")
+    figures = ("rms_dbfs", "centroid_100_5000_hz", "low_high_db")
+    titles = ("RMS, dBFS", "Центроид, Гц", "Отношение полос, дБ")
+    observed = {(r["scope"], r["action"], r["measure"]): r for r in rows}
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.4), sharey=True)
+    for ax, measure, title in zip(axes, figures, titles):
+        for j, action in enumerate(ordered_actions):
+            def value(scope):
+                row = observed.get((scope, action, measure))
+                return float(row["relative_p90"]) if row else np.nan
+            bars = (("held_base+seen_noise", "Новая основа"), ("seen_base+held_noise", "Новый шум"),
+                    ("held_base+held_noise", "Оба фактора"))
+            for i, (scope, label) in enumerate(bars):
+                ax.bar(j + (i - 1) * .25, value(scope), width=.22, label=label if j == 0 else None)
+        ax.axhline(.25, lw=.8, color="black", ls="--")
+        ax.set(title=title, xticks=range(len(ordered_actions)), xticklabels=("LP", "TCY", "JA", "JA × 2"),
+               yscale="log")
+        ax.grid(alpha=.18, axis="y")
+    axes[0].set_ylabel("P90 промаха / медиана эффекта")
+    axes[2].legend(frameon=False, fontsize=8)
+    save_figure(fig, run / "figures/observer_qualification")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--paired", type=Path)
+    parser.add_argument("--vtl-observer", action="store_true")
     args = parser.parse_args()
     if args.paired:
         formal(args.run, args.paired)
+    elif args.vtl_observer:
+        vtl_observer(args.run)
     else:
         saved(args.run)
 

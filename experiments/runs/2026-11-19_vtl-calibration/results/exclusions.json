@@ -1,0 +1,1142 @@
+[
+  {
+    "base": "i00",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i00",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i00",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i00",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i00",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i00",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i01",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i02",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i04",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i05",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i06",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i07",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u00",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u01",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u02",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u03",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u04",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u05",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u06",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "u07",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "tube_min_cm2": 0.0001,
+    "reason": "geometry"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "seed": 17,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "seed": 42,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "seed": 2026,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      0
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      1
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      0,
+      1,
+      2
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      0
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      1
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  },
+  {
+    "base": "i03",
+    "flags": [
+      1,
+      1,
+      2
+    ],
+    "seed": 1009,
+    "reason": "No measurable signal in a required band"
+  }
+]

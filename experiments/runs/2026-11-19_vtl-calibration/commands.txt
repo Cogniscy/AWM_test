@@ -1,0 +1,3 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --run experiments/runs/2026-11-19_vtl-calibration --output local-data/vtl-calibration-v1 --workers 6
+.venv-awm/Scripts/python.exe scripts/calibrate_vtl_observer.py --run experiments/runs/2026-11-19_vtl-calibration --audio local-data/vtl-calibration-v1 --output local-data/vtl-calibration-observer
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/render_formal_b1_report.py --run experiments/runs/2026-11-19_vtl-calibration --vtl-observer

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "calibration-ridge-0.01",
+    "revision": "6b258a7 VTL observer fit",
+    "weights_sha256": "a95367190553a7e9285cb0b1e1500c819abb52fe740686b244c4b3738f3542a4",
+    "relative_path": "local-data/vtl-calibration-observer/observer.npz"
+  }
+]

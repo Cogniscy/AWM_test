@@ -1,0 +1,9 @@
+[
+  {
+    "id": "formal-b1-v1",
+    "versioned_manifest": "experiments\\runs\\2026-11-18_formal-b1-design\\results\\design.json",
+    "sha256": "14a7aaf1d5df29c8a2df0dd93e1299ff4f0a153482830b70e3275b2cfebb9752",
+    "excluded": "final-test",
+    "reproduce_from": "experiments/runs/2026-11-18_formal-b1-design/commands.txt"
+  }
+]
