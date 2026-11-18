@@ -9,7 +9,7 @@
 - `sources/raw/` — исходные PDF публикаций; `sources/manifest.json` содержит URL, версию и SHA256.
 - `sources/analysis/` — Markdown-анализ каждого источника: содержание, роль и ограничения для нашей гипотезы.
 - `figures/` — лёгкие SVG и PDF; общие схемы строит `scripts/generate_research_figures.py`, экспериментальные — `scripts/render_*_report.py` по JSON/CSV соответствующих runs.
-- `tables/` — TeX-таблицы, связанные с сохранёнными результатами экспериментов.
+- `tables/` — TeX-таблицы. Каталог формальных переходов в приложении сгруппирован по парам, а CSV содержит по строке на каждое направление. Воспроизведение из таблицы признаков B1: `python scripts/render_formal_transition_appendix.py` из корня репозитория, проверка соответствия через `--check`.
 - `build_manifest.json` — хеши исходников и PDF. Временный `build/` исключён из Git.
 
 ## Сборка
