@@ -1,0 +1,14 @@
+{
+  "sampling_seed": 193407,
+  "noise_seeds": [19417, 19433],
+  "bases_per_category": 66,
+  "fit_per_category": 0,
+  "independent_donors": true,
+  "tcy_pct": -8,
+  "measure": "centroid_100_5000_hz",
+  "tau_hz": 9.1979,
+  "min_gain_pp": 10,
+  "bootstrap": {"seed": 193408, "replicates": 20000, "lower_quantile": 0.025},
+  "probe_sha256": "074c8aea969dd11c0b2f3311223a6179984acd28fdd8848de1479e706726ede0",
+  "pilot_run": "2026-11-19_vtl-signed-tcy-validation"
+}

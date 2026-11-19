@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phoneme-embeddings"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.66", "scikit-learn", "vl-convert-python"]
+classifier = ["torch>=2.8"]
+hubert-soft = ["torch", "torchaudio"]
+contentvec = ["torch", "torchaudio", "fairseq"]
+whisper-ppg = ["torch", "torchaudio", "librosa"]
+syllablelm = ["torch", "torchaudio", "omegaconf", "timm"]
+
+[project.scripts]
+extract-phoneme-embeddings = "phoneme_embeddings.extract:main"
+
+[tool.setuptools.package-data]
+"phoneme_embeddings.classifier" = ["classifier_classes.json", "ipa_all.csv"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

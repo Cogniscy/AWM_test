@@ -1,0 +1,27 @@
+[
+  {
+    "id": "2026-11-19_hubert-observer",
+    "path": "experiments/runs/2026-11-19_hubert-observer/results/observer_gate.json",
+    "sha256": "3a47b568dff144426cda109a1c55c3933755152b93f7b20cb9388039728979b4"
+  },
+  {
+    "id": "2026-11-19_hubert-observer",
+    "path": "experiments/runs/2026-11-19_hubert-observer/config.json",
+    "sha256": "d34986251783833987bdce0670c4e63c7ee9ba715a95700e189b5da13cabf0c9"
+  },
+  {
+    "id": "2026-11-19_hubert-rollout",
+    "path": "experiments/runs/2026-11-19_hubert-rollout/results/design.json",
+    "sha256": "e488e8e7c2fad2a2c8bc4bdd65a08409a169003591fec632063bd7433821874d"
+  },
+  {
+    "id": "2026-11-19_hubert-capacity",
+    "path": "experiments/runs/2026-11-19_hubert-capacity/results/design.json",
+    "sha256": "94987c3cec846f6ee43ad70d870b71d1b45577a8090e6f50ebe2a7060d9fdf29"
+  },
+  {
+    "id": "2026-11-19_hubert-capacity",
+    "path": "experiments/runs/2026-11-19_hubert-capacity/tables/heatmap.csv",
+    "sha256": "07f83a9ac351a5db5b2f95d5d5ffbf7a3ce1a526264a6783b9eec6b8fabe6513"
+  }
+]

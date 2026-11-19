@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "69562365fed377beedfa357957c38ce9b0d59a6a65f344cc1df5349cfaa3ce17",
+  "observer_qualified": false,
+  "acoustic_candidate": null,
+  "closed_test_opened": false,
+  "decision": "indeterminate",
+  "domain": "JD2 / LP, TCY / a,i,u / length 1 and 2",
+  "evidence": "development only",
+  "H5": "deferred"
+}

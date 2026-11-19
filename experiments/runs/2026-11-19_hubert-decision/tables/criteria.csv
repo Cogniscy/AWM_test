@@ -1,0 +1,5 @@
+criterion,status,basis
+C1,unverified,Measurement failed on true endpoints; absolute rollout hit rate unavailable.
+C2,unverified,Wrong-action and source controls scored in embedding MSE only; acoustic selectivity unverified.
+C3,unverified,Development bases and noise were held together; no confirmatory intervention transfer score.
+C4,unverified,Hidden atoms and unseen composition scored in embedding MSE; no qualified acoustic rollout score.
