@@ -67,7 +67,7 @@ def simulate_base(job):
                 for flags, (target, after) in heard.items():
                     pairs.append({"source": anchor, "target": target, "base": base, "category": vowel,
                                   "base_fold": fold,
-                                  "noise_fold": "fit" if seed in noise_seeds[:2] else "held_noise",
+                                  "noise_fold": "fit" if seed in row.get("fit_noise", noise_seeds[:2]) else "held_noise",
                                   "noise_seed": seed, "lp": flags[0], "tcy": flags[1], "ja": flags[2],
                                   **{key: after[key] - measured[key] for key in measured}})
         # Use a different synthesis history for every re-rendered state.
@@ -108,6 +108,10 @@ def main():
         fit_per_category = protocol.get("fit_per_category", 6)
         grid = (list(itertools.product(range(2), repeat=3)) + [(0, 0, 2)]
                 if protocol else list(itertools.product(range(2), range(2), range(3))))
+        replication = protocol.get("independent_donors", False)
+        if replication:
+            grid = [(lp, tcy, 0) for lp, tcy in itertools.product(range(2), repeat=2)]
+        expected_states = 0
         cfg = {"shape_categories": list("aiu"), "bases_per_category": bases_per_category,
                "calibration_per_category": fit_per_category,
                "sampling_seed": sampling_seed, "noise_train": list(noise_seeds[:2]),
@@ -118,6 +122,9 @@ def main():
                "final_test_generated": False}
         if args.protocol:
             cfg["protocol_sha256"] = sha256(args.protocol)
+        if replication:
+            cfg.update(noise_train=[], noise_held=list(noise_seeds), independent_donors=True,
+                       role="independent TCY source-probe replication")
         save_json(args.run / "config.json", cfg)
         for category, vowel in enumerate("aiu"):
             for ordinal in range(bases_per_category):
@@ -133,8 +140,15 @@ def main():
                 initial_fold = "fit" if ordinal < fit_per_category else "held_base"
                 bases.append({"base": base, "category": vowel, "fold": initial_fold,
                               "weights": weights.tolist(), "q": q.tolist()})
+                levels = grid
+                if replication:
+                    bases[-1].update(role="donor" if ordinal % 2 else "focal",
+                                     pair_id=f"{vowel}-{ordinal // 2:02d}", fit_noise=[])
+                    if ordinal % 2:
+                        levels = [(0, 0, 0)]
+                expected_states += len(levels) * len(noise_seeds)
                 geometry = {}
-                for flags in grid:
+                for flags in levels:
                     shifted = q.copy()
                     shifted[coords] += edits * flags
                     tube = vtl.tube(shifted)
@@ -159,7 +173,7 @@ def main():
             writer.writeheader()
             writer.writerows(pairs)
         save_json(args.run / "results/summary.json",
-                  {"base_count": len(bases), "states_expected": len(bases) * len(noise_seeds) * len(grid),
+                  {"base_count": len(bases), "states_expected": expected_states,
                    "states_retained": len(states), "pairs_retained": len(pairs), "exclusions": len(exclusions),
                    "shuffled_pcm_exact": len(states), "shuffle_seed": 7350,
                    "dll_sha256": sha256(api / "VocalTractLabApi.dll"), "speaker_sha256": sha256(api / "JD2.speaker"),
