@@ -1,0 +1,120 @@
+{
+  "instruments": {
+    "resonance_hz": {
+      "path": "local-data/h4-f2-transfer-exact/frozen_f2_transfer.npz",
+      "sha256": "c39e73440eb0723fd3e514e1eb2c04afee1afa2f8551642c065bb972eaab76b7",
+      "revision": "cross_noise_f2_v2"
+    }
+  },
+  "support_reference": {
+    "path": "local-data/h4-f2-frozen/frozen_f2.npz",
+    "sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+  },
+  "excluded_panels": [
+    "experiments/runs/2026-11-19_vtl-tcy-replication",
+    "experiments/runs/2026-11-19_vtl-source-spectrum",
+    "experiments/runs/2026-11-19_vtl-signed-tcy-validation",
+    "experiments/runs/2026-11-19_hubert-observer",
+    "experiments/runs/2026-11-19_h4-qualified-calibration",
+    "local-data/h4-atlas-development/run",
+    "experiments/runs/2026-11-19_h4-f2-v2-calibration",
+    "experiments/runs/2026-11-19_h4-frozen-family-test"
+  ],
+  "specificity_on_calibration": false,
+  "qualifications": [
+    {
+      "id": "F2_TCY",
+      "metric": "resonance_hz",
+      "edge": "TCY",
+      "stratum": "all",
+      "tau": 15,
+      "min_effect": 60
+    },
+    {
+      "id": "F2_LC",
+      "metric": "resonance_hz",
+      "edge": "LP+TCY",
+      "stratum": "all",
+      "tau": 15,
+      "min_effect": 60
+    }
+  ],
+  "family_audit": {
+    "models": [
+      "no_action-16-17-native",
+      "no_action-16-42-native",
+      "no_action-16-2026-native",
+      "fixed-16-17-native",
+      "fixed-16-42-native",
+      "fixed-16-2026-native",
+      "variable-16-17-native",
+      "variable-16-42-native",
+      "variable-16-2026-native",
+      "no_action-64-17-native",
+      "no_action-64-42-native",
+      "no_action-64-2026-native",
+      "fixed-64-17-native",
+      "fixed-64-42-native",
+      "fixed-64-2026-native",
+      "variable-64-17-native",
+      "variable-64-42-native",
+      "variable-64-2026-native",
+      "no_action-128-17-native",
+      "no_action-128-42-native",
+      "no_action-128-2026-native",
+      "fixed-128-17-native",
+      "fixed-128-42-native",
+      "fixed-128-2026-native",
+      "variable-128-17-native",
+      "variable-128-42-native",
+      "variable-128-2026-native"
+    ],
+    "requirements": [
+      {
+        "id": "F2_TCY_TCY",
+        "domain": "extended_F2",
+        "metric": "resonance_hz",
+        "route": "TCY",
+        "categories": [
+          "a",
+          "i",
+          "u"
+        ],
+        "tau": 15,
+        "qualification_id": "F2_TCY"
+      },
+      {
+        "id": "F2_LC_LP-TCY",
+        "domain": "extended_F2",
+        "metric": "resonance_hz",
+        "route": "LP-TCY",
+        "categories": [
+          "a",
+          "i",
+          "u"
+        ],
+        "tau": 15,
+        "qualification_id": "F2_LC"
+      },
+      {
+        "id": "F2_LC_TCY-LP",
+        "domain": "extended_F2",
+        "metric": "resonance_hz",
+        "route": "TCY-LP",
+        "categories": [
+          "a",
+          "i",
+          "u"
+        ],
+        "tau": 15,
+        "qualification_id": "F2_LC"
+      }
+    ],
+    "noise_seeds": [
+      252709,
+      252731
+    ],
+    "alpha": 0.05,
+    "min_hit_rate": 0.75
+  }
+}

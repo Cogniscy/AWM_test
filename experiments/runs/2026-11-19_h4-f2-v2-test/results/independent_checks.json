@@ -1,0 +1,50 @@
+{
+  "sha256_protocol": "19f0a6a5e09aea7c7ba7e52044cfe6f64ef63daf4da92f138ff786620f35430e",
+  "states": 864,
+  "bases": 144,
+  "complete_vowel_groups": {
+    "a": 48,
+    "i": 48,
+    "u": 48
+  },
+  "repeat_qualification": {
+    "F2_TCY": true,
+    "F2_LC": true
+  },
+  "joint_qualification": {
+    "F2_TCY": true,
+    "F2_LC": true
+  },
+  "prediction_rows": 23328,
+  "audited_cells": 81,
+  "rejected_models_at_05": 27,
+  "rejected_models_at_025": 27,
+  "primary_rejections_by_route": {
+    "F2_TCY_TCY": 27,
+    "F2_LC_LP-TCY": 27,
+    "F2_LC_TCY-LP": 27
+  },
+  "best_by_route": {
+    "TCY": {
+      "max_hits": 66,
+      "tied": [
+        "variable-128-42-native"
+      ],
+      "unit_normalized_max_hits": 103
+    },
+    "LP-TCY": {
+      "max_hits": 68,
+      "tied": [
+        "no_action-64-42-native"
+      ],
+      "unit_normalized_max_hits": 75
+    },
+    "TCY-LP": {
+      "max_hits": 70,
+      "tied": [
+        "variable-128-42-native"
+      ],
+      "unit_normalized_max_hits": 77
+    }
+  }
+}
