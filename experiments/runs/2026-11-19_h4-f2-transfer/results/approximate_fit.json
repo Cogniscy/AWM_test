@@ -1,0 +1,68 @@
+{
+  "selected_option": 7,
+  "noise_shrinkage": 0,
+  "width": 0.5,
+  "penalty": 0.0002,
+  "edge_weight": 5.0,
+  "noise_weight": 8.0,
+  "rank_criterion": "min max(P90) across 5 panels and 2 edges",
+  "training_states": 4132,
+  "selected_folds": [
+    {
+      "option": 7,
+      "held": "old",
+      "noise_shrinkage": 0,
+      "width": 0.5,
+      "penalty": 0.0002,
+      "edge_weight": 5.0,
+      "noise_weight": 8.0,
+      "TCY": 12.758413914798929,
+      "LP+TCY": 16.2040181888774
+    },
+    {
+      "option": 7,
+      "held": "rep",
+      "noise_shrinkage": 0,
+      "width": 0.5,
+      "penalty": 0.0002,
+      "edge_weight": 5.0,
+      "noise_weight": 8.0,
+      "TCY": 18.56909368748903,
+      "LP+TCY": 14.824260582975565
+    },
+    {
+      "option": 7,
+      "held": "obs",
+      "noise_shrinkage": 0,
+      "width": 0.5,
+      "penalty": 0.0002,
+      "edge_weight": 5.0,
+      "noise_weight": 8.0,
+      "TCY": 13.197014220269807,
+      "LP+TCY": 18.134097494813076
+    },
+    {
+      "option": 7,
+      "held": "atlas",
+      "noise_shrinkage": 0,
+      "width": 0.5,
+      "penalty": 0.0002,
+      "edge_weight": 5.0,
+      "noise_weight": 8.0,
+      "TCY": 16.31928169804165,
+      "LP+TCY": 17.053690239289306
+    },
+    {
+      "option": 7,
+      "held": "cal",
+      "noise_shrinkage": 0,
+      "width": 0.5,
+      "penalty": 0.0002,
+      "edge_weight": 5.0,
+      "noise_weight": 8.0,
+      "TCY": 15.703828314915029,
+      "LP+TCY": 16.71308707895909
+    }
+  ],
+  "model_sha256": "c710989398a8e70b0cf5f6fda0f3ee78bcc9f6f45103f07ede737b8ee7d36d2c"
+}

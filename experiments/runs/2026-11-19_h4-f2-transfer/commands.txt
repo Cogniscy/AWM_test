@@ -1,0 +1,7 @@
+$env:OPENBLAS_NUM_THREADS='2'
+.venv-awm/Scripts/python.exe scripts/h4_f2_transfer.py prepare --data local-data/h4-f2-transfer-data
+.venv-awm/Scripts/python.exe scripts/h4_f2_transfer.py fit --data local-data/h4-f2-transfer-data --run experiments/runs/2026-11-19_h4-f2-transfer --output local-data/h4-f2-transfer-model
+$env:OPENBLAS_NUM_THREADS='3'
+.venv-awm/Scripts/python.exe scripts/h4_f2_transfer.py exact --data local-data/h4-f2-transfer-data --run experiments/runs/2026-11-19_h4-f2-transfer --output local-data/h4-f2-transfer-exact
+.venv-awm/Scripts/python.exe scripts/h4_f2_transfer.py audit --data local-data/h4-f2-transfer-data --run experiments/runs/2026-11-19_h4-f2-transfer
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_f2_transfer.py --run experiments/runs/2026-11-19_h4-f2-transfer

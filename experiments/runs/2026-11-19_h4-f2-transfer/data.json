@@ -1,0 +1,37 @@
+[
+  {
+    "id": "old",
+    "run": "experiments/runs/2026-11-19_vtl-signed-tcy-validation",
+    "states_sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+    "cache_sha256": "1d27517a92606200fb02ce3920d5cce46b557ad82a237221e47aac2494bc26e8",
+    "n": 1080
+  },
+  {
+    "id": "rep",
+    "run": "experiments/runs/2026-11-19_vtl-tcy-replication",
+    "states_sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+    "cache_sha256": "50bf298e620c953cfb0c87f66d9ef7bfff684420cd228cc76ec5745945aaee62",
+    "n": 990
+  },
+  {
+    "id": "obs",
+    "run": "experiments/runs/2026-11-19_hubert-observer",
+    "states_sha256": "5aaca5992474ffc6a064b9c4280d648996449d956fdf0bff572d0ed3ede64d7c",
+    "cache_sha256": "de478952d955b769e8759b5f83213431d49f9f865d68a484b067132718866a1d",
+    "n": 432
+  },
+  {
+    "id": "atlas",
+    "run": "local-data/h4-atlas-development/run",
+    "states_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+    "cache_sha256": "e5b7c83fec77f9ed1c0207cdc323d48f83555fa74c96dee82c4e0bb99a45af01",
+    "n": 816
+  },
+  {
+    "id": "cal",
+    "run": "experiments/runs/2026-11-19_h4-qualified-calibration",
+    "states_sha256": "928f0bb2478e68c3b262ff96919c6be94c3a00f02bbedd10686d361ad8bf9734",
+    "cache_sha256": "8a26decf95fff5dd134596bc761caa29c9a4e01596c09c1a9a2ada74f9bc4687",
+    "n": 814
+  }
+]

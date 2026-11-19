@@ -1,0 +1,6 @@
+{
+  "max_abs_kernel_system_residual_hz": 2.670164933604724e-08,
+  "complete_cases": 4132,
+  "n_folds": 5,
+  "independent_calibration_opened": false
+}
