@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/Cogniscy/AWM_test",
+  "commit": "a05728ee1cf94097e7323227972952311b34db7c",
+  "dirty": true,
+  "source_files": {
+    "reproduce/source/configs/h4_measurement_calibration.json": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641",
+    "reproduce/source/configs/h4_falsification_scoring.json": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+    "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+    "reproduce/source/scripts/evaluate_h4_physical.py": "a48ec1cfcec111c33a77c3b5b5dc133fed0604c8e18ebc293f8f0bf5e5404aae",
+    "reproduce/source/scripts/h4_action_specificity.py": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+    "reproduce/source/scripts/plot_h4_falsification.py": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+    "reproduce/source/scripts/h4_resonance.py": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+    "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+    "reproduce/source/scripts/train_hubert_hidden_steps.py": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+    "reproduce/source/scripts/render_formal_b1_report.py": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+    "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+    "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+    "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66",
+    "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950"
+  },
+  "source_tree_sha256": "bc730c7c38f02ca419d72295fc1e1622a5905f4bf500ab8c28713af438e56c77",
+  "patch": "reproduce/worktree.patch",
+  "patch_sha256": "60d46a175d9d5f584bb84fcdc944f362d4fcbfc471f959763ca2dd40fe757b68"
+}

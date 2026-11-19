@@ -1,0 +1,161 @@
+{
+  "shape_categories": [
+    "a",
+    "i",
+    "u"
+  ],
+  "bases_per_category": 24,
+  "calibration_per_category": 0,
+  "sampling_seed": 241001,
+  "noise_train": [],
+  "noise_held": [
+    241013,
+    241021
+  ],
+  "parameter_indices": {
+    "LP": 4,
+    "TCY": 9,
+    "JA": 3
+  },
+  "base_step": {
+    "LP": 0.3,
+    "TCY": -0.32,
+    "JA": 0.35000000000000003
+  },
+  "levels": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "duration_seconds": 0.5,
+  "pressure_pa": 8000,
+  "min_tube_area_cm2": 0.01,
+  "features_window": "last 250 ms",
+  "final_test_generated": false,
+  "protocol_sha256": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641",
+  "role": "action specificity evaluation",
+  "double_lp_categories": [
+    "a",
+    "i"
+  ],
+  "levels_by_category": {
+    "a": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "i": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "u": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  }
+}

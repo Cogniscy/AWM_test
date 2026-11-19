@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "id": "variable-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+      "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+    },
+    {
+      "id": "no_action-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+      "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+    }
+  ],
+  "state_sha256": "928f0bb2478e68c3b262ff96919c6be94c3a00f02bbedd10686d361ad8bf9734",
+  "embeddings_sha256": "cc3cdb922ae1a56864a42b340ab2bc2e8f5bb118d7726a64523691fc56bf30a2",
+  "bootstrap_seed": 241037,
+  "replicates": 20000,
+  "double_lp_included": true,
+  "double_lp_geometry_exclusions": [
+    "241001-a23"
+  ],
+  "scope": "latent equal-length command assignment; fixed HuBERT-Soft and predictor"
+}

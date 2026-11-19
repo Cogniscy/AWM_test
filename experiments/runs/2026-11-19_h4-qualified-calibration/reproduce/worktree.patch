@@ -1,0 +1,27 @@
+diff --git a/scripts/h4_action_specificity.py b/scripts/h4_action_specificity.py
+index cfabbe8..d855cd1 100644
+--- a/scripts/h4_action_specificity.py
++++ b/scripts/h4_action_specificity.py
+@@ -157,10 +157,14 @@ def main(args):
+     source_indices = [idx[b,n,(0,0,0)] for b,n in keys]
+     pred, models = frozen_predictions(torch.tensor(z[source_indices],dtype=torch.float32))
+     rows = []
++    unavailable_ll = {r["base"] for r in load_json(args.panel/"results/exclusions.json")
++                      if r["flags"] == [2,0,0] and r["reason"] == "geometry"}
+     for contrast,a,b,eligible in CONTRASTS:
+         pick = [j for j,i in enumerate(source_indices) if states[i]["category"] in eligible]
+         if contrast.startswith("double_lp") and args.skip_double_lp:
+             continue
++        if contrast.startswith("double_lp"):
++            pick = [j for j in pick if keys[j][0] not in unavailable_ll]
+         ia,ib = ([idx[(*keys[j],FLAGS[route])] for j in pick] for route in (a,b))
+         for model,routes in pred.items():
+             metrics = paired_metrics(routes[a][pick],routes[b][pick],z[ia],z[ib])
+@@ -180,6 +184,7 @@ def main(args):
+               state_sha256=sha256(args.panel/"results/states.json"),embeddings_sha256=sha256(args.embeddings),
+               bootstrap_seed=args.bootstrap_seed,replicates=args.replicates,
+               double_lp_included=not args.skip_double_lp,
++              double_lp_geometry_exclusions=sorted(unavailable_ll),
+               scope="latent equal-length command assignment; fixed HuBERT-Soft and predictor"))
+ 
+ 

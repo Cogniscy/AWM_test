@@ -1,0 +1,14 @@
+{
+  "sampling_seed": 241001,
+  "noise_seeds": [241013, 241021],
+  "bases_per_category": 24,
+  "fit_per_category": 0,
+  "tcy_pct": -8,
+  "h4_specificity_panel": true,
+  "double_lp_categories": ["a", "i"],
+  "final_test_generated": false,
+  "tau_hz": 15.0,
+  "min_effect_hz": 60.0,
+  "tau_db": 0.5,
+  "min_effect_db": 2.0
+}

@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-19_h4-qualified-calibration",
+  "created_utc": "2026-11-19T20:08:57.486126+00:00",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "a05728ee1cf94097e7323227972952311b34db7c",
+    "dirty": true,
+    "source_files": {
+      "reproduce/source/configs/h4_measurement_calibration.json": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641",
+      "reproduce/source/configs/h4_falsification_scoring.json": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+      "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "reproduce/source/scripts/evaluate_h4_physical.py": "a48ec1cfcec111c33a77c3b5b5dc133fed0604c8e18ebc293f8f0bf5e5404aae",
+      "reproduce/source/scripts/h4_action_specificity.py": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+      "reproduce/source/scripts/plot_h4_falsification.py": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+      "reproduce/source/scripts/h4_resonance.py": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+      "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "reproduce/source/scripts/train_hubert_hidden_steps.py": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+      "reproduce/source/scripts/render_formal_b1_report.py": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+      "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66",
+      "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950"
+    },
+    "source_tree_sha256": "bc730c7c38f02ca419d72295fc1e1622a5905f4bf500ab8c28713af438e56c77",
+    "patch": "reproduce/worktree.patch",
+    "patch_sha256": "60d46a175d9d5f584bb84fcdc944f362d4fcbfc471f959763ca2dd40fe757b68"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-19T20:02:54.375793+00:00"
+  },
+  "models": [
+    {
+      "id": "hubert-soft-v0.1",
+      "revision": "bshall upstream release v0.1",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "no_action-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+      "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+    },
+    {
+      "id": "variable-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+      "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+    },
+    {
+      "id": "resonance_hz",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-f2-frozen/frozen_f2.npz",
+      "weights_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+    },
+    {
+      "id": "tcy_db",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-band-contrasts/tcy_u.npz",
+      "weights_sha256": "0dd6037e55ba993ef60bbd8dd4c77615e9e8eb73846977c5e3d7a7382ce58cda"
+    },
+    {
+      "id": "lp_db",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-band-contrasts/lc_all.npz",
+      "weights_sha256": "fc3bd0b3caf8a41ee41c31af01c76350a74e4c79fe3214d3cae2a7d491cd2baa"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Fixed extraction seed; GPU bit identity not guaranteed.",
+    "seeds": [
+      241001,
+      241013,
+      241021,
+      7350,
+      241037,
+      17
+    ]
+  },
+  "data": [
+    {
+      "id": "experiments/runs/2026-11-19_h4-qualified-calibration/results/states.json",
+      "sha256": "928f0bb2478e68c3b262ff96919c6be94c3a00f02bbedd10686d361ad8bf9734"
+    },
+    {
+      "id": "configs/h4_measurement_calibration.json",
+      "sha256": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641"
+    },
+    {
+      "id": "configs/h4_falsification_scoring.json",
+      "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a"
+    },
+    {
+      "id": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-19_hubert-capacity/models.json",
+      "sha256": "d9378b7810a81fae4241daabff8efe60c5863a6525c987724ebd8bcbfe79895f"
+    }
+  ],
+  "commands": [
+    ".venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/h4_measurement_calibration.json --run experiments/runs/2026-11-19_h4-qualified-calibration --output local-data/h4-qualified-calibration --workers 6",
+    ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py encode --run experiments/runs/2026-11-19_h4-qualified-calibration --audio local-data/h4-qualified-calibration --embeddings local-data/h4-qualified-calibration-models/embeddings.npz",
+    ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py measure --run experiments/runs/2026-11-19_h4-qualified-calibration --audio local-data/h4-qualified-calibration --embeddings local-data/h4-qualified-calibration-models/embeddings.npz --protocol configs/h4_falsification_scoring.json --panel-config configs/h4_measurement_calibration.json",
+    ".venv-awm/Scripts/python.exe scripts/h4_action_specificity.py --panel experiments/runs/2026-11-19_h4-qualified-calibration --embeddings local-data/h4-qualified-calibration-models/embeddings.npz --out experiments/runs/2026-11-19_h4-qualified-calibration/specificity --bootstrap-seed 241037 --replicates 20000",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_falsification.py --run experiments/runs/2026-11-19_h4-qualified-calibration --phase calibration",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python experiments/runs/2026-11-19_h4-qualified-calibration/plot_specificity.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "e95a0cf48fab834343f351e743d1a643fe98f7649093e0c02b447d40abdad9ee",
+      "bytes": 1529,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "cb2c7371d1a72f9466cf9b34a5e24e99936d8491ce275c97fd7af993bfd6b5ea",
+      "bytes": 2024,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "91f038b894db50a31869a195192084731c02b8adaddc1339c5cdfc73e3b1c258",
+      "bytes": 683,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "26a44dbbb12d09f8ec6bb1840d30cee5f6f10aa9b14c40c59f165f7134bc8300",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "35f06395835b245a500577a369bae23e03d1e2f0b57ab41049b7e9ce2e23cdf8",
+      "bytes": 2150,
+      "kind": "json"
+    },
+    {
+      "path": "figures/h4_instrument.pdf",
+      "sha256": "50e826274541dd648cdf3fabe8e9a685beddb795943281daf7f0aba2db152861",
+      "bytes": 22085,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/h4_instrument.svg",
+      "sha256": "a806c55d4226720377f903d6c9fd4e006b131fd3c940428586cc164d198bf399",
+      "bytes": 64687,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/h4_specificity.pdf",
+      "sha256": "cddacc755c92b18bd72049410577642eb9906f77736faf7fd402a00cead02cfd",
+      "bytes": 21148,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/h4_specificity.svg",
+      "sha256": "5946230dff87d42a9b1f7aff7d567c6659b7414aae15d815af11a782be03fec7",
+      "bytes": 54029,
+      "kind": "svg"
+    },
+    {
+      "path": "models.json",
+      "sha256": "91196888d76b56f52a0cb126c8930e932029c4c7465a5dd689e0d858743e4298",
+      "bytes": 1493,
+      "kind": "json"
+    },
+    {
+      "path": "plot_specificity.py",
+      "sha256": "6c801cab3b3d8e36a28dbf6fe19d84c0bb3439d5745c60223135ba9edd6a97ab",
+      "bytes": 1428,
+      "kind": "py"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4828b056c06a030f41e11353bc39bd2d9d1abf418a823558b1e4033e330c392f",
+      "bytes": 9785,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/source/configs/h4_falsification_scoring.json",
+      "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+      "bytes": 4100,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/configs/h4_measurement_calibration.json",
+      "sha256": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641",
+      "bytes": 322,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/requirements-research.lock",
+      "sha256": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950",
+      "bytes": 54900,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_vtl_calibration.py",
+      "sha256": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "bytes": 13089,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/calibrate_vtl_observer.py",
+      "sha256": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "bytes": 6476,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/evaluate_h4_physical.py",
+      "sha256": "a48ec1cfcec111c33a77c3b5b5dc133fed0604c8e18ebc293f8f0bf5e5404aae",
+      "bytes": 8456,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_action_specificity.py",
+      "sha256": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+      "bytes": 10883,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_band_contrasts.py",
+      "sha256": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "bytes": 6973,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_resonance.py",
+      "sha256": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+      "bytes": 10115,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/plot_h4_falsification.py",
+      "sha256": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+      "bytes": 7171,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/render_formal_b1_report.py",
+      "sha256": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+      "bytes": 12165,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/train_hubert_hidden_steps.py",
+      "sha256": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+      "bytes": 8574,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/compositional.py",
+      "sha256": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "bytes": 1675,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/vtl.py",
+      "sha256": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66",
+      "bytes": 3492,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/worktree.patch",
+      "sha256": "60d46a175d9d5f584bb84fcdc944f362d4fcbfc471f959763ca2dd40fe757b68",
+      "bytes": 1575,
+      "kind": "source"
+    },
+    {
+      "path": "results/bases.json",
+      "sha256": "e7e2c0856a39f2a727bb1259ebac177557edc2f66d90ca284ec54601e6790e9b",
+      "bytes": 53857,
+      "kind": "json"
+    },
+    {
+      "path": "results/encoded.json",
+      "sha256": "21449dd6639e2809f4a8894ed7fc2c4b720619f6bfa5fbb72af132cdc09dcc08",
+      "bytes": 428,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "927c6be51775639955b1ce6394f958bcce4f78c32be5849a7f7be59e99da3727",
+      "bytes": 164,
+      "kind": "json"
+    },
+    {
+      "path": "results/instrument.json",
+      "sha256": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979",
+      "bytes": 117,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json",
+      "sha256": "928f0bb2478e68c3b262ff96919c6be94c3a00f02bbedd10686d361ad8bf9734",
+      "bytes": 879435,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "8565ce8129f9ba685e1c0d0b36ab7718d01a773d099f48b3e11a588e7d95cba3",
+      "bytes": 478,
+      "kind": "json"
+    },
+    {
+      "path": "results/test_release.md",
+      "sha256": "306164f751c513c234ca710a724bebd69404d1bb4bb1098b0a89a20788ad003d",
+      "bytes": 1151,
+      "kind": "md"
+    },
+    {
+      "path": "specificity/evaluation.json",
+      "sha256": "0cbcdc139331e4dffff06b5a196cab2b92d044ba65a65a7041c43f7410228e14",
+      "bytes": 981,
+      "kind": "json"
+    },
+    {
+      "path": "specificity/observations.csv",
+      "sha256": "652caa865c81eee727527dc75b8cea5c9c938522a6a529ab7e27ffc56d79ff6a",
+      "bytes": 320404,
+      "kind": "csv"
+    },
+    {
+      "path": "specificity/per_base.csv",
+      "sha256": "00d3c47c12ce966ed735c5d8ae0117dbbedcac0fe8ca88bdbe8bc23415d8aae4",
+      "bytes": 95174,
+      "kind": "csv"
+    },
+    {
+      "path": "specificity/summary.csv",
+      "sha256": "cfd7123e193179fbe17ce6df460f56ddbc8e3c6e45fdcc2ed54a621a011d28dd",
+      "bytes": 20311,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/instrument.csv",
+      "sha256": "cfb0f3aac84d26f3ceb7956e8104548ef6a1f689007e26f84aad57b416d6f7c8",
+      "bytes": 569,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "4f7737286095e5ce53520f23b5702769fd206f5b6ba50e33798fd7ac03d86b46",
+      "bytes": 115053,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/true_contrasts.csv",
+      "sha256": "dd86d6b3aace5d972072fcc567955b1a5fcf58cd5c8f3d60c60c0a4300029905",
+      "bytes": 37892,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}

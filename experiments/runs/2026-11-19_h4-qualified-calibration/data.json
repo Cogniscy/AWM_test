@@ -1,0 +1,18 @@
+[
+  {
+    "id": "experiments/runs/2026-11-19_h4-qualified-calibration/results/states.json",
+    "sha256": "928f0bb2478e68c3b262ff96919c6be94c3a00f02bbedd10686d361ad8bf9734"
+  },
+  {
+    "id": "configs/h4_measurement_calibration.json",
+    "sha256": "483b597a88ae43831093ee5890d05112c5053827a3b3f0dace27818229c1e641"
+  },
+  {
+    "id": "configs/h4_falsification_scoring.json",
+    "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a"
+  },
+  {
+    "id": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-19_hubert-capacity/models.json",
+    "sha256": "d9378b7810a81fae4241daabff8efe60c5863a6525c987724ebd8bcbfe79895f"
+  }
+]

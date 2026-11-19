@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "no_action-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+    "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+  },
+  {
+    "id": "variable-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+    "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+  },
+  {
+    "id": "resonance_hz",
+    "revision": "h4_falsification_scoring.json",
+    "relative_path": "local-data/h4-f2-frozen/frozen_f2.npz",
+    "weights_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+  },
+  {
+    "id": "tcy_db",
+    "revision": "h4_falsification_scoring.json",
+    "relative_path": "local-data/h4-band-contrasts/tcy_u.npz",
+    "weights_sha256": "0dd6037e55ba993ef60bbd8dd4c77615e9e8eb73846977c5e3d7a7382ce58cda"
+  },
+  {
+    "id": "lp_db",
+    "revision": "h4_falsification_scoring.json",
+    "relative_path": "local-data/h4-band-contrasts/lc_all.npz",
+    "weights_sha256": "fc3bd0b3caf8a41ee41c31af01c76350a74e4c79fe3214d3cae2a7d491cd2baa"
+  }
+]
