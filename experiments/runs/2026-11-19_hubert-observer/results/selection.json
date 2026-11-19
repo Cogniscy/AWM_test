@@ -1,0 +1,14 @@
+{
+  "selected": {
+    "LP": [
+      2,
+      4
+    ],
+    "TCY": [
+      0,
+      1
+    ]
+  },
+  "protocol_sha256": "69562365fed377beedfa357957c38ce9b0d59a6a65f344cc1df5349cfaa3ce17",
+  "weights_sha256": "b929183eaed8a7ba24bc1c38472d9d52b4996336ac62ed0c33b45b8b35790a88"
+}
