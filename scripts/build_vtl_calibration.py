@@ -113,6 +113,16 @@ def main():
             grid = [(lp, tcy, 0) for lp, tcy in itertools.product(range(2), repeat=2)]
         source_panel = protocol.get("tcy_source_panel", False)
         observer_panel = protocol.get("lp_tcy_observer_panel", False)
+        specificity_panel = protocol.get("h4_specificity_panel", False)
+        if specificity_panel:
+            if replication or observer_panel or source_panel or fit_per_category:
+                raise ValueError("Specificity evaluation requires held focal bases only")
+            if protocol.get("tcy_pct") != -8 or len(set(noise_seeds)) != len(noise_seeds):
+                raise ValueError("Specificity evaluation uses TCY -8% and distinct paired noise seeds")
+            double_lp_categories = protocol.get("double_lp_categories", ["a", "i"])
+            if len(set(double_lp_categories)) != len(double_lp_categories) or not set(double_lp_categories) <= set("aiu"):
+                raise ValueError("double_lp_categories must be a subset of a/i/u without duplicates")
+            grid = [(0,0,0), (1,0,0), (0,1,0), (1,1,0), (0,2,0), (2,0,0)]
         if observer_panel:
             if replication or source_panel or fit_per_category:
                 raise ValueError("Observer validation requires held focal bases only")
@@ -139,6 +149,12 @@ def main():
             cfg.update(noise_train=[], noise_held=list(noise_seeds), role="TCY source spectrum comparison")
         if observer_panel:
             cfg.update(noise_train=[], noise_held=list(noise_seeds), role="LP and TCY observer validation")
+        if specificity_panel:
+            cfg.update(noise_train=[], noise_held=list(noise_seeds), role="action specificity evaluation",
+                       double_lp_categories=double_lp_categories,
+                       final_test_generated=protocol["final_test_generated"],
+                       levels_by_category={c:[f for f in grid if f!=(2,0,0) or c in double_lp_categories]
+                                           for c in "aiu"})
         save_json(args.run / "config.json", cfg)
         for category, vowel in enumerate("aiu"):
             for ordinal in range(bases_per_category):
@@ -155,7 +171,9 @@ def main():
                 bases.append({"base": base, "category": vowel, "fold": initial_fold,
                               "weights": weights.tolist(), "q": q.tolist()})
                 levels = grid
-                if source_panel or observer_panel:
+                if specificity_panel:
+                    levels = cfg["levels_by_category"][vowel]
+                if source_panel or observer_panel or specificity_panel:
                     bases[-1]["fit_noise"] = []
                 if replication:
                     bases[-1].update(role="donor" if ordinal % 2 else "focal",
@@ -194,7 +212,7 @@ def main():
                    "shuffled_pcm_exact": len(states), "shuffle_seed": 7350,
                    "dll_sha256": sha256(api / "VocalTractLabApi.dll"), "speaker_sha256": sha256(api / "JD2.speaker"),
                    "runtime_sha256": sha256(Path("C:/Windows/System32/ucrtbase.dll")),
-                   "final_test_generated": False})
+                   "final_test_generated": cfg["final_test_generated"]})
         save_json(args.run / "environment.json", environment())
     finally:
         vtl.close()

@@ -5,6 +5,7 @@ configs/vtl_signed_tcy_v2.json text eol=lf
 configs/vtl_tcy_replication_v1.json text eol=lf
 configs/vtl_spectrum_control_v1.json text eol=lf
 configs/vtl_hidden_steps_v1.json text eol=lf
+configs/h4_*.json text eol=lf
 paper/** -text whitespace=cr-at-eol
 # Matplotlib emits intentional whitespace inside generated SVG path data.
 paper/figures/*.svg -whitespace
