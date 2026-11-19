@@ -114,11 +114,17 @@ def main():
         source_panel = protocol.get("tcy_source_panel", False)
         observer_panel = protocol.get("lp_tcy_observer_panel", False)
         specificity_panel = protocol.get("h4_specificity_panel", False)
-        if specificity_panel:
-            if replication or observer_panel or source_panel or fit_per_category:
-                raise ValueError("Specificity evaluation requires held focal bases only")
+        primary_panel = protocol.get("h4_primary_panel", False)
+        if primary_panel or specificity_panel:
+            if replication or observer_panel or source_panel or fit_per_category or (primary_panel and specificity_panel):
+                raise ValueError("H4 evaluation requires one panel mode and held focal bases only")
             if protocol.get("tcy_pct") != -8 or len(set(noise_seeds)) != len(noise_seeds):
-                raise ValueError("Specificity evaluation uses TCY -8% and distinct paired noise seeds")
+                raise ValueError("H4 evaluation uses TCY -8% and distinct paired noise seeds")
+            if not isinstance(protocol.get("final_test_generated"), bool):
+                raise ValueError("H4 evaluation requires an explicit boolean final_test_generated")
+        if primary_panel:
+            grid = [(0,0,0), (0,1,0), (1,1,0)]
+        if specificity_panel:
             double_lp_categories = protocol.get("double_lp_categories", ["a", "i"])
             if len(set(double_lp_categories)) != len(double_lp_categories) or not set(double_lp_categories) <= set("aiu"):
                 raise ValueError("double_lp_categories must be a subset of a/i/u without duplicates")
@@ -155,6 +161,10 @@ def main():
                        final_test_generated=protocol["final_test_generated"],
                        levels_by_category={c:[f for f in grid if f!=(2,0,0) or c in double_lp_categories]
                                            for c in "aiu"})
+        if primary_panel:
+            cfg.update(noise_train=[], noise_held=list(noise_seeds), role="focused H4 acoustic evaluation",
+                       final_test_generated=protocol["final_test_generated"],
+                       levels_by_category={c:grid for c in "aiu"})
         save_json(args.run / "config.json", cfg)
         for category, vowel in enumerate("aiu"):
             for ordinal in range(bases_per_category):
@@ -173,7 +183,7 @@ def main():
                 levels = grid
                 if specificity_panel:
                     levels = cfg["levels_by_category"][vowel]
-                if source_panel or observer_panel or specificity_panel:
+                if source_panel or observer_panel or specificity_panel or primary_panel:
                     bases[-1]["fit_noise"] = []
                 if replication:
                     bases[-1].update(role="donor" if ordinal % 2 else "focal",
