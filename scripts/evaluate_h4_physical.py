@@ -41,7 +41,10 @@ def instruments(config):
     for name,meta in config["instruments"].items():
         path=ROOT/meta["path"]
         assert sha256(path)==meta["sha256"], path
-        if name=="resonance_hz":
+        if meta.get("revision")=="cross_noise_f2_v2":
+            from h4_f2_transfer import predict_f2_v2
+            result[name]=lambda z,p=path: predict_f2_v2(z,p)
+        elif name=="resonance_hz":
             with np.load(path) as data:
                 weights={k:data[k].copy() for k in data.files}
             result[name]=lambda z,p=weights: predict_f2(z,p)
@@ -66,12 +69,14 @@ def assess(args):
         p=ROOT/prior
         if p.resolve()==run.resolve():
             continue
-        earlier=load_json(p/"results/states.json")
-        assert q.isdisjoint(tuple(s["q"]) for s in earlier if s["flags"]==[0,0,0])
-        assert set(cfg["noise_held"]).isdisjoint(s["noise_seed"] for s in earlier)
-    powers=band_powers(states,args.audio,EDGES)
-    oracle={"resonance_hz":physical_panel(states,load_json(run/"results/summary.json")),
-            "lp_db":powers[:,2]-powers[:,4], "tcy_db":powers[:,0]-powers[:,1]}
+        earlier=load_json(p/"results/bases.json")
+        assert q.isdisjoint(tuple(s["q"]) for s in earlier)
+        old_design=load_json(p/"config.json")
+        assert set(cfg["noise_held"]).isdisjoint(old_design["noise_train"]+old_design["noise_held"])
+    oracle={"resonance_hz":physical_panel(states,load_json(run/"results/summary.json"))}
+    if {"lp_db","tcy_db"} & protocol["instruments"].keys():
+        powers=band_powers(states,args.audio,EDGES)
+        oracle.update(lp_db=powers[:,2]-powers[:,4],tcy_db=powers[:,0]-powers[:,1])
     h=instruments(protocol)
     observed={m:fn(z) for m,fn in h.items()}
     cats=np.array([states[i]["category"] for i in src])
@@ -98,7 +103,9 @@ def assess(args):
     write_csv(run/"tables/true_contrasts.csv",contrasts)
     save_json(run/"results/instrument.json",dict(qualifications=passed))
     family_models=load_json(CAPACITY/"models.json")
-    ids={"variable-128-17-native","no_action-128-17-native",family_models[0]["id"]}
+    ids={family_models[0]["id"]}
+    if protocol.get("specificity_on_calibration",True):
+        ids.update(("variable-128-17-native","no_action-128-17-native"))
     models=family_models.copy() if args.calibration else [item for item in family_models if item["id"] in ids]
     for name,item in protocol["instruments"].items():
         models.append(dict(id=name, revision="h4_falsification_scoring.json", relative_path=item["path"],

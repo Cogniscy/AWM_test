@@ -98,8 +98,9 @@ def main():
     checkpoint = next(m for m in load_json(CAPACITY/"models.json") if m["id"]==FOCAL)
     ckpt_path = ROOT/checkpoint["relative_path"]
     f2 = protocol["instruments"]["resonance_hz"]
-    bank = ROOT/f2["path"]
-    if sha256(bank)!=f2["sha256"] or sha256(ckpt_path)!=checkpoint["weights_sha256"]:
+    reference = protocol.get("support_reference",f2)
+    bank = ROOT/reference["path"]
+    if sha256(bank)!=reference["sha256"] or sha256(ckpt_path)!=checkpoint["weights_sha256"]:
         raise ValueError("Frozen predictor or F2 instrument fingerprint mismatch")
     support,n_train = support_summary(run,args.embeddings,bank,ckpt_path)
     write_csv(run/"tables/normalization_sensitivity.csv",rows)
@@ -107,7 +108,7 @@ def main():
     save_json(run/"results/sensitivity.json",dict(
         analysis="descriptive_only",normalization="L2 of final predicted endpoint only; source unchanged",
         support="Euclidean distance to nearest real embedding in frozen F2 fit, by physical target route",
-        n_reference_states=n_train,model=checkpoint,instrument=f2,protocol_sha256=sha256(args.protocol),
+        n_reference_states=n_train,model=checkpoint,instrument=f2,support_reference=reference,protocol_sha256=sha256(args.protocol),
         embeddings_sha256=sha256(args.embeddings),predictions_sha256=sha256(predictions),
         qualification_sha256=sha256(qualification)))
 
