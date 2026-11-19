@@ -1,0 +1,74 @@
+{
+  "panel_role": "development observer training",
+  "protocol": {
+    "sampling_seed": 240101,
+    "noise_seeds": [
+      240107,
+      240109
+    ],
+    "bases_per_category": 24,
+    "fit_per_category": 0,
+    "tcy_pct": -8,
+    "h4_specificity_panel": true,
+    "double_lp_categories": [
+      "a",
+      "i"
+    ],
+    "final_test_generated": false,
+    "usage": "development training library for the state-only observer"
+  },
+  "counts": {
+    "a": {
+      "000": 48,
+      "010": 48,
+      "020": 48,
+      "100": 48,
+      "110": 48,
+      "200": 48
+    },
+    "i": {
+      "000": 48,
+      "010": 48,
+      "020": 48,
+      "100": 48,
+      "110": 48,
+      "200": 48
+    },
+    "u": {
+      "000": 48,
+      "010": 48,
+      "020": 48,
+      "100": 48,
+      "110": 48
+    }
+  },
+  "exact_base_and_noise_disjoint_against": [
+    "vtl-signed-tcy-validation",
+    "vtl-tcy-replication",
+    "vtl-source-spectrum",
+    "hubert-observer"
+  ],
+  "protocol_sha256": "0b8f03da52f908d0bb74cd79b850602746565bfd279973d4f849f23b6780c466",
+  "state_manifest_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+  "base_manifest_sha256": "7bb08c5a32866376eff97f76df289f21f84a4a54da1b5adbcc003994eb88319f",
+  "paired_effects_sha256": "2d07c62fb0b0970246482b3905df9eb5fec5825733fbff79d837c1bead2ad3e9",
+  "ordered_wav_pcm_hashes_sha256": "8b0a54c19152887faa81518b9b9204ff502e92fc0983e4914e5752f8cc71ac14",
+  "embeddings_npz_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d",
+  "z_f32_sha256": "2ecd028dde1a552189a30c4c227714d9da852ca8964cae723b0a7b61d40253a3",
+  "generator_sha256": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+  "encoder_function_file_sha256": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+  "frozen_weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "synthesis": {
+    "base_count": 72,
+    "states_expected": 816,
+    "states_retained": 816,
+    "pairs_retained": 816,
+    "exclusions": 0,
+    "shuffled_pcm_exact": 816,
+    "shuffle_seed": 7350,
+    "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+    "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+    "runtime_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9",
+    "final_test_generated": false
+  }
+}

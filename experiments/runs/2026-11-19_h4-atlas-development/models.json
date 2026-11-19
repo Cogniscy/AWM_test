@@ -1,0 +1,8 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  }
+]

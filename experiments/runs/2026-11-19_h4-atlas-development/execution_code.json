@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/Cogniscy/AWM_test",
+  "commit": "825916a156e345aee83b945fcc4fa755e620de19",
+  "dirty": true,
+  "source_files": {
+    "reproduce/encode_atlas.py": "84db80b454cc23c4b40869638c1891f135e98c6085426f616993b143ada659c0",
+    "reproduce/generator_at_encoding.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+    "reproduce/pack_atlas.py": "0b1cbe052468f2213dd0fb3beee0c2f7cea9cd8ff4c672b6dece619fad289693",
+    "reproduce/source/scripts/analyze_b1_saved_predictions.py": "2f6cc81cd9e6234a12604d34c0dd0a90f8a59a21875d78b059f9046d272ae961",
+    "reproduce/source/scripts/build_formal_b1_design.py": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+    "reproduce/source/scripts/build_vtl_calibration.py": "bbdae72787c25f13a637dce7c114541c8887bdaf3f3a8554ec21b06ac5a1eeb1",
+    "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+    "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+    "reproduce/source/src/phoneme_embeddings/audio.py": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+    "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+    "reproduce/source/src/phoneme_embeddings/encoders/base.py": "0d31606bc23f50d29e270f687c9490f7c88fa081cb7d43be6d26b70147e51984",
+    "reproduce/source/src/phoneme_embeddings/encoders/hubert_model.py": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+    "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+    "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66"
+  },
+  "source_tree_sha256": "1e312d1c6baebbccc83059e5ae557f92d8402b39db63cd1b2f4fdac291c04209",
+  "note": "Exact specificity generator saved by revision. During atlas generation the worktree gained a separate primary-panel option. The observer extraction digest records the later generator at encoding time, both snapshots are retained."
+}

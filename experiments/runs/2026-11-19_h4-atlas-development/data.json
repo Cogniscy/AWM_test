@@ -1,0 +1,12 @@
+[
+  {
+    "id": "JD2-H4-atlas-development",
+    "role": "state-only observer training",
+    "state_manifest": "results/states.json.gz",
+    "state_manifest_uncompressed_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+    "external_archive": "local-data/h4-atlas-development.zip",
+    "sha256": "dd7dda4ba415fcdb64c54c163f004465c5e7230ffe75a1f88d90bbf7f895cb72",
+    "embeddings": "local-data/h4-atlas-development/features/embeddings.npz",
+    "embeddings_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d"
+  }
+]

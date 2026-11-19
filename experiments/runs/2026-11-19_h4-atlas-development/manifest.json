@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-19_h4-atlas-development",
+  "created_utc": "2026-11-19T20:02:42.735186+00:00",
+  "kind": "embedding_extraction",
+  "status": "completed",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "825916a156e345aee83b945fcc4fa755e620de19",
+    "dirty": true,
+    "source_files": {
+      "reproduce/encode_atlas.py": "84db80b454cc23c4b40869638c1891f135e98c6085426f616993b143ada659c0",
+      "reproduce/generator_at_encoding.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "reproduce/pack_atlas.py": "0b1cbe052468f2213dd0fb3beee0c2f7cea9cd8ff4c672b6dece619fad289693",
+      "reproduce/source/scripts/analyze_b1_saved_predictions.py": "2f6cc81cd9e6234a12604d34c0dd0a90f8a59a21875d78b059f9046d272ae961",
+      "reproduce/source/scripts/build_formal_b1_design.py": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+      "reproduce/source/scripts/build_vtl_calibration.py": "bbdae72787c25f13a637dce7c114541c8887bdaf3f3a8554ec21b06ac5a1eeb1",
+      "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "reproduce/source/src/phoneme_embeddings/audio.py": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+      "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "reproduce/source/src/phoneme_embeddings/encoders/base.py": "0d31606bc23f50d29e270f687c9490f7c88fa081cb7d43be6d26b70147e51984",
+      "reproduce/source/src/phoneme_embeddings/encoders/hubert_model.py": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+      "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+      "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66"
+    },
+    "source_tree_sha256": "1e312d1c6baebbccc83059e5ae557f92d8402b39db63cd1b2f4fdac291c04209",
+    "note": "Exact specificity generator saved by revision. During atlas generation the worktree gained a separate primary-panel option. The observer extraction digest records the later generator at encoding time, both snapshots are retained."
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-19T19:57:50.834074+00:00"
+  },
+  "models": [
+    {
+      "id": "hubert-soft-v0.1",
+      "revision": "bshall upstream v0.1",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Fixed extraction seed; GPU bit identity not guaranteed.",
+    "seeds": [
+      240101,
+      240107,
+      240109,
+      7350
+    ]
+  },
+  "data": [
+    {
+      "id": "JD2-H4-atlas-development",
+      "role": "state-only observer training",
+      "state_manifest": "results/states.json.gz",
+      "state_manifest_uncompressed_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+      "external_archive": "local-data/h4-atlas-development.zip",
+      "sha256": "dd7dda4ba415fcdb64c54c163f004465c5e7230ffe75a1f88d90bbf7f895cb72",
+      "embeddings": "local-data/h4-atlas-development/features/embeddings.npz",
+      "embeddings_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d"
+    }
+  ],
+  "commands": [
+    "New-Item -ItemType Directory -Path local-data/h4-atlas-development -Force | Out-Null",
+    "Copy-Item experiments/runs/2026-11-19_h4-atlas-development/protocol.json local-data/h4-atlas-development/protocol.json",
+    "Copy-Item experiments/runs/2026-11-19_h4-atlas-development/reproduce/encode_atlas.py local-data/h4-atlas-development/encode_atlas.py",
+    "Copy-Item experiments/runs/2026-11-19_h4-atlas-development/reproduce/source/scripts/build_vtl_calibration.py local-data/h4-atlas-development/atlas_generator.py",
+    "$env:PYTHONPATH = (Resolve-Path scripts).Path",
+    ".venv-awm/Scripts/python.exe local-data/h4-atlas-development/atlas_generator.py --protocol local-data/h4-atlas-development/protocol.json --run local-data/h4-atlas-development/run --output local-data/h4-atlas-development/wav --workers 8",
+    ".venv-awm/Scripts/python.exe local-data/h4-atlas-development/encode_atlas.py",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-19_h4-atlas-development/reproduce/pack_atlas.py --panel local-data/h4-atlas-development --archive local-data/h4-atlas-development.zip"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "37548cd2754ca8285be61e90549e2bfec0550e95e182428a9cfb92fe45c07f18",
+      "bytes": 1044,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "09e99b45703c34a79c3ddf060f3460107aa6268f3b8cd668b8713f5ce88ad01f",
+      "bytes": 2024,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "5e12f1f95d6216d1521f99f3485e825fbe07e63235a206db7e4a9b9fa625a0db",
+      "bytes": 566,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "c758020463fcc5d01496bd49decdcca1402ed708d2d8de43505c904cbe22b513",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "99bb3df66d674519032683d42e37e2614df254b0ba50c4af1b6dc928bceea999",
+      "bytes": 2218,
+      "kind": "json"
+    },
+    {
+      "path": "models.json",
+      "sha256": "85afd744917dec996e9ed0b5c9a242cef0fd3bc738738d7043e8ba80b92f1d1b",
+      "bytes": 244,
+      "kind": "json"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "0b8f03da52f908d0bb74cd79b850602746565bfd279973d4f849f23b6780c466",
+      "bytes": 333,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "cdc0344a2014f0e739099863b270bcb77c7525ca4f10a6facda52d9137b110e9",
+      "bytes": 5209,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/encode_atlas.py",
+      "sha256": "84db80b454cc23c4b40869638c1891f135e98c6085426f616993b143ada659c0",
+      "bytes": 4143,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/generator_at_encoding.py",
+      "sha256": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "bytes": 13089,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/pack_atlas.py",
+      "sha256": "0b1cbe052468f2213dd0fb3beee0c2f7cea9cd8ff4c672b6dece619fad289693",
+      "bytes": 1979,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/analyze_b1_saved_predictions.py",
+      "sha256": "2f6cc81cd9e6234a12604d34c0dd0a90f8a59a21875d78b059f9046d272ae961",
+      "bytes": 6936,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_formal_b1_design.py",
+      "sha256": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+      "bytes": 12580,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_vtl_calibration.py",
+      "sha256": "bbdae72787c25f13a637dce7c114541c8887bdaf3f3a8554ec21b06ac5a1eeb1",
+      "bytes": 12392,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/calibrate_vtl_observer.py",
+      "sha256": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "bytes": 6476,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/research_common.py",
+      "sha256": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "bytes": 6403,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/audio.py",
+      "sha256": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+      "bytes": 1290,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/compositional.py",
+      "sha256": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "bytes": 1675,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/base.py",
+      "sha256": "0d31606bc23f50d29e270f687c9490f7c88fa081cb7d43be6d26b70147e51984",
+      "bytes": 1059,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/hubert_model.py",
+      "sha256": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+      "bytes": 7654,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py",
+      "sha256": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+      "bytes": 1395,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/vtl.py",
+      "sha256": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66",
+      "bytes": 3492,
+      "kind": "source"
+    },
+    {
+      "path": "results/archive.json",
+      "sha256": "1260e72db18751cd35febcfa8f7db71cfad73c970fb26ae35a3d65097cee0bd1",
+      "bytes": 195,
+      "kind": "json"
+    },
+    {
+      "path": "results/bases.json.gz",
+      "sha256": "f927e333c2a171f55d6a990c2392a77c00a8df6644574e78c059df2ea45b82b7",
+      "bytes": 16114,
+      "kind": "gz"
+    },
+    {
+      "path": "results/digest.json",
+      "sha256": "9299f984531722efa1819a665588e06e3ce812c6da0d17010685bc18731ddcb9",
+      "bytes": 2472,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json.gz",
+      "sha256": "bf8e83fb7a7e9a726ccd0e6cc600190398da99b051848fe046fccd79b7c5d87f",
+      "bytes": 126077,
+      "kind": "gz"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "27d2cc01ecc7b2dc450c94193e50de191e0f31bd65e4a1bf668dd6430e05c3d5",
+      "bytes": 478,
+      "kind": "json"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "2d07c62fb0b0970246482b3905df9eb5fec5825733fbff79d837c1bead2ad3e9",
+      "bytes": 115291,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/states.csv",
+      "sha256": "134fd3334507738289238973fd7ae7f3a223f383afdcdd5d9583906b67db351f",
+      "bytes": 197544,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}

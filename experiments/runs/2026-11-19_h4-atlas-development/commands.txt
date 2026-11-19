@@ -1,0 +1,8 @@
+New-Item -ItemType Directory -Path local-data/h4-atlas-development -Force | Out-Null
+Copy-Item experiments/runs/2026-11-19_h4-atlas-development/protocol.json local-data/h4-atlas-development/protocol.json
+Copy-Item experiments/runs/2026-11-19_h4-atlas-development/reproduce/encode_atlas.py local-data/h4-atlas-development/encode_atlas.py
+Copy-Item experiments/runs/2026-11-19_h4-atlas-development/reproduce/source/scripts/build_vtl_calibration.py local-data/h4-atlas-development/atlas_generator.py
+$env:PYTHONPATH = (Resolve-Path scripts).Path
+.venv-awm/Scripts/python.exe local-data/h4-atlas-development/atlas_generator.py --protocol local-data/h4-atlas-development/protocol.json --run local-data/h4-atlas-development/run --output local-data/h4-atlas-development/wav --workers 8
+.venv-awm/Scripts/python.exe local-data/h4-atlas-development/encode_atlas.py
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-19_h4-atlas-development/reproduce/pack_atlas.py --panel local-data/h4-atlas-development --archive local-data/h4-atlas-development.zip

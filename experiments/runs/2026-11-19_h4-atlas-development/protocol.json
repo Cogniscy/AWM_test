@@ -1,0 +1,17 @@
+{
+  "sampling_seed": 240101,
+  "noise_seeds": [
+    240107,
+    240109
+  ],
+  "bases_per_category": 24,
+  "fit_per_category": 0,
+  "tcy_pct": -8,
+  "h4_specificity_panel": true,
+  "double_lp_categories": [
+    "a",
+    "i"
+  ],
+  "final_test_generated": false,
+  "usage": "development training library for the state-only observer"
+}
