@@ -1,0 +1,6 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/vtl_hidden_steps_v1.json --run experiments/runs/2026-11-19_hubert-observer --output local-data/hubert-observer --workers 6
+.venv-awm/Scripts/python.exe scripts/hubert_hidden_observer.py fit
+Copy-Item local-data/hubert-hidden-measurement/selection.json experiments/runs/2026-11-19_hubert-observer/results/selection.json
+Copy-Item local-data/hubert-hidden-measurement/development.csv experiments/runs/2026-11-19_hubert-observer/tables/development.csv
+.venv-awm/Scripts/python.exe scripts/hubert_hidden_observer.py validate
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_hidden_observer.py --run experiments/runs/2026-11-19_hubert-observer

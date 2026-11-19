@@ -1,0 +1,2764 @@
+{
+  "version": "corpres-b1-broad-features-v1",
+  "labels": {
+    "a0": {
+      "ipa": "a",
+      "features": {
+        "type": "vowel",
+        "height": "open",
+        "backness": "central",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "b": {
+      "ipa": "b",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "b'": {
+      "ipa": "bʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "c": {
+      "ipa": "t͡s",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "affricate",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "ch": {
+      "ipa": "t͡ɕ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolo-palatal",
+        "manner": "affricate",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "d": {
+      "ipa": "d",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "d'": {
+      "ipa": "dʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "e0": {
+      "ipa": "e",
+      "features": {
+        "type": "vowel",
+        "height": "mid",
+        "backness": "front",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "f": {
+      "ipa": "f",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "f'": {
+      "ipa": "fʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "g": {
+      "ipa": "ɡ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "h": {
+      "ipa": "x",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "i0": {
+      "ipa": "i",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "front",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "j": {
+      "ipa": "j",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "palatal",
+        "manner": "approximant",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "k": {
+      "ipa": "k",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "k'": {
+      "ipa": "kʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "l": {
+      "ipa": "l",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "lateral",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "l'": {
+      "ipa": "lʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "lateral",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "m": {
+      "ipa": "m",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "nasal",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "m'": {
+      "ipa": "mʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "bilabial",
+        "manner": "nasal",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "n": {
+      "ipa": "n",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "nasal",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "n'": {
+      "ipa": "nʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "dental",
+        "manner": "nasal",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "o0": {
+      "ipa": "o",
+      "features": {
+        "type": "vowel",
+        "height": "mid",
+        "backness": "back",
+        "rounded": true
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "p": {
+      "ipa": "p",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "p'": {
+      "ipa": "pʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "bilabial",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "r": {
+      "ipa": "r",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "trill",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "r'": {
+      "ipa": "rʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "trill",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "s": {
+      "ipa": "s",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "s'": {
+      "ipa": "sʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "sh": {
+      "ipa": "ʂ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "postalveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "t": {
+      "ipa": "t",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "t'": {
+      "ipa": "tʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "dental",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "u0": {
+      "ipa": "u",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "back",
+        "rounded": true
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "v": {
+      "ipa": "v",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "v'": {
+      "ipa": "vʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "labiodental",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "y0": {
+      "ipa": "ɨ",
+      "features": {
+        "type": "vowel",
+        "height": "close",
+        "backness": "central",
+        "rounded": false
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "z": {
+      "ipa": "z",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "z'": {
+      "ipa": "zʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "alveolar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "zh": {
+      "ipa": "ʐ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "postalveolar",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "short"
+      },
+      "mapping": "broad category, not narrow articulatory measurement"
+    },
+    "g'": {
+      "ipa": "ɡʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiced",
+        "place": "velar",
+        "manner": "stop",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad_correspondence"
+    },
+    "h'": {
+      "ipa": "xʲ",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "velar",
+        "manner": "fricative",
+        "secondary_palatalization": true,
+        "length": "short"
+      },
+      "mapping": "broad_correspondence"
+    },
+    "sc": {
+      "ipa": "ɕː",
+      "features": {
+        "type": "consonant",
+        "voice": "voiceless",
+        "place": "alveolo-palatal",
+        "manner": "fricative",
+        "secondary_palatalization": false,
+        "length": "long"
+      },
+      "mapping": "broad_correspondence; primary alveolo-palatal place, not secondary palatalization"
+    }
+  },
+  "edges": [
+    {
+      "source": "a0",
+      "target": "y0",
+      "feature": "height",
+      "from": "open",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "b'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "d",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "g",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "m",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "p",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "b",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "d'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "g'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "m'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "p'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "c",
+      "target": "ch",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "alveolo-palatal",
+      "enabled": true
+    },
+    {
+      "source": "c",
+      "target": "s",
+      "feature": "manner",
+      "from": "affricate",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "ch",
+      "target": "c",
+      "feature": "place",
+      "from": "alveolo-palatal",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "b",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "d'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "g",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "n",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "t",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "b'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "d",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "g'",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "n'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "t'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "e0",
+      "target": "i0",
+      "feature": "height",
+      "from": "mid",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "f'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "h",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "s",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "sh",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "v",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "f",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "h'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "s'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "v'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "b",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "d",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "g'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "k",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "b'",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "d'",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "g",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "k'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "f",
+      "feature": "place",
+      "from": "velar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "h'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "k",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "s",
+      "feature": "place",
+      "from": "velar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "sh",
+      "feature": "place",
+      "from": "velar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "f'",
+      "feature": "place",
+      "from": "velar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "h",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "k'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "s'",
+      "feature": "place",
+      "from": "velar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "i0",
+      "target": "e0",
+      "feature": "height",
+      "from": "close",
+      "to": "mid",
+      "enabled": true
+    },
+    {
+      "source": "i0",
+      "target": "y0",
+      "feature": "backness",
+      "from": "front",
+      "to": "central",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "g",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "h",
+      "feature": "manner",
+      "from": "stop",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "k'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "p",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "t",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "g'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "h'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "k",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "p'",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "t'",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "l'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "r",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "z",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "l",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "r'",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "z'",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "b",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "m'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "n",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "b'",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "m",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "n'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "d",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "m",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "n'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "d'",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "m'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "n",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "o0",
+      "target": "u0",
+      "feature": "height",
+      "from": "mid",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "b",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "k",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "p'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "t",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "b'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "k'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "p",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "t'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "l",
+      "feature": "manner",
+      "from": "trill",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "r'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "z",
+      "feature": "manner",
+      "from": "trill",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "l'",
+      "feature": "manner",
+      "from": "trill",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "r",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "z'",
+      "feature": "manner",
+      "from": "trill",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "c",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "affricate",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "f",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "h",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "s'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "sh",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "z",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "f'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "h'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "s",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "z'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "f",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "h",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "s",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "zh",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "d",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "k",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "p",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "t'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "d'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "k'",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "p'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "t",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "u0",
+      "target": "o0",
+      "feature": "height",
+      "from": "close",
+      "to": "mid",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "f",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "v'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "z",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "zh",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "f'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "v",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "z'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "y0",
+      "target": "a0",
+      "feature": "height",
+      "from": "close",
+      "to": "open",
+      "enabled": true
+    },
+    {
+      "source": "y0",
+      "target": "i0",
+      "feature": "backness",
+      "from": "central",
+      "to": "front",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "l",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "r",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "s",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "v",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "z'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "zh",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "l'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "r'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "s'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "v'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "z",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "sh",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "v",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "z",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "alveolar",
+      "enabled": true
+    }
+  ],
+  "application_holdout": {
+    "validation": [
+      [
+        "b'",
+        "p'"
+      ],
+      [
+        "p'",
+        "b'"
+      ]
+    ],
+    "test": [
+      [
+        "d",
+        "t"
+      ],
+      [
+        "t",
+        "d"
+      ]
+    ]
+  },
+  "train_edges": [
+    {
+      "source": "a0",
+      "target": "y0",
+      "feature": "height",
+      "from": "open",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "b'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "d",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "g",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "m",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "b",
+      "target": "p",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "b",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "d'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "g'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "b'",
+      "target": "m'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "c",
+      "target": "ch",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "alveolo-palatal",
+      "enabled": true
+    },
+    {
+      "source": "c",
+      "target": "s",
+      "feature": "manner",
+      "from": "affricate",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "ch",
+      "target": "c",
+      "feature": "place",
+      "from": "alveolo-palatal",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "b",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "d'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "g",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "d",
+      "target": "n",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "b'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "d",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "g'",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "n'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "nasal",
+      "enabled": true
+    },
+    {
+      "source": "d'",
+      "target": "t'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "e0",
+      "target": "i0",
+      "feature": "height",
+      "from": "mid",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "f'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "h",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "s",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "sh",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "f",
+      "target": "v",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "f",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "h'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "s'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "f'",
+      "target": "v'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "b",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "d",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "g'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "g",
+      "target": "k",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "b'",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "d'",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "g",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "g'",
+      "target": "k'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "f",
+      "feature": "place",
+      "from": "velar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "h'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "k",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "s",
+      "feature": "place",
+      "from": "velar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "h",
+      "target": "sh",
+      "feature": "place",
+      "from": "velar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "f'",
+      "feature": "place",
+      "from": "velar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "h",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "k'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "h'",
+      "target": "s'",
+      "feature": "place",
+      "from": "velar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "i0",
+      "target": "e0",
+      "feature": "height",
+      "from": "close",
+      "to": "mid",
+      "enabled": true
+    },
+    {
+      "source": "i0",
+      "target": "y0",
+      "feature": "backness",
+      "from": "front",
+      "to": "central",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "g",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "h",
+      "feature": "manner",
+      "from": "stop",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "k'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "p",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "k",
+      "target": "t",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "g'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "h'",
+      "feature": "manner",
+      "from": "stop",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "k",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "p'",
+      "feature": "place",
+      "from": "velar",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "k'",
+      "target": "t'",
+      "feature": "place",
+      "from": "velar",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "l'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "r",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "l",
+      "target": "z",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "l",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "r'",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "l'",
+      "target": "z'",
+      "feature": "manner",
+      "from": "lateral",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "b",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "m'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "m",
+      "target": "n",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "b'",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "m",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "m'",
+      "target": "n'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "d",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "m",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "n",
+      "target": "n'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "d'",
+      "feature": "manner",
+      "from": "nasal",
+      "to": "stop",
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "m'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "n'",
+      "target": "n",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "o0",
+      "target": "u0",
+      "feature": "height",
+      "from": "mid",
+      "to": "close",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "b",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "k",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "p'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "p",
+      "target": "t",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "k'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "p",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "p'",
+      "target": "t'",
+      "feature": "place",
+      "from": "bilabial",
+      "to": "dental",
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "l",
+      "feature": "manner",
+      "from": "trill",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "r'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "r",
+      "target": "z",
+      "feature": "manner",
+      "from": "trill",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "l'",
+      "feature": "manner",
+      "from": "trill",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "r",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "r'",
+      "target": "z'",
+      "feature": "manner",
+      "from": "trill",
+      "to": "fricative",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "c",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "affricate",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "f",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "h",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "s'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "sh",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "s",
+      "target": "z",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "f'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "h'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "s",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "s'",
+      "target": "z'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "f",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "h",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "s",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "sh",
+      "target": "zh",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "k",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "p",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "t",
+      "target": "t'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "d'",
+      "feature": "voice",
+      "from": "voiceless",
+      "to": "voiced",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "k'",
+      "feature": "place",
+      "from": "dental",
+      "to": "velar",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "p'",
+      "feature": "place",
+      "from": "dental",
+      "to": "bilabial",
+      "enabled": true
+    },
+    {
+      "source": "t'",
+      "target": "t",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "u0",
+      "target": "o0",
+      "feature": "height",
+      "from": "close",
+      "to": "mid",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "f",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "v'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "z",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "v",
+      "target": "zh",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "f'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "v",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "v'",
+      "target": "z'",
+      "feature": "place",
+      "from": "labiodental",
+      "to": "alveolar",
+      "enabled": true
+    },
+    {
+      "source": "y0",
+      "target": "a0",
+      "feature": "height",
+      "from": "close",
+      "to": "open",
+      "enabled": true
+    },
+    {
+      "source": "y0",
+      "target": "i0",
+      "feature": "backness",
+      "from": "central",
+      "to": "front",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "l",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "r",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "s",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "v",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "z'",
+      "feature": "secondary_palatalization",
+      "from": false,
+      "to": true,
+      "enabled": true
+    },
+    {
+      "source": "z",
+      "target": "zh",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "postalveolar",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "l'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "lateral",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "r'",
+      "feature": "manner",
+      "from": "fricative",
+      "to": "trill",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "s'",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "v'",
+      "feature": "place",
+      "from": "alveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "z'",
+      "target": "z",
+      "feature": "secondary_palatalization",
+      "from": true,
+      "to": false,
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "sh",
+      "feature": "voice",
+      "from": "voiced",
+      "to": "voiceless",
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "v",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "labiodental",
+      "enabled": true
+    },
+    {
+      "source": "zh",
+      "target": "z",
+      "feature": "place",
+      "from": "postalveolar",
+      "to": "alveolar",
+      "enabled": true
+    }
+  ],
+  "conditioning": "feature/from/to only; target class forbidden"
+}
