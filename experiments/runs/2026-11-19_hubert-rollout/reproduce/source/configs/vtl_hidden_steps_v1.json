@@ -1,0 +1,8 @@
+{
+  "sampling_seed": 217301, "noise_seeds": [217327, 217337],
+  "bases_per_category": 18, "fit_per_category": 0, "lp_tcy_observer_panel": true, "tcy_pct": -8,
+  "edges_hz": [100, 300, 600, 1000, 1600, 2400, 3400, 5000],
+  "tau_db": 0.5, "min_effect_db": 2.0,
+  "train_seeds": [17, 42, 2026], "widths": [16, 64, 128], "updates": 800,
+  "batch": 96, "lr": 0.001, "min_hit_rate": 0.75, "min_gain_pp": 10
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "variable-64-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-rollout/variable-64-17-native.pt",
+    "weights_sha256": "3dfb94ade21e540d282414f959a63f6ae29d053af8abd80783492635c7b22af3"
+  },
+  {
+    "id": "variable-64-17-category",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-rollout/variable-64-17-category.pt",
+    "weights_sha256": "088d6f9f372679b6c9d63fdfb0427e34adcf5af740f758e95a7916865a691c44"
+  },
+  {
+    "id": "variable-64-17-action_only",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-rollout/variable-64-17-action_only.pt",
+    "weights_sha256": "aaf9883e3692655b61d4f9e9d1959909a55f336b2fb123ce47008220336a4597"
+  }
+]
