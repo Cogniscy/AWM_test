@@ -1,0 +1,64 @@
+{
+  "training_bases": 30,
+  "validation_bases": 54,
+  "train_pairs": 360,
+  "held_pairs_per_route": 108,
+  "train_masks": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "hidden_masks": {
+    "LP": [
+      1,
+      0,
+      0
+    ],
+    "TCY": [
+      0,
+      1,
+      0
+    ],
+    "LP-TCY": [
+      1,
+      1,
+      0
+    ],
+    "TCY-LP": [
+      1,
+      1,
+      0
+    ]
+  },
+  "fit_count": 27,
+  "acoustically_qualified": false,
+  "validation_only": true,
+  "held_composition_orders": [
+    "LP,TCY",
+    "TCY,LP"
+  ],
+  "trained_variable_orders": [
+    "JA",
+    "LP,JA",
+    "JA,LP",
+    "TCY,JA",
+    "JA,TCY"
+  ],
+  "evaluated_lengths": [
+    1,
+    2
+  ],
+  "length_extrapolation": false
+}

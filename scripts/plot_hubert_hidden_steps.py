@@ -1,6 +1,7 @@
 """Visualize latent rollout errors and capacity on the same validation pairs."""
 import argparse
 import csv
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -63,6 +64,21 @@ def heatmap(run):
         writer=csv.DictWriter(f,fieldnames=list(table[0]))
         writer.writeheader()
         writer.writerows(table)
+    # Compare the same physical bases after averaging their two paired noises.
+    pilot_rows=read_rows(run.parent/"2026-11-19_hubert-rollout/tables/errors.csv")
+    identity={(r["route"],r["source"],r["target"]):float(r["mse"]) for r in pilot_rows if r["input"]=="identity"}
+    grouped=defaultdict(lambda:defaultdict(list))
+    for r in read_rows(run/"tables/errors.csv"):
+        key=(r["width"],r["mode"],r["seed"],r["route"])
+        base=r["source"].rsplit("-",2)[0]
+        grouped[key][base].append(float(r["mse"])-identity[r["route"],r["source"],r["target"]])
+    with (run/"tables/bases_vs_identity.csv").open("w",encoding="utf-8",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["width","mode","seed","route","improved_bases","base_count","mean_delta_mse"])
+        for key,base_errors in grouped.items():
+            assert len(base_errors)==54 and all(len(v)==2 for v in base_errors.values())
+            mean_errors=np.array([np.mean(v) for v in base_errors.values()])
+            writer.writerow([*key,int(sum(mean_errors<0)),len(mean_errors),float(mean_errors.mean())])
 
 
 if __name__=="__main__":

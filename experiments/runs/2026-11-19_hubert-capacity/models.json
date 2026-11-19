@@ -1,0 +1,170 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "no_action-16-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-16-17-native.pt",
+    "weights_sha256": "77d4466e624f3ef4e89cece6ff1ee570034551c22008ed0f7a1892033bd74819"
+  },
+  {
+    "id": "no_action-16-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-16-42-native.pt",
+    "weights_sha256": "2b6b8557cfb90152dedb7d681d3b14528a759f2a159d11b6f537539c0da36e3b"
+  },
+  {
+    "id": "no_action-16-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-16-2026-native.pt",
+    "weights_sha256": "bfcfb30d8c4a5b1408ab9e875e95aad1e9cae9c2bb36889d161221492b4ce420"
+  },
+  {
+    "id": "fixed-16-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-16-17-native.pt",
+    "weights_sha256": "f7d5fb114a1e3ca6139efd0bc0199d141e3721c4e207eb54e60cac5c068048d5"
+  },
+  {
+    "id": "fixed-16-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-16-42-native.pt",
+    "weights_sha256": "283baff3b499c8113325f054aed9f224bc9e0f043239c7b3fc1a92087c3fc5fb"
+  },
+  {
+    "id": "fixed-16-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-16-2026-native.pt",
+    "weights_sha256": "e1f4500adcc751dddf48c440bcc61f65f1a305a0b1b3440fa815d57d80ecffc6"
+  },
+  {
+    "id": "variable-16-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-16-17-native.pt",
+    "weights_sha256": "927022607c5a65abc070091f897644f3a90ecbea73237a6cdb6e318af05189f9"
+  },
+  {
+    "id": "variable-16-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-16-42-native.pt",
+    "weights_sha256": "f8fc6fd7dfe4065cabbb5220be3605c017a757235fe6ff653ca35264f9913aff"
+  },
+  {
+    "id": "variable-16-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-16-2026-native.pt",
+    "weights_sha256": "bc02f340b8dea344d9aeb8dc28b770854456a35564270fbda450cf4e80017bc0"
+  },
+  {
+    "id": "no_action-64-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-64-17-native.pt",
+    "weights_sha256": "702d28d8c191c77d0f655aec3524a036e7d22aaa27b47254bc94eb3a723d7e12"
+  },
+  {
+    "id": "no_action-64-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-64-42-native.pt",
+    "weights_sha256": "089a4d887212e1a6525e9fd010b75022dbcd50694f43929caa6063859d4be9ae"
+  },
+  {
+    "id": "no_action-64-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-64-2026-native.pt",
+    "weights_sha256": "c5197f444b9e2ca595a0f9d63c3e8b42d4eac73b24fe6b5f5d370a3c796e142a"
+  },
+  {
+    "id": "fixed-64-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-64-17-native.pt",
+    "weights_sha256": "435a019d9a7610adf5e7b70637f7d0b6e3bfb696c9f7d206f20e371b91314988"
+  },
+  {
+    "id": "fixed-64-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-64-42-native.pt",
+    "weights_sha256": "4193fcd0aa241ff028603383af120ff0c8f49e8fef1925e58fb33f2561e72021"
+  },
+  {
+    "id": "fixed-64-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-64-2026-native.pt",
+    "weights_sha256": "4cfd361d4ae38b113c86b12e9f5115df9dd89a1e75e2ceb3c2cc1f6a654091c0"
+  },
+  {
+    "id": "variable-64-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-64-17-native.pt",
+    "weights_sha256": "3dfb94ade21e540d282414f959a63f6ae29d053af8abd80783492635c7b22af3"
+  },
+  {
+    "id": "variable-64-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-64-42-native.pt",
+    "weights_sha256": "74beff2f7946d3f0771c63793b61d208a22c8768648d915a62e1a252f523023f"
+  },
+  {
+    "id": "variable-64-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-64-2026-native.pt",
+    "weights_sha256": "4fd01356e2573f376ac32ead18d102557cfa0228d4656b8be1e14b9e7e8ef814"
+  },
+  {
+    "id": "no_action-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+    "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+  },
+  {
+    "id": "no_action-128-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-128-42-native.pt",
+    "weights_sha256": "7533a10abffe9c0ad032af4fcb49e20f3ec219d205313a9381c5fb9aeda41caf"
+  },
+  {
+    "id": "no_action-128-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/no_action-128-2026-native.pt",
+    "weights_sha256": "91ae59f4b1805a577305906293e0cce7c3b9be2d7398cc7625bf5d64654207b9"
+  },
+  {
+    "id": "fixed-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-128-17-native.pt",
+    "weights_sha256": "363bcb0e57f7243f6c68788390543c6bfcb403318181453147caaeb913800ca0"
+  },
+  {
+    "id": "fixed-128-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-128-42-native.pt",
+    "weights_sha256": "9f515e97a82feac789a0ac5807ccebec40fdc1c914c3138a69bcf0dd7c98f005"
+  },
+  {
+    "id": "fixed-128-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/fixed-128-2026-native.pt",
+    "weights_sha256": "967b3fb0eca188922400a0c30c3c68d7d939968bb58ed668ed5f076b2f65e8d0"
+  },
+  {
+    "id": "variable-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+    "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+  },
+  {
+    "id": "variable-128-42-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-128-42-native.pt",
+    "weights_sha256": "c49a72bac5ded90924c0aa67e2b0d694f21fa79ea6fe7f7ba1e4c69e013f09f3"
+  },
+  {
+    "id": "variable-128-2026-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-128-2026-native.pt",
+    "weights_sha256": "0310d687b1fb52e388e8e44d649bfdd6b42b4c49071e6902b79e33e6e2d3d764"
+  }
+]

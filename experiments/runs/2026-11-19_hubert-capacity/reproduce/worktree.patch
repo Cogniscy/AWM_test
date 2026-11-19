@@ -1,0 +1,44 @@
+diff --git a/experiments/plans/HUBERT_HIDDEN_STEPS.md b/experiments/plans/HUBERT_HIDDEN_STEPS.md
+index 549f14a..81d63b5 100644
+--- a/experiments/plans/HUBERT_HIDDEN_STEPS.md
++++ b/experiments/plans/HUBERT_HIDDEN_STEPS.md
+@@ -7,3 +7,5 @@
+ 3. Ёмкость. На тех же development-парах сравнить ширины 16, 64, 128 и режимы «без действий», «один порядок», «переменный порядок» для трёх фиксированных seeds. Одинаковые шаги, источники и бюджеты. Вычислять акустические критерии только на квалифицированных измерениях. До итогового теста допустима минимальная ширина, на которой один режим с действиями на каждом seed, для обоих атомов и обоих порядков состава, даёт не менее 75% попаданий и не менее +10 п.п. над каждым предусмотренным нулевым контролем (подмена, категория, одно действие и identity). Дополнительно проверяется выбор правильной команды при разных действиях. Если измерение не проходит, сохранять MSE как диагностику идентифицируемости terminal loss. По нему нельзя выбрать подтверждающую сеть.
+ 
+ 4. Итоговый тест C1–C4 открывается после квалификации измерений и выбора кандидата. До открытия регистрируются объём, область применимости и совместные доверительные границы. При отсутствии кандидата записать решение о готовности каждого критерия и конкретную причину. В этом случае итоговые данные не генерировать. Этапы 2–3 могут охарактеризовать геометрию эмбеддингов при недостаточной точности акустического измерения.
++
++Для этапа 3 сохранить общую тепловую карту. Столбцы — ширина и фактическое число параметров, строки — режим обучения. Четыре панели соответствуют LP, TCY и двум порядкам состава. Числа в ячейках — средняя MSE по трём seeds и выборочное стандартное отклонение.
+diff --git a/scripts/plot_hubert_hidden_steps.py b/scripts/plot_hubert_hidden_steps.py
+index 503cf0f..453739f 100644
+--- a/scripts/plot_hubert_hidden_steps.py
++++ b/scripts/plot_hubert_hidden_steps.py
+@@ -1,6 +1,7 @@
+ """Visualize latent rollout errors and capacity on the same validation pairs."""
+ import argparse
+ import csv
++from collections import defaultdict
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -63,6 +64,21 @@ def heatmap(run):
+         writer=csv.DictWriter(f,fieldnames=list(table[0]))
+         writer.writeheader()
+         writer.writerows(table)
++    # Compare the same physical bases after averaging their two paired noises.
++    pilot_rows=read_rows(run.parent/"2026-11-19_hubert-rollout/tables/errors.csv")
++    identity={(r["route"],r["source"],r["target"]):float(r["mse"]) for r in pilot_rows if r["input"]=="identity"}
++    grouped=defaultdict(lambda:defaultdict(list))
++    for r in read_rows(run/"tables/errors.csv"):
++        key=(r["width"],r["mode"],r["seed"],r["route"])
++        base=r["source"].rsplit("-",2)[0]
++        grouped[key][base].append(float(r["mse"])-identity[r["route"],r["source"],r["target"]])
++    with (run/"tables/bases_vs_identity.csv").open("w",encoding="utf-8",newline="") as f:
++        writer=csv.writer(f)
++        writer.writerow(["width","mode","seed","route","improved_bases","base_count","mean_delta_mse"])
++        for key,base_errors in grouped.items():
++            assert len(base_errors)==54 and all(len(v)==2 for v in base_errors.values())
++            mean_errors=np.array([np.mean(v) for v in base_errors.values()])
++            writer.writerow([*key,int(sum(mean_errors<0)),len(mean_errors),float(mean_errors.mean())])
+ 
+ 
+ if __name__=="__main__":

@@ -1,0 +1,2 @@
+.venv-awm/Scripts/python.exe scripts/train_hubert_hidden_steps.py capacity
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_hubert_hidden_steps.py capacity --run experiments/runs/2026-11-19_hubert-capacity

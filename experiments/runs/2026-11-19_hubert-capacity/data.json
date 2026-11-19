@@ -1,0 +1,17 @@
+[
+  {
+    "id": "2026-11-19_vtl-signed-tcy-validation",
+    "sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+    "state_manifest": "experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json"
+  },
+  {
+    "id": "2026-11-19_vtl-tcy-replication",
+    "sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+    "state_manifest": "experiments/runs/2026-11-19_vtl-tcy-replication/results/states.json"
+  },
+  {
+    "id": "2026-11-19_hubert-observer",
+    "sha256": "5aaca5992474ffc6a064b9c4280d648996449d956fdf0bff572d0ed3ede64d7c",
+    "state_manifest": "experiments/runs/2026-11-19_hubert-observer/results/states.json"
+  }
+]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-19T18:40:15.436975+00:00",
+  "built_utc": "2026-11-19T18:44:56.598035+00:00",
   "sources": {
     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
@@ -14,6 +14,8 @@
     "figures/full_capacity.svg": "ed93d97f0f9bf655c8adab514a4b0f4d8c7da5a1e4f729e0d83005fc6b517316",
     "figures/full_intermediate.pdf": "685f3ab426242b5a890df1dfc6129da442bd3516b23040c1b6d4f4ccb5a4cede",
     "figures/full_intermediate.svg": "cb33c8c2e714daeb85fb04507220d0c0afdfae18afcf0eb8e5c5ae6dd44fb13f",
+    "figures/hubert_capacity_heatmap.pdf": "9dd889322893a0d76ef23e320001612407135a45f1613d3e721d793cbbcfd71b",
+    "figures/hubert_capacity_heatmap.svg": "7823a1c79c0ff53d2b409b818e1a02eec2d284f08fc1cbc5ef3dc952e84b1f90",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
     "figures/strict_validation_capacity.pdf": "285a20295eb8eb76c10241b5fc79f5720cdf8339193fc697887a977aa2f40e46",
@@ -43,7 +45,7 @@
     "sections/formal_transition_appendix.tex": "7f85f18c7ec55faf3b72e7f8be0ef4914a23b23b39c419416c3d34d62d72b34b",
     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
-    "sections/hubert_hidden.tex": "9bf24c76a13090fe6f1e73770f7f81519a0127cde6ee8ebae0986dba99016578",
+    "sections/hubert_hidden.tex": "8fd8861da2263bec3e7424aa10423a5cedb66236ed048c82729ce659d850bc05",
     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
     "sections/research_protocol.tex": "ff33d99d578f47bbf98cbc0cbcf8c67f10d06501c3d285083168c88bfc23c7f0",
@@ -55,7 +57,7 @@
     "tables/formal_transition_catalog.tex": "d0d815a636445158258a06a363850225a35a238a5b0b313c2d5da82945ec73a2"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "025340e5581e8d62883a6dd074501337d6e6b5df8e788c8f1f8bce4d4bfe5184",
+  "pdf_sha256": "b4e405a03dda60405d012b7dbd97deec0001d3472e45fdb0a762d8df8a7d0056",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
