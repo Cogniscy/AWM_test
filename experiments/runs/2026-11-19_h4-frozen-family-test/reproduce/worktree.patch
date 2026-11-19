@@ -1,0 +1,100 @@
+diff --git a/scripts/evaluate_h4_physical.py b/scripts/evaluate_h4_physical.py
+index 2b3588f..f21fccc 100644
+--- a/scripts/evaluate_h4_physical.py
++++ b/scripts/evaluate_h4_physical.py
+@@ -41,7 +41,10 @@ def instruments(config):
+     for name,meta in config["instruments"].items():
+         path=ROOT/meta["path"]
+         assert sha256(path)==meta["sha256"], path
+-        if name=="resonance_hz":
++        if meta.get("revision")=="cross_noise_f2_v2":
++            from h4_f2_transfer import predict_f2_v2
++            result[name]=lambda z,p=path: predict_f2_v2(z,p)
++        elif name=="resonance_hz":
+             with np.load(path) as data:
+                 weights={k:data[k].copy() for k in data.files}
+             result[name]=lambda z,p=weights: predict_f2(z,p)
+@@ -66,12 +69,14 @@ def assess(args):
+         p=ROOT/prior
+         if p.resolve()==run.resolve():
+             continue
+-        earlier=load_json(p/"results/states.json")
+-        assert q.isdisjoint(tuple(s["q"]) for s in earlier if s["flags"]==[0,0,0])
+-        assert set(cfg["noise_held"]).isdisjoint(s["noise_seed"] for s in earlier)
+-    powers=band_powers(states,args.audio,EDGES)
+-    oracle={"resonance_hz":physical_panel(states,load_json(run/"results/summary.json")),
+-            "lp_db":powers[:,2]-powers[:,4], "tcy_db":powers[:,0]-powers[:,1]}
++        earlier=load_json(p/"results/bases.json")
++        assert q.isdisjoint(tuple(s["q"]) for s in earlier)
++        old_design=load_json(p/"config.json")
++        assert set(cfg["noise_held"]).isdisjoint(old_design["noise_train"]+old_design["noise_held"])
++    oracle={"resonance_hz":physical_panel(states,load_json(run/"results/summary.json"))}
++    if {"lp_db","tcy_db"} & protocol["instruments"].keys():
++        powers=band_powers(states,args.audio,EDGES)
++        oracle.update(lp_db=powers[:,2]-powers[:,4],tcy_db=powers[:,0]-powers[:,1])
+     h=instruments(protocol)
+     observed={m:fn(z) for m,fn in h.items()}
+     cats=np.array([states[i]["category"] for i in src])
+@@ -98,7 +103,9 @@ def assess(args):
+     write_csv(run/"tables/true_contrasts.csv",contrasts)
+     save_json(run/"results/instrument.json",dict(qualifications=passed))
+     family_models=load_json(CAPACITY/"models.json")
+-    ids={"variable-128-17-native","no_action-128-17-native",family_models[0]["id"]}
++    ids={family_models[0]["id"]}
++    if protocol.get("specificity_on_calibration",True):
++        ids.update(("variable-128-17-native","no_action-128-17-native"))
+     models=family_models.copy() if args.calibration else [item for item in family_models if item["id"] in ids]
+     for name,item in protocol["instruments"].items():
+         models.append(dict(id=name, revision="h4_falsification_scoring.json", relative_path=item["path"],
+diff --git a/scripts/h4_action_specificity.py b/scripts/h4_action_specificity.py
+index cfabbe8..d855cd1 100644
+--- a/scripts/h4_action_specificity.py
++++ b/scripts/h4_action_specificity.py
+@@ -157,10 +157,14 @@ def main(args):
+     source_indices = [idx[b,n,(0,0,0)] for b,n in keys]
+     pred, models = frozen_predictions(torch.tensor(z[source_indices],dtype=torch.float32))
+     rows = []
++    unavailable_ll = {r["base"] for r in load_json(args.panel/"results/exclusions.json")
++                      if r["flags"] == [2,0,0] and r["reason"] == "geometry"}
+     for contrast,a,b,eligible in CONTRASTS:
+         pick = [j for j,i in enumerate(source_indices) if states[i]["category"] in eligible]
+         if contrast.startswith("double_lp") and args.skip_double_lp:
+             continue
++        if contrast.startswith("double_lp"):
++            pick = [j for j in pick if keys[j][0] not in unavailable_ll]
+         ia,ib = ([idx[(*keys[j],FLAGS[route])] for j in pick] for route in (a,b))
+         for model,routes in pred.items():
+             metrics = paired_metrics(routes[a][pick],routes[b][pick],z[ia],z[ib])
+@@ -180,6 +184,7 @@ def main(args):
+               state_sha256=sha256(args.panel/"results/states.json"),embeddings_sha256=sha256(args.embeddings),
+               bootstrap_seed=args.bootstrap_seed,replicates=args.replicates,
+               double_lp_included=not args.skip_double_lp,
++              double_lp_geometry_exclusions=sorted(unavailable_ll),
+               scope="latent equal-length command assignment; fixed HuBERT-Soft and predictor"))
+ 
+ 
+diff --git a/scripts/h4_sensitivity.py b/scripts/h4_sensitivity.py
+index d5c3afa..39ed968 100644
+--- a/scripts/h4_sensitivity.py
++++ b/scripts/h4_sensitivity.py
+@@ -98,8 +98,9 @@ def main():
+     checkpoint = next(m for m in load_json(CAPACITY/"models.json") if m["id"]==FOCAL)
+     ckpt_path = ROOT/checkpoint["relative_path"]
+     f2 = protocol["instruments"]["resonance_hz"]
+-    bank = ROOT/f2["path"]
+-    if sha256(bank)!=f2["sha256"] or sha256(ckpt_path)!=checkpoint["weights_sha256"]:
++    reference = protocol.get("support_reference",f2)
++    bank = ROOT/reference["path"]
++    if sha256(bank)!=reference["sha256"] or sha256(ckpt_path)!=checkpoint["weights_sha256"]:
+         raise ValueError("Frozen predictor or F2 instrument fingerprint mismatch")
+     support,n_train = support_summary(run,args.embeddings,bank,ckpt_path)
+     write_csv(run/"tables/normalization_sensitivity.csv",rows)
+@@ -107,7 +108,7 @@ def main():
+     save_json(run/"results/sensitivity.json",dict(
+         analysis="descriptive_only",normalization="L2 of final predicted endpoint only; source unchanged",
+         support="Euclidean distance to nearest real embedding in frozen F2 fit, by physical target route",
+-        n_reference_states=n_train,model=checkpoint,instrument=f2,protocol_sha256=sha256(args.protocol),
++        n_reference_states=n_train,model=checkpoint,instrument=f2,support_reference=reference,protocol_sha256=sha256(args.protocol),
+         embeddings_sha256=sha256(args.embeddings),predictions_sha256=sha256(predictions),
+         qualification_sha256=sha256(qualification)))
+ 

@@ -1,0 +1,9 @@
+{
+  "sampling_seed": 242041,
+  "noise_seeds": [242059, 242069],
+  "bases_per_category": 72,
+  "fit_per_category": 0,
+  "tcy_pct": -8,
+  "h4_primary_panel": true,
+  "final_test_generated": true
+}

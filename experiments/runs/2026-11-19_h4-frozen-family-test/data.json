@@ -1,0 +1,22 @@
+[
+  {
+    "id": "experiments/runs/2026-11-19_h4-frozen-family-test/results/states.json",
+    "sha256": "656467b320e26abee57f1b74d6b48f9adcb4147c0ea6141649c172f587e12172"
+  },
+  {
+    "id": "configs/h4_frozen_family_panel.json",
+    "sha256": "4ff51da174669833c92da9bfc3d6f542cc1c43d8e22f707de44e8493f1f32302"
+  },
+  {
+    "id": "configs/h4_falsification_scoring.json",
+    "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a"
+  },
+  {
+    "id": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-19_hubert-capacity/models.json",
+    "sha256": "d9378b7810a81fae4241daabff8efe60c5863a6525c987724ebd8bcbfe79895f"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-qualified-calibration/results/instrument.json",
+    "sha256": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979"
+  }
+]

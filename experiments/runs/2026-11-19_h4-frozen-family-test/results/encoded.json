@@ -1,0 +1,10 @@
+{
+  "sha256": "0a52e349b54b1122823d9bdefd49b095dbd3afa4fcf0920e7fe9ac2d063f6c2e",
+  "encoder": {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  "external": "local-data/h4-frozen-family-test-models/embeddings.npz"
+}

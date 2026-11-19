@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-19_h4-frozen-family-test",
+  "created_utc": "2026-11-19T20:15:33.348798+00:00",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "01216ce0f0144877e5aa9f3756011de8f0bb28de",
+    "dirty": true,
+    "source_files": {
+      "reproduce/source/configs/h4_falsification_scoring.json": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+      "reproduce/source/configs/h4_frozen_family_panel.json": "4ff51da174669833c92da9bfc3d6f542cc1c43d8e22f707de44e8493f1f32302",
+      "reproduce/source/pyproject.toml": "6e1db6e30b981746d2729ca92cab118e17176a7239e1d671a72902b64ee8cb83",
+      "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950",
+      "reproduce/source/scripts/analyze_b1_saved_predictions.py": "2f6cc81cd9e6234a12604d34c0dd0a90f8a59a21875d78b059f9046d272ae961",
+      "reproduce/source/scripts/audit_h4_family.py": "c8ee407eb04184edff458ca7efe3471cb08442cc093a8c4c06c69e3bce54a76d",
+      "reproduce/source/scripts/build_formal_b1_design.py": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+      "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "reproduce/source/scripts/evaluate_h4_physical.py": "a48ec1cfcec111c33a77c3b5b5dc133fed0604c8e18ebc293f8f0bf5e5404aae",
+      "reproduce/source/scripts/h4_action_specificity.py": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+      "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "reproduce/source/scripts/h4_f2_transfer.py": "1ef00911eb2a5c3a8687a8c87f775f6c15b141e0ea9881c28a7420bec14eec68",
+      "reproduce/source/scripts/h4_resonance.py": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+      "reproduce/source/scripts/h4_sensitivity.py": "9ec472e57c10a57b023fea34f69ecf8f0b9ce6cbdce3ecf334195f3881cd0787",
+      "reproduce/source/scripts/hubert_hidden_observer.py": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+      "reproduce/source/scripts/plot_h4_falsification.py": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+      "reproduce/source/scripts/register_stage.py": "7682d2a1fa9e0071d35b0200fa862332e021e3c55bd9a5a62739b528c007bf05",
+      "reproduce/source/scripts/render_formal_b1_report.py": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+      "reproduce/source/scripts/replicate_vtl_tcy.py": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+      "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "reproduce/source/scripts/sweep_vtl_tcy.py": "11da917e26639165b5c6043645446eda8b0d333a9234a00bdeaa38028641b88e",
+      "reproduce/source/scripts/train_hubert_hidden_steps.py": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+      "reproduce/source/src/phoneme_embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reproduce/source/src/phoneme_embeddings/alignment.py": "db07701649dd19bb30b133ca4d1a696814f121fe6dec07df566bb372ddf67c6b",
+      "reproduce/source/src/phoneme_embeddings/audio.py": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+      "reproduce/source/src/phoneme_embeddings/audited_b1.py": "ccd660fa23b569974181116fdb9d9b1fdc3f7b78e02ff4674f6b13b6e54392bc",
+      "reproduce/source/src/phoneme_embeddings/b1_cache.py": "85988287c6e8d9d826fd93800aa151ace572bf95cca6846e019b02c029ae5651",
+      "reproduce/source/src/phoneme_embeddings/capacity_bounds.py": "065fe7645e573d786add302a54b824bc882d3cc9acfb8da704aad2974d571953",
+      "reproduce/source/src/phoneme_embeddings/classifier/__init__.py": "57470d0bb274b94b9488b14eb46b26d841d9249a5e9b9f0c7268ea3e546440a0",
+      "reproduce/source/src/phoneme_embeddings/classifier/__main__.py": "09491cf1114cc500385f9b455f71ceee197779be6258b2c02f35b002f3e27f26",
+      "reproduce/source/src/phoneme_embeddings/classifier/feature_inference.py": "9cbe8aefcf392192e7785c2ba97a1431009373e794a81968c0cfe3e6a0fca6d5",
+      "reproduce/source/src/phoneme_embeddings/classifier/feature_view.py": "5eb5dacc59b95def016d0bbb6663168c862c5e88aef25b622e7973444a6f4993",
+      "reproduce/source/src/phoneme_embeddings/classifier/pipelines.py": "ad9945bfffcd4717f22c662501e27d68c78f574a4b28f091fecf6abb88cf220b",
+      "reproduce/source/src/phoneme_embeddings/classifier/recovery/evaluate.py": "5ce8897d21b081472eba8b5751d94eeee29e0314435f3f7480d7fead57b0cae7",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/Baseline_Training/main.py": "fa59eec16205f84486f393d3661cbfd452d854bd9ef767de370a135ac9be724e",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/CTC_models/CTC_tools.py": "ca3468e70062f1ec07adbb377c074e4244253ecc0747e8972e21581a9f90d65e",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/DatasetsModels.py": "4724e9b2d73cfd968cd443100ffb89a08f768f24640423cd74864bc57b3cf096",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/Decoding_tools.py": "9ebb47b3441a9aeb6f1dbe68f38c9ba26b15df3f14e26ee6752c9e1bec171af1",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/evaluation_tools.py": "9a4ca3ddc6d5ea59e81552446f2e3ffe8c9f365305bd2869fd5d7fc7f8e0094d",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/GetData.py": "1f7df1e128cd3f5e79f206af317e913dfe2363bbae749157bf556a00b55657ea",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/PhoneticFeatures_Training/legacy/phonetic_feature_utils_binary.py": "ecd6abb688f7ad8bf12faf1d1f19bab95074379f249d9b2577cf2d96103b03e2",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/PhoneticFeatures_Training/phonetic_feature_utils.py": "23de19486022e2a097ebeec2e2371bb20857d987ce383b46118314e3da58c925",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/project_paths.py": "aabdf166fb52d2040c59c748abe9497dbc4ca839c0f0c51852e81e7545c93de9",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/SaveTools.py": "b3c2a5fb793b8832285a387e7160acd4a1a928f43e25a1d1b205c13a5a6dd6f5",
+      "reproduce/source/src/phoneme_embeddings/classifier/training/VizulalisationTools.py": "f1942ff115a8451e13a06f48168f3cc7def34bcb34164aba53c7e651cbf57932",
+      "reproduce/source/src/phoneme_embeddings/classifier/training_view.py": "b651415a7d631b01a993caffbf178eb076e756609245e0b6b52fa892e934eba4",
+      "reproduce/source/src/phoneme_embeddings/classifier/view.py": "1cb6c0dfecf2ff3012072059ef44306f036d6b2c36e5954165720ec912cf087a",
+      "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "reproduce/source/src/phoneme_embeddings/encoders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/config.py": "9dfeb7f625bc9c61e197bcfa1a83a9b37bf4d1f26cf5229663a15e674d122ca9",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/__init__.py": "3dd35b06281608c07e761a8754eaf333038390b479c04c89a2117e3a4c538af0",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/data/__init__.py": "c5551cfbe76cf7ae003bcc125373e09ad33673014e2543f9e98f8fdaf13fa491",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/data/modality.py": "ed5a0c2ef4db17e5acb5870e393560b192e6531160778237595273124ee24f01",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/fairseq_util.py": "bba922e715840b6f13f01c767c7ff069300afd172406dcc9a73d2911e0d46c5e",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/data2vec2.py": "bcd7c3559282f7feb6f8ffb017548ec4fe88aae435e21d4967370eb63961ec7a",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/audio.py": "2aad4013c930a21454b059e4310850d4caa34942372e8ec445baf9388967d871",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/base.py": "0e0a36344af4d4cd0b6a5d43db2d73e50a4e16f4dad32b92446e457ddf66266f",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/modules.py": "a611cc73f163d1101d5b76e0c5580ca13d3b02f69b0595f4b6e3214a24558609",
+      "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/utils.py": "e604982ed3b324ac8828c71cef91f83852c5f1336428864995416033a3115dfe",
+      "reproduce/source/src/phoneme_embeddings/encoders/_torch_audio.py": "b4ff8391885fc6bdf9e57ccddda26f0c7243bebb6d703bbc99312de79b77cc1a",
+      "reproduce/source/src/phoneme_embeddings/encoders/_whisper_model.py": "e02c061f71b6a63060888fcc70b056418081f1adbb5265a9bfc57baee83ae49c",
+      "reproduce/source/src/phoneme_embeddings/encoders/base.py": "0d31606bc23f50d29e270f687c9490f7c88fa081cb7d43be6d26b70147e51984",
+      "reproduce/source/src/phoneme_embeddings/encoders/contentvec.py": "916d6668881ec65d04a7018148694f3a101d66870630b6df79ea4f54a1f0d58e",
+      "reproduce/source/src/phoneme_embeddings/encoders/hubert_model.py": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+      "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+      "reproduce/source/src/phoneme_embeddings/encoders/registry.py": "21aaa018eb3716fa391f7d691ae4e96ba66e03ce0d6581edf4815f31cb5e584f",
+      "reproduce/source/src/phoneme_embeddings/encoders/syllablelm.py": "77d84150838402f89cb208d969cf380b39a52609cd227206b7e032c9af31e013",
+      "reproduce/source/src/phoneme_embeddings/encoders/whisper_ppg.py": "a586bbf65b7b6ac962a49bb149f67c5dcc16e2644474204fbe62be131f17a4ff",
+      "reproduce/source/src/phoneme_embeddings/extract.py": "5aa0d71a13ab5349c9081f1bb29738917af9d0c086ac956b072689a3bab7c833",
+      "reproduce/source/src/phoneme_embeddings/feature_actions.py": "bfab9595a07ffb5c92d78c2b607cb96a935c58898f320f2ba136a6a5bd99b01d",
+      "reproduce/source/src/phoneme_embeddings/resume.py": "7b77d9a2a6704cabae0ffa32447bbac955acc9a745fbbef758694ab8a1e178df",
+      "reproduce/source/src/phoneme_embeddings/segmentation.py": "b6956f4f7d2e5287ff0a87d52b90f4c730fccf7412f064779a166378d7d45c98",
+      "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66"
+    },
+    "source_tree_sha256": "b3ab0377141591e2890c2f14b6016f313fff9b01b5221907d3f456b3094d9e73",
+    "patch": "reproduce/worktree.patch",
+    "patch_sha256": "ac5d3d5f6bb93c1606be9e1babf0bc37833402cc8fad3bd23c3b3f5cd66e36db",
+    "note": "Restricted snapshot of v1 entry points, local dependencies, encoder sources and protocol files. Evaluator panel_grid AST verified against release 01216ce."
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-19T20:12:46.369979+00:00"
+  },
+  "models": [
+    {
+      "id": "hubert-soft-v0.1",
+      "revision": "bshall upstream release v0.1",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "no_action-16-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-16-17-native.pt",
+      "weights_sha256": "77d4466e624f3ef4e89cece6ff1ee570034551c22008ed0f7a1892033bd74819"
+    },
+    {
+      "id": "no_action-16-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-16-42-native.pt",
+      "weights_sha256": "2b6b8557cfb90152dedb7d681d3b14528a759f2a159d11b6f537539c0da36e3b"
+    },
+    {
+      "id": "no_action-16-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-16-2026-native.pt",
+      "weights_sha256": "bfcfb30d8c4a5b1408ab9e875e95aad1e9cae9c2bb36889d161221492b4ce420"
+    },
+    {
+      "id": "fixed-16-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-16-17-native.pt",
+      "weights_sha256": "f7d5fb114a1e3ca6139efd0bc0199d141e3721c4e207eb54e60cac5c068048d5"
+    },
+    {
+      "id": "fixed-16-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-16-42-native.pt",
+      "weights_sha256": "283baff3b499c8113325f054aed9f224bc9e0f043239c7b3fc1a92087c3fc5fb"
+    },
+    {
+      "id": "fixed-16-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-16-2026-native.pt",
+      "weights_sha256": "e1f4500adcc751dddf48c440bcc61f65f1a305a0b1b3440fa815d57d80ecffc6"
+    },
+    {
+      "id": "variable-16-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-16-17-native.pt",
+      "weights_sha256": "927022607c5a65abc070091f897644f3a90ecbea73237a6cdb6e318af05189f9"
+    },
+    {
+      "id": "variable-16-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-16-42-native.pt",
+      "weights_sha256": "f8fc6fd7dfe4065cabbb5220be3605c017a757235fe6ff653ca35264f9913aff"
+    },
+    {
+      "id": "variable-16-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-16-2026-native.pt",
+      "weights_sha256": "bc02f340b8dea344d9aeb8dc28b770854456a35564270fbda450cf4e80017bc0"
+    },
+    {
+      "id": "no_action-64-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-64-17-native.pt",
+      "weights_sha256": "702d28d8c191c77d0f655aec3524a036e7d22aaa27b47254bc94eb3a723d7e12"
+    },
+    {
+      "id": "no_action-64-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-64-42-native.pt",
+      "weights_sha256": "089a4d887212e1a6525e9fd010b75022dbcd50694f43929caa6063859d4be9ae"
+    },
+    {
+      "id": "no_action-64-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-64-2026-native.pt",
+      "weights_sha256": "c5197f444b9e2ca595a0f9d63c3e8b42d4eac73b24fe6b5f5d370a3c796e142a"
+    },
+    {
+      "id": "fixed-64-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-64-17-native.pt",
+      "weights_sha256": "435a019d9a7610adf5e7b70637f7d0b6e3bfb696c9f7d206f20e371b91314988"
+    },
+    {
+      "id": "fixed-64-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-64-42-native.pt",
+      "weights_sha256": "4193fcd0aa241ff028603383af120ff0c8f49e8fef1925e58fb33f2561e72021"
+    },
+    {
+      "id": "fixed-64-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-64-2026-native.pt",
+      "weights_sha256": "4cfd361d4ae38b113c86b12e9f5115df9dd89a1e75e2ceb3c2cc1f6a654091c0"
+    },
+    {
+      "id": "variable-64-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-64-17-native.pt",
+      "weights_sha256": "3dfb94ade21e540d282414f959a63f6ae29d053af8abd80783492635c7b22af3"
+    },
+    {
+      "id": "variable-64-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-64-42-native.pt",
+      "weights_sha256": "74beff2f7946d3f0771c63793b61d208a22c8768648d915a62e1a252f523023f"
+    },
+    {
+      "id": "variable-64-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-64-2026-native.pt",
+      "weights_sha256": "4fd01356e2573f376ac32ead18d102557cfa0228d4656b8be1e14b9e7e8ef814"
+    },
+    {
+      "id": "no_action-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+      "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+    },
+    {
+      "id": "no_action-128-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-42-native.pt",
+      "weights_sha256": "7533a10abffe9c0ad032af4fcb49e20f3ec219d205313a9381c5fb9aeda41caf"
+    },
+    {
+      "id": "no_action-128-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-2026-native.pt",
+      "weights_sha256": "91ae59f4b1805a577305906293e0cce7c3b9be2d7398cc7625bf5d64654207b9"
+    },
+    {
+      "id": "fixed-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-128-17-native.pt",
+      "weights_sha256": "363bcb0e57f7243f6c68788390543c6bfcb403318181453147caaeb913800ca0"
+    },
+    {
+      "id": "fixed-128-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-128-42-native.pt",
+      "weights_sha256": "9f515e97a82feac789a0ac5807ccebec40fdc1c914c3138a69bcf0dd7c98f005"
+    },
+    {
+      "id": "fixed-128-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/fixed-128-2026-native.pt",
+      "weights_sha256": "967b3fb0eca188922400a0c30c3c68d7d939968bb58ed668ed5f076b2f65e8d0"
+    },
+    {
+      "id": "variable-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+      "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+    },
+    {
+      "id": "variable-128-42-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-42-native.pt",
+      "weights_sha256": "c49a72bac5ded90924c0aa67e2b0d694f21fa79ea6fe7f7ba1e4c69e013f09f3"
+    },
+    {
+      "id": "variable-128-2026-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-2026-native.pt",
+      "weights_sha256": "0310d687b1fb52e388e8e44d649bfdd6b42b4c49071e6902b79e33e6e2d3d764"
+    },
+    {
+      "id": "resonance_hz",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-f2-frozen/frozen_f2.npz",
+      "weights_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+    },
+    {
+      "id": "tcy_db",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-band-contrasts/tcy_u.npz",
+      "weights_sha256": "0dd6037e55ba993ef60bbd8dd4c77615e9e8eb73846977c5e3d7a7382ce58cda"
+    },
+    {
+      "id": "lp_db",
+      "revision": "h4_falsification_scoring.json",
+      "relative_path": "local-data/h4-band-contrasts/lc_all.npz",
+      "weights_sha256": "fc3bd0b3caf8a41ee41c31af01c76350a74e4c79fe3214d3cae2a7d491cd2baa"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Fixed extraction seed; GPU bit identity not guaranteed.",
+    "seeds": [
+      242041,
+      242059,
+      242069,
+      7350,
+      17,
+      42,
+      2026
+    ]
+  },
+  "data": [
+    {
+      "id": "experiments/runs/2026-11-19_h4-frozen-family-test/results/states.json",
+      "sha256": "656467b320e26abee57f1b74d6b48f9adcb4147c0ea6141649c172f587e12172"
+    },
+    {
+      "id": "configs/h4_frozen_family_panel.json",
+      "sha256": "4ff51da174669833c92da9bfc3d6f542cc1c43d8e22f707de44e8493f1f32302"
+    },
+    {
+      "id": "configs/h4_falsification_scoring.json",
+      "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a"
+    },
+    {
+      "id": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-19_hubert-capacity/models.json",
+      "sha256": "d9378b7810a81fae4241daabff8efe60c5863a6525c987724ebd8bcbfe79895f"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-qualified-calibration/results/instrument.json",
+      "sha256": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979"
+    }
+  ],
+  "commands": [
+    ".venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/h4_frozen_family_panel.json --run experiments/runs/2026-11-19_h4-frozen-family-test --output local-data/h4-frozen-family-test --workers 8",
+    ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py encode --run experiments/runs/2026-11-19_h4-frozen-family-test --audio local-data/h4-frozen-family-test --embeddings local-data/h4-frozen-family-test-models/embeddings.npz",
+    ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py measure --run experiments/runs/2026-11-19_h4-frozen-family-test --audio local-data/h4-frozen-family-test --embeddings local-data/h4-frozen-family-test-models/embeddings.npz --protocol configs/h4_falsification_scoring.json --panel-config configs/h4_frozen_family_panel.json --calibration experiments/runs/2026-11-19_h4-qualified-calibration/results/instrument.json",
+    ".venv-awm/Scripts/python.exe scripts/audit_h4_family.py --protocol configs/h4_falsification_scoring.json --qualification experiments/runs/2026-11-19_h4-frozen-family-test/results/joint_qualification.json --predictions experiments/runs/2026-11-19_h4-frozen-family-test/tables/acoustic_predictions.csv --bases experiments/runs/2026-11-19_h4-frozen-family-test/results/bases.json --out experiments/runs/2026-11-19_h4-frozen-family-test/tables",
+    ".venv-awm/Scripts/python.exe scripts/h4_sensitivity.py --run experiments/runs/2026-11-19_h4-frozen-family-test --embeddings local-data/h4-frozen-family-test-models/embeddings.npz --protocol configs/h4_falsification_scoring.json",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_falsification.py --run experiments/runs/2026-11-19_h4-frozen-family-test --phase test",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-19_h4-frozen-family-test/reproduce/check_alpha.py --run experiments/runs/2026-11-19_h4-frozen-family-test"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "52fbc74580bb91e768e6f2295b1459e1e46c7a73d76a00b34e60f97704343e95",
+      "bytes": 1916,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "1f73372c62cf42afadfbd8304c33102fc0991f7e44ccbc9a5bc9d91da02cad75",
+      "bytes": 1406,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "0e4117b7d81efef54ac352706680ca4f1d51c6316bcc01c53daff6fd88bab098",
+      "bytes": 860,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "8d4ae4a604d9fdfe47df8ba31aa0263dc6fd6d55588c9ea72b05655e9a462017",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "d88b8705b3cbb7efdcb1089f9a4d4c87b06e7267eb038924bc719d9ac987d36b",
+      "bytes": 11383,
+      "kind": "json"
+    },
+    {
+      "path": "figures/h4_family_bounds.pdf",
+      "sha256": "db52482190d720e47adea5cee03e2458af88ae5b91c2a57ed085ef4df2d3684e",
+      "bytes": 30182,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/h4_family_bounds.svg",
+      "sha256": "41296393cc8a98db996ae9edc8de19fb8cb747352f7fdca1473daf7fecc74888",
+      "bytes": 136447,
+      "kind": "svg"
+    },
+    {
+      "path": "models.json",
+      "sha256": "856cf0884cb8abd1ca1f81265d339aeae731b49c0e3b121453bbcae7111bfd2e",
+      "bytes": 7930,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d81b6a79edb3864282182697a824cea585723b54bfcba87bb120034495118cf7",
+      "bytes": 8892,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/check_alpha.py",
+      "sha256": "12e4515d9b6f782a4e2ab047a818a651badcb02e4b2b98a19f5fd4e2caf95082",
+      "bytes": 1668,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/configs/h4_falsification_scoring.json",
+      "sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+      "bytes": 4100,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/configs/h4_frozen_family_panel.json",
+      "sha256": "4ff51da174669833c92da9bfc3d6f542cc1c43d8e22f707de44e8493f1f32302",
+      "bytes": 195,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/pyproject.toml",
+      "sha256": "6e1db6e30b981746d2729ca92cab118e17176a7239e1d671a72902b64ee8cb83",
+      "bytes": 777,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/requirements-research.lock",
+      "sha256": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950",
+      "bytes": 54900,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/analyze_b1_saved_predictions.py",
+      "sha256": "2f6cc81cd9e6234a12604d34c0dd0a90f8a59a21875d78b059f9046d272ae961",
+      "bytes": 6936,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/audit_h4_family.py",
+      "sha256": "c8ee407eb04184edff458ca7efe3471cb08442cc093a8c4c06c69e3bce54a76d",
+      "bytes": 10467,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_formal_b1_design.py",
+      "sha256": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+      "bytes": 12580,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_vtl_calibration.py",
+      "sha256": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "bytes": 13089,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/calibrate_vtl_observer.py",
+      "sha256": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+      "bytes": 6476,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/evaluate_h4_physical.py",
+      "sha256": "a48ec1cfcec111c33a77c3b5b5dc133fed0604c8e18ebc293f8f0bf5e5404aae",
+      "bytes": 8456,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_action_specificity.py",
+      "sha256": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+      "bytes": 10883,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_band_contrasts.py",
+      "sha256": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "bytes": 6973,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_f2_transfer.py",
+      "sha256": "1ef00911eb2a5c3a8687a8c87f775f6c15b141e0ea9881c28a7420bec14eec68",
+      "bytes": 9184,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_resonance.py",
+      "sha256": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+      "bytes": 10115,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_sensitivity.py",
+      "sha256": "9ec472e57c10a57b023fea34f69ecf8f0b9ce6cbdce3ecf334195f3881cd0787",
+      "bytes": 6255,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/hubert_hidden_observer.py",
+      "sha256": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+      "bytes": 7157,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/plot_h4_falsification.py",
+      "sha256": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+      "bytes": 7171,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/register_stage.py",
+      "sha256": "7682d2a1fa9e0071d35b0200fa862332e021e3c55bd9a5a62739b528c007bf05",
+      "bytes": 4088,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/render_formal_b1_report.py",
+      "sha256": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+      "bytes": 12165,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/replicate_vtl_tcy.py",
+      "sha256": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+      "bytes": 9877,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/research_common.py",
+      "sha256": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "bytes": 6403,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/sweep_vtl_tcy.py",
+      "sha256": "11da917e26639165b5c6043645446eda8b0d333a9234a00bdeaa38028641b88e",
+      "bytes": 5863,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/train_hubert_hidden_steps.py",
+      "sha256": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+      "bytes": 8574,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/alignment.py",
+      "sha256": "db07701649dd19bb30b133ca4d1a696814f121fe6dec07df566bb372ddf67c6b",
+      "bytes": 2546,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/audio.py",
+      "sha256": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+      "bytes": 1290,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/audited_b1.py",
+      "sha256": "ccd660fa23b569974181116fdb9d9b1fdc3f7b78e02ff4674f6b13b6e54392bc",
+      "bytes": 2822,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/b1_cache.py",
+      "sha256": "85988287c6e8d9d826fd93800aa151ace572bf95cca6846e019b02c029ae5651",
+      "bytes": 3680,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/capacity_bounds.py",
+      "sha256": "065fe7645e573d786add302a54b824bc882d3cc9acfb8da704aad2974d571953",
+      "bytes": 2251,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/__init__.py",
+      "sha256": "57470d0bb274b94b9488b14eb46b26d841d9249a5e9b9f0c7268ea3e546440a0",
+      "bytes": 4843,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/__main__.py",
+      "sha256": "09491cf1114cc500385f9b455f71ceee197779be6258b2c02f35b002f3e27f26",
+      "bytes": 829,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/feature_inference.py",
+      "sha256": "9cbe8aefcf392192e7785c2ba97a1431009373e794a81968c0cfe3e6a0fca6d5",
+      "bytes": 4338,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/feature_view.py",
+      "sha256": "5eb5dacc59b95def016d0bbb6663168c862c5e88aef25b622e7973444a6f4993",
+      "bytes": 4800,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/pipelines.py",
+      "sha256": "ad9945bfffcd4717f22c662501e27d68c78f574a4b28f091fecf6abb88cf220b",
+      "bytes": 8860,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/recovery/evaluate.py",
+      "sha256": "5ce8897d21b081472eba8b5751d94eeee29e0314435f3f7480d7fead57b0cae7",
+      "bytes": 5477,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/Baseline_Training/main.py",
+      "sha256": "fa59eec16205f84486f393d3661cbfd452d854bd9ef767de370a135ac9be724e",
+      "bytes": 8822,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/CTC_models/CTC_tools.py",
+      "sha256": "ca3468e70062f1ec07adbb377c074e4244253ecc0747e8972e21581a9f90d65e",
+      "bytes": 29854,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/DatasetsModels.py",
+      "sha256": "4724e9b2d73cfd968cd443100ffb89a08f768f24640423cd74864bc57b3cf096",
+      "bytes": 4592,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/Decoding_tools.py",
+      "sha256": "9ebb47b3441a9aeb6f1dbe68f38c9ba26b15df3f14e26ee6752c9e1bec171af1",
+      "bytes": 7664,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/evaluation_tools.py",
+      "sha256": "9a4ca3ddc6d5ea59e81552446f2e3ffe8c9f365305bd2869fd5d7fc7f8e0094d",
+      "bytes": 10633,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/GetData.py",
+      "sha256": "1f7df1e128cd3f5e79f206af317e913dfe2363bbae749157bf556a00b55657ea",
+      "bytes": 6497,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/PhoneticFeatures_Training/legacy/phonetic_feature_utils_binary.py",
+      "sha256": "ecd6abb688f7ad8bf12faf1d1f19bab95074379f249d9b2577cf2d96103b03e2",
+      "bytes": 22964,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/PhoneticFeatures_Training/phonetic_feature_utils.py",
+      "sha256": "23de19486022e2a097ebeec2e2371bb20857d987ce383b46118314e3da58c925",
+      "bytes": 28941,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/project_paths.py",
+      "sha256": "aabdf166fb52d2040c59c748abe9497dbc4ca839c0f0c51852e81e7545c93de9",
+      "bytes": 1888,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/SaveTools.py",
+      "sha256": "b3c2a5fb793b8832285a387e7160acd4a1a928f43e25a1d1b205c13a5a6dd6f5",
+      "bytes": 673,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training/VizulalisationTools.py",
+      "sha256": "f1942ff115a8451e13a06f48168f3cc7def34bcb34164aba53c7e651cbf57932",
+      "bytes": 9662,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/training_view.py",
+      "sha256": "b651415a7d631b01a993caffbf178eb076e756609245e0b6b52fa892e934eba4",
+      "bytes": 4358,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/classifier/view.py",
+      "sha256": "1cb6c0dfecf2ff3012072059ef44306f036d6b2c36e5954165720ec912cf087a",
+      "bytes": 3720,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/compositional.py",
+      "sha256": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+      "bytes": 1675,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/config.py",
+      "sha256": "9dfeb7f625bc9c61e197bcfa1a83a9b37bf4d1f26cf5229663a15e674d122ca9",
+      "bytes": 3055,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/__init__.py",
+      "sha256": "3dd35b06281608c07e761a8754eaf333038390b479c04c89a2117e3a4c538af0",
+      "bytes": 283,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/data/__init__.py",
+      "sha256": "c5551cfbe76cf7ae003bcc125373e09ad33673014e2543f9e98f8fdaf13fa491",
+      "bytes": 181,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/data/modality.py",
+      "sha256": "ed5a0c2ef4db17e5acb5870e393560b192e6531160778237595273124ee24f01",
+      "bytes": 408,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/fairseq_util.py",
+      "sha256": "bba922e715840b6f13f01c767c7ff069300afd172406dcc9a73d2911e0d46c5e",
+      "bytes": 5384,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/data2vec2.py",
+      "sha256": "bcd7c3559282f7feb6f8ffb017548ec4fe88aae435e21d4967370eb63961ec7a",
+      "bytes": 15299,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/audio.py",
+      "sha256": "2aad4013c930a21454b059e4310850d4caa34942372e8ec445baf9388967d871",
+      "bytes": 6821,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/base.py",
+      "sha256": "0e0a36344af4d4cd0b6a5d43db2d73e50a4e16f4dad32b92446e457ddf66266f",
+      "bytes": 23681,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/modalities/modules.py",
+      "sha256": "a611cc73f163d1101d5b76e0c5580ca13d3b02f69b0595f4b6e3214a24558609",
+      "bytes": 9139,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_syllablelm/data2vec/models/utils.py",
+      "sha256": "e604982ed3b324ac8828c71cef91f83852c5f1336428864995416033a3115dfe",
+      "bytes": 2040,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_torch_audio.py",
+      "sha256": "b4ff8391885fc6bdf9e57ccddda26f0c7243bebb6d703bbc99312de79b77cc1a",
+      "bytes": 643,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/_whisper_model.py",
+      "sha256": "e02c061f71b6a63060888fcc70b056418081f1adbb5265a9bfc57baee83ae49c",
+      "bytes": 5377,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/base.py",
+      "sha256": "0d31606bc23f50d29e270f687c9490f7c88fa081cb7d43be6d26b70147e51984",
+      "bytes": 1059,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/contentvec.py",
+      "sha256": "916d6668881ec65d04a7018148694f3a101d66870630b6df79ea4f54a1f0d58e",
+      "bytes": 1639,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/hubert_model.py",
+      "sha256": "e974feb77db56daab0141e599e0463f793719fd0f78a9efc737b3c26188d247a",
+      "bytes": 7654,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py",
+      "sha256": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+      "bytes": 1395,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/registry.py",
+      "sha256": "21aaa018eb3716fa391f7d691ae4e96ba66e03ce0d6581edf4815f31cb5e584f",
+      "bytes": 758,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/syllablelm.py",
+      "sha256": "77d84150838402f89cb208d969cf380b39a52609cd227206b7e032c9af31e013",
+      "bytes": 1412,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/encoders/whisper_ppg.py",
+      "sha256": "a586bbf65b7b6ac962a49bb149f67c5dcc16e2644474204fbe62be131f17a4ff",
+      "bytes": 2188,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/extract.py",
+      "sha256": "5aa0d71a13ab5349c9081f1bb29738917af9d0c086ac956b072689a3bab7c833",
+      "bytes": 4006,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/feature_actions.py",
+      "sha256": "bfab9595a07ffb5c92d78c2b607cb96a935c58898f320f2ba136a6a5bd99b01d",
+      "bytes": 593,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/resume.py",
+      "sha256": "7b77d9a2a6704cabae0ffa32447bbac955acc9a745fbbef758694ab8a1e178df",
+      "bytes": 2915,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/segmentation.py",
+      "sha256": "b6956f4f7d2e5287ff0a87d52b90f4c730fccf7412f064779a166378d7d45c98",
+      "bytes": 2053,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/src/phoneme_embeddings/vtl.py",
+      "sha256": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66",
+      "bytes": 3492,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/worktree.patch",
+      "sha256": "ac5d3d5f6bb93c1606be9e1babf0bc37833402cc8fad3bd23c3b3f5cd66e36db",
+      "bytes": 5923,
+      "kind": "source"
+    },
+    {
+      "path": "results/bases.json",
+      "sha256": "1a81df830a881444836b48d95f308a92647349a305d1df8427269e9c6c521852",
+      "bytes": 161669,
+      "kind": "json"
+    },
+    {
+      "path": "results/encoded.json",
+      "sha256": "26ec790b82237dc470689b39fc2d6259fe7c1a293b5af9f0496ce3e4f899fcb9",
+      "bytes": 425,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4,
+      "kind": "json"
+    },
+    {
+      "path": "results/instrument.json",
+      "sha256": "c09f93edea46ec3f053b57d1c9306e91c71750e181c830495d23b61439616d9d",
+      "bytes": 115,
+      "kind": "json"
+    },
+    {
+      "path": "results/joint_qualification.json",
+      "sha256": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979",
+      "bytes": 117,
+      "kind": "json"
+    },
+    {
+      "path": "results/sensitivity.json",
+      "sha256": "0c009dfaf018d813c6374198332116b056145cfca75d6123eb454df69e8bb4cb",
+      "bytes": 1220,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json",
+      "sha256": "656467b320e26abee57f1b74d6b48f9adcb4147c0ea6141649c172f587e12172",
+      "bytes": 1400513,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "b5eaf344eaa693181658d7cac24e7f1129ce78411153c0b9a01af3272268b0d8",
+      "bytes": 482,
+      "kind": "json"
+    },
+    {
+      "path": "tables/acoustic_predictions.csv",
+      "sha256": "6604fbf41fd038c73957f0d674b24981e4b3832e5e6bcf567dde79f849e29edc",
+      "bytes": 440953,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/alpha_025.csv",
+      "sha256": "a530a424764f9d4a58ee16405aeeee0dde096e3f560181edfd7d7e7d6a9aff0f",
+      "bytes": 13077,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/decision.json",
+      "sha256": "755d3bb45cc7671b14b221cc6211d377ec7e81d15ae535fdcdcd861de8fd1937",
+      "bytes": 1163,
+      "kind": "json"
+    },
+    {
+      "path": "tables/embedding_support.csv",
+      "sha256": "fa4c23b4267a2a494b484e7952dec1b3c1298a2e4ac61f0cc5853fec492cb2f1",
+      "bytes": 5137,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/instrument.csv",
+      "sha256": "b745fa250b596dfdef8ae5fb95005de1a2f5f579351527da7b87bad574679608",
+      "bytes": 565,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/models.csv",
+      "sha256": "20b24da70a318c16d9e1ef8c8ec27fe1ec4250b989d5747ff452d1efa2141e3b",
+      "bytes": 3986,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/normalization_sensitivity.csv",
+      "sha256": "d2d8daf568be954579a3dbac5b86b84d8d5b1153c0a048093df1f218e1c90a72",
+      "bytes": 13538,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "33f7cc1389100a1e09a560e338bcf84bad19decd6e571563dfd9ff0853fc8a75",
+      "bytes": 173519,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/requirements.csv",
+      "sha256": "86d8dc870b0a02fec065e1518aec5e7d9d137bc9d980d645182a169f7b0feca0",
+      "bytes": 22206,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/true_contrasts.csv",
+      "sha256": "1b8621c427517dd9bb825ad0e577c4e6218b2d6996c18a38ad2881a2ee74e977",
+      "bytes": 113479,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}

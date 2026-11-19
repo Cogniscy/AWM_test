@@ -1,0 +1,24 @@
+{
+  "analysis": "descriptive_only",
+  "normalization": "L2 of final predicted endpoint only; source unchanged",
+  "support": "Euclidean distance to nearest real embedding in frozen F2 fit, by physical target route",
+  "n_reference_states": 2070,
+  "model": {
+    "id": "variable-128-17-native",
+    "revision": "hidden steps v1",
+    "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+    "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+  },
+  "instrument": {
+    "path": "local-data/h4-f2-frozen/frozen_f2.npz",
+    "sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+  },
+  "support_reference": {
+    "path": "local-data/h4-f2-frozen/frozen_f2.npz",
+    "sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032"
+  },
+  "protocol_sha256": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+  "embeddings_sha256": "0a52e349b54b1122823d9bdefd49b095dbd3afa4fcf0920e7fe9ac2d063f6c2e",
+  "predictions_sha256": "6604fbf41fd038c73957f0d674b24981e4b3832e5e6bcf567dde79f849e29edc",
+  "qualification_sha256": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979"
+}

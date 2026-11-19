@@ -1,0 +1,37 @@
+{
+  "domains": {
+    "conditional_u": {
+      "fixed_models": 27,
+      "models_rejected": 24,
+      "all_fixed_models_rejected": false,
+      "models_with_evaluable_test": 27
+    },
+    "extended_F2": {
+      "fixed_models": 27,
+      "models_rejected": 0,
+      "all_fixed_models_rejected": false,
+      "models_with_evaluable_test": 0
+    },
+    "original": {
+      "fixed_models": 27,
+      "models_rejected": 0,
+      "all_fixed_models_rejected": false,
+      "models_with_evaluable_test": 0
+    }
+  },
+  "total_comparisons_for_bonferroni": 162,
+  "alpha": 0.05,
+  "per_comparison_alpha": 0.00030864197530864197,
+  "minimum_hit_probability": 0.75,
+  "fixed_noise": [
+    242059,
+    242069
+  ],
+  "method": "one-sided weighted Hoeffding bounds and Bonferroni",
+  "sha256": {
+    "protocol": "4351790c7f3e113a4b8dd97e5b47d384bac64c94b9f57bbf209029a235b86d0a",
+    "qualification": "600f02424a2581fb12a87b34d603aac71eeddb1102aa6dec0fccd572ba304979",
+    "predictions": "6604fbf41fd038c73957f0d674b24981e4b3832e5e6bcf567dde79f849e29edc",
+    "bases": "1a81df830a881444836b48d95f308a92647349a305d1df8427269e9c6c521852"
+  }
+}
