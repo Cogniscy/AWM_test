@@ -1,0 +1,4 @@
+$env:OPENBLAS_NUM_THREADS='2'
+.venv-awm/Scripts/python.exe scripts/h4_resonance.py fit --run experiments/runs/2026-11-19_h4-f2-fit --output local-data/h4-f2-frozen
+.venv-awm/Scripts/python.exe scripts/h4_resonance.py validate --run experiments/runs/2026-11-19_h4-f2-fit/development --panel experiments/runs/2026-11-19_hubert-observer --embeddings local-data/hubert-hidden-measurement/validation.npz --output local-data/h4-f2-frozen --protocol experiments/runs/2026-11-19_h4-f2-fit/development_protocol.json
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_resonance.py --run experiments/runs/2026-11-19_h4-f2-fit/development --tau-hz 15

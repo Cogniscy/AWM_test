@@ -1,0 +1,76 @@
+{
+  "contrasts": {
+    "TCY": {
+      "overall": {
+        "n": 108,
+        "expected": 108,
+        "median_abs_hz": 138.3133448129089,
+        "p90_error_hz": 12.025306536046571
+      },
+      "by_category": {
+        "a": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 72.34833442091053,
+          "p90_error_hz": 11.910431249551607
+        },
+        "i": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 198.7574618603037,
+          "p90_error_hz": 12.36555135577396
+        },
+        "u": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 138.91027561208017,
+          "p90_error_hz": 12.057337335033765
+        }
+      },
+      "qualified": true
+    },
+    "LP+TCY": {
+      "overall": {
+        "n": 108,
+        "expected": 108,
+        "median_abs_hz": 92.7241381735206,
+        "p90_error_hz": 10.873133960137363
+      },
+      "by_category": {
+        "a": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 91.63334245264457,
+          "p90_error_hz": 8.465643564869652
+        },
+        "i": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 218.57755901152393,
+          "p90_error_hz": 11.779912704382468
+        },
+        "u": {
+          "n": 36,
+          "expected": 36,
+          "median_abs_hz": 69.21277939592295,
+          "p90_error_hz": 10.350737362590507
+        }
+      },
+      "qualified": true
+    }
+  },
+  "model_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032",
+  "config": {
+    "reused_development": true,
+    "observer_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032",
+    "bases_per_category": 18,
+    "noise_seeds": [
+      217327,
+      217337
+    ],
+    "tau_hz": 15.0,
+    "min_effect_hz": 60.0
+  },
+  "data_sha256": "5aaca5992474ffc6a064b9c4280d648996449d956fdf0bff572d0ed3ede64d7c",
+  "embeddings_sha256": "60d6287a1d7df5b5087560f51391086f64077b624d64de3c2d6e95600d91e4fe"
+}

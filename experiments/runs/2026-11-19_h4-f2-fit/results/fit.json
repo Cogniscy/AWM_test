@@ -1,0 +1,13 @@
+{
+  "weights_sha256": "dd88479866420b39ff4da92eba6ca41f6ee88d3a68796cf04f76e73cb4fb0032",
+  "n": 2070,
+  "bandwidth": 0.7752906442025902,
+  "width_factor": 0.5,
+  "ridge_penalty": 1e-05,
+  "fft_size": 4096,
+  "fit_panels": [
+    "2026-11-19_vtl-signed-tcy-validation",
+    "2026-11-19_vtl-tcy-replication"
+  ],
+  "development_selection_panel": "2026-11-19_hubert-observer"
+}

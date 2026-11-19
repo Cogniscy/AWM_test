@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-11-19_vtl-signed-tcy-validation",
+    "states_sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+    "embedding_path": "local-data/vtl-signed-tcy-observer/embeddings.npz",
+    "embedding_sha256": "73e5dda33520ee0a10edd4a9f1c98f308a5dc8848f64c45ff445927cbb8db05c"
+  },
+  {
+    "id": "2026-11-19_vtl-tcy-replication",
+    "states_sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+    "embedding_path": "local-data/vtl-tcy-replication-models/embeddings.npz",
+    "embedding_sha256": "f32e176f8e983b525d6c68efba0faab58d840c1ee57b2570c0954cdcc928e909"
+  }
+]
