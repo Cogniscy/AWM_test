@@ -1,0 +1,4 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/vtl_tcy_replication_v1.json --run experiments/runs/2026-11-19_vtl-tcy-replication --output local-data/vtl-tcy-replication --workers 6
+.venv-awm/Scripts/python.exe scripts/replicate_vtl_tcy.py fit --protocol configs/vtl_tcy_replication_v1.json --audio local-data/vtl-tcy-replication --output local-data/vtl-tcy-replication-models --run experiments/runs/2026-11-19_vtl-tcy-replication
+.venv-awm/Scripts/python.exe scripts/replicate_vtl_tcy.py score --protocol configs/vtl_tcy_replication_v1.json --audio local-data/vtl-tcy-replication --output local-data/vtl-tcy-replication-models --run experiments/runs/2026-11-19_vtl-tcy-replication
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_vtl_tcy_replication.py --protocol configs/vtl_tcy_replication_v1.json --run experiments/runs/2026-11-19_vtl-tcy-replication

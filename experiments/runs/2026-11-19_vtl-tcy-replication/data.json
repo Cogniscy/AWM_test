@@ -1,0 +1,17 @@
+[
+  {
+    "id": "VTL-JD2-TCY-replication-v1",
+    "state_manifest": "results/states.json",
+    "sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+    "protocol": "configs/vtl_tcy_replication_v1.json",
+    "protocol_sha256": "405b90bc216ea29b2b3db2fbf7f4f1430a3d9e0daa033201130514997701e33c",
+    "audio": "local-data/vtl-tcy-replication",
+    "acquisition": "commands.txt"
+  },
+  {
+    "id": "VTL-JD2-signed-TCY-v2",
+    "role": "observer calibration",
+    "run": "experiments/runs/2026-11-19_vtl-signed-tcy-validation",
+    "embedding_sha256": "73e5dda33520ee0a10edd4a9f1c98f308a5dc8848f64c45ff445927cbb8db05c"
+  }
+]

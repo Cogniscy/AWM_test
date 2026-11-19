@@ -4,6 +4,8 @@
 
 ## Реализовано и проверено
 
+- Независимая репликация прямого прогноза TCY завершена. Замороженный HuBERT-Soft с линейным считыванием дал 143/198 попаданий, подмена внутри гласной 72/198, среднее гласной 65/198. Нижние границы выигрыша 23,74 и 27,78 п.п. превысили порог 10 п.п. Измерение промежуточных состояний по центроиду не прошло квалификацию ни для TCY, ни для LP. Следующий контроль сравнивает исходный эмбеддинг с акустическими признаками исходной записи. [Отчёт и границы вывода](../experiments/runs/2026-11-19_vtl-tcy-replication/README.md)
+
 - Завершены 48 individual-segment fits и 8 disjoint-WAV controls с application/composition validation. Все checkpoint-метрики повторно проверены; predicted-class symbolic prototype baseline сильнее исследованных MLP по MSE. Final test закрыт.
 - Новый train-only frozen readout: validation accuracy 89,66%, macro 87,03% на broad 42-class поднаборе. Это не исторический classifier; его weights остаются недоступными, см. docs/MODEL_AVAILABILITY.md.
 - VTL2.4: reset-only не повторяем; для конкретной Windows DLL экспериментальный CRT seed hook повторяет сигналы. Все 224 состояния пересинтезированы в перемешанном порядке и совпали по PCM. Завершены 24 fits по составным endpoints без атомарных targets в loss: вариация путей улучшает точечный atomic MSE, но новая ABC уступает no-action. Независимый observer не прошёл проверку на настоящих targets. C1–C4 не приняты, H4 не подтверждена.

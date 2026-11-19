@@ -1,0 +1,56 @@
+{
+  "metrics": {
+    "native": {
+      "hits": 143,
+      "n": 198,
+      "mae": 8.325723653520317
+    },
+    "substitution": {
+      "hits": 72,
+      "n": 198,
+      "mae": 17.79369582975926
+    },
+    "category_mean": {
+      "hits": 65,
+      "n": 198,
+      "mae": 14.028951493799767
+    },
+    "action_only": {
+      "hits": 13,
+      "n": 198,
+      "mae": 35.545134012503766
+    }
+  },
+  "gains": {
+    "substitution": {
+      "gain_pp": 35.85858585858586,
+      "lower_pp": 23.737373737373737
+    },
+    "category_mean": {
+      "gain_pp": 39.39393939393939,
+      "lower_pp": 27.77777777777778
+    }
+  },
+  "complete_base_pairs": 99,
+  "reproduced": true,
+  "observers": {
+    "TCY": {
+      "n": 198,
+      "weakest_median": 34.59035102217098,
+      "tau": 9.1979,
+      "kernel_p90": 16.69243792821918,
+      "linear_p90": 31.226381834991564,
+      "qualified": false
+    },
+    "LP": {
+      "n": 198,
+      "weakest_median": 6.039620940163758,
+      "tau": 2.0,
+      "kernel_p90": 18.397955108195955,
+      "linear_p90": 25.109819761573142,
+      "qualified": false
+    }
+  },
+  "embedding_sha256": "f32e176f8e983b525d6c68efba0faab58d840c1ee57b2570c0954cdcc928e909",
+  "observer_sha256": "c464362c8d6b6dc7d640e5e2d76ecad5c7cba0ae7459c2d1b66915d3ccaee5a2"
+}
