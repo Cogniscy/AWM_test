@@ -72,6 +72,15 @@
       "bytes": 42240,
       "retrieved_date": "2026-11-17",
       "analysis": "analysis/russiansampa2008.md"
+    },
+    {
+      "citation_key": "yanushevskaya2015russian",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/55589EC639ADEF1764B5ECD0B76970FA/S0025100314000395a.pdf/russian.pdf",
+      "file": "raw/yanushevskaya2015russian.pdf",
+      "sha256": "52375329aaedcc1d0ce79b43a0b9d830ac25e3b6cb94315b917731749ba22e94",
+      "bytes": 164822,
+      "retrieved_date": "2026-11-20",
+      "analysis": "analysis/yanushevskaya2015russian.md"
     }
   ]
 }

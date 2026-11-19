@@ -33,6 +33,81 @@ FEATURES = {
 }
 
 
+# Phonetic order for display. A group keeps hard/soft partners together.
+MATRIX_GROUPS = {
+    "vowel": [("i0", "y0", "u0"), ("e0", "o0"), ("a0",)],
+    "consonant": [
+        ("p", "p'", "b", "b'", "t", "t'", "d", "d'", "k", "k'", "g", "g'"),
+        ("c", "ch"), ("m", "m'", "n", "n'"),
+        ("f", "f'", "v", "v'", "s", "s'", "z", "z'", "sh", "zh", "sc", "h", "h'"),
+        ("l", "l'"), ("r", "r'"), ("j",),
+    ],
+}
+
+
+def matrix_panels(kind, labels, members, pairs):
+    groups = MATRIX_GROUPS[kind]
+    order = [key for group in groups for key in group]
+    if sorted(order) != sorted(members):
+        raise ValueError(f"Matrix order must cover each {kind} label exactly once")
+    codes = {feature: code for feature, code, _ in FEATURES[kind]}
+    cells = {frozenset((a, b)): codes[changes[0][0]] if len(changes) == 1 else r"\(\cdot\)"
+             for a, b, changes in pairs}
+    group_starts = {group[0] for group in groups}
+    panels = []
+    for start in range(0, len(order), 18):
+        columns = order[start:start + 18]
+        title = "Гласные" if kind == "vowel" else f"Согласные, столбцы {start + 1}--{start + len(columns)}"
+        panels.extend([r"\par\noindent\textbf{" + title + r"}\par\nobreak",
+                       r"\begin{center}\normalsize\setlength{\tabcolsep}{6pt}",
+                       r"\begin{tabular}{@{}l" + "c" * len(columns) + r"@{}}",
+                       r"\toprule", "IPA & " + " & ".join(labels[k]["ipa"] for k in columns) + r" \\",
+                       r"\midrule"])
+        for i, a in enumerate(order[:start + len(columns)]):
+            if i and a in group_starts:
+                panels.append(r"\addlinespace[2pt]")
+            row = [labels[a]["ipa"]]
+            for j, b in enumerate(columns, start):
+                if j < i:
+                    row.append("")
+                elif j == i:
+                    row.append(r"\textendash")
+                else:
+                    row.append(cells[frozenset((a, b))])
+            panels.append(" & ".join(row) + r" \\")
+        panels.extend([r"\bottomrule", r"\end{tabular}", r"\end{center}"])
+        if kind == "consonant" and start == 0:
+            panels.extend([r"\clearpage", r"\noindent\textit{Одношаговые переходы.} "
+                           r"$V$ --- звонкость, $P$ --- место, $M$ --- способ, "
+                           r"$S$ --- вторичная палатализация, $L$ --- долгота. "
+                           r"Точка означает два и более различия.\par\medskip"])
+    return panels
+
+
+def recoding_summary(labels, pairs):
+    features = labels["sc"]["features"]
+    alternative = dict(features, place=labels["sh"]["features"]["place"], secondary_palatalization=True)
+    counts = Counter()
+    affected = 0
+    for a, b, changes in pairs:
+        base_length = len(changes)
+        if "sc" in (a, b):
+            other = labels[b if a == "sc" else a]["features"]
+            length = sum(alternative[key] != other[key] for key, _, _ in FEATURES["consonant"])
+        else:
+            length = base_length
+        counts[length] += 1
+        affected += length != base_length
+    original = Counter(len(changes) for _, _, changes in pairs)
+    rows = [r"\begin{center}\begin{tabular}{lrrrrr}\toprule",
+            r"Кодировка щ & 1 шаг & 2 шага & 3 шага & 4 шага & 5 шагов \\ \midrule"]
+    for name, histogram in (("B1 v1", original), ("Альтернативная", counts)):
+        rows.append(name + " & " + " & ".join(str(histogram[i]) for i in range(1, 6)) + r" \\")
+    rows.extend([r"\bottomrule\end{tabular}\end{center}",
+                 f"При перекодировке щ длина меняется у {affected} из {len(pairs)} пар согласных."])
+    return "\n".join(rows) + "\n"
+
+
 def render_catalog():
     source = ROOT / "configs/corpres_b1_features_v1.json"
     source_text = source.read_text(encoding="utf-8")
@@ -64,6 +139,7 @@ def render_catalog():
         r"\midrule",
     ]
     tables = []
+    matrices = {}
     for kind, members in by_type.items():
         title = {"consonant": "Согласные", "vowel": "Гласные"}[kind]
         pairs = []
@@ -80,6 +156,9 @@ def render_catalog():
             pairs.append((source_id, target_id, changes))
         pairs.sort(key=lambda item: (-len(item[2]), item[0], item[1]))
         counts = Counter(len(changes) for _, _, changes in pairs)
+        matrices[kind] = matrix_panels(kind, labels, members, pairs)
+        if kind == "consonant":
+            sensitivity = recoding_summary(labels, pairs)
         histogram = " & ".join(str(counts[n]) for n in range(1, width + 1))
         tex.append(f"{title} & {histogram} & {len(pairs)} " + r"\\")
 
@@ -124,6 +203,8 @@ def render_catalog():
     return {
         "formal_transition_catalog.tex": "\n".join(tex) + "\n",
         "formal_transition_catalog.csv": stream.getvalue(),
+        "formal_transition_matrices.tex": "\n".join(matrices["vowel"] + matrices["consonant"]) + "\n",
+        "formal_transition_sensitivity.tex": sensitivity,
     }
 
 
