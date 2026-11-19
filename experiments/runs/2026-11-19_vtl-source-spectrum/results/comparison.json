@@ -1,0 +1,12 @@
+{
+  "gain_pp": 14.646464646464647,
+  "ci95_pp": [
+    6.060606060606061,
+    23.23232323232323
+  ],
+  "decision": "inconclusive",
+  "hubert_only": 40,
+  "spectrum_only": 11,
+  "both": 122,
+  "neither": 25
+}

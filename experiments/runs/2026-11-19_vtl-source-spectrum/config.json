@@ -1,0 +1,44 @@
+{
+  "shape_categories": [
+    "a",
+    "i",
+    "u"
+  ],
+  "bases_per_category": 33,
+  "calibration_per_category": 0,
+  "sampling_seed": 196701,
+  "noise_train": [],
+  "noise_held": [
+    196717,
+    196733
+  ],
+  "parameter_indices": {
+    "LP": 4,
+    "TCY": 9,
+    "JA": 3
+  },
+  "base_step": {
+    "LP": 0.3,
+    "TCY": -0.32,
+    "JA": 0.35000000000000003
+  },
+  "levels": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "duration_seconds": 0.5,
+  "pressure_pa": 8000,
+  "min_tube_area_cm2": 0.01,
+  "features_window": "last 250 ms",
+  "final_test_generated": false,
+  "protocol_sha256": "03197de85dbdc6338133e5003cef9450ec17b1d1967cafb39d4c3a295848e9dc",
+  "role": "TCY source spectrum comparison"
+}

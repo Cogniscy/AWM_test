@@ -1,0 +1,12 @@
+[
+  {
+    "id": "2026-11-19_vtl-signed-tcy-validation",
+    "state_manifest": "experiments\\runs\\2026-11-19_vtl-signed-tcy-validation\\results\\states.json",
+    "sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885"
+  },
+  {
+    "id": "2026-11-19_vtl-source-spectrum",
+    "state_manifest": "experiments\\runs\\2026-11-19_vtl-source-spectrum\\results\\states.json",
+    "sha256": "b83b8e8b2fc6ffeb0fa762cb111732afd2312c6f1c23e3cf4fcb679bb49208ef"
+  }
+]

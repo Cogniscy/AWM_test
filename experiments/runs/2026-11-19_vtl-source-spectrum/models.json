@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "vtl-source-contrast-ridge",
+    "revision": "signed-tcy-v2 + within-category ridge",
+    "weights_sha256": "074c8aea969dd11c0b2f3311223a6179984acd28fdd8848de1479e706726ede0",
+    "relative_path": "local-data/vtl-signed-tcy-source-probe/source_probe.npz"
+  },
+  {
+    "id": "centroid-and-envelope-ridges",
+    "revision": "VTL source spectrum protocol v1",
+    "weights_sha256": "ce323502b9c00c5e90a85c67a4579e99230c9d0038a5737bded6677228ab54aa",
+    "relative_path": "local-data/vtl-source-spectrum-models/spectrum.npz"
+  }
+]

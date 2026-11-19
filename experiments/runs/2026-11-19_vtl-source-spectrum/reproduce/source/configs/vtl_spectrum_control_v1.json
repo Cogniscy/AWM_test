@@ -1,0 +1,18 @@
+{
+  "sampling_seed": 196701,
+  "noise_seeds": [196717, 196733],
+  "bases_per_category": 33,
+  "fit_per_category": 0,
+  "tcy_source_panel": true,
+  "tcy_pct": -8,
+  "measure": "centroid_100_5000_hz",
+  "tau_hz": 9.1979,
+  "margin_pp": 10,
+  "bootstrap_seed": 196702,
+  "replicates": 20000,
+  "band_count": 24,
+  "band_edges_hz": [100, 5000],
+  "power_floor": 1e-12,
+  "old_panel": "2026-11-19_vtl-signed-tcy-validation",
+  "previous_replication": "2026-11-19_vtl-tcy-replication"
+}
