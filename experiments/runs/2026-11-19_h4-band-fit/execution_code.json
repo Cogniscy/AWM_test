@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/Cogniscy/AWM_test",
+  "commit": "44067a589f1f63966d58d77f3c711f465e5851ac",
+  "dirty": false,
+  "scope": "fit source paths checked against recorded Git commit; development reporting scripts retained inside run",
+  "source_files": {
+    "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+    "reproduce/source/scripts/hubert_hidden_observer.py": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+    "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+    "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+    "reproduce/source/scripts/replicate_vtl_tcy.py": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+    "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950"
+  },
+  "source_tree_sha256": "2985c4ea48c0d0853f230477150a94b5404e3e318cdb433b3363f6359a1607b7"
+}

@@ -1,0 +1,19 @@
+{
+  "weights_sha256": "0dd6037e55ba993ef60bbd8dd4c77615e9e8eb73846977c5e3d7a7382ce58cda",
+  "bandwidth": 0.9303259575930493,
+  "penalty": 0.0001,
+  "base_panels": [
+    "2026-11-19_vtl-signed-tcy-validation",
+    "2026-11-19_vtl-tcy-replication"
+  ],
+  "state_count": 2070,
+  "development_panel": "2026-11-19_hubert-observer",
+  "development_pairs_all": 108,
+  "development_pairs_u": 36,
+  "development_p90_all": 0.4878951765284455,
+  "development_p90_u": 0.2845941852973901,
+  "development_hits_u": 36,
+  "development_median_effect_u": 2.135871930405081,
+  "observable": "10 log10(P_100_300/P_300_600)",
+  "threshold_db": 0.5
+}

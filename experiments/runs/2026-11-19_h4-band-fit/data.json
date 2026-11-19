@@ -1,0 +1,60 @@
+[
+  {
+    "id": "v2",
+    "state_manifest": "experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json",
+    "state_manifest_sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+    "wav": "local-data/vtl-signed-tcy-validation",
+    "states": 1080,
+    "bases": 30,
+    "seeds": [
+      137,
+      173,
+      8101,
+      8107
+    ],
+    "embeddings": "local-data/vtl-signed-tcy-observer/embeddings.npz",
+    "embedding_sha256": "73e5dda33520ee0a10edd4a9f1c98f308a5dc8848f64c45ff445927cbb8db05c"
+  },
+  {
+    "id": "rep",
+    "state_manifest": "experiments/runs/2026-11-19_vtl-tcy-replication/results/states.json",
+    "state_manifest_sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+    "wav": "local-data/vtl-tcy-replication",
+    "states": 990,
+    "bases": 198,
+    "seeds": [
+      19417,
+      19433
+    ],
+    "embeddings": "local-data/vtl-tcy-replication-models/embeddings.npz",
+    "embedding_sha256": "f32e176f8e983b525d6c68efba0faab58d840c1ee57b2570c0954cdcc928e909"
+  },
+  {
+    "id": "obs",
+    "state_manifest": "experiments/runs/2026-11-19_hubert-observer/results/states.json",
+    "state_manifest_sha256": "5aaca5992474ffc6a064b9c4280d648996449d956fdf0bff572d0ed3ede64d7c",
+    "wav": "local-data/hubert-observer",
+    "states": 432,
+    "bases": 54,
+    "seeds": [
+      217327,
+      217337
+    ],
+    "embeddings": "local-data/hubert-hidden-measurement/validation.npz",
+    "embedding_sha256": "60d6287a1d7df5b5087560f51391086f64077b624d64de3c2d6e95600d91e4fe"
+  },
+  {
+    "id": "atlas",
+    "state_manifest": "local-data/h4-atlas-development/run/results/states.json",
+    "state_manifest_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+    "wav": "local-data/h4-atlas-development/wav",
+    "states": 816,
+    "bases": 72,
+    "seeds": [
+      240107,
+      240109
+    ],
+    "embeddings": "local-data/h4-atlas-development/features/embeddings.npz",
+    "embedding_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d"
+  }
+]

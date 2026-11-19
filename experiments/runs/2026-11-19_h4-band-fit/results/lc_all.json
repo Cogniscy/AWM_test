@@ -1,0 +1,218 @@
+{
+  "weights_sha256": "fc3bd0b3caf8a41ee41c31af01c76350a74e4c79fe3214d3cae2a7d491cd2baa",
+  "best": {
+    "config": {
+      "projection_ridge": 0.1,
+      "mix": 0.3,
+      "bandwidth": 0.6,
+      "penalty": 0.0001
+    },
+    "p90_all": 0.6710148617661658,
+    "hits_all": 84,
+    "p90_by_vowel": {
+      "a": 0.5833170289716172,
+      "i": 0.9264183147932341,
+      "u": 0.5432710182003877
+    }
+  },
+  "selection_grid": [
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.1,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.6810522638555067,
+      "hits_all": 85,
+      "p90_by_vowel": {
+        "a": 0.661805661503541,
+        "i": 0.604384993343583,
+        "u": 0.8487977831372557
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.1,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.7644988151940609,
+      "hits_all": 78,
+      "p90_by_vowel": {
+        "a": 0.6125031446277198,
+        "i": 0.8233243412068596,
+        "u": 0.7683677826308415
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.3,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.6931503966376665,
+      "hits_all": 85,
+      "p90_by_vowel": {
+        "a": 0.5112361403994257,
+        "i": 0.6733796324801915,
+        "u": 0.8413797911911569
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.3,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.69433903932631,
+      "hits_all": 84,
+      "p90_by_vowel": {
+        "a": 0.5843916580263127,
+        "i": 0.8692903329269939,
+        "u": 0.6983854522631354
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.6,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.6817635600713515,
+      "hits_all": 86,
+      "p90_by_vowel": {
+        "a": 0.49998400880197913,
+        "i": 0.7980960832338653,
+        "u": 0.7092174407214062
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.001,
+        "mix": 0.6,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.7212562451146649,
+      "hits_all": 85,
+      "p90_by_vowel": {
+        "a": 0.5477223689604944,
+        "i": 0.9615707616149312,
+        "u": 0.7156287945125808
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.1,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.7797769813588231,
+      "hits_all": 82,
+      "p90_by_vowel": {
+        "a": 0.8543108346979196,
+        "i": 0.75952725795932,
+        "u": 0.6743251662109699
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.1,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.7746591868123957,
+      "hits_all": 82,
+      "p90_by_vowel": {
+        "a": 0.7479946552717074,
+        "i": 0.9323509544143125,
+        "u": 0.7264208625734323
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.3,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.7019604419616822,
+      "hits_all": 84,
+      "p90_by_vowel": {
+        "a": 0.7615059646361644,
+        "i": 0.7099431711133279,
+        "u": 0.6567718466496402
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.3,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.6710148617661658,
+      "hits_all": 84,
+      "p90_by_vowel": {
+        "a": 0.5833170289716172,
+        "i": 0.9264183147932341,
+        "u": 0.5432710182003877
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.6,
+        "bandwidth": 0.15,
+        "penalty": 0.001
+      },
+      "p90_all": 0.7119395042788219,
+      "hits_all": 87,
+      "p90_by_vowel": {
+        "a": 0.6575525424424509,
+        "i": 0.7476544208654605,
+        "u": 0.5786870306502356
+      }
+    },
+    {
+      "config": {
+        "projection_ridge": 0.1,
+        "mix": 0.6,
+        "bandwidth": 0.6,
+        "penalty": 0.0001
+      },
+      "p90_all": 0.6992643408817265,
+      "hits_all": 88,
+      "p90_by_vowel": {
+        "a": 0.5743527557874089,
+        "i": 0.9435990017156826,
+        "u": 0.5270291069939823
+      }
+    }
+  ],
+  "atlas_embeddings_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d",
+  "development_bases": 54,
+  "development_pairs_all": 108,
+  "development_median_effect": {
+    "a": 5.054914669684129,
+    "i": 3.4396461917502954,
+    "u": 3.358112945292655
+  },
+  "fit_panels": [
+    "2026-11-19_vtl-signed-tcy-validation",
+    "2026-11-19_vtl-tcy-replication",
+    "h4-atlas-development",
+    "2026-11-19_hubert-observer"
+  ],
+  "fitted_states": 3318,
+  "refit_on_development": true,
+  "observable": "10 log10(P_600_1000/P_1600_2400)",
+  "threshold_db": 0.5
+}

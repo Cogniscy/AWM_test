@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-19_h4-band-fit",
+  "created_utc": "2026-11-19T20:04:01.267071+00:00",
+  "kind": "observer_fit",
+  "status": "completed",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "44067a589f1f63966d58d77f3c711f465e5851ac",
+    "dirty": false,
+    "scope": "fit source paths checked against recorded Git commit; development reporting scripts retained inside run",
+    "source_files": {
+      "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "reproduce/source/scripts/hubert_hidden_observer.py": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+      "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "reproduce/source/scripts/replicate_vtl_tcy.py": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+      "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950"
+    },
+    "source_tree_sha256": "2985c4ea48c0d0853f230477150a94b5404e3e318cdb433b3363f6359a1607b7"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-19T20:04:01.267071+00:00"
+  },
+  "models": [
+    {
+      "id": "hubert-soft-v0.1",
+      "revision": "bshall upstream release v0.1",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "tcy-band-rbf",
+      "relative_path": "local-data/h4-band-contrasts/tcy_u.npz",
+      "weights_sha256": "0dd6037e55ba993ef60bbd8dd4c77615e9e8eb73846977c5e3d7a7382ce58cda",
+      "revision": "44067a589f1f63966d58d77f3c711f465e5851ac"
+    },
+    {
+      "id": "lc-band-projected-contrast-rbf",
+      "relative_path": "local-data/h4-band-contrasts/lc_all.npz",
+      "weights_sha256": "fc3bd0b3caf8a41ee41c31af01c76350a74e4c79fe3214d3cae2a7d491cd2baa",
+      "revision": "44067a589f1f63966d58d77f3c711f465e5851ac"
+    }
+  ],
+  "randomness": {
+    "deterministic": true,
+    "seeds": [],
+    "note": "CPU kernel regressions after deterministic PCM/embedding cache preparation, OPENBLAS_NUM_THREADS=3. VTL realization seeds recorded per input in data.json."
+  },
+  "data": [
+    {
+      "id": "v2",
+      "state_manifest": "experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json",
+      "state_manifest_sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+      "wav": "local-data/vtl-signed-tcy-validation",
+      "states": 1080,
+      "bases": 30,
+      "seeds": [
+        137,
+        173,
+        8101,
+        8107
+      ],
+      "embeddings": "local-data/vtl-signed-tcy-observer/embeddings.npz",
+      "embedding_sha256": "73e5dda33520ee0a10edd4a9f1c98f308a5dc8848f64c45ff445927cbb8db05c"
+    },
+    {
+      "id": "rep",
+      "state_manifest": "experiments/runs/2026-11-19_vtl-tcy-replication/results/states.json",
+      "state_manifest_sha256": "bed7a2c21a19d1c34d5a1457257eeab2c8022402bc13a7775083880c38fd6b7f",
+      "wav": "local-data/vtl-tcy-replication",
+      "states": 990,
+      "bases": 198,
+      "seeds": [
+        19417,
+        19433
+      ],
+      "embeddings": "local-data/vtl-tcy-replication-models/embeddings.npz",
+      "embedding_sha256": "f32e176f8e983b525d6c68efba0faab58d840c1ee57b2570c0954cdcc928e909"
+    },
+    {
+      "id": "obs",
+      "state_manifest": "experiments/runs/2026-11-19_hubert-observer/results/states.json",
+      "state_manifest_sha256": "5aaca5992474ffc6a064b9c4280d648996449d956fdf0bff572d0ed3ede64d7c",
+      "wav": "local-data/hubert-observer",
+      "states": 432,
+      "bases": 54,
+      "seeds": [
+        217327,
+        217337
+      ],
+      "embeddings": "local-data/hubert-hidden-measurement/validation.npz",
+      "embedding_sha256": "60d6287a1d7df5b5087560f51391086f64077b624d64de3c2d6e95600d91e4fe"
+    },
+    {
+      "id": "atlas",
+      "state_manifest": "local-data/h4-atlas-development/run/results/states.json",
+      "state_manifest_sha256": "076f1f5a1bd819bda894cce056bb29097a7f1c2053fb5b6f8a2a13f019dda1be",
+      "wav": "local-data/h4-atlas-development/wav",
+      "states": 816,
+      "bases": 72,
+      "seeds": [
+        240107,
+        240109
+      ],
+      "embeddings": "local-data/h4-atlas-development/features/embeddings.npz",
+      "embedding_sha256": "d39c670ec57c954bebf000c996eec80f72b3ade338af9f847df0bc0b1a0a410d"
+    }
+  ],
+  "commands": [
+    "$env:OPENBLAS_NUM_THREADS='3'",
+    ".venv-awm/Scripts/python.exe scripts/h4_band_contrasts.py tcy --output local-data/h4-band-contrasts",
+    ".venv-awm/Scripts/python.exe scripts/h4_band_contrasts.py lc --output local-data/h4-band-contrasts",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-19_h4-band-fit/reproduce/development_tables.py",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python experiments/runs/2026-11-19_h4-band-fit/reproduce/plot.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "5b41bb1b915b496d15119bf8693cb322675c164105ad03f7d092bac6082b8689",
+      "bytes": 497,
+      "kind": "txt"
+    },
+    {
+      "path": "data.json",
+      "sha256": "2c022bbe657ae9605a195ae2cb9fc80d68a1696a61e17ca438c8d1357054d57d",
+      "bytes": 2122,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "771c1229f0c10f86b41ffd657fedc00c86984dc945f40131d6dde5f38ed3b25f",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "fab72b819322e4d2f9416d37a44d945892bf564ec72f00bb930f39648e2afd7b",
+      "bytes": 1113,
+      "kind": "json"
+    },
+    {
+      "path": "figures/band_fit.pdf",
+      "sha256": "327efa194e3893a8d92959818fd5d8dbbb5dfc6aa0799aa33bff4450784b45dd",
+      "bytes": 21485,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/band_fit.svg",
+      "sha256": "54c974e138d289256a4816dc0a3a9a157bdb8c998476220bd77bcf924ffd75e9",
+      "bytes": 58907,
+      "kind": "svg"
+    },
+    {
+      "path": "models.json",
+      "sha256": "7b1fd427a3b4c024eba18f7fea8a00ffd7933ac4c36694091319d9399a418ebc",
+      "bytes": 785,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c6ba4dddde4fb59d1d5efcfbfd117973ef82ca3879b0a2217d198ded70731ec4",
+      "bytes": 6327,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/development_tables.py",
+      "sha256": "870db069dae54bc7f04e2212dcc4e9915e7692efbb6414aed7d565cff33b8126",
+      "bytes": 2666,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/plot.py",
+      "sha256": "88b82602a7e081a01547d753cf6865d502a5e51a5facee9b2a8739cb30e3c1a1",
+      "bytes": 1265,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/requirements-research.lock",
+      "sha256": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950",
+      "bytes": 54900,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/build_vtl_calibration.py",
+      "sha256": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+      "bytes": 13089,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/h4_band_contrasts.py",
+      "sha256": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+      "bytes": 6973,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/hubert_hidden_observer.py",
+      "sha256": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+      "bytes": 7157,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/replicate_vtl_tcy.py",
+      "sha256": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+      "bytes": 9877,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/source/scripts/research_common.py",
+      "sha256": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+      "bytes": 6403,
+      "kind": "source"
+    },
+    {
+      "path": "results/lc_all.json",
+      "sha256": "d43c4b39b40f10af89fdbfca648d01ce732ff9dc377ccb0b0bcbb592ac694304",
+      "bytes": 5238,
+      "kind": "json"
+    },
+    {
+      "path": "results/tcy_u.json",
+      "sha256": "748ef1272f6952f327ddd09990d22b211af9f050cf07b04e5f96f01cfa20b978",
+      "bytes": 648,
+      "kind": "json"
+    },
+    {
+      "path": "tables/development_pairs.csv",
+      "sha256": "fb8dffbca6dea399d15798c7e677993c4bb8b59959f9137ef66355daa47af730",
+      "bytes": 41122,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/development_summary.csv",
+      "sha256": "b83df2701cce138188b16defe6b42e4aa31c1c1ce846ebcc28d8895ea7fcf3e6",
+      "bytes": 883,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}
