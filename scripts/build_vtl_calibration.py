@@ -111,6 +111,11 @@ def main():
         replication = protocol.get("independent_donors", False)
         if replication:
             grid = [(lp, tcy, 0) for lp, tcy in itertools.product(range(2), repeat=2)]
+        source_panel = protocol.get("tcy_source_panel", False)
+        if source_panel:
+            if replication or fit_per_category:
+                raise ValueError("The source spectrum evaluation uses only held focal bases")
+            grid = [(0, 0, 0), (0, 1, 0)]
         expected_states = 0
         cfg = {"shape_categories": list("aiu"), "bases_per_category": bases_per_category,
                "calibration_per_category": fit_per_category,
@@ -125,6 +130,8 @@ def main():
         if replication:
             cfg.update(noise_train=[], noise_held=list(noise_seeds), independent_donors=True,
                        role="independent TCY source-probe replication")
+        if source_panel:
+            cfg.update(noise_train=[], noise_held=list(noise_seeds), role="TCY source spectrum comparison")
         save_json(args.run / "config.json", cfg)
         for category, vowel in enumerate("aiu"):
             for ordinal in range(bases_per_category):
@@ -141,6 +148,8 @@ def main():
                 bases.append({"base": base, "category": vowel, "fold": initial_fold,
                               "weights": weights.tolist(), "q": q.tolist()})
                 levels = grid
+                if source_panel:
+                    bases[-1]["fit_noise"] = []
                 if replication:
                     bases[-1].update(role="donor" if ordinal % 2 else "focal",
                                      pair_id=f"{vowel}-{ordinal // 2:02d}", fit_noise=[])
