@@ -1,0 +1,14 @@
+{
+  "domain": "Independent calibration data for the second transfer-resonance readout, VTL JD2",
+  "h4_primary_panel": true,
+  "sampling_seed": 251501,
+  "noise_seeds": [251519, 251527],
+  "bases_per_category": 24,
+  "fit_per_category": 0,
+  "tcy_pct": -8,
+  "tau_hz": 15,
+  "min_effect_hz": 60,
+  "final_test_generated": false,
+  "acquisition_command": ".venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/h4_f2_v2_calibration_panel.json --run experiments/runs/2026-11-19_h4-f2-v2-calibration --output local-data/h4-f2-v2-calibration --workers 4",
+  "encoding_command": ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py encode --run experiments/runs/2026-11-19_h4-f2-v2-calibration --audio local-data/h4-f2-v2-calibration --embeddings local-data/h4-f2-v2-calibration-models/embeddings.npz"
+}

@@ -1,0 +1,13 @@
+diff --git a/scripts/evaluate_h4_physical.py b/scripts/evaluate_h4_physical.py
+index f21fccc..3b18118 100644
+--- a/scripts/evaluate_h4_physical.py
++++ b/scripts/evaluate_h4_physical.py
+@@ -108,7 +108,7 @@ def assess(args):
+         ids.update(("variable-128-17-native","no_action-128-17-native"))
+     models=family_models.copy() if args.calibration else [item for item in family_models if item["id"] in ids]
+     for name,item in protocol["instruments"].items():
+-        models.append(dict(id=name, revision="h4_falsification_scoring.json", relative_path=item["path"],
++        models.append(dict(id=name, revision=item.get("revision",args.protocol.name), relative_path=item["path"],
+                            weights_sha256=item["sha256"]))
+     save_json(run/"models.json",models)
+     sources=[run/"results/states.json",args.panel_config,args.protocol,CAPACITY/"models.json"]

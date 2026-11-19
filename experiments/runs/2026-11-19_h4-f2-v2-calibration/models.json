@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hubert-soft-v0.1",
+    "revision": "bshall upstream release v0.1",
+    "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+    "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+  },
+  {
+    "id": "resonance_hz",
+    "revision": "cross_noise_f2_v2",
+    "relative_path": "local-data/h4-f2-transfer-exact/frozen_f2_transfer.npz",
+    "weights_sha256": "c39e73440eb0723fd3e514e1eb2c04afee1afa2f8551642c065bb972eaab76b7"
+  }
+]

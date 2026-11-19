@@ -1,0 +1,18 @@
+[
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-calibration/results/states.json",
+    "sha256": "aeaa2c70665c3994b9ac44f4b28564c1d7e0cd082f37497e1a4313a10fa8bb96"
+  },
+  {
+    "id": "configs/h4_f2_v2_calibration_panel.json",
+    "sha256": "b0bd1f5a5651dc5e5a30cc0dcf6dea3379de3a77eccd5cd14cd838fe8772b524"
+  },
+  {
+    "id": "configs/h4_f2_transfer_scoring.json",
+    "sha256": "19f0a6a5e09aea7c7ba7e52044cfe6f64ef63daf4da92f138ff786620f35430e"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_hubert-capacity/models.json",
+    "sha256": "d9378b7810a81fae4241daabff8efe60c5863a6525c987724ebd8bcbfe79895f"
+  }
+]

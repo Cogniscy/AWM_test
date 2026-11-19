@@ -1,0 +1,13 @@
+{
+  "base_count": 72,
+  "states_expected": 432,
+  "states_retained": 432,
+  "pairs_retained": 432,
+  "exclusions": 0,
+  "shuffled_pcm_exact": 432,
+  "shuffle_seed": 7350,
+  "dll_sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+  "speaker_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+  "runtime_sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9",
+  "final_test_generated": false
+}

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/Cogniscy/AWM_test",
+  "commit": "626d7a43bb62bbb3fb9cfd56f0cba1abed72cf5b",
+  "dirty": true,
+  "source_files": {
+    "reproduce/source/configs/h4_f2_v2_calibration_panel.json": "b0bd1f5a5651dc5e5a30cc0dcf6dea3379de3a77eccd5cd14cd838fe8772b524",
+    "reproduce/source/configs/h4_f2_transfer_scoring.json": "19f0a6a5e09aea7c7ba7e52044cfe6f64ef63daf4da92f138ff786620f35430e",
+    "reproduce/source/requirements-research.lock": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950",
+    "reproduce/source/scripts/build_vtl_calibration.py": "647b463db6191ca3e1a9e0489c275a0b55a9bec973ce94de9529e9f7e67a89ce",
+    "reproduce/source/scripts/evaluate_h4_physical.py": "3ed6f0302e018f73dc21b417422ef7a97cdeba5a7b50b9522817b1f521494ccc",
+    "reproduce/source/scripts/h4_f2_transfer.py": "24c483814763b9cbe003002ee47bd05e5de9276941d105f5072fa6216f2aacbf",
+    "reproduce/source/scripts/h4_resonance.py": "0ae080cbc3192059fb52a39efc0cf43eeb9f04add9654aae9b02b1c3d64ebcd5",
+    "reproduce/source/scripts/h4_action_specificity.py": "cf6a341b90dd02e3cae5b4cf664dbc81922a8f8ab94f3fdf6047dd16f0e97c63",
+    "reproduce/source/scripts/h4_band_contrasts.py": "29ae0a39ae53011c3431f8fd5e59e7edc5edd0e2013eab76efb35b6f99c2f73e",
+    "reproduce/source/scripts/train_hubert_hidden_steps.py": "9aed9f790cc59be3ae5c888ff003397d7bb4a559f01232d6d305ee3ce1fb8d4a",
+    "reproduce/source/scripts/hubert_hidden_observer.py": "8ca0cebc64912ae96eee5c7156c39490fbed51797e3be827873032c1e9f7d0d2",
+    "reproduce/source/scripts/render_formal_b1_report.py": "9c33a1df09f18cf7602da916ae62770007bbbd9328e7a2d8bc171729a8149cc2",
+    "reproduce/source/scripts/plot_h4_falsification.py": "3be3c83c5cb3b0441697e4129c0738074d264ac10aa17b4f51a4bb370a373f8f",
+    "reproduce/source/scripts/calibrate_vtl_observer.py": "b3b4de9a83df2a85e850cabfaa2e00dca642c325a426ff257a667d5fd6fc1e2d",
+    "reproduce/source/scripts/sweep_vtl_tcy.py": "11da917e26639165b5c6043645446eda8b0d333a9234a00bdeaa38028641b88e",
+    "reproduce/source/scripts/replicate_vtl_tcy.py": "f4f63ae8141b4973974b891cd1e4573ff8375a8c0426612c96da1172383b3687",
+    "reproduce/source/scripts/build_formal_b1_design.py": "f19f8dcdbcd11309b69c2ea6c1333e81934adae7fcf50d906890aa56b04c6213",
+    "reproduce/source/scripts/research_common.py": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768",
+    "reproduce/source/src/phoneme_embeddings/compositional.py": "be4026a310e94172b38227fafcb49c8072a621d14e77121623dd706f64495d14",
+    "reproduce/source/src/phoneme_embeddings/encoders/hubert_soft.py": "f317ecdd1d0313f06761f6a9ca5e66caa66bcc710701311312894bf2f24d4f85",
+    "reproduce/source/src/phoneme_embeddings/audio.py": "b2661684630b47f385333f7b71e18991726ece21a914d5e14e8cdd06d2c45fa6",
+    "reproduce/source/src/phoneme_embeddings/vtl.py": "3c12faa58a7cc83f4a2c96dcfbe00fb46383d17bf14b7d99424fcb9fe9ad2f66"
+  },
+  "source_tree_sha256": "96015d8582d08d375bdb9cfa1cbfad1deacae5f036be909afe8cddb2ef4580f7",
+  "patch": "reproduce/worktree.patch",
+  "patch_sha256": "da5afa45d78ca653ead562bac108ecf2b805cf6043f6132f3c73e940f782709c",
+  "note": "Qualification results were sealed in 626d7a4. The retained scoring module reads the instrument revision from the frozen protocol for corrected metadata. The patch records this metadata-only change. Acquisition was registered before synthesis in b5e2f24."
+}
