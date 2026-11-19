@@ -97,6 +97,17 @@ def assess(args):
     write_csv(run/"tables/instrument.csv",audit)
     write_csv(run/"tables/true_contrasts.csv",contrasts)
     save_json(run/"results/instrument.json",dict(qualifications=passed))
+    family_models=load_json(CAPACITY/"models.json")
+    ids={"variable-128-17-native","no_action-128-17-native",family_models[0]["id"]}
+    models=family_models.copy() if args.calibration else [item for item in family_models if item["id"] in ids]
+    for name,item in protocol["instruments"].items():
+        models.append(dict(id=name, revision="h4_falsification_scoring.json", relative_path=item["path"],
+                           weights_sha256=item["sha256"]))
+    save_json(run/"models.json",models)
+    sources=[run/"results/states.json",args.panel_config,args.protocol,CAPACITY/"models.json"]
+    if args.calibration:
+        sources.append(args.calibration)
+    save_json(run/"data.json",[dict(id=p.as_posix(),sha256=sha256(p)) for p in sources])
     if args.calibration is None:
         return
     before=load_json(args.calibration)["qualifications"]
