@@ -95,7 +95,7 @@ def evaluate(cfg, protocol, pilot, run, output, audio):
     assert sha256(output / "spectrum.npz") == info["weights_sha256"]
     with np.load(output / "spectrum.npz") as p:
         offsets = p["offsets"][category_idx]
-        predictions["category"] = offsets
+        predictions["category_mean"] = offsets
         for name, features in (("spectrum", x), ("centroid", x[:, :1])):
             predictions[name] = offsets + (features - p[name+"_centers"][category_idx]) @ p[name+"_weight"]
     with np.load(paths["vtl-source-contrast-ridge"]) as p:

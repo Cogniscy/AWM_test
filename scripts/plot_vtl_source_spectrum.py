@@ -17,7 +17,7 @@ def main():
     tau = load_json(args.protocol)["tau_hz"]
     fig, (dist, by_vowel) = plt.subplots(1, 2, figsize=(9.0, 3.5))
     labels = {"hubert":"HuBERT-Soft", "spectrum":"24 полосы + центроид",
-              "centroid":"Центроид", "category":"Гласная"}
+              "centroid":"Центроид", "category_mean":"Гласная"}
     for j, (name, label) in enumerate(labels.items()):
         error = np.array([abs(float(r[name]) - float(r["effect"])) for r in rows])
         dist.step(np.sort(error), np.arange(1, len(error)+1)/len(error), where="post", label=label)
