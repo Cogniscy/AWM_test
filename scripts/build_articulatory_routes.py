@@ -81,6 +81,26 @@ def traverse(before, after, order):
         raise ValueError("Path does not reach the complete target")
 
 
+def changes_text(before, after, active, groups):
+    fields = []
+    for name in active:
+        if name in groups:
+            edits = [f"{key} {a:.6g}→{b:.6g}" for key, a, b in zip(
+                groups[name], before[name], after[name], strict=True) if a != b]
+        elif name == "glottis":
+            edits = [f"{key} {value:.6g}→{after[name][key]:.6g}" for key, value in before[name].items()
+                     if value != after[name][key]]
+        elif name == "oral_timing":
+            edits = [f"{before[name]['program']}→{after[name]['program']}"]
+            old_release, new_release = (s[name]["release_pose"] for s in (before, after))
+            if old_release != new_release:
+                edits.append(f"release_pose {old_release}→{new_release}")
+        else:
+            edits = [f"{before[name]}→{after[name]}"]
+        fields.append(f"{name}: " + ", ".join(edits))
+    return " | ".join(fields)
+
+
 def geometry_summary(state, groups, fixed, vtl, cache):
     values = fixed | {coordinate: value for name, coords in groups.items()
                       for coordinate, value in zip(coords, state[name], strict=True)}
@@ -154,7 +174,8 @@ def make_catalog(cfg, labels, larynx, fixed, glottal_names, vtl, run):
         keep_trace = (a, b) == ("v", "z")
         record = dict(source_b1=a, target_b1=b, source_ipa=first["ipa"], target_ipa=last["ipa"],
                       source_type=first["type"], target_type=last["type"], steps=len(active),
-                      source_proxy=first["proxy"], target_proxy=last["proxy"])
+                      source_proxy=first["proxy"], target_proxy=last["proxy"],
+                      control_changes=changes_text(before, after, active, groups))
         trace.append(dict(source=a, target=b, route_a=active, route_b=active[::-1]))
         for route, order in (("a", active), ("b", active[::-1])):
             record[f"route_{route}"] = " → ".join(MOVES[key] for key in order)
