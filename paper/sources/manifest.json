@@ -171,6 +171,15 @@
       "bytes": 1998540,
       "retrieved_date": "2026-11-21",
       "analysis": "analysis/browman1992gestures.md"
+    },
+    {
+      "citation_key": "choi2026phonologicalarithmetic",
+      "url": "https://aclanthology.org/2026.findings-acl.537.pdf",
+      "file": "raw/choi2026phonologicalarithmetic.pdf",
+      "sha256": "123e00645033f82f3267f3dcec6988fe53784fac43d5d151007910af48df055d",
+      "bytes": 2651616,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/choi2026phonologicalarithmetic.md"
     }
   ]
 }
