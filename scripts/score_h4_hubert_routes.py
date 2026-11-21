@@ -77,6 +77,25 @@ def verify_independence(cache, splits):
         noises.update(noise)
 
 
+def reference_profiles(directory):
+    records = read_json(directory / "states.json")
+    with np.load(directory / "vectors.npz") as a:
+        values, names = a["acoustic"], list(a["acoustic_names"])
+    rows = []
+    for name in dict.fromkeys(r["family"] for r in records):
+        for route in ROUTES:
+            subset = [i for i,r in enumerate(records) if r["family"]==name and r["route"]==route]
+            for stage, key in enumerate(ROUTES[route]):
+                data = values[subset,stage]
+                geom = [records[i]["geom"][stage] for i in subset]
+                rows.append(dict(family=name, route=route, stage=stage, state=key, n=len(subset),
+                                 area_p50=float(np.median([g["min_area"] for g in geom])),
+                                 velum_p50=float(np.median([g["velum"] for g in geom])),
+                                 **{label:float(np.median(data[:,j])) if np.isfinite(data[:,j]).all() else ""
+                                    for j,label in enumerate(names)}))
+    return rows
+
+
 def l2(a, b):
     return np.linalg.norm(a-b, axis=-1)
 
@@ -95,6 +114,10 @@ def observe(data, threshold, frozen=None):
             converges = l2(f["AB"], f["BA"]) <= tau
             separate = np.minimum(l2(f["AB"], f["AH"]), l2(f["BA"], f["BH"])) > tau
             joint = np.all(converges & separate, axis=1)
+            e0, e1 = f["AH"]-f["HH"], f["BA"]-f["BH"]
+            repeat_effect = np.concatenate([l2(e[:,0],e[:,1]) for e in (e0,e1)])
+            effect_tau = quantile(repeat_effect,.90) if frozen is None else frozen[name,mode]["effect_tau"]
+            distinct_effect = (l2(e0,e1) > effect_tau).all(1)
             y = {r:v[..., 2] for r, v in panel["acoustic"].items()}
             first, second = y["AH"]-y["HH"], y["BA"]-y["BH"]
             interaction = second-first
@@ -106,6 +129,7 @@ def observe(data, threshold, frozen=None):
                              cross_order_p90=quantile(l2(f["AB"], f["BA"]), .90),
                              converges=int(converges.all(1).sum()), distinct=int(separate.all(1).sum()),
                              joint=int(joint.sum()), endpoint_qualified=bool(joint.mean() >= threshold),
+                             effect_tau=effect_tau, latent_effect_distinct=int(distinct_effect.sum()),
                              effect_a_p50=quantile(first, .50), effect_a_after_b_p50=quantile(second,.50),
                              interaction_p50=interaction_p50, noise_p90=noise_p90,
                              interaction_qualified=bool(interaction_p50 > max(noise_limit, noise_p90, 1e-6))))
@@ -222,7 +246,9 @@ def score_rows(model, fi, panel, mean, mode, family, tau, hold):
     y1 = z["BA"][:,2]-z["BH"][:,2]
     aligned = l2(a0,y0)**2+l2(a1,y1)**2
     swapped = l2(a0,y1)**2+l2(a1,y0)**2
-    branch = aligned+1e-10 < swapped
+    margin = (swapped-aligned).astype(float)
+    branch = margin > 1e-10
+    branch_a_error, branch_b_error = l2(a0,y0),l2(a1,y1)
     correct_ab = l2(pab,z["AB"][:,2])
     correct_ba = l2(pba,z["BA"][:,2])
     converge = l2(pab,pba)
@@ -236,7 +262,8 @@ def score_rows(model, fi, panel, mean, mode, family, tau, hold):
             yield dict(family=family, basis=basis, noise=noise, end_ab=float(correct_ab[k]),
                        end_ba=float(correct_ba[k]), order=float(converge[k]),
                        intermediate_a=float(first_a[k]), intermediate_b=float(first_b[k]),
-                       endpoint=int(joint[k]), branch=int(branch[k]), branch_margin=float(swapped[k]-aligned[k]))
+                       endpoint=int(joint[k]), branch=int(branch[k]), branch_margin=float(margin[k]),
+                       effect_a_error=float(branch_a_error[k]), effect_a_after_b_error=float(branch_b_error[k]))
 
 
 def evaluate(config, cache, run):
@@ -252,6 +279,7 @@ def evaluate(config, cache, run):
     calibrated = {(r["family"],r["mode"]):r for r in freeze["calibration"]}
     refs = observe(test,cfg["threshold"],calibrated)
     write_rows(run / "tables/held_reference.csv",refs)
+    write_rows(run / "tables/waveform_profiles.csv",reference_profiles(cache/"test"))
     ref = {r["family"]:r for r in refs if r["mode"] == "crop"}
     means_meta = freeze["means"]
     if sha256(Path(means_meta["path"])) != means_meta["sha256"]:
