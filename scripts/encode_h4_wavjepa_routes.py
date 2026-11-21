@@ -1,6 +1,8 @@
 """Encode matched short JD2 windows with the checksum-pinned WavJEPA Base release."""
 
 import importlib
+import sys
+from types import ModuleType
 
 import numpy as np
 import torch
@@ -8,7 +10,6 @@ import torch.nn.functional as F
 import transformers
 from safetensors.torch import load_model
 from torchaudio.functional import resample
-from transformers.dynamic_module_utils import get_class_from_dynamic_module
 
 from encode_h4_contentvec_routes import encode_batch
 from encode_h4_hubert_routes import wave_data
@@ -27,12 +28,18 @@ class WavJEPA:
         if transformers.__version__ != config["transformers"]:
             raise ValueError("Unexpected WavJEPA runtime version")
         self.device = torch.device("cuda")
-        architecture = transformers.AutoConfig.from_pretrained(source, local_files_only=True, trust_remote_code=True)
-        model_class = get_class_from_dynamic_module(architecture.auto_map["AutoModel"], source, local_files_only=True)
+        # Import the verified files as one local package. The Hub dynamic loader does not
+        # stage all transitive relative imports in this release on Windows.
+        package = ModuleType("awm_wavjepa_release")
+        package.__path__ = [str(source)]
+        sys.modules[package.__name__] = package
+        configuration = importlib.import_module(package.__name__ + ".configuration_wavjepa")
+        architecture = configuration.WavJEPAConfig.from_pretrained(source, local_files_only=True)
+        model_class = importlib.import_module(package.__name__ + ".modeling_wavjepa").WavJEPAModel
         loaded = model_class(architecture).eval().requires_grad_(False)
         load_model(loaded, checkpoint, strict=True)
         self.model = loaded.model
-        self.normalize = importlib.import_module(self.model.__module__.rsplit(".", 1)[0] + ".utils").normalize
+        self.normalize = importlib.import_module(package.__name__ + ".utils").normalize
         self.extract = self.model.extract_audio.to(self.device)
         self.model.feature_norms.to(self.device)
         if self.model.post_extraction_mapper is not None:
