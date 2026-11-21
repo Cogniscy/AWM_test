@@ -1,0 +1,17 @@
+Запуск из корня проекта. Перед повтором укажите новые пути для локального кэша и весов. Веса и пороги фиксируются до синтеза test.
+$env:PYTHONPATH = 'scripts;src'
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+$hubRouteConfig = 'configs/h4_hubert_routes_v1.json'
+$hubRouteCache = 'local-data/h4-hubert-routes'
+$hubRouteRun = 'experiments/runs/2026-11-21_h4-hubert-continuous-routes'
+$hubRouteWeights = 'local-data/h4-hubert-routes/weights'
+.venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split train --output (Join-Path $hubRouteCache 'train') --workers 4
+.venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split cal --output (Join-Path $hubRouteCache 'cal') --workers 4
+.venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'train')
+.venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'cal')
+.venv-awm/Scripts/python.exe scripts/score_h4_hubert_routes.py --phase fit --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun --weights $hubRouteWeights
+.venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split test --output (Join-Path $hubRouteCache 'test') --workers 10
+.venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'test')
+.venv-awm/Scripts/python.exe scripts/score_h4_hubert_routes.py --phase evaluate --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/verify.py --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_hubert_routes.py --run $hubRouteRun

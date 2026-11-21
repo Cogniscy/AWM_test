@@ -1,0 +1,441 @@
+{
+  "config_sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36",
+  "models": [
+    {
+      "id": "command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-32-17.pt",
+      "weights_sha256": "6a237acbafe85a594e40001496866c4546d501ffc89d4b1d13d62dd665077e89",
+      "parameters": 19072
+    },
+    {
+      "id": "command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-32-42.pt",
+      "weights_sha256": "80767c1957ea689b476a4dd193f9fc999327654dc249fd4cfb8229af8bb74832",
+      "parameters": 19072
+    },
+    {
+      "id": "command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-32-2026.pt",
+      "weights_sha256": "314fc2176f5423006ad03968a6626a9a43ad41c005bb05b50b3eb212f9228e32",
+      "parameters": 19072
+    },
+    {
+      "id": "command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-96-17.pt",
+      "weights_sha256": "c1a919257ce289d95f2c7628d12ac650d900898fac84127aa1885333f6f12dd7",
+      "parameters": 68992
+    },
+    {
+      "id": "command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-96-42.pt",
+      "weights_sha256": "39a867d7444b4449f9d17e520c75b720ec1aa74ed57ba2131d39fcf68277da62",
+      "parameters": 68992
+    },
+    {
+      "id": "command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-96-2026.pt",
+      "weights_sha256": "edd8a12b2e37de8d7c93e1b4de1541375c5a7a8d486e2a231a7cc4438888ed45",
+      "parameters": 68992
+    },
+    {
+      "id": "command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-192-17.pt",
+      "weights_sha256": "504eb04f831c761a536a33f27309eb7f1c79393513e1d094efe422590146a939",
+      "parameters": 174592
+    },
+    {
+      "id": "command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-192-42.pt",
+      "weights_sha256": "fcbaa985c39a2cf6db8ff3d52339d5e84f153d8dfaf03a3caac0ee4217a6358d",
+      "parameters": 174592
+    },
+    {
+      "id": "command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-192-2026.pt",
+      "weights_sha256": "609f19da10c305b419c527d4e3b68e47d320a5b1ebf728ca03ecd629432ee360",
+      "parameters": 174592
+    },
+    {
+      "id": "no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-17.pt",
+      "weights_sha256": "3fc4b3bf46db9b6b8a1d4a82dd11d66e74d76614262aca209af80483bf18f296",
+      "parameters": 19072
+    },
+    {
+      "id": "no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-42.pt",
+      "weights_sha256": "b48348d34517b66a7a2d4a886ec2930f91b0d0ef70f98cf3b2ade36308384f50",
+      "parameters": 19072
+    },
+    {
+      "id": "no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-2026.pt",
+      "weights_sha256": "ab06090f8f34129be6aedfc53e9f8863021d56804c8aeee28048391c9f71a29b",
+      "parameters": 19072
+    },
+    {
+      "id": "no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-17.pt",
+      "weights_sha256": "eb7779f9476b59e448cf3b9cf85bcd170e29aaeb57d7f4aeb4b41e7811d3852d",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-42.pt",
+      "weights_sha256": "869f25d51b3ddf3db771828aef63a37be4159f994fce7a353626a89368705119",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-2026.pt",
+      "weights_sha256": "b3cc4dd22b672247db4edd9db8ff50fb66a45024702b571ecace4ae8a8bdf11f",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-17.pt",
+      "weights_sha256": "6b83892c15028deee9df51416269b37a1e4c026e30724ac0d2d78c752dbdb82d",
+      "parameters": 174592
+    },
+    {
+      "id": "no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-42.pt",
+      "weights_sha256": "9ae2479c0ae89399a55f02f3a57017c11c989aa3964ea4358b6ed7746c183243",
+      "parameters": 174592
+    },
+    {
+      "id": "no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-2026.pt",
+      "weights_sha256": "257188e3fbf444bb10a7d47f90259b4c54a473ae9912502d70f97f3405e0bec9",
+      "parameters": 174592
+    },
+    {
+      "id": "family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-32-17.pt",
+      "weights_sha256": "97853ba5014ab9e6d25ea83f7ef05ad84daf75d74de7a5dacd482d45e5818fa9",
+      "parameters": 19072
+    },
+    {
+      "id": "family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-32-42.pt",
+      "weights_sha256": "6615c725a1c8194c6b15c7fb46368e502b2296998b31f36a2dac3badbf436da5",
+      "parameters": 19072
+    },
+    {
+      "id": "family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-32-2026.pt",
+      "weights_sha256": "71b30bcd3892704de540b5f0a949ad4076d788224d328674d7d2654ebcaa3814",
+      "parameters": 19072
+    },
+    {
+      "id": "family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-96-17.pt",
+      "weights_sha256": "fbb9113bd48c641a86079ea1dfcc9f5b781989105c6e5d8f54d189cad6f539b3",
+      "parameters": 68992
+    },
+    {
+      "id": "family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-96-42.pt",
+      "weights_sha256": "2c43bffa9ab03424f2995e499fb94f5ec0fdbbf046a5c9ce7a93dfbdd44e2f83",
+      "parameters": 68992
+    },
+    {
+      "id": "family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-96-2026.pt",
+      "weights_sha256": "3a034f0c15b79ba62604024a64e5053ce6be5955b25ade027e7db796cf0b9cd1",
+      "parameters": 68992
+    },
+    {
+      "id": "family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-192-17.pt",
+      "weights_sha256": "2591b08d2076110166c64493bb7eed76ad8fc00ae546db059d468ec7668b7c58",
+      "parameters": 174592
+    },
+    {
+      "id": "family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-192-42.pt",
+      "weights_sha256": "10fd5d7492bf4a5c4fb82f82958b7bcc9d183d880fa0d4f55ebaf2d9ad62091e",
+      "parameters": 174592
+    },
+    {
+      "id": "family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-192-2026.pt",
+      "weights_sha256": "0c6d73cc4eb48bc215b3f79f2d4dcd3b1e6ad4a629e361ae0cbf22fac9a7f8d6",
+      "parameters": 174592
+    }
+  ],
+  "calibration": [
+    {
+      "family": "iu",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.37627914547920227,
+      "repeat_p90": 0.37627914547920227,
+      "cross_order_p90": 0.10031972825527191,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.5902746915817261,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "iu",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.14827869832515717,
+      "repeat_p90": 0.14827869832515717,
+      "cross_order_p90": 1.1910732984542847,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.1484224647283554,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.7624838948249817,
+      "repeat_p90": 0.7624838948249817,
+      "cross_order_p90": 0.884943425655365,
+      "converges": 16,
+      "distinct": 1,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.8795452117919922,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.3860832750797272,
+      "repeat_p90": 0.3860832750797272,
+      "cross_order_p90": 0.8932079672813416,
+      "converges": 2,
+      "distinct": 21,
+      "joint": 2,
+      "endpoint_qualified": false,
+      "effect_tau": 0.689869225025177,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.6449311971664429,
+      "repeat_p90": 0.6449311971664429,
+      "cross_order_p90": 0.2552855908870697,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.6610305309295654,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.13408443331718445,
+      "repeat_p90": 0.13408443331718445,
+      "cross_order_p90": 0.33237290382385254,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.10166004300117493,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.08837869763374329,
+      "repeat_p90": 0.08837869763374329,
+      "cross_order_p90": 0.0,
+      "converges": 22,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.13348956406116486,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.05767392739653587,
+      "repeat_p90": 0.05767392739653587,
+      "cross_order_p90": 0.23101644217967987,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.11233773082494736,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    }
+  ],
+  "means": {
+    "path": "local-data/h4-hubert-routes/weights/means.npy",
+    "sha256": "16cae2f8cd7b29904180d1600290feda11c3487b34e95b703c132c80707a4215"
+  },
+  "inputs": [
+    {
+      "path": "local-data/h4-hubert-routes/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/vectors.npz",
+      "sha256": "578d4cac34174bd44351224e9118118a6ce4e065ac46028c10eab5bffbd008c6"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/encoding.json",
+      "sha256": "0dc5ba45fee45e2aacb6e6be909f46959b7b380e012f34f323ccdf2503418342"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/provenance.json",
+      "sha256": "32a6bb22281aadc567816eb1d1ace1629855174f358ca3799a677152314f3e3e"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/cal/vectors.npz",
+      "sha256": "90c0f95acdad2a34a4a82754d123610fab8bded186fb1586e122e4736d09bc40"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/cal/encoding.json",
+      "sha256": "1fedaf98efbee6a0d5df4c1bea62919014d4e9ad823c85fb7d0237140d8618c9"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/cal/provenance.json",
+      "sha256": "a6f2377edaf50b12ab7a241e5564cf1a42af2606a241d89ad1e762ba24468b79"
+    }
+  ],
+  "train_atomic_pairs": 432
+}
