@@ -193,6 +193,9 @@ if __name__ == "__main__":
                 freeze = read_json(args.run / f"l{layer}/results/frozen.json")
                 if freeze["config_sha256"] != sha256(resolved):
                     raise ValueError("Model and calibration must be frozen before encoding held audio")
+                timing = read_json(args.run / f"l{layer}/results/timing_calibration.json")
+                if any(sha256(Path(item["path"])) != item["sha256"] for item in timing["inputs"]):
+                    raise ValueError("Timing-matched calibration inputs have changed")
         splits = ("train", "cal", "late-a/cal") if args.phase == "development" else ("test", "late-a/test")
         for split in splits:
             materialize(config, args.source, args.cache, split, encoder, cfg, resolved, expected)

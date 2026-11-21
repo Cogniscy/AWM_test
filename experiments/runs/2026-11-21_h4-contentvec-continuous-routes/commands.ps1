@@ -37,6 +37,7 @@ if ($Phase -eq 'development') {
     foreach ($routeLayer in @('l0','l12')) {
         Invoke-RouteStep $routeGPU scripts/score_h4_hubert_routes.py --config "$routeCache/scoring_config.json" --cache "$routeCache/$routeLayer" --run "$routeRun/$routeLayer" --weights "$routeCache/$routeLayer/weights" --phase fit
     }
+    Invoke-RouteStep $routeGPU scripts/freeze_contentvec_route_effects.py --cache $routeCache --run $routeRun
 }
 if ($Phase -eq 'held') {
     Invoke-RouteStep $routeGPU @routeExtract --phase test

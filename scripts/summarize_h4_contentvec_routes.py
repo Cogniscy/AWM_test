@@ -46,6 +46,10 @@ def compare(run, hubert):
         if directory == hubert:
             continue
 
+        observed_cal = [r for r in rows(tables / "timing_matched_reference.csv") if r.pop("split") == "cal"]
+        frozen_cal = read_json(directory / "results/timing_calibration.json")["families"]
+        if observed_cal != [{k: str(v) for k, v in r.items()} for r in frozen_cal]:
+            raise ValueError("Timing-matched calibration differs from the freeze")
         alpha = read_json(directory / "results/decision.json")["alpha_per_bound"] / 2
         actual = paired_hits(tables)
         constraints = defaultdict(list)
