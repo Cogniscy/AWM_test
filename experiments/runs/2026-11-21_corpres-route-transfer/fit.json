@@ -1,0 +1,1308 @@
+{
+  "n_actions": 43,
+  "train_pairs": 41961,
+  "hold_pairs": 19881,
+  "training_inputs": [
+    {
+      "path": "configs/corpres_route_transfer_v1.json",
+      "sha256": "53c262fae1c3947db63f255ef1bffaea350a9f29f66d9506265d6c65bb178f1f"
+    },
+    {
+      "path": "local-data/corpres-route-transfer/tokens.json",
+      "sha256": "c7f1e6a404fc9663a92b8a452ac34f3ebf316c9525f2097b8a66009e59fbc183"
+    },
+    {
+      "path": "configs/corpres_b1_graph_v1.json",
+      "sha256": "9151f3a50e533c0d54d36ecb8d5857548070440d6e7868018694ae49919d23dc"
+    },
+    {
+      "path": "experiments/runs/2026-11-17_b1-design-audit/tables/inventory.csv",
+      "sha256": "a2c37c7f37b72936c14bf33f0d7177030128c9d613c7edb182576d9277c4677c"
+    },
+    {
+      "path": "local-data/corpres-route-transfer/hubert.npy",
+      "sha256": "a83f365b7008eb843425b2c90780eb4e1696174c5200885f522dfb4659d661e5"
+    },
+    {
+      "path": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "path": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/results/frozen.json",
+      "sha256": "a04452751ce3f5234c01bab4f2b1a4771078c496ec37a15c61ccc744f16c36d8"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/vectors.npz",
+      "sha256": "578d4cac34174bd44351224e9118118a6ce4e065ac46028c10eab5bffbd008c6"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/encoding.json",
+      "sha256": "0dc5ba45fee45e2aacb6e6be909f46959b7b380e012f34f323ccdf2503418342"
+    },
+    {
+      "path": "local-data/h4-hubert-routes/train/provenance.json",
+      "sha256": "32a6bb22281aadc567816eb1d1ace1629855174f358ca3799a677152314f3e3e"
+    },
+    {
+      "path": "local-data/corpres-route-transfer/contentvec-l0.npy",
+      "sha256": "730e668c531cc9d55181dbbb651d5eb10413ef73ac897725a9c9c0d638c30f07"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/scoring_config.json",
+      "sha256": "0e7dcd5680b68947599d339ef34a0422f873b0486945ef2b13a0c7952698493b"
+    },
+    {
+      "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/results/frozen.json",
+      "sha256": "a03f4541dc9688fb5c4ff1506343a910c7fce6ed9c831ce778cad68be417c310"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l0/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l0/train/vectors.npz",
+      "sha256": "c3497360919033ff0bbcf358ed1551d4dd6cd486f11cbd391254990eb9cb554a"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l0/train/encoding.json",
+      "sha256": "063b5dae3c3abc8e36746323c88002aceaf0abf8195cc3ef261cea91813e1e96"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l0/train/provenance.json",
+      "sha256": "73bffc935c9840d2e210f9defb2e19d2768c507b74a09c874e635e8074215d24"
+    },
+    {
+      "path": "local-data/corpres-route-transfer/contentvec-l12.npy",
+      "sha256": "4ae9f941e1c98d0436bc7db3ba7827fc2baaa2c2d507ce36a9b1e0f55d08d4a0"
+    },
+    {
+      "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/results/frozen.json",
+      "sha256": "517e6812c3650576ea89d2f672c28f4c2083902061703df0e7bb51a0ae189a2c"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l12/train/vectors.npz",
+      "sha256": "8a7fe2c9659ee3e836810607fdb646492d9610d8a64cc712ba3072843cc286c2"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l12/train/encoding.json",
+      "sha256": "a09fd02de966bcc29f40e2b654f0a5e26f90b38384f1c6bc806741741c3e76ed"
+    },
+    {
+      "path": "local-data/h4-contentvec-routes-cuda/l12/train/provenance.json",
+      "sha256": "73bffc935c9840d2e210f9defb2e19d2768c507b74a09c874e635e8074215d24"
+    },
+    {
+      "path": "local-data/corpres-route-transfer/wavjepa.npy",
+      "sha256": "65a67a486059c44a7273eec1eec03fca2718bd06085879aa76a4297fbd724e47"
+    },
+    {
+      "path": "local-data/h4-wavjepa-routes/scoring_config.json",
+      "sha256": "b73845bd731c646538a9f1ca8355073c671fd373e69cbd99d88e840ef52062fe"
+    },
+    {
+      "path": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/results/frozen.json",
+      "sha256": "8ba8a4047fb639e596c7a775f5ebad97407f472311387460f3bc50995687dcf5"
+    },
+    {
+      "path": "local-data/h4-wavjepa-routes/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-wavjepa-routes/l12/train/vectors.npz",
+      "sha256": "acdb3959375fb4c20071f3c82c19a4528da2250d252b2b908b49393a84b31467"
+    },
+    {
+      "path": "local-data/h4-wavjepa-routes/l12/train/encoding.json",
+      "sha256": "aeb1e5de5a1e9af10f4379de2141948f55f518dedbb5800d32d3e3152e73b3a2"
+    },
+    {
+      "path": "local-data/h4-wavjepa-routes/l12/train/provenance.json",
+      "sha256": "ddb1d902f87c219ab0e086bb33d7adce165481865ac08d2f82a7c0192d4a48a1"
+    }
+  ],
+  "models": {
+    "hubert": {
+      "dim": 256,
+      "jd_actions": 9,
+      "jd2_pairs": 432,
+      "readouts": [
+        {
+          "seed": 17,
+          "path": "local-data/corpres-route-transfer/weights/hubert/readout-17.pt",
+          "sha256": "985644962e5e68cdbbcdef2d98d8836544c652f5b287d1a9302c96f1849919cf"
+        },
+        {
+          "seed": 42,
+          "path": "local-data/corpres-route-transfer/weights/hubert/readout-42.pt",
+          "sha256": "5a9c551ffde118d44dcd20224734ce6e32b4bc836c2b08299a002b47bc2a533a"
+        },
+        {
+          "seed": 2026,
+          "path": "local-data/corpres-route-transfer/weights/hubert/readout-2026.pt",
+          "sha256": "bfa39901fd77508abc08e6bbb35339bf9a1b1e9b48676763d956674a1be324cb"
+        }
+      ],
+      "operators": [
+        {
+          "width": 32,
+          "seed": 17,
+          "parameters": 20160,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-32-17.pt",
+              "sha256": "f8e21b3010305483f06e326d98a2473e0a73f8762fdc94385f918a8ab7d5b5e9"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-32-17.pt",
+              "sha256": "22fec78ae50c7f19bb7767ed2350dcc48d80bf427d00ecf2a57b096b9b3671a9"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-32-17.pt",
+              "sha256": "0a89d48633c14bc9eeb78ad119b682e430f745a9bcc9374ea6c8edf7608f17f9"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-32-17.pt",
+              "sha256": "1c1f36fba4a0234dc1f1396ff60634b7c97576ffb45d143b21f1caa2a973794f"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-32-17.pt",
+              "sha256": "8b23931d45a4ea8865c73c53749759a293a88206a3db9a25e3835ba4e8d8f71d"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 42,
+          "parameters": 20160,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-32-42.pt",
+              "sha256": "015a7aab876b9d8a55c63df5053967b3a533326feabcb6bccfa43c56687af053"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-32-42.pt",
+              "sha256": "5816bfc8287f0d89add3579785940a2d614792bc8607912f6d1be3f0f91cb06b"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-32-42.pt",
+              "sha256": "f84c2a49a78ec555616e0019eb30ed75bd83daf833fea13c9e9d2338da6aa3ff"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-32-42.pt",
+              "sha256": "1d96622d2d09d6f77a40be60798ab1fb5364aabdfb5fe0696bcf987c3c5b9380"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-32-42.pt",
+              "sha256": "d30901a09a346184cb5ec2f4b8ca0554e296966b8ed2f532a1afe72cb1fdbe98"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 2026,
+          "parameters": 20160,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-32-2026.pt",
+              "sha256": "77e62f704c8217ce669da6c0f95a1299b568ddecbf084e336f55cd1d2d6ebdc3"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-32-2026.pt",
+              "sha256": "0bf21bd1f4db5250c7e35a604e41387ca2acd67cc2328b3bfbf2cf6e7655c68e"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-32-2026.pt",
+              "sha256": "85ce5be1081ae1acb343b49e70f874c1ea879f7bd684439069b5ddd77a23c58c"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-32-2026.pt",
+              "sha256": "d5fd56e4c53a1ba973f532c26de7cf352ebc412368b813d26bbe60b31042e705"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-32-2026.pt",
+              "sha256": "5ab607401d40f1f285fbc133a0b28672d86e5b9bc8e969b97640d6ad0973b63a"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 17,
+          "parameters": 72256,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-96-17.pt",
+              "sha256": "971a7740d0fc55a21300007a59056ae64277a9e5b1d21d2b7beb1716b2a7a17a"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-96-17.pt",
+              "sha256": "cc63e6e6566e078fbe147060d6edabcdf66a8d553a066928a24db2d2d954582a"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-96-17.pt",
+              "sha256": "df568f9f71aad185381e008f1bd23b495d88bb2a2d292d26865d41f2e311a966"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-96-17.pt",
+              "sha256": "1d07b8a7f15bac2a02854baabf35d6b9f824bcb841668dcbdd53e5ca3faee2ae"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-96-17.pt",
+              "sha256": "48675a8e8c64b310785406473f1fac67aa0bea1d906ad5503f606f08106c15a2"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 42,
+          "parameters": 72256,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-96-42.pt",
+              "sha256": "2d85b6c0015563e97f0710da8bfd2818231c15df41f2aa91196501a71577804a"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-96-42.pt",
+              "sha256": "be736e0bec99c01944730913eadb2aeb8b694d4bb1f86b0e068e58153258fa6b"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-96-42.pt",
+              "sha256": "a25080d439a10687b7476b9124f17ce08012fb460a9dc8be7c21a0aebbf6230c"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-96-42.pt",
+              "sha256": "038c43bbe2abe12beaf14c64bb868fee75dd900c55b25e9ad8ada0594292cb0c"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-96-42.pt",
+              "sha256": "f704a5ab887fb77a08bc9cc48f851081db6d12ccab0c876bb001d33d2e367f57"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 2026,
+          "parameters": 72256,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-96-2026.pt",
+              "sha256": "8b386b9b4fd440fd364ec82f05f77b8e9835979a480a9e473eb4fd0b8f2e1b8b"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-96-2026.pt",
+              "sha256": "3122392455064e66b3b0cfbc4339c2fb84522023f0b69640b53d19bf3e3f7924"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-96-2026.pt",
+              "sha256": "c462868d5ede0701e94989c4d59d99c8cda30e85c0c2ff8a4ff1110ec6fd248f"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-96-2026.pt",
+              "sha256": "5c12c52d3dd99954598a13992a109fa0af6eab0df2c72a2759819eea95ed651c"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-96-2026.pt",
+              "sha256": "8ea1c42c5416301f2d0d6b006de48afbde28a8263a13865f8a0fa0d41f29d0a5"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 17,
+          "parameters": 181120,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-192-17.pt",
+              "sha256": "d3815c5294dffe3b3b7a9bb389311064539ccee85a8719b41676d66a021882bc"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-192-17.pt",
+              "sha256": "a3503fe5800dcdb3e242465ec9105cc9c986ffea29e52baf38aa4b5d701d9c60"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-192-17.pt",
+              "sha256": "923a85232053fe062b42192a33e7b5d0f1ef3a635175556ed3b6c3c2ae2413f0"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-192-17.pt",
+              "sha256": "475688bdc27739e22e6f3bbeff0aab8979887e434b36ec842f966413a20de0ea"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-192-17.pt",
+              "sha256": "e24d5bbb67ba804d8938e700938844e40c7fb55f65bd21cbe8d98bf3d572cd65"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 42,
+          "parameters": 181120,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-192-42.pt",
+              "sha256": "fdb4282230a33bc10fed2b272cc6799c64f5bea1c822db81b88829979e81093a"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-192-42.pt",
+              "sha256": "7de67f44f725a6e18fec57d2e784a82f0d27fd2e498c78bc2c323fa7a830fdc3"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-192-42.pt",
+              "sha256": "b0cef13e51fec23135ad4fc723e68e1dbcc15463df8adf024400398b37dc05e3"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-192-42.pt",
+              "sha256": "5e733ac4396df20ff181ddf2fb3beadd834490b4f87f5f19080b948ce5779530"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-192-42.pt",
+              "sha256": "5839e8522070e9b5def2e2b512568c657ed07ba5e18c1990e415712d2a459b1a"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 2026,
+          "parameters": 181120,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-command-192-2026.pt",
+              "sha256": "59a48a13665d2ab67b02960fa8e99b6731435e20cd7d804ad1040fb744aae907"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/corpres-no_action-192-2026.pt",
+              "sha256": "a9130e7599d77cc822b7ee2395148734fc4143d4d5a73d4ff8b386e9a422781e"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-scratch-192-2026.pt",
+              "sha256": "405cbea37812a0d289b5a2e400c82ef854b748a6105d0e5809e914600be01bd9"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres-192-2026.pt",
+              "sha256": "5c3b8e9d9b8cec556dae25b63cf25a0364b8e9f7a2e8f86888fbc5327fc0295c"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/hubert/jd2-corpres_no_action-192-2026.pt",
+              "sha256": "c62d0c32d10311e99292783709bcd883f1e4d09a818c1bb5709cbcf3405a96c7"
+            }
+          }
+        }
+      ]
+    },
+    "contentvec-l0": {
+      "dim": 768,
+      "jd_actions": 9,
+      "jd2_pairs": 432,
+      "readouts": [
+        {
+          "seed": 17,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l0/readout-17.pt",
+          "sha256": "ebdfd8df2726f64ff2c298a9997ffa8fa46cf0de60d78c62541b041e24bdbed4"
+        },
+        {
+          "seed": 42,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l0/readout-42.pt",
+          "sha256": "5a093c0c5206fd0ce178fc2d576ee307d894897155731f673c4e378361142300"
+        },
+        {
+          "seed": 2026,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l0/readout-2026.pt",
+          "sha256": "424d9177b0ad4f34018a4eaffbcd818c8a49eca47f638cbcd8e71482cb089f0f"
+        }
+      ],
+      "operators": [
+        {
+          "width": 32,
+          "seed": 17,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-32-17.pt",
+              "sha256": "2a4afce835fdc7578fcf1727e47de71f0d7f2ff3ecff0da97ec6e344925571e8"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-32-17.pt",
+              "sha256": "fcc60e2e3e798cb5cc0fbfa7dfa02937953d0fa1d719adeada9a09020d73ff6d"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-32-17.pt",
+              "sha256": "87db79a33279927ec9834c47774f5e38777296af3642ef8b5a6319bdee9dab82"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-32-17.pt",
+              "sha256": "d1fee6db43159e29a1b6f7a276cade2851d35647610b61044d71f3de95e2f615"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-32-17.pt",
+              "sha256": "0df9b6ba50d45b37fb168120fb2156ef34f76d578b401794b12fa80bccd2b857"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 42,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-32-42.pt",
+              "sha256": "ac94b9e51651fb7ec13a548844c8e6749d515fb75873e53a82e4318f37bd3235"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-32-42.pt",
+              "sha256": "a3338acd91238f58772b1129a8d749a7f764650979d84499bf995bdf11fcb9dc"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-32-42.pt",
+              "sha256": "7bdc470989e7d00a37ef1bcb346ac5ce6b7970258ad581e1022fee719d17a1b2"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-32-42.pt",
+              "sha256": "d7dc0db0b6a53751a6dcbba87702a2a0fbdfdd9c22b097f58723bb38635bb85a"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-32-42.pt",
+              "sha256": "641181b949a65e62a4ee8c3c290dc66c02ff27e9e36ee7b530869f5930630e7b"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 2026,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-32-2026.pt",
+              "sha256": "4001db9d6086a4f7b5532f966fe556bbd63c7fead50ac0e71109bd7052b17f72"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-32-2026.pt",
+              "sha256": "3e5180c4b1e204c94abf620f6416202088dbed9c9b68eaa8e87492430956b52c"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-32-2026.pt",
+              "sha256": "9a5ae9c2d2248051ac1cd713459d9102e29a49f156ffe051f6094833440eef0a"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-32-2026.pt",
+              "sha256": "130696a9916cb4b48092b563062bd66ec6a9cbbc342ce728918942bd41765ec4"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-32-2026.pt",
+              "sha256": "46debeda15f5b57f1d021e02d3f481d287d857ee3a22af305bd349765571ac81"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 17,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-96-17.pt",
+              "sha256": "198bf8d6bc300a456a0a9f494c3e5cd66f1946a99a1f290bc0da5d69ae994bf0"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-96-17.pt",
+              "sha256": "0af55fd12995e42767cf48feff72fa201b1e341575f527dd9eabffb3df74ee60"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-96-17.pt",
+              "sha256": "f1beddfc278c7cae3dd74a55191231bbeb1ef357dc475a45d5a2a6d24ecab73c"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-96-17.pt",
+              "sha256": "e7c6f2167b3bdcd781ef0a0a623376e7e779cf173f0b4de7935817f27921c0d2"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-96-17.pt",
+              "sha256": "3e92ce82510e98f57443d1ce56beb1c48db901e388ed20f49ff24a79bff446de"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 42,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-96-42.pt",
+              "sha256": "5486d8d75476fb5ff6ead5600ea300e73633faf665d05910a5ae0efac1dc68be"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-96-42.pt",
+              "sha256": "69974af0cd271a0b4b34fd36494dfbd67ffc43e121962d5ca95ac540759ed516"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-96-42.pt",
+              "sha256": "792cd2aa37f6eb75c4702da9d0cdceedc6a93444c080561b80d879313f9fe9a4"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-96-42.pt",
+              "sha256": "c105997d3291cefb6781fdf1edf0fe6005683b6ab749785a06f90792fd7c57ea"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-96-42.pt",
+              "sha256": "05d46ae0ddc4ac45b03031f5e02904ca8b144fc42d146a36ab56048fa8b88731"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 2026,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-96-2026.pt",
+              "sha256": "20fa28a72bdb24317532587b4b91e9cb5a42037d3b5705933c8c7959127fdb18"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-96-2026.pt",
+              "sha256": "e6b41a624a39154782268cf5fd51a7089b0e57a5ea55812728b6e1c2ced8a496"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-96-2026.pt",
+              "sha256": "a3d90d7cb91cb495ea3a06b1341e3f31d714f672ace2a8d5979da385b20a292b"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-96-2026.pt",
+              "sha256": "63496497da8b694c0acd679944ada12973b42e220181dff909a997c696f28019"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-96-2026.pt",
+              "sha256": "3f40b184a04969153c5417ad1010af98a952c0507db160a194291295b9821af0"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 17,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-192-17.pt",
+              "sha256": "a96b05f1497e1bcd97af1a6cdff771e86825ff2f7da17fadf681ba779f919533"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-192-17.pt",
+              "sha256": "080ef120f8d9b7e4fe56315e0051c2ee49791e79851dc4589583aaf0149c5559"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-192-17.pt",
+              "sha256": "9c696978ef69d7e09a39d2af181977ec674449301411bf608789057497d3b029"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-192-17.pt",
+              "sha256": "705c019d79f7900c803601ffd785c899ecfdcca8622e966e112c14e3e32f7030"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-192-17.pt",
+              "sha256": "06991377011adbc4c881e0ae3b0eaab38b45d42dccf108e54be5b7806510bf99"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 42,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-192-42.pt",
+              "sha256": "222e95ab7c5ae2f044b6195ba5b781528e98d2ae9d36a367b3cee9a3c20bccd2"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-192-42.pt",
+              "sha256": "b198ca10871e46f0c59eecb3dbd2300552dbbb590e28e4e73d5d22874e00c85a"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-192-42.pt",
+              "sha256": "a7661b0707eeb9526941159529a9b33a24b686bad8768c3d09c7568550a3fffb"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-192-42.pt",
+              "sha256": "fc9077bda5e878af4aa2f1103f43d712d061ba24d3439b90b53719245f33fe79"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-192-42.pt",
+              "sha256": "e2842cdf686c7154bb15cfafccaa14a68296261412325d9fbdbd6e961da42ad0"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 2026,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-command-192-2026.pt",
+              "sha256": "bdbfbe02f2faa365c2e797f85136a99d88499c030200fb05f816f2926e353819"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/corpres-no_action-192-2026.pt",
+              "sha256": "54258cfbd8cd49a2d85a63255226ca6704e3cde16f4794a5ddeb8fefa3b62fb5"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-scratch-192-2026.pt",
+              "sha256": "710ab30696138bf5df4dc4a2200bb3acd0639d431743fcb68bd50cf932b6b2be"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres-192-2026.pt",
+              "sha256": "019e457131dbf43ad6cef77bc36b92045972206d42df0cb125b9f5ebcca167ce"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l0/jd2-corpres_no_action-192-2026.pt",
+              "sha256": "74efed498076c4c8fdd0e93d542f7f9c36c886c1404c07c7121bce42a901a30d"
+            }
+          }
+        }
+      ]
+    },
+    "contentvec-l12": {
+      "dim": 768,
+      "jd_actions": 9,
+      "jd2_pairs": 432,
+      "readouts": [
+        {
+          "seed": 17,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l12/readout-17.pt",
+          "sha256": "26a8aa25b566c01462917fbb6c422f4b921fbe03325330d43071aa68ab108647"
+        },
+        {
+          "seed": 42,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l12/readout-42.pt",
+          "sha256": "7185795de775f2270e88ae303aa6120ed55c123df0b03756482a26e94091bcea"
+        },
+        {
+          "seed": 2026,
+          "path": "local-data/corpres-route-transfer/weights/contentvec-l12/readout-2026.pt",
+          "sha256": "cf754d1d6ee4b5738997c58aa8d0023ef2e04f852619bd675b729753fca710c4"
+        }
+      ],
+      "operators": [
+        {
+          "width": 32,
+          "seed": 17,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-32-17.pt",
+              "sha256": "c99ca227ed79d8d202e700017ac0ec7c7a3cff9fab282f0cc2a1f4ce819b6ded"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-32-17.pt",
+              "sha256": "1a1e17289afc6ec1d7982f55a4cd670947cf5f9fe9a0451d921d4b6d95ae67e7"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-32-17.pt",
+              "sha256": "e78e695204820315d4fdd1782fd557c72245e2bdef8604f30a3049cc93daef8e"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-32-17.pt",
+              "sha256": "82e0bc733e81f602aff41d9d3765fc1db75665b0faa619b200cc2bc88900fce5"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-32-17.pt",
+              "sha256": "58accb7b6ce0f6a5e107833530ac5acfa8701eb42d54d3a2b07c1cabf71dd221"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 42,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-32-42.pt",
+              "sha256": "d999a0cb295ec51ecadabf9251fdd5d3e3aafc8bafcd5b9f88cdf489f9ed19b1"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-32-42.pt",
+              "sha256": "0731047352d8b5fa7e50f8554178e71f65263e2bbadb187bb2aa90714f806784"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-32-42.pt",
+              "sha256": "7c9a4c817eb11819559044ee9d12e9fbb4ea2d84ffc86a18aec9d26b8cd1a964"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-32-42.pt",
+              "sha256": "f4abc2576b3d66cec80e529ffa75e8995be120496c168fbbbaa536f6f53a0caa"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-32-42.pt",
+              "sha256": "663cc5555e0c38fea1152841508a36e96b79666c0d8f1f3265ea458484915ff1"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 2026,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-32-2026.pt",
+              "sha256": "dc1187bbce9946686eca2123b4419f7c68a601bc0adc7b429da89198be838de1"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-32-2026.pt",
+              "sha256": "f8ab0de699a22ce767fb09f17d89d54083c5092f86bb1ac35087197ba8d25f4e"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-32-2026.pt",
+              "sha256": "c2b169cef5b489cc8bbd14fc5305a26da602a7538ebf77e0c1cfef0f45f717d0"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-32-2026.pt",
+              "sha256": "64a13157dd04b168155e736ea73a946ac9339c89ae7d10737c7e807a469b8a2b"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-32-2026.pt",
+              "sha256": "03cad44f6548c60086f65e075efa6e949b90a69f45db9c7f70744a159d0c7272"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 17,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-96-17.pt",
+              "sha256": "74df4c550b2fede510d4550bbc1e94d6997a964bc992da767ae4510f3dcc8e83"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-96-17.pt",
+              "sha256": "0ebcfd014154c0b1fbb251601e75fb60c7ee39bdbe304b6f786d766a99d8efa9"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-96-17.pt",
+              "sha256": "506e545006f51c5a85d55263cce3311c62ebbe5d5d7dbc78c24298d83c524e52"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-96-17.pt",
+              "sha256": "f7892ec9c4c8a88ce5b7285853e9b461c1669bc1b1386ce51cd7eae8a6aa5a24"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-96-17.pt",
+              "sha256": "afeaff3ff4067412a1311db7f6dc7117e8d5bf6b6b6f3dad2407d264a9936b62"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 42,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-96-42.pt",
+              "sha256": "2dd42845c61ce59bf2b853fe872205adee266476de4be6bd6e2d87750cddac7f"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-96-42.pt",
+              "sha256": "335c44b52d08014028659e3a2494a70a2e26f18bc8cf4a5888ea3568de771b02"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-96-42.pt",
+              "sha256": "2f9a1e72e77488a998390b2b7b668bb3f465ae911b0aa8b1256c4a5fa44ada01"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-96-42.pt",
+              "sha256": "942c440de6d75fff37808dbb4ee1fa3f183f7ffc8c649e1dc474cdf0e75700be"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-96-42.pt",
+              "sha256": "17e5c796c5ba4daad404d7013829278795d1b0aa68172ef91662b9dea1da0f36"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 2026,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-96-2026.pt",
+              "sha256": "3892dbe120f1a70df769b63503a201b8213481874516ed1a2fde0c631e266904"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-96-2026.pt",
+              "sha256": "f8ebbdb502cabd62cb6042d990230deebe847f71c3231f8e60c790bb705bba00"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-96-2026.pt",
+              "sha256": "87bb57d9d39e357b6a2bf80bad064fb3dd23ed2205a657f04073e464f5f9a900"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-96-2026.pt",
+              "sha256": "88276f303c288015e2415555191520dc6c0493a1ec6141d246cb7ecd5f1b8e34"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-96-2026.pt",
+              "sha256": "29146a0805677ed413e4b5075da250ab48d1154b1600700ce5d1746620e68716"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 17,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-192-17.pt",
+              "sha256": "33ebfafff3bf841e73c09bcf2595d24701362b51e1420d91fe5cb110626fe60d"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-192-17.pt",
+              "sha256": "38a9f99eb93a2dff377a5a4953130a4237ce7acc9246a0d69ced347a8b6ab27b"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-192-17.pt",
+              "sha256": "8933f77bd8c807870f0b8331fb2d75818a5e8896abceda72d5ee4335c594af78"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-192-17.pt",
+              "sha256": "3223929242e5e486d672151c36a0e7d86ad477bf49bc030db8690f9aee21d7ee"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-192-17.pt",
+              "sha256": "fb7767945adde6e9cb2aab2551910cb4545b554e9d10f4feec57c42f918bf9e9"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 42,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-192-42.pt",
+              "sha256": "e660c6421eb782f79d4fdf9c80e4cd92dfc8b73abfae05c2c0a63fd510288278"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-192-42.pt",
+              "sha256": "9a02b206c9d27039aa5aff9334a593ed121abfc9b1331cb5ec44bd86964f6b05"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-192-42.pt",
+              "sha256": "0a0489f1a0d335fe1e0870aed5d5cf974a766c0254128da9e2e92f34af06b1ec"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-192-42.pt",
+              "sha256": "31741f8cfd0102c4d462fa25d3c96d470d9bb3e6c3ac61243157611e33416ace"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-192-42.pt",
+              "sha256": "1dd9ccfd67df72b1f8c307c7c88e0984c92a280050aa6db6165ca4a82c5526f4"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 2026,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-command-192-2026.pt",
+              "sha256": "778f2dc30f220dce40b992178c08b6360582fb979058ac7de3169db8911fa6c4"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/corpres-no_action-192-2026.pt",
+              "sha256": "df865058e5d71810182531dac2e492a8234dd4571b3e36cc45f5562ac14425d7"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-scratch-192-2026.pt",
+              "sha256": "2cd2445892719f5c93d34c4302952f7d194f9f11a6197850e1359774872f05b0"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres-192-2026.pt",
+              "sha256": "781781695461b5b0bf05d1539be989f70958fd2b5536f74914a62fd4e829f3fa"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/contentvec-l12/jd2-corpres_no_action-192-2026.pt",
+              "sha256": "71527ed288d91cbf1f8c527e737c381d0b1a80d9edf43919fe62b53cb04b7c89"
+            }
+          }
+        }
+      ]
+    },
+    "wavjepa": {
+      "dim": 768,
+      "jd_actions": 9,
+      "jd2_pairs": 432,
+      "readouts": [
+        {
+          "seed": 17,
+          "path": "local-data/corpres-route-transfer/weights/wavjepa/readout-17.pt",
+          "sha256": "1a0043d86e81e41ae735efbb7832f1d63887bf3d2d5ce72c838e3962a772000e"
+        },
+        {
+          "seed": 42,
+          "path": "local-data/corpres-route-transfer/weights/wavjepa/readout-42.pt",
+          "sha256": "bb1ccfdbba237bccddea08c5f47c183790a5dad421f408b962d6c41103472b9e"
+        },
+        {
+          "seed": 2026,
+          "path": "local-data/corpres-route-transfer/weights/wavjepa/readout-2026.pt",
+          "sha256": "b86166da729e6174771746d4ef76276e2380478e8bc495ca26d22a5b62b0c784"
+        }
+      ],
+      "operators": [
+        {
+          "width": 32,
+          "seed": 17,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-32-17.pt",
+              "sha256": "829d15da5ad8afe5230d2daa914d366f5061b70daca360e6c93179b95a3ea307"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-32-17.pt",
+              "sha256": "4ccdb7bc239d8204b072e40e21eeebe3921db876c68cbe315c03a082a2df028e"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-32-17.pt",
+              "sha256": "b56b774e7630b6008db402db118cb8496932e77d2b95fd2fc0d5e8b3fd8d7d6b"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-32-17.pt",
+              "sha256": "da58514cf90fa06f2eaca7c631f2729ea97ce5f1686e02c517f2e9536ef324bc"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-32-17.pt",
+              "sha256": "27d91a6deaeb8fef31e39549d45e0e930dabcfa47559472f9e08ca62456eef25"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 42,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-32-42.pt",
+              "sha256": "33a372901f32bedb44eb258f9914e570762043ecc8680feae849db8829bfd1a9"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-32-42.pt",
+              "sha256": "e94a473242abba4b097fda4176295da658060424ac40ce2072714086c8f61092"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-32-42.pt",
+              "sha256": "a38542a81fd9b226df6200d25657b0fd3f02f34e210d8d81805ae768fbb2a1ed"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-32-42.pt",
+              "sha256": "82e73060298df44aa5e1d343ea089973a4677a354cdbc18b29c357022c09f37e"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-32-42.pt",
+              "sha256": "ab5c770e6192be2be188ac14b13c3e3733a403b99166e4ea105c6cd58eee03f5"
+            }
+          }
+        },
+        {
+          "width": 32,
+          "seed": 2026,
+          "parameters": 53440,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-32-2026.pt",
+              "sha256": "6e6b02522b0d4512dcf874f807e6e2dc4ba0b6b73b2b1616648c0b29a54347e8"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-32-2026.pt",
+              "sha256": "8f286c01f51198f088994ceb23db80da1f2b2ab73aa32194c4aedbbd777d1be9"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-32-2026.pt",
+              "sha256": "8710a24e15842434ab5bc19f6f06d7b0811c2ed7c321df80fe069349bd1a1665"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-32-2026.pt",
+              "sha256": "a7d7b3cb69c5a1b968cd9dfccb89b35c2d57e719230d02161d780ae51f6be732"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-32-2026.pt",
+              "sha256": "fa2705361c29aa45ce07318ae0a1aa0040ff2568635cb97e99820af1e0da2a9e"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 17,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-96-17.pt",
+              "sha256": "7fe44882084bef22ca64e8b7ea986fc5716b3451d1880a99bee85ef25bb32373"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-96-17.pt",
+              "sha256": "98971e6e9281ecff3e50d078c4f589c747ec0c2f7829fde2a7c7d310cac50680"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-96-17.pt",
+              "sha256": "f0ab3c91b56777c40fab819be1966ec47ca40512da7b93e7f50e39c48dbbc510"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-96-17.pt",
+              "sha256": "e3631e20aab45f4f10de5970f16f6d2562b2de1a0ae69c9f01cfff5d9f6a7037"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-96-17.pt",
+              "sha256": "2efb32502e63e148a98558ff85744ad39665d1eafe52bcab61cae20499e76dbb"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 42,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-96-42.pt",
+              "sha256": "b4cdc2e3e730fba04bd27f7777d6f9b2591ccb0808dfd76c847e812e17136501"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-96-42.pt",
+              "sha256": "04a7a438324f3e4d7b9aeb79be9ee9418c1669c1337e2b10b8b4842bfc8de921"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-96-42.pt",
+              "sha256": "2649d075c522ac39c20495a919ea2fdc9bef90d75bf3ed6440fc22a263a04f53"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-96-42.pt",
+              "sha256": "6e693a5aa40c5703357e7f45e9681b68d87542a4dc9cdce74b63ab2153e17e0c"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-96-42.pt",
+              "sha256": "bb2a7455fa271463a2d3a7df983a181e40000ba240d1f3f2b75b7f4053f4998e"
+            }
+          }
+        },
+        {
+          "width": 96,
+          "seed": 2026,
+          "parameters": 171072,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-96-2026.pt",
+              "sha256": "66e3cb60b8810a679f5ebd19e14b794244a55abd5ccf631e3f4cfda70e71a1b1"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-96-2026.pt",
+              "sha256": "ba2b5f8949a2b8310c216c9440595296533b0fcca1f0e716ba6166706ccdbad6"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-96-2026.pt",
+              "sha256": "3d4df5a8eb1c963d9180ae37ae99369371f604c1a0bb62e73a60fa1348327977"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-96-2026.pt",
+              "sha256": "a33155efecc69c87b9a33245dbd0468e60eec67a6f83fb85b87fbe5343b55987"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-96-2026.pt",
+              "sha256": "0aa9d0dc19e06d070f8007e295d2798a4c914ddb18c6a0f1df233b85c6485f76"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 17,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-192-17.pt",
+              "sha256": "5cf3f82ce72c4923d74d93982e635f6847b21d4227c1355235e03deb4e1a7f2e"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-192-17.pt",
+              "sha256": "9a7c24edb32f493597964bab6e9b172a81d7627ed7fe87bacc748c54ab2aed0f"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-192-17.pt",
+              "sha256": "1e94994cbf4b61ee076f320733937ccaaa4ff20e17a7ba4c79b561880c107dce"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-192-17.pt",
+              "sha256": "53b439b990cb33d249216d987d3ed3a491fc16a3bca872c3ca853b6714e01b26"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-192-17.pt",
+              "sha256": "39982bdd99fcb07f004fedab8a058f8e37b19f9c377b965aaa0b02cfbd65e129"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 42,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-192-42.pt",
+              "sha256": "77a6c8e67d27082ab79f1a71081b86907b302edeb8673501d215617bf0f6d98f"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-192-42.pt",
+              "sha256": "5dc1cdee0e1fdf62f725dcbcade7e1319a575b0d3c06680cc69246aa830b931d"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-192-42.pt",
+              "sha256": "bb0ece52e73217e2d9ffab7d459e31792ae3f878f605e3be47fbd379ef885dee"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-192-42.pt",
+              "sha256": "143ff47ba67851d3ce1fb41faea497e93ce3900632010567e71ec94f930dbe35"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-192-42.pt",
+              "sha256": "a527e1e25ec262e92e996ca3d61602ddc9dd4880fb4a10de2bbc73b73d93cc9a"
+            }
+          }
+        },
+        {
+          "width": 192,
+          "seed": 2026,
+          "parameters": 378240,
+          "real": {
+            "command": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-command-192-2026.pt",
+              "sha256": "c15a347562a1cb515fdef44ad4f3d437435a9d98b0d3f51459cd93345c166dd4"
+            },
+            "no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/corpres-no_action-192-2026.pt",
+              "sha256": "83d721b075b87748fedcdc56e5e654fd5e51312e67b628e2dad41760a24bb5ea"
+            }
+          },
+          "jd2": {
+            "scratch": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-scratch-192-2026.pt",
+              "sha256": "1e95d6171f1bc1e9fbaa5f5cce950e403f618610ee0b86fa466ab98cdbd86dfe"
+            },
+            "corpres": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres-192-2026.pt",
+              "sha256": "c28a96ddc05e2d6b67c3fd2d003fb6c8fb171f92ea9c9b0591210c614fbd81c0"
+            },
+            "corpres_no_action": {
+              "path": "local-data/corpres-route-transfer/weights/wavjepa/jd2-corpres_no_action-192-2026.pt",
+              "sha256": "2b3ba6411ac77c1235e5b9a34fde67d6b4afd7493d35093a2199eb1f1eb00121"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "route_sources": {
+    "paper/tables/formal_transition_catalog.csv": "5ed5037cd3d3f93fc89b3c67c1f6c06ff2b9bf0ee56256a324e44e343b8a32fc",
+    "configs/corpres_b1_features_v1.json": "98083f5a51d37b99cc09edfff8444eedafd07ddc37c0fa7638dca4c49452fe62",
+    "configs/corpres_b1_graph_v1.json": "9151f3a50e533c0d54d36ecb8d5857548070440d6e7868018694ae49919d23dc",
+    "configs/corpres_b1_benchmark_paths_v1.json": "c039e3a5d94ec4c457adc837e6be6c3e44dee8aea9fcc764ca0845840f813bdd"
+  },
+  "pair_sha256": {
+    "train": "d743d72a6af8739517a2f24049f2a4867558c9b39e6f04572376f1168c5fcf65",
+    "validation-1": "7d20f8e22a58a5e79aa91d10cfe6a67cbdde19f1b5a9367beb3bc938fb26b935",
+    "validation-2": "0a36850557f0958939a2d839dda3ec17f38a5b6f99602d8153d64dcdddca596f",
+    "validation-3": "b5712e68b288d8274a90be7df76c7ad61acf6ef6f766115161d42cf82d9408fd",
+    "test-1": "48cd319488d70deabf065e22d6121897d598e96505d551e00513e4e3b2201595",
+    "test-2": "d5ef7bb02d3f7a2da00d640d4e07dfd4d52a915875ace8254a4a41b90dd8388b",
+    "test-3": "e3db6c8ce2c42ac3b56c79d17f25c17c929b1e4991049539f86bd6fe7fdd2aac"
+  },
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T19:52:30.741178+00:00"
+  }
+}
