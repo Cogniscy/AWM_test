@@ -1,4 +1,7 @@
-param([Parameter(Mandatory = $true)][ValidateSet('preflight','development','held')][string]$Phase)
+param(
+    [Parameter(Mandatory = $true)][ValidateSet('preflight','development','held','report')][string]$Phase,
+    [string]$CodeCommit = 'HEAD'
+)
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Resolve-Path (Join-Path $PSScriptRoot '../../..'))
@@ -37,4 +40,10 @@ if ($Phase -eq 'held') {
     Invoke-JEPAStep "$jepaPrior/reproduce/timing_matched.py" @jepaScore
     Invoke-JEPAStep "$jepaPrior/reproduce/diagnostics.py" --run "$jepaRun/l12"
     Invoke-JEPAStep @jepaEncode --phase matched
+}
+if ($Phase -eq 'report') {
+    uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_hubert_routes.py --run "$jepaRun/l12"
+    if ($LASTEXITCODE -ne 0) { throw 'Speech-JEPA figure generation failed' }
+    $jepaRevision = git rev-parse $CodeCommit
+    Invoke-JEPAStep scripts/record_h4_speech_jepa_routes.py --config $jepaConfig --cache $jepaCache --source-run $jepaPrior --run $jepaRun --code-commit $jepaRevision
 }
