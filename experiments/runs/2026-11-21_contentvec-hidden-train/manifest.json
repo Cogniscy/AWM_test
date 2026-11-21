@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_contentvec-hidden-train",
+  "created_utc": "2026-11-21T09:22:17.149699+00:00",
+  "kind": "training",
+  "status": "completed",
+  "code": {
+    "commit": "2bee35a0a5128adb27b861ceb99d7fb32ef1c852",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T09:22:17.147698+00:00"
+  },
+  "models": [
+    {
+      "id": "contentvec-legacy-500-768-l12",
+      "revision": "innnky/contentvec@0e23fcd",
+      "relative_path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "id": "contentvec-variable",
+      "revision": "hidden diagnostic v1",
+      "mode": "variable",
+      "relative_path": "local-data/contentvec-h4-predictor/variable.pt",
+      "weights_sha256": "851a41837a70a37d2a8d482ea53d7bc85bca1e88585b63dcac12abbfe340c746",
+      "parameters": 98708,
+      "train_mse": {
+        "001": 9.010462235892192e-05,
+        "101": 0.00022267638996709138,
+        "011": 0.0003215403121430427
+      }
+    },
+    {
+      "id": "contentvec-no_action",
+      "revision": "hidden diagnostic v1",
+      "mode": "no_action",
+      "relative_path": "local-data/contentvec-h4-predictor/no_action.pt",
+      "weights_sha256": "1d452e9b8ed08de883bff2aae582808946d87e97db0370fb58bb4be7f848ae2b",
+      "parameters": 98708,
+      "train_mse": {
+        "001": 9.68042149906978e-05,
+        "101": 0.0002476936497259885,
+        "011": 0.000384645041776821
+      }
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Training seeds fixed; see config for evaluator and sampling seeds. GPU bit identity is not guaranteed.",
+    "seeds": [
+      17
+    ]
+  },
+  "data": [
+    {
+      "id": "local-data/contentvec-h4-open/old.npz",
+      "sha256": "6ae7c228332bbf47d84f6413294884da23661c5dcd3df77576d52a2d73636d8c"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json",
+      "sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885"
+    }
+  ],
+  "commands": [
+    "$env:PYTHONPATH='src'",
+    ".venv-awm/Scripts/python.exe scripts/contentvec_hidden_diagnostic.py train --config configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-train --output local-data/contentvec-h4-predictor"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "991a233e7731bbb6ebf986378ffc11c05303c0b3f85ca4140079ea124328624c",
+      "bytes": 246,
+      "kind": "txt"
+    },
+    {
+      "path": "data.json",
+      "sha256": "5c561ad8b16331c3169a0f4987e795faaff08d79936ff7301be85823d5b856fe",
+      "bytes": 331,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "85c79dca1085e69d82095204bee912c5ea755d2d4a63393890db01ddc7a584c9",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "574cd85e924682257e479b2bf6f9c0e9a4f297962a3d12e5df652e57999f2669",
+      "bytes": 104,
+      "kind": "json"
+    },
+    {
+      "path": "models.json",
+      "sha256": "26b1176f669bffae7631259e02209555c239e39cdbcfef8577ca5f316f1b5eb4",
+      "bytes": 1154,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1f5d40e3cdc0afd582cac31654907f625cedfa36286bbc808b5af57583db61c7",
+      "bytes": 1180,
+      "kind": "md"
+    },
+    {
+      "path": "tables/training_targets.csv",
+      "sha256": "4a3ce91f36642851102ab6a63fd38c17d31e691a8f331a17d2c17861391e8670",
+      "bytes": 14421,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}

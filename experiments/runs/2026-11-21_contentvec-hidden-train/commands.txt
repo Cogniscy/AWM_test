@@ -1,0 +1,2 @@
+$env:PYTHONPATH='src'
+.venv-awm/Scripts/python.exe scripts/contentvec_hidden_diagnostic.py train --config configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-train --output local-data/contentvec-h4-predictor
