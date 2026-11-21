@@ -114,4 +114,6 @@ def preflight(encoder, config, cfg, source, run):
 
 
 if __name__ == "__main__":
-    run_routes(route_args(__doc__), WavJEPA, preflight, encode)
+    # The matched wave windows are checked byte for byte. Batched CUDA kernels can
+    # differ slightly between positions for the same input, as in the preflight.
+    run_routes(route_args(__doc__), WavJEPA, preflight, encode, crop_atol=1e-4)

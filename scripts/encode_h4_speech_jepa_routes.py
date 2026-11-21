@@ -80,7 +80,7 @@ def preflight(encoder, config, cfg, source, run):
     print("Verified Speech-JEPA frame grid", padded, flush=True)
 
 
-def run_routes(args, encoder_factory, preflight_fn, encode_fn):
+def run_routes(args, encoder_factory, preflight_fn, encode_fn, *, crop_atol=1e-6):
     config = read_json(args.config)
     cfg = read_json(ROOT / config["route_config"])
     transformers.utils.logging.disable_progress_bar()
@@ -100,7 +100,8 @@ def run_routes(args, encoder_factory, preflight_fn, encode_fn):
     elif read_json(resolved) != expected_cfg:
         raise ValueError("The resolved configuration changed after fitting")
     if args.phase == "matched":
-        matched(model, cfg, args.source / "test", args.run, config["layers"], encode=encode_fn)
+        matched(model, cfg, args.source / "test", args.run, config["layers"], encode=encode_fn,
+                crop_atol=crop_atol)
         return
     if args.phase == "test":
         freeze = read_json(args.run / "l12/results/frozen.json")

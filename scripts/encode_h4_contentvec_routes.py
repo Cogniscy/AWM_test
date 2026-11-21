@@ -129,7 +129,7 @@ def materialize(config, source, run_cache, split, encoder, cfg, resolved, expect
     print(split, len(records), "verified WAV", flush=True)
 
 
-def matched(encoder, cfg, source, run, layers, *, encode=encode_batch):
+def matched(encoder, cfg, source, run, layers, *, encode=encode_batch, crop_atol=1e-6):
     limits = {layer: {r["family"]: r["tau"] for r in read_json(run / f"l{layer}/results/frozen.json")["calibration"]
                       if r["mode"] == "context"} for layer in layers}
     grouped = defaultdict(dict)
@@ -148,8 +148,8 @@ def matched(encoder, cfg, source, run, layers, *, encode=encode_batch):
         distances = np.linalg.norm(z[:, ::2, :, -1] - z[:, 1::2, :, -1], axis=-1)
         for layer, values in zip(layers, distances, strict=True):
             for (family, basis, noise, tail), (crop, context) in zip(keys, values, strict=True):
-                if crop > 1e-6:
-                    raise ValueError("Identical isolated windows diverged")
+                if crop > crop_atol:
+                    raise ValueError(f"Identical isolated windows diverged by {crop:g} on {basis} ({noise}, {tail})")
                 tau = limits[layer][family]
                 results[layer].append(dict(family=family, basis=basis, noise=noise, suffix=tail,
                                            crop=float(crop), context=float(context), tau=tau, exceeds=int(context > tau)))
