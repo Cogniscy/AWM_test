@@ -4,7 +4,7 @@
   "context": "reference posture; (a) and (i) are presets used as hard and soft proxies",
   "oral_velum": -0.1,
   "nasal_velum": 0.7,
-  "fixed_tract": {"VS": 0.4},
+  "fixed_tract": {"VS": 0.4, "TRX": 0.0, "TRY": 0.0},
   "move_order": {
     "jaw": ["JX", "JA"],
     "lip_aperture": ["LD"],
@@ -12,9 +12,8 @@
     "tongue_tip": ["TTX", "TTY"],
     "tongue_sides": ["TS1", "TS2", "TS3"],
     "tongue_body": ["TCX", "TCY", "TBX", "TBY"],
-    "tongue_root": ["TRX", "TRY"],
     "hyoid": ["HX", "HY"],
-    "velum": ["VS", "VO"]
+    "velum": ["VO"]
   },
   "fixed_glottal": ["f0", "pressure"],
   "larynx": {
@@ -38,7 +37,7 @@
     "i0": {"pose":"i","larynx":"voiced","timing":"steady"},
     "o0": {"pose":"o","larynx":"voiced","timing":"steady"},
     "u0": {"pose":"u","larynx":"voiced","timing":"steady"},
-    "y0": {"pose":"i","blend":{"pose":"u","fraction":0.5,"only":["TCX","TCY","TBX","TBY","TRX","TRY"]},"larynx":"voiced","timing":"steady","proxy":"central_high_unrounded"},
+    "y0": {"pose":"i","blend":{"pose":"u","fraction":0.5,"only":["TCX","TCY","TBX","TBY"]},"larynx":"voiced","timing":"steady","proxy":"central_high_unrounded"},
     "p": {"pose":"ll-labial-closure(a)","larynx":"voiceless_closure","timing":"closure_release"},
     "p'": {"pose":"ll-labial-closure(i)","larynx":"voiceless_closure","timing":"closure_release","proxy":"palatal_context"},
     "b": {"pose":"ll-labial-closure(a)","larynx":"voiced","timing":"closure_release"},

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import xml.etree.ElementTree as ET
@@ -21,7 +22,6 @@ MOVES = {
     "tongue_tip": "переместить переднюю часть языка",
     "tongue_sides": "изменить положение краёв языка",
     "tongue_body": "переместить тело языка",
-    "tongue_root": "переместить корень языка",
     "hyoid": "переместить подъязычную кость",
     "velum": "изменить носовой проход",
     "glottis": "перенастроить голосовую щель",
@@ -81,9 +81,9 @@ def traverse(before, after, order):
         raise ValueError("Path does not reach the complete target")
 
 
-def geometry_summary(state, groups, vtl, cache):
-    values = {coordinate: value for name, coords in groups.items()
-              for coordinate, value in zip(coords, state[name], strict=True)}
+def geometry_summary(state, groups, fixed, vtl, cache):
+    values = fixed | {coordinate: value for name, coords in groups.items()
+                      for coordinate, value in zip(coords, state[name], strict=True)}
     q = tuple(values[key] for key in vtl.names)
     if q not in cache:
         tube = vtl.tube(q)
@@ -91,9 +91,11 @@ def geometry_summary(state, groups, vtl, cache):
         if not np.isfinite(area).all() or (area <= 0).any() or not math.isfinite(tube["velum_cm2"]):
             raise ValueError("VTL returned invalid tube geometry")
         i = int(area.argmin())
+        geometry = np.r_[area, tube["lengths_cm"], tube["velum_cm2"], tube["incisor_cm"]]
+        fingerprint = hashlib.sha256(np.round(geometry, 6).astype("<f8").tobytes()).hexdigest()
         cache[q] = dict(min_cm2=float(area[i]), lip_cm2=float(area[-1]), min_section=i,
                         min_articulator=tube["articulators"][i], velum_cm2=tube["velum_cm2"],
-                        near_floor=bool(area[i] <= 0.00010001))
+                        near_floor=bool(area[i] <= 0.00010001), tube_sha256_1e6=fingerprint)
     return cache[q]
 
 
@@ -119,8 +121,9 @@ def build(config, run):
 
 def make_catalog(cfg, labels, larynx, fixed, glottal_names, vtl, run):
     groups = cfg["move_order"]
-    if sorted(k for g in groups.values() for k in g) != sorted(vtl.names):
-        raise ValueError("All tract coordinates must belong to exactly one control")
+    fixed_tract = cfg["fixed_tract"]
+    if sorted([*fixed_tract, *(k for g in groups.values() for k in g)]) != sorted(vtl.names):
+        raise ValueError("Each tract coordinate must belong to one control or be fixed")
     if glottal_names != vtl.glottis_names:
         raise ValueError("Glottal coordinate names do not match the selected VTL model")
     targets = {label: endpoint(label, entry, vtl, cfg, larynx) for label, entry in cfg["targets"].items()}
@@ -129,6 +132,9 @@ def make_catalog(cfg, labels, larynx, fixed, glottal_names, vtl, run):
         q = np.array(list(target["pose"].values()))
         if ((q < low) | (q > high)).any():
             raise ValueError(f"Target out of JD2 range: {label}")
+        check = np.array([high[i] if key in {"TRX", "TRY"} else q[i] for i, key in enumerate(vtl.names)])
+        if vtl.tube(q) != vtl.tube(check):
+            raise ValueError(f"JD2 no longer ignores manual tongue-root inputs: {label}")
         pose = target["oral_timing"]["release_pose"]
         if pose is not None:
             target["release_geometry"] = dict(zip(vtl.names, vtl.shape(pose).tolist(), strict=True))
@@ -153,15 +159,18 @@ def make_catalog(cfg, labels, larynx, fixed, glottal_names, vtl, run):
         for route, order in (("a", active), ("b", active[::-1])):
             record[f"route_{route}"] = " → ".join(MOVES[key] for key in order)
             points = [("start", before), *traverse(before, after, order)]
-            results = [geometry_summary(q, groups, vtl, cache) for _, q in points]
+            results = [geometry_summary(q, groups, fixed_tract, vtl, cache) for _, q in points]
             record[f"near_closure_intermediates_{route}"] = sum(p["near_floor"] for p in results[1:-1])
+            record[f"tract_steps_without_tube_change_{route}"] = sum(
+                move in groups and left["tube_sha256_1e6"] == right["tube_sha256_1e6"]
+                for move, left, right in zip(order, results[:-1], results[1:], strict=True))
             if keep_trace:
                 for i, ((move, state), tube) in enumerate(zip(points, results, strict=True)):
                     example.append(dict(path=route, step=i, move=move, **tube))
                     detailed.append(dict(path=route, step=i, move=move, controls=state, tube=tube))
         rows.append(record)
     for target in targets.values():
-        target["tube"] = geometry_summary(control_state(target), groups, vtl, cache)
+        target["tube"] = geometry_summary(control_state(target), groups, fixed_tract, vtl, cache)
     write_table(run / "tables/routes.csv", rows)
     write_table(run / "tables/v_to_z_geometry.csv", example)
     save_json(run / "results/targets.json", targets)
@@ -174,7 +183,10 @@ def make_catalog(cfg, labels, larynx, fixed, glottal_names, vtl, run):
         step_histogram=dict(sorted(histogram.items())), tract_waypoints=len(cache),
         routes_with_floor_intermediate=sum(r[f"near_closure_intermediates_{key}"] > 0
                                            for r in rows for key in ("a", "b")),
+        tract_steps_without_tube_change=sum(r[f"tract_steps_without_tube_change_{key}"]
+                                           for r in rows for key in ("a", "b")),
         fixed_glottal=fixed, tract_coords=groups,
+        fixed_tract_inputs=fixed_tract, automatic_tongue_root_targets_checked=len(targets),
     ))
 
 
