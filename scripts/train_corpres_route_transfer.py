@@ -1,6 +1,7 @@
 """Fit on natural B1 contrasts, compare matched JD2 initializations, then score."""
 
 import argparse
+import hashlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -131,8 +132,8 @@ def create_model(dims, actions, width, seed, conditional=True):
 def fit_operator(model, x, y, codes, cfg, seed):
     rng = np.random.default_rng(seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])
-    for _ in range(cfg["updates"]):
-        ix = rng.integers(len(x), size=cfg["batch"])
+    samples = torch.as_tensor(rng.integers(len(x), size=(cfg["updates"],cfg["batch"])),device="cuda")
+    for ix in samples:
         predicted = F.normalize(model.step(x[ix], codes[ix]), dim=-1)
         loss = (predicted-y[ix]).square().mean()
         optimizer.zero_grad(set_to_none=True)
@@ -146,8 +147,8 @@ def fit_readout(x, y, classes, cfg, seed):
     rng = np.random.default_rng(seed)
     model = PhonemeReadout(x.shape[1], classes).cuda()
     opt = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])
-    for _ in range(cfg["updates"]):
-        i = rng.integers(len(x), size=cfg["batch"])
+    samples = torch.as_tensor(rng.integers(len(x), size=(cfg["updates"],cfg["batch"])),device="cuda")
+    for i in samples:
         loss = F.cross_entropy(model(x[i]), y[i])
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -171,6 +172,11 @@ def transfer_body(target, origin, dim):
     target.load_state_dict(merged)
 
 
+def pair_digests(design):
+    batches = {"train": design["train"], **{f"{fold}-{length}": a for (fold,length),a in design["evaluation"].items()}}
+    return {name:hashlib.sha256(a.tobytes()).hexdigest() for name,a in batches.items()}
+
+
 def fit(cfg, protocol, cache, run, design):
     output = run / "fit.json"
     if output.exists():
@@ -191,6 +197,9 @@ def fit(cfg, protocol, cache, run, design):
         bank = torch.as_tensor(embeddings(cache,name)[selected], device="cuda")
         dim = bank.shape[1]
         weights = cache / "weights" / name
+        prior_cfg = read_json(jdconfig)
+        if any(cfg[k] != prior_cfg[k] for k in ("widths","updates","batch","learning_rate")) or cfg["seeds"] != prior_cfg["train_seeds"]:
+            raise ValueError(f"JD2 training budget differs from the archive for {name}")
         verify_independence(directory, ("train", "cal"))
         jdtrain = open_split(jdconfig, directory / "train")
         jx,jy,ja,_,_ = train_dataset(jdtrain)
@@ -224,6 +233,7 @@ def fit(cfg, protocol, cache, run, design):
     save_json(output, dict(n_actions=design["n_actions"], train_pairs=len(training), hold_pairs=len(selected),
                            training_inputs=[fingerprint(p) for p in dict.fromkeys(train_parts)],
                            models=metadata, route_sources=design["route_sources"],
+                           pair_sha256=pair_digests(design),
                            device=torch.cuda.get_device_name(), environment=environment()))
 
 
@@ -281,6 +291,8 @@ def evaluate(cfg, cache, run, design):
         check(item)
     if frozen["n_actions"] != design["n_actions"]:
         raise ValueError("Action inventory changed")
+    if frozen["pair_sha256"] != pair_digests(design):
+        raise ValueError("Token or route pair sampling changed after fit")
     labels = torch.as_tensor(design["token_labels"],device="cuda")
     readout_rows, natural, causal = [], [], []
     inputs = []
