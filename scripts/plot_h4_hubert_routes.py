@@ -19,13 +19,13 @@ def plot(run):
     endpoints = [r for r in read_rows(path / "held_decisions.csv") if r["metric"] == "endpoint"]
     effects = read_rows(path / "timing_matched_effects.csv")
     x = np.arange(len(LABELS))
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.7), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.05), layout="constrained")
     for mode, offset, label, color in (("crop", -.16, "Изолированное окно", "#00776e"),
                                       ("context", .16, "Вся траектория", "#785795")):
         rows = {r["family"]:r for r in refs if r["mode"] == mode}
         height = [float(rows[key]["converges"])/float(rows[key]["n"]) for key in LABELS]
         axes[0].bar(x+offset, height, .30, label=label, color=color)
-    axes[0].legend(frameon=False, fontsize=8)
+    axes[0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(.5, -.12))
     axes[0].set(title="Сходимость эталонов", ylabel="Доля независимых основ")
     axes[0].axhline(.75, color=".3", ls="--", lw=1)
     for ax, (data, title, threshold) in zip(
@@ -41,7 +41,7 @@ def plot(run):
                            label=CONTROL_LABELS[mode] if j==0 else None,zorder=3)
         ax.axhline(threshold, color=".3", ls="--", lw=1)
         ax.set(title=title)
-    axes[2].legend(frameon=False,fontsize=7,loc="upper left")
+    axes[2].legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(.5, -.12), ncols=2)
     for ax in axes:
         ax.set(xticks=x,xticklabels=list(LABELS.values()),ylim=(0,1.06))
         ax.grid(axis="y",alpha=.2)
