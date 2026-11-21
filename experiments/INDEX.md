@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Итоговый сравнительный анализ ContentVec и HuBERT-Soft](CONTENTVEC_H4_REVIEW.md) · [План доработки измерителя с оценкой трудоёмкости](plans/CONTENTVEC_H4_FOLLOWUP.md).
+
 - [Обучение двух пошаговых сетей ContentVec](runs/2026-11-21_contentvec-hidden-train/README.md) · [Диагностическая оценка на 72 новых основах JD2](runs/2026-11-21_contentvec-hidden-diagnostic/README.md).
 
 - [ContentVec, обучение считывателя F2 на пяти открытых панелях](runs/2026-11-21_contentvec-f2-fit/README.md) · [Независимая квалификация и решение по обоим контрастам](runs/2026-11-21_contentvec-f2-qualification/README.md).
