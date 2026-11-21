@@ -1,0 +1,441 @@
+{
+  "config_sha256": "e3963981a3f826c0d9860ea13ae2e9ddf703cfe3bd07bf5269c052940b6cf89e",
+  "models": [
+    {
+      "id": "command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-32-17.pt",
+      "weights_sha256": "4bcef26f4505434d6213452f6d0fa9c46059152d63e7c65694e67e6f529108c0",
+      "parameters": 52352
+    },
+    {
+      "id": "command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-32-42.pt",
+      "weights_sha256": "5510b94017ae564201da506ddb78c010d2bed7d0f5e563c1bd1f9a52e77fd405",
+      "parameters": 52352
+    },
+    {
+      "id": "command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-32-2026.pt",
+      "weights_sha256": "d6cfbe4d0733f15173b247f7ae2edc7e7365d26c1fae76c5ac5103b13b5cda03",
+      "parameters": 52352
+    },
+    {
+      "id": "command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-96-17.pt",
+      "weights_sha256": "0ba4cf2dc11f880aa61ee7f9772a1e4300ed83026cab34f54d69ae6ea90abdac",
+      "parameters": 167808
+    },
+    {
+      "id": "command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-96-42.pt",
+      "weights_sha256": "5cf1405fe970e011ec47cbc41be10fd663bdad2df03f811ce3adaed6ef2d024f",
+      "parameters": 167808
+    },
+    {
+      "id": "command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-96-2026.pt",
+      "weights_sha256": "b2d7ab80bf654d8d52639dd50bee96946595349c194a304bbdef31ebd5106539",
+      "parameters": 167808
+    },
+    {
+      "id": "command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-192-17.pt",
+      "weights_sha256": "bd3a9c1cfa058975e1ba46354a46d75d90513c5fa61bd27915d153bb283e6d26",
+      "parameters": 371712
+    },
+    {
+      "id": "command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-192-42.pt",
+      "weights_sha256": "e6ece27ff82f7988748b6f138d0e957601752a6b118ea20bd1a142c6b19666bd",
+      "parameters": 371712
+    },
+    {
+      "id": "command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/command-192-2026.pt",
+      "weights_sha256": "2bbc18ca9e7f05b737d4030b239bb26704dcad3d88c8bbba2298ddd626e8033c",
+      "parameters": 371712
+    },
+    {
+      "id": "no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-32-17.pt",
+      "weights_sha256": "6c331854ef0d762d817ee0dd75077288bffc2d9bcc6240f9c2296f4a1e6afdc6",
+      "parameters": 52352
+    },
+    {
+      "id": "no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-32-42.pt",
+      "weights_sha256": "5c248e6d4597dd3ccec87ddd1c7d0e8a1f8194004ecb59c89ee119acef5d4ec9",
+      "parameters": 52352
+    },
+    {
+      "id": "no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-32-2026.pt",
+      "weights_sha256": "dba43221674cc2b2c4d0d859e6899b2d00dc0ad54ee94a89648fcfa0129c156d",
+      "parameters": 52352
+    },
+    {
+      "id": "no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-96-17.pt",
+      "weights_sha256": "d6f03d2310c5458c2ee06b05180c41a3729a68e94450857c8df68d8304397f4e",
+      "parameters": 167808
+    },
+    {
+      "id": "no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-96-42.pt",
+      "weights_sha256": "2d6425f83ad5f0a8524250e46861d092019ccf0fe919c895373df4029bc0fb13",
+      "parameters": 167808
+    },
+    {
+      "id": "no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-96-2026.pt",
+      "weights_sha256": "37b42f84e1612dae5d18255e056291bed7eaed8efd1a12140d46352d8e539e41",
+      "parameters": 167808
+    },
+    {
+      "id": "no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-192-17.pt",
+      "weights_sha256": "925101843ad8690f3cedb73224a684930e70a8f4b9c8ddab551716c72fd84768",
+      "parameters": 371712
+    },
+    {
+      "id": "no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-192-42.pt",
+      "weights_sha256": "2447f76c5303ffaf86015739c9c57aa1d52a55255717fe5bdd2e9a68ce5e1a86",
+      "parameters": 371712
+    },
+    {
+      "id": "no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/no_action-192-2026.pt",
+      "weights_sha256": "2d908ac138ab5584eda0edf29a3530875a7d9b762b80ee5eeb094a44d3b0e388",
+      "parameters": 371712
+    },
+    {
+      "id": "family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-32-17.pt",
+      "weights_sha256": "fb8f51e7d7986faaf592d73823fcfe8c48c7f46e0cf2dafae455b269724eba3a",
+      "parameters": 52352
+    },
+    {
+      "id": "family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-32-42.pt",
+      "weights_sha256": "53eadf656b6c666360d522f3d419757b266321427a8cbe79fc4722bf8cd237be",
+      "parameters": 52352
+    },
+    {
+      "id": "family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-32-2026.pt",
+      "weights_sha256": "2dd7b73d7eadc99d3c78c0970c7bb93a444f844277ae401c5f95e7564b3eea84",
+      "parameters": 52352
+    },
+    {
+      "id": "family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-96-17.pt",
+      "weights_sha256": "d9631cd1d03a6178af38ff38a8674c048963b3e6ed1bb0ef2b7e0858b7188d55",
+      "parameters": 167808
+    },
+    {
+      "id": "family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-96-42.pt",
+      "weights_sha256": "0869da38c35e15b7feeeab3a4825fed684422df79dd0ae6b57e29557563b986f",
+      "parameters": 167808
+    },
+    {
+      "id": "family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-96-2026.pt",
+      "weights_sha256": "cecae135ac1aa8a4a054ae1fe4f1662d3793fe9d4c84262767d2f4a81a17e210",
+      "parameters": 167808
+    },
+    {
+      "id": "family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-192-17.pt",
+      "weights_sha256": "a9d8e8f9caf1365b064dea2b80faa6d35bd4de183142e3ea5551101f02f41f35",
+      "parameters": 371712
+    },
+    {
+      "id": "family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-192-42.pt",
+      "weights_sha256": "f41cf6663f8be05e358c622ef58aa38135c5a894f379069c23e9b33427b07e99",
+      "parameters": 371712
+    },
+    {
+      "id": "family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-routes/l12/weights/family-192-2026.pt",
+      "weights_sha256": "ed06ef7d7554e18f88fa3eb16f8b3bd56663357d7835e434947c1588de7d4543",
+      "parameters": 371712
+    }
+  ],
+  "calibration": [
+    {
+      "family": "iu",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.46799924969673157,
+      "repeat_p90": 0.46799924969673157,
+      "cross_order_p90": 0.3824749290943146,
+      "converges": 19,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.5930187702178955,
+      "latent_effect_distinct": 6,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "iu",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.08503752201795578,
+      "repeat_p90": 0.08503752201795578,
+      "cross_order_p90": 0.14531990885734558,
+      "converges": 2,
+      "distinct": 22,
+      "joint": 2,
+      "endpoint_qualified": false,
+      "effect_tau": 0.0844796895980835,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.4641905725002289,
+      "repeat_p90": 0.4641905725002289,
+      "cross_order_p90": 0.34279805421829224,
+      "converges": 19,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.7170161008834839,
+      "latent_effect_distinct": 0,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.16543610394001007,
+      "repeat_p90": 0.16543610394001007,
+      "cross_order_p90": 0.26372212171554565,
+      "converges": 0,
+      "distinct": 8,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.2510320842266083,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.8312886953353882,
+      "repeat_p90": 0.8312886953353882,
+      "cross_order_p90": 0.3438080847263336,
+      "converges": 22,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.860625684261322,
+      "latent_effect_distinct": 0,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.08198245614767075,
+      "repeat_p90": 0.08198245614767075,
+      "cross_order_p90": 0.22728601098060608,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.06517098844051361,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.48267024755477905,
+      "repeat_p90": 0.48267024755477905,
+      "cross_order_p90": 0.0,
+      "converges": 22,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.5617021322250366,
+      "latent_effect_distinct": 2,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.05436965078115463,
+      "repeat_p90": 0.05436965078115463,
+      "cross_order_p90": 0.22922149300575256,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.06899680197238922,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    }
+  ],
+  "means": {
+    "path": "local-data/h4-speech-jepa-routes/l12/weights/means.npy",
+    "sha256": "f4b8f79048a74c1459911bacf7a9ff383b668a2f56c2c6c4f0aadf7c093f9d32"
+  },
+  "inputs": [
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/train/vectors.npz",
+      "sha256": "8a323102f45fe908cc70a867f7a65d91606c98ee4501e0ed132d04fdb9b78355"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/train/encoding.json",
+      "sha256": "a96ca9f8e5eee602edce7566b4c3da861e543730825292d692558910e7672276"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/train/provenance.json",
+      "sha256": "16fdfabc3c5e90fcdc96e19d06bc934ae29b4822936226a6dde4285b233945a6"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/cal/vectors.npz",
+      "sha256": "beab5a142e6cc87a62d5b1ac17aa62fb3defe4eb6591a0f5e1a2f6892e6fedb9"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/cal/encoding.json",
+      "sha256": "a94060dfdaf0a7fab55e8e4d4bf1e6f54cd71f6d640a037997c8dd186b34b623"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-routes/l12/cal/provenance.json",
+      "sha256": "8b14a966ca6c7af041233b6eb8e1ec92b25910fa29f1a9d5f4aa72c3e733e744"
+    }
+  ],
+  "train_atomic_pairs": 432
+}
