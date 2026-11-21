@@ -41,6 +41,9 @@ def add_control(config, cache, split):
         current = late / (r["id"] + ".wav")
         assert sha256(current) == r["wav_sha256"]
         assert prefix(current, stop) == prefix(base / (hh["id"] + ".wav"), stop)
+        ba, bh = (records[b, noise, order] for order in ("BA", "BH"))
+        assert ba["geom"][:2] == bh["geom"][:2]
+        assert prefix(base / (ba["id"] + ".wav"), stop) == prefix(base / (bh["id"] + ".wav"), stop)
     index = {(r["basis"], r["noise"]): i for i, r in enumerate(ctl)}
     with np.load(late / "vectors.npz") as a:
         assert list(a["ids"]) == [r["id"] for r in ctl]

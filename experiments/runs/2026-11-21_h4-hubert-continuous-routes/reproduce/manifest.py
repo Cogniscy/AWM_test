@@ -17,7 +17,8 @@ def record(config, cache, run, code_commit):
     windows = Path(os.environ["SystemRoot"]) / "System32/ucrtbase.dll"
     vtl = Path(cfg["audio_model"])
     inputs = [config, Path(cfg["targets"]), Path("requirements-research.lock"),
-              vtl / "JD2.speaker", vtl / "VocalTractLabApi.dll", windows]
+              vtl / "JD2.speaker", vtl / "VocalTractLabApi.dll", vtl / "msvcp140.dll",
+              vtl / "vcruntime140.dll", vtl / "vcruntime140_1.dll", windows]
     for split in ("train", "cal", "test", "late-a/cal", "late-a/test"):
         inputs.extend(cache / split / file for file in
                       ("states.json", "vectors.npz", "encoding.json", "provenance.json"))
