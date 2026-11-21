@@ -266,10 +266,11 @@ def corpus_metrics(vectors, labels, means, readout, trained, paths, mode):
     order = torch.as_tensor(paths[:, 4:], device="cuda")
     all_mse, all_correct, all_spread = [], [], []
     counts = np.bincount(groups)
-    starts = np.r_[0, counts.cumsum()]
-    for offset in range(0,len(counts),512):
-        group_slice = counts[offset:offset+512]
-        i,j = starts[offset],starts[offset+len(group_slice)]
+    orders = int(counts[0])
+    if not np.all(counts == orders):
+        raise ValueError("Missing order in a formal composition")
+    for i in range(0,len(paths),512*orders):
+        j = i+512*orders
         source, target = s[i:j], t[i:j]
         truth = vectors[target]
         if mode == "true_target":
@@ -283,19 +284,16 @@ def corpus_metrics(vectors, labels, means, readout, trained, paths, mode):
                 model = trained["no_action" if mode=="no_action" else "command"]
                 for code in order[i:j].T:
                     answer = F.normalize(model.step(answer,code), dim=-1)
-        mse = (answer-truth).square().mean(1).cpu().numpy()
-        correct = (readout(answer).argmax(1) == labels[target]).cpu().numpy()
-        first = starts[offset:offset+len(group_slice)]-i
-        all_mse.extend(np.add.reduceat(mse,first)/group_slice)
-        all_correct.extend(np.add.reduceat(correct,first,dtype=np.int64)/group_slice)
-        multi = group_slice > 1
-        if multi.any():
-            predicted = answer.cpu().numpy()
-            center = np.add.reduceat(predicted,first,axis=0)/group_slice[:,None]
-            sq = ((predicted-np.repeat(center,group_slice,axis=0))**2).mean(1)
-            all_spread.extend(2*np.add.reduceat(sq,first)[multi]/(group_slice[multi]-1))
-    return dict(pairs=len(counts), route_rows=len(paths), accuracy=float(np.mean(all_correct)),
-                order_mse=float(np.mean(all_spread)) if all_spread else "", **quantiles(np.asarray(all_mse)))
+        mse = (answer-truth).square().mean(1)
+        correct = readout(answer).argmax(1) == labels[target]
+        all_mse.append(mse.reshape(-1,orders).mean(1).cpu().numpy())
+        all_correct.append(correct.reshape(-1,orders).float().mean(1).cpu().numpy())
+        if orders > 1:
+            spread = 2*answer.reshape(-1,orders,answer.shape[-1]).var(1,correction=1).mean(1)
+            all_spread.append(spread.cpu().numpy())
+    return dict(pairs=len(counts), route_rows=len(paths), accuracy=float(np.concatenate(all_correct).mean()),
+                order_mse=float(np.concatenate(all_spread).mean()) if all_spread else "",
+                **quantiles(np.concatenate(all_mse)))
 
 
 @torch.inference_mode()
