@@ -3,5 +3,6 @@ $env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-ro
 $env:HF_HUB_OFFLINE='1'
 $env:TRANSFORMERS_OFFLINE='1'
 $realExtract='experiments/runs/2026-11-21_corpres-route-transfer-extraction'
+.venv-contentvec/Scripts/python.exe scripts/export_contentvec_route_encoder.py --crop-only --config configs/h4_contentvec_routes_v1.json --development local-data/h4-hubert-routes/train --output local-data/corpres-route-transfer/contentvec-export
 .venv-awm/Scripts/python.exe scripts/encode_corpres_route_transfer.py --cache local-data/corpres-route-transfer --run $realExtract
-.venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase extraction-manifest --run $realExtract --commit (git rev-parse e8c018d)
+.venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase extraction-manifest --run $realExtract --commit $realExtractRevision

@@ -34,7 +34,7 @@ def fixed_time_padding(x, multiple, dim=-1, value=0):
     return torch.nn.functional.pad(x, (*offsets, 0, remainder), value=value), remainder
 
 
-def export(config, directory, output):
+def export(config, directory, output, crop_only=False):
     setup = read_json(config)
     cfg = read_json(ROOT / setup["route_config"])
     checkpoint = ROOT / setup["checkpoint"]
@@ -42,6 +42,8 @@ def export(config, directory, output):
         raise ValueError("Wrong source checkpoint")
     torch.set_num_threads(4)
     torch.backends.cudnn.allow_tf32 = False
+    if crop_only:
+        torch.backends.cudnn.enabled = False
     torch.set_float32_matmul_precision("highest")
     encoder = ContentVecEncoder(checkpoint, 12, False)
     wrapper = Frames(encoder).eval()
@@ -51,11 +53,12 @@ def export(config, directory, output):
             chosen.setdefault(record["family"], record)
     panels = [wave_data(directory, row, cfg, {}) for row in chosen.values()]
     rate = panels[0][0]
-    samples = (resample(torch.from_numpy(np.concatenate([r[2] for r in panels])), rate, 16000),
-               resample(torch.from_numpy(np.stack([r[1] for r in panels])), rate, 16000))
+    samples = {"crop": resample(torch.from_numpy(np.concatenate([r[2] for r in panels])), rate, 16000)}
+    if not crop_only:
+        samples["context"] = resample(torch.from_numpy(np.stack([r[1] for r in panels])), rate, 16000)
     output.mkdir(parents=True, exist_ok=False)
     saved = {}
-    for tag, batch in zip(("crop", "context"), samples, strict=True):
+    for tag, batch in samples.items():
         file = output / f"{tag}.pt"
         with torch.inference_mode():
             with (patch("fairseq.models.wav2vec.wav2vec2.pad_to_multiple", fixed_time_padding),
@@ -78,5 +81,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "development", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--crop-only", action="store_true", help="Export the fixed crop with native convolution.")
     args = parser.parse_args()
-    export(args.config, args.development, args.output)
+    export(args.config, args.development, args.output, args.crop_only)

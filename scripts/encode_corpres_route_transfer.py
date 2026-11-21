@@ -9,10 +9,11 @@ import wave
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from torchaudio.functional import resample
 
 from encode_h4_contentvec_routes import CUDAFrames
-from encode_h4_hubert_routes import normalized
+from encode_h4_hubert_routes import normalized, wave_data
 from encode_h4_wavjepa_routes import WavJEPA
 from phoneme_embeddings.audio import read_wav
 from phoneme_embeddings.audited_b1 import read_b1
@@ -144,6 +145,53 @@ def make_panel(cfg, cache, run, protocol):
     print("CORPRES panel", summaries, flush=True)
 
 
+def wavjepa_frames(net, signal):
+    samples = signal.shape[-1]
+    padded = F.pad(signal[:, None], (0, net.model.target_length-samples))
+    first, *remaining = net.extract.cnn.children()
+    first_conv = first[0]
+    valid_first = (samples-first_conv.kernel_size[0]) // first_conv.stride[0] + 1
+    # Only the first frontend block computes statistics over the padded time axis.
+    features = first(net.normalize(padded))[:, :, :valid_first].contiguous()
+    for block in remaining:
+        features = block(features)
+    count = net.valid_frames(samples)
+    if features.shape[-1] != count:
+        raise ValueError("Optimized WavJEPA convolution changed the supported frame grid")
+    local = net.model.feature_norms(features.transpose(1,2))
+    if net.model.post_extraction_mapper is not None:
+        local = net.model.post_extraction_mapper(local)
+    return net.encoder((local+net.positions[:, :count]).contiguous())
+
+
+def jd2_parity(infer, names):
+    paths = {
+        "hubert": "h4-hubert-routes",
+        "contentvec-l0": "h4-contentvec-routes-cuda/l0",
+        "contentvec-l12": "h4-contentvec-routes-cuda/l12",
+        "wavjepa": "h4-wavjepa-routes/l12",
+    }
+    directory = Path("local-data/h4-hubert-routes/train")
+    cfg = read_json(MODEL_CONFIGS["hubert"])
+    seen, windows, indices = set(), [], []
+    for i, row in enumerate(read_json(directory/"states.json")):
+        if row["family"] not in seen:
+            rate, _, crop, _, _ = wave_data(directory,row,cfg,{})
+            windows.append(crop)
+            indices.append(i)
+            seen.add(row["family"])
+    source = resample(torch.as_tensor(np.concatenate(windows)),rate,16000).cuda()
+    errors = {}
+    for tag, frames in zip(names,infer(source),strict=True):
+        with np.load(Path("local-data")/paths[tag]/"train/vectors.npz") as archive:
+            expected = archive["z"][indices,0].reshape(-1,frames.shape[-1])
+        observed = normalized(frames.mean(1))
+        errors[tag] = float(np.linalg.norm(observed-expected,axis=1).max())
+        if errors[tag] > .01:
+            raise ValueError(f"CORPRES encoder disagrees with frozen JD2 vectors: {errors}")
+    return errors
+
+
 @torch.inference_mode()
 def extract(name, cfg, cache, run):
     config = read_json(MODEL_CONFIGS[name])
@@ -163,24 +211,27 @@ def extract(name, cfg, cache, run):
             raise ValueError("Unexpected HuBERT-Soft checkpoint")
         net = HubertSoftEncoder(checkpoint, "cuda").model.eval()
         outputs, digest = ("hubert",), config["encoder_sha256"]
+        def infer(signal):
+            return (net.units(signal[:, None]),)
     elif name == "contentvec":
-        net = CUDAFrames(Path("local-data/h4-contentvec-route-export-v2"), config["checkpoint_sha256"])
+        net = CUDAFrames(cache/"contentvec-export", config["checkpoint_sha256"])
         outputs, digest = ("contentvec-l0", "contentvec-l12"), config["checkpoint_sha256"]
+        infer = net
     else:
         net = WavJEPA(config)
         outputs, digest = ("wavjepa",), config["checkpoint_sha256"]
+        probe = torch.as_tensor(bank[:2].copy(),device="cuda")
+        torch.testing.assert_close(wavjepa_frames(net,probe),net.frames(probe,verify=True),atol=1e-4,rtol=1e-4)
+        def infer(signal):
+            return (wavjepa_frames(net,signal),)
+    benchmark = jd2_parity(infer,outputs)
     blocks = defaultdict(list)
     for start in range(0, len(bank), cfg["extraction_batch"]):
         signal = torch.from_numpy(bank[start:start+cfg["extraction_batch"]].copy()).cuda()
-        if name == "hubert":
-            frames = (net.units(signal[:, None]),)
-        elif name == "contentvec":
-            frames = net(signal)
-        else:
-            frames = (net.frames(signal, verify=start == 0),)
+        frames = infer(signal)
         for tag, frame in zip(outputs, frames, strict=True):
             blocks[tag].append(normalized(frame.mean(1)))
-        if start % (cfg["extraction_batch"]*200) == 0:
+        if start % (cfg["extraction_batch"]*50) == 0:
             print(name, start, "/", len(bank), flush=True)
     vectors = {}
     for name_out in outputs:
@@ -192,9 +243,10 @@ def extract(name, cfg, cache, run):
         np.save(target, matrix, allow_pickle=False)
         vectors[name_out] = sha256(target)
     record = dict(model=name, checkpoint_sha256=digest, config_sha256=sha256(MODEL_CONFIGS[name]),
-                  waveforms_sha256=sha256(cache / "waveforms.npy"), vectors=vectors, environment=environment())
+                  waveforms_sha256=sha256(cache / "waveforms.npy"), vectors=vectors,
+                  jd2_crop_max_l2=benchmark, cudnn_enabled=torch.backends.cudnn.enabled, environment=environment())
     if name == "contentvec":
-        record["export_manifest_sha256"] = sha256(Path("local-data/h4-contentvec-route-export-v2/export.json"))
+        record["export_manifest_sha256"] = sha256(cache/"contentvec-export/export.json")
         record["cuda_export_parity"] = net.parity
     save_json(run / f"{name}-encoding.json", record)
     save_json(marker, record)
@@ -209,6 +261,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(4)
     torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.enabled = False
     torch.backends.cudnn.allow_tf32 = False
     torch.set_float32_matmul_precision("highest")
     config = read_json(args.config)
