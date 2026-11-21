@@ -16,6 +16,7 @@
 | Посмотреть результаты и их происхождение | [Индекс экспериментов](experiments/INDEX.md) |
 | Прочитать рукопись | [Актуальный PDF](paper/current.pdf) · [исходники и сборка](paper/README.md) |
 | Изучить литературу | [BibTeX](paper/references.bib) · [исходные PDF](paper/sources/raw/) · [анализ в Markdown](paper/sources/analysis/) |
+| Выбрать следующий энкодер | [Каталог SSL и акустических JEPA](ssl%20модели/Каталог%20SSL.md) |
 | Запустить приложение | [Подробное руководство](docs/APP_GUIDE.md) |
 
 ## Структура

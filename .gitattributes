@@ -13,3 +13,5 @@ paper/** -text whitespace=cr-at-eol
 paper/figures/*.svg -whitespace
 # Upstream source archives retain original formatting and checksums.
 paper/sources/raw/** -whitespace
+# Preserve primary PDFs in the Obsidian catalog byte for byte.
+"ssl модели/**/*.pdf" binary
