@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_contentvec-hidden-diagnostic",
+  "created_utc": "2026-11-21T09:28:37.784412+00:00",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "code": {
+    "commit": "063dfdd1086aee7c1692a7b2d0b2411258f67867",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T09:24:20.607022+00:00",
+    "contentvec_extraction": {
+      "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+      "torch": "2.2.2",
+      "torchaudio": "2.2.2",
+      "fairseq": "0.12.2",
+      "numpy": "1.26.4",
+      "device": "cpu"
+    }
+  },
+  "models": [
+    {
+      "id": "contentvec-legacy-500-768-l12",
+      "revision": "innnky/contentvec@0e23fcd",
+      "relative_path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "id": "contentvec-variable",
+      "revision": "hidden diagnostic v1",
+      "mode": "variable",
+      "relative_path": "local-data/contentvec-h4-predictor/variable.pt",
+      "weights_sha256": "851a41837a70a37d2a8d482ea53d7bc85bca1e88585b63dcac12abbfe340c746",
+      "parameters": 98708,
+      "train_mse": {
+        "001": 9.010462235892192e-05,
+        "101": 0.00022267638996709138,
+        "011": 0.0003215403121430427
+      }
+    },
+    {
+      "id": "contentvec-no_action",
+      "revision": "hidden diagnostic v1",
+      "mode": "no_action",
+      "relative_path": "local-data/contentvec-h4-predictor/no_action.pt",
+      "weights_sha256": "1d452e9b8ed08de883bff2aae582808946d87e97db0370fb58bb4be7f848ae2b",
+      "parameters": 98708,
+      "train_mse": {
+        "001": 9.68042149906978e-05,
+        "101": 0.0002476936497259885,
+        "011": 0.000384645041776821
+      }
+    },
+    {
+      "id": "contentvec-f2-krr",
+      "revision": "contrast full-rank KRR",
+      "relative_path": "local-data/contentvec-h4-f2/frozen_f2.npz",
+      "weights_sha256": "bfd22e16f758ab8b966bc84617719246c8744414e2c96529ca3cfc67e38fc909"
+    },
+    {
+      "id": "hubert-soft-v0.1",
+      "revision": "bshall upstream release v0.1",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "relative_path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "variable-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/variable-128-17-native.pt",
+      "weights_sha256": "3cd48d68bf4c4dcfbf3c8c580d35a64ae70a4e10a9a6e06d88767e266135a427"
+    },
+    {
+      "id": "no_action-128-17-native",
+      "revision": "hidden steps v1",
+      "relative_path": "local-data/hubert-hidden-capacity/no_action-128-17-native.pt",
+      "weights_sha256": "1233a25a0514d08b733b849b70c1c736961f1f16fa572d01084f30f265aa4473"
+    },
+    {
+      "id": "hubert-f2-krr",
+      "revision": "cross_noise_f2_v2",
+      "relative_path": "local-data/h4-f2-transfer-exact/frozen_f2_transfer.npz",
+      "weights_sha256": "c39e73440eb0723fd3e514e1eb2c04afee1afa2f8551642c065bb972eaab76b7"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Fixed extraction seed; GPU bit identity not guaranteed.",
+    "seeds": [
+      17,
+      261701,
+      261709,
+      261731,
+      261743,
+      7350
+    ]
+  },
+  "data": [
+    {
+      "id": "configs/contentvec_h4_diagnostic.json",
+      "sha256": "28ff62a262f9aca3438cc958b03d3886e4a5727d075e2c0f431642ab296bcd43"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-hidden-diagnostic/results/states.json",
+      "sha256": "38441b4c40f145aeed65a58bf85d585588a7a2613d28c5a072c591ba6c95ce57"
+    },
+    {
+      "id": "local-data/contentvec-h4-diagnostic/contentvec.npz",
+      "sha256": "6d6f1ee1888e9032b38894693f149b0697c0f0b916e3ce86132c4ab652ee49cc"
+    },
+    {
+      "id": "local-data/contentvec-h4-diagnostic/hubert.npz",
+      "sha256": "8dc657190f9e14cb45fa78f4d3e386234fc88410112a1c8efdc26cd00cd11d35"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-hidden-train/manifest.json",
+      "sha256": "b9b4f19300cb805fc70b0882bb5cecf038b50c3e78fe05a9780ff132c0f14a14"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json",
+      "sha256": "99cbf5311c679e78f9f0528ac1b248ccaab598689f0a7361a38c8f32c1f9b978"
+    }
+  ],
+  "commands": [
+    ".venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --output local-data/contentvec-h4-diagnostic --workers 8",
+    "$env:PYTHONPATH='src'",
+    "$env:OPENBLAS_NUM_THREADS='4'",
+    ".venv-contentvec/Scripts/python.exe scripts/extract_contentvec_h4.py --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --audio local-data/contentvec-h4-diagnostic --output local-data/contentvec-h4-diagnostic/contentvec.npz",
+    ".venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py encode --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --audio local-data/contentvec-h4-diagnostic --embeddings local-data/contentvec-h4-diagnostic/hubert.npz",
+    ".venv-awm/Scripts/python.exe scripts/contentvec_hidden_diagnostic.py evaluate --config configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --train experiments/runs/2026-11-21_contentvec-hidden-train --cv-cache local-data/contentvec-h4-diagnostic/contentvec.npz --hb-cache local-data/contentvec-h4-diagnostic/hubert.npz",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/summarize_contentvec_diagnostic.py --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --config configs/contentvec_h4_diagnostic.json",
+    "$env:PYTHONPATH='scripts;src'",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-hidden-diagnostic/reproduce/verify.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "7ea0061b55f0c1decdd99c849441cb51d7736c5af8c9131655e4e79717c5d65a",
+      "bytes": 1520,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "f0bb239b288c1c992e6b7eb07eac9157e72e89f31a94127b2361e94705460262",
+      "bytes": 1406,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "0ff43bc71dbefa43d967af75e11b5ddd929363322aecd5b73ad4c32ea24d9573",
+      "bytes": 1009,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "74d1dfc13b3171ee6053c648846c68e1bc5bfc952431cd7bc56bee609f38e595",
+      "bytes": 808,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "c06b10cde63ccae5dfa1661237db4f23e63a308ab7cdda37db8c4e3a808b58bb",
+      "bytes": 104,
+      "kind": "json"
+    },
+    {
+      "path": "figures/f2_error_distributions.pdf",
+      "sha256": "731dc4b2a7b44f325d7639ea0d09d74f89207f35218817a959f6ac154e9219f8",
+      "bytes": 47705,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/f2_error_distributions.svg",
+      "sha256": "3eea0bb6d5bac5b109f3f87c38214fb53dee996d1ffd73f6f558aadff0a9a198",
+      "bytes": 186520,
+      "kind": "svg"
+    },
+    {
+      "path": "models.json",
+      "sha256": "dd5c0e84431d39cb99a5480084e5a203ae3a3ce4cd90fe141487208ad2bdc042",
+      "bytes": 2419,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ba617b855f62dc7a81792bf76f58f82a1284a162d3516bba11fd90b4537c76d9",
+      "bytes": 2910,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "6d7299a96e1ea09c42622d5fb86743e9089e625cbe8418274581dfccfb2db8f9",
+      "bytes": 2354,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "ba62b8d43f27c2cd599d8b4ac4ea46bd8b8ab493e9c60ee5d05cfdc0b8658de9",
+      "bytes": 126,
+      "kind": "json"
+    },
+    {
+      "path": "results/bases.json",
+      "sha256": "f8dbc699890cf5c0042cfb0c87446cd896f49f50fe852401df1908c606b47fdb",
+      "bytes": 53919,
+      "kind": "json"
+    },
+    {
+      "path": "results/encoded.json",
+      "sha256": "e64de579a8710b7a1c44cd5509931a464b83e21620b80d29ea654e509e4fd5f5",
+      "bytes": 417,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json",
+      "sha256": "38441b4c40f145aeed65a58bf85d585588a7a2613d28c5a072c591ba6c95ce57",
+      "bytes": 466913,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "b0bec694a202c3dd4342bbc0aab187a723c973b8ff3b37dbd0fac20969a2f77f",
+      "bytes": 477,
+      "kind": "json"
+    },
+    {
+      "path": "tables/diagnostic.csv",
+      "sha256": "59fbbc686c0b04f16a2f9d84da4e51d0b61841416a12fe378d26f159f48aae0e",
+      "bytes": 2545,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_descriptive_intervals.csv",
+      "sha256": "dd2a1d2cf1b5d84e37111138e81093b8aafa4031a1d8bd017abe13800a0acadf",
+      "bytes": 908,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "6c90dc907a32443dd80da17db2aba9891bba908b5711b88733fb6ccec92f4396",
+      "bytes": 57908,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/predictions.csv",
+      "sha256": "fa506ed6963133813a303b63cc577b7dda34f375f2e17bd9149108724d9bc643",
+      "bytes": 568407,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}

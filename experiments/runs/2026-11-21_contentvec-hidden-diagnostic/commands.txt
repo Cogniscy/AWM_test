@@ -1,0 +1,9 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --output local-data/contentvec-h4-diagnostic --workers 8
+$env:PYTHONPATH='src'
+$env:OPENBLAS_NUM_THREADS='4'
+.venv-contentvec/Scripts/python.exe scripts/extract_contentvec_h4.py --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --audio local-data/contentvec-h4-diagnostic --output local-data/contentvec-h4-diagnostic/contentvec.npz
+.venv-awm/Scripts/python.exe scripts/evaluate_h4_physical.py encode --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --audio local-data/contentvec-h4-diagnostic --embeddings local-data/contentvec-h4-diagnostic/hubert.npz
+.venv-awm/Scripts/python.exe scripts/contentvec_hidden_diagnostic.py evaluate --config configs/contentvec_h4_diagnostic.json --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --train experiments/runs/2026-11-21_contentvec-hidden-train --cv-cache local-data/contentvec-h4-diagnostic/contentvec.npz --hb-cache local-data/contentvec-h4-diagnostic/hubert.npz
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/summarize_contentvec_diagnostic.py --run experiments/runs/2026-11-21_contentvec-hidden-diagnostic --config configs/contentvec_h4_diagnostic.json
+$env:PYTHONPATH='scripts;src'
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-hidden-diagnostic/reproduce/verify.py

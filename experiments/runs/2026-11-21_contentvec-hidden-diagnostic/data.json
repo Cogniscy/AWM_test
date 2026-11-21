@@ -1,0 +1,26 @@
+[
+  {
+    "id": "configs/contentvec_h4_diagnostic.json",
+    "sha256": "28ff62a262f9aca3438cc958b03d3886e4a5727d075e2c0f431642ab296bcd43"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-hidden-diagnostic/results/states.json",
+    "sha256": "38441b4c40f145aeed65a58bf85d585588a7a2613d28c5a072c591ba6c95ce57"
+  },
+  {
+    "id": "local-data/contentvec-h4-diagnostic/contentvec.npz",
+    "sha256": "6d6f1ee1888e9032b38894693f149b0697c0f0b916e3ce86132c4ab652ee49cc"
+  },
+  {
+    "id": "local-data/contentvec-h4-diagnostic/hubert.npz",
+    "sha256": "8dc657190f9e14cb45fa78f4d3e386234fc88410112a1c8efdc26cd00cd11d35"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-hidden-train/manifest.json",
+    "sha256": "b9b4f19300cb805fc70b0882bb5cecf038b50c3e78fe05a9780ff132c0f14a14"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json",
+    "sha256": "99cbf5311c679e78f9f0528ac1b248ccaab598689f0a7361a38c8f32c1f9b978"
+  }
+]
