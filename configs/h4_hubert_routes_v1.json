@@ -1,0 +1,28 @@
+{
+  "targets": "experiments/runs/2026-11-21_articulatory-routes/results/targets.json",
+  "audio_model": "local-models/vtl/API",
+  "encoder": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt",
+  "encoder_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "families": {
+    "iu": {"source": "i0", "target": "u0", "a_tract": ["LD", "LP"], "metric": "f2_hz"},
+    "vz": {"source": "v", "target": "z", "a_tract": ["LD", "LP", "JA", "JX"], "metric": "high_db"},
+    "tn": {"source": "t", "target": "n", "a_tract": ["VO"], "metric": "low_db"},
+    "pk": {"source": "p", "target": "k", "a_tract": ["LD", "LP", "JA", "JX"], "metric": "rms_db"}
+  },
+  "splits": {
+    "train": {"bases": 36, "seed": 272101, "noise": [272107]},
+    "cal": {"bases": 22, "seed": 272201, "noise": [272207, 272209]},
+    "test": {"bases": 48, "seed": 272301, "noise": [272307, 272309]}
+  },
+  "perturbation_fraction": 0.012,
+  "durations_s": {"ramp": 0.035, "carrier": 0.11, "transition": 0.055, "hold": 0.22, "final_hold": 0.48},
+  "window_s": 0.14,
+  "acoustic_window_s": 0.08,
+  "threshold": 0.75,
+  "alpha": 0.05,
+  "widths": [32, 96, 192],
+  "train_seeds": [17, 42, 2026],
+  "updates": 1000,
+  "batch": 128,
+  "learning_rate": 0.001
+}
