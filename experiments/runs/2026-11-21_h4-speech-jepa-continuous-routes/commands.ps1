@@ -38,7 +38,6 @@ if ($Phase -eq 'held') {
     Invoke-JEPAStep scripts/score_h4_hubert_routes.py @jepaScore --phase evaluate
     Invoke-JEPAStep "$jepaPrior/reproduce/verify.py" @jepaScore
     Invoke-JEPAStep "$jepaPrior/reproduce/timing_matched.py" @jepaScore
-    Invoke-JEPAStep "$jepaPrior/reproduce/diagnostics.py" --run "$jepaRun/l12"
     Invoke-JEPAStep @jepaEncode --phase matched
 }
 if ($Phase -eq 'report') {
