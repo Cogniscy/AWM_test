@@ -24,6 +24,7 @@ def plot(run):
         axes[0].bar(x+offset, height, .30, label=label, color=color)
     axes[0].legend(frameon=False, fontsize=8)
     axes[0].set(title="Сходимость эталонов", ylabel="Доля независимых основ")
+    axes[0].axhline(.75, color=".3", ls="--", lw=1)
     for ax, (metric, title, threshold) in zip(
             axes[1:], (("endpoint","Точность и сходимость", .75),("branch","Различение эффектов", .50)), strict=True):
         for j, key in enumerate(LABELS):
@@ -41,6 +42,20 @@ def plot(run):
         ax.set(xticks=x,xticklabels=list(LABELS.values()),ylim=(0,1.06))
         ax.grid(axis="y",alpha=.2)
     save_figure(fig, run / "figures/results")
+
+    profiles = read_rows(path / "waveform_profiles.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3.1), layout="constrained")
+    quantities = (("f2_hz","F2, Гц"),("high_db","3–8 кГц, дБ FS"),
+                  ("low_db","80–800 Гц, дБ FS"),("rms_db","Общая энергия, дБ FS"))
+    for ax, (key, title), (metric, unit) in zip(axes, LABELS.items(), quantities, strict=True):
+        for route, color in (("AB","#00776e"),("BA","#785795"),("HH","#676d78")):
+            series = sorted((r for r in profiles if r["family"]==key and r["route"]==route),
+                            key=lambda r:int(r["stage"]))
+            ax.plot((0,1,2),[float(r[metric]) for r in series],marker="o",ms=4, color=color, label=route)
+        ax.set(title=title,ylabel=unit,xticks=(0,1,2),xticklabels=("Исх.","Шаг 1","Конец"))
+        ax.grid(axis="y",alpha=.2)
+    axes[0].legend(frameon=False,fontsize=8,loc="best")
+    save_figure(fig, run / "figures/acoustic_paths")
 
 
 if __name__ == "__main__":
