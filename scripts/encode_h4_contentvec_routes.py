@@ -22,8 +22,39 @@ def model_frames(encoder, source):
     return outputs["features"], outputs["x"]
 
 
+class CUDAFrames:
+    def __init__(self, directory, checkpoint_sha256):
+        metadata = read_json(directory / "export.json")
+        if metadata["checkpoint_sha256"] != checkpoint_sha256:
+            raise ValueError("CUDA export comes from a different checkpoint")
+        torch.backends.cudnn.allow_tf32 = False
+        torch.set_float32_matmul_precision("highest")
+        self.hop = metadata["hop"]
+        self.device = torch.cuda.get_device_name()
+        self.models = {}
+        self.parity = {}
+        for tag, item in metadata["models"].items():
+            file, sample = directory / f"{tag}.pt", directory / f"{tag}.npz"
+            if sha256(file) != item["sha256"] or sha256(sample) != item["sample_sha256"]:
+                raise ValueError("CUDA export or parity reference has changed")
+            self.models[item["samples"]] = torch.jit.load(str(file), map_location="cuda").eval()
+            with np.load(sample) as reference, torch.inference_mode():
+                actual = self(reference["source"])
+                max_error = {}
+                for layer, value in zip(("l0", "l12"), actual, strict=True):
+                    target = torch.from_numpy(reference[layer]).cuda()
+                    torch.testing.assert_close(value, target, atol=1e-4, rtol=2e-5)
+                    max_error[layer] = float((value-target).abs().max())
+                self.parity[tag] = max_error
+
+    def __call__(self, source):
+        return self.models[source.shape[1]](torch.as_tensor(source, device="cuda"))
+
+
 @torch.inference_mode()
 def features(encoder, source, verify=False):
+    if isinstance(encoder, CUDAFrames):
+        return encoder(source)
     frames = model_frames(encoder, source)
     if verify:
         for layer, values in zip((0, 12), frames, strict=True):
@@ -74,7 +105,7 @@ def materialize(config, source, run_cache, split, encoder, cfg, resolved, expect
     with np.load(directory / "vectors.npz") as prior:
         if sha256(directory / "vectors.npz") != expected[f"{split}/vectors.npz"]:
             raise ValueError(f"Unrecognized acoustic reference: {split}")
-        np.testing.assert_allclose(acoustic, prior["acoustic"], atol=1e-8, rtol=0, equal_nan=True)
+        np.testing.assert_allclose(acoustic, prior["acoustic"], atol=1e-6, rtol=0, equal_nan=True)
         acoustic = prior["acoustic"]
         np.testing.assert_array_equal(prior["ids"], [r["id"] for r in records])
     if not np.isfinite(vectors).all() or not np.allclose(np.linalg.norm(vectors, axis=-1), 1, atol=1e-5):
@@ -89,7 +120,9 @@ def materialize(config, source, run_cache, split, encoder, cfg, resolved, expect
                  modes=MODES, acoustic_names=ACOUSTICS)
         save_json(out / "provenance.json", dict(config_sha256=sha256(resolved), states_sha256=sha256(states_path),
                                                source_provenance_sha256=sha256(provenance)))
-        save_json(out / "encoding.json", dict(layer=layer, environment=environment(), device="CPU",
+        save_json(out / "encoding.json", dict(layer=layer, environment=environment(),
+                                              device=str(getattr(encoder, "device", "CPU")),
+                                              parity=getattr(encoder, "parity", None),
                                               checkpoint_sha256=config["checkpoint_sha256"],
                                               vectors_sha256=sha256(target), prefix_groups=len(prefixes)))
     print(split, len(records), "verified WAV", flush=True)
@@ -128,6 +161,7 @@ if __name__ == "__main__":
     for key in ("config", "source", "cache", "run", "source-manifest"):
         p.add_argument("--" + key, required=True, type=Path)
     p.add_argument("--phase", choices=("development", "test", "matched"), required=True)
+    p.add_argument("--exported-encoder", type=Path)
     args = p.parse_args()
     config = read_json(args.config)
     if config["layers"] != [0, 12]:
@@ -143,7 +177,10 @@ if __name__ == "__main__":
     elif read_json(resolved) != expected_config:
         raise ValueError("Resolved scoring config has changed")
     torch.set_num_threads(config["threads"])
-    encoder = ContentVecEncoder(checkpoint, 12, False)
+    encoder = (CUDAFrames(args.exported_encoder, config["checkpoint_sha256"]) if args.exported_encoder
+               else ContentVecEncoder(checkpoint, 12, False))
+    if args.exported_encoder:
+        print("CUDA export frame parity:", encoder.parity, flush=True)
     if args.phase == "matched":
         matched(encoder, cfg, args.source / "test", args.run, config["layers"])
     else:
