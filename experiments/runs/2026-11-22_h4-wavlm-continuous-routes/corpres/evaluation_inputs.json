@@ -1,0 +1,18 @@
+[
+  {
+    "path": "local-data/h4-wavlm-routes/l0/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-wavlm-routes/l0/test/vectors.npz",
+    "sha256": "8e557e7b4d58cff2c62ff799e1a24bbab05978b0b6c2ab8ec1b438c68538ca4a"
+  },
+  {
+    "path": "local-data/h4-wavlm-routes/l0/test/encoding.json",
+    "sha256": "249e26d41a359e716dd747c4167856f679a886e29e67b3849117b3f2b9bf4338"
+  },
+  {
+    "path": "local-data/h4-wavlm-routes/l0/test/provenance.json",
+    "sha256": "a72b028f034ab98329ed561f49454ea3f44edf6084a4c6d2b2d3c22568f398b9"
+  }
+]
