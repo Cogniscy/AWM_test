@@ -1,6 +1,5 @@
 """Fit and qualify a frozen readout of the VTL vocal-tract second resonance."""
 import argparse
-import ctypes as ct
 from pathlib import Path
 
 import numpy as np
@@ -21,21 +20,7 @@ EDGES = {"TCY": (0, 1, 0), "LP+TCY": (1, 1, 0)}
 
 def physical_f2(vtl, q):
     """Interpolate the second local magnitude peak between 100 and 5000 Hz."""
-    spectrum_type = ct.c_double * FFT_SIZE
-    magnitude, phase = spectrum_type(), spectrum_type()
-    vtl.check(vtl.dll.vtlGetTransferFunction(vtl.T(*q), FFT_SIZE, magnitude, phase))
-    db = 20 * np.log10(np.maximum(np.array(magnitude[:FFT_SIZE // 2]), 1e-9))
-    freq = np.arange(len(db)) * vtl.sr / FFT_SIZE
-    peaks = np.flatnonzero((db[1:-1] > db[:-2]) & (db[1:-1] >= db[2:])) + 1
-    peaks = peaks[(freq[peaks] > 100) & (freq[peaks] < 5000)]
-    if len(peaks) < 2:
-        raise ValueError("Fewer than two local VTL resonances in the registered band")
-    i = peaks[1]
-    offset = 0.5 * (db[i-1] - db[i+1]) / (db[i+1] - 2*db[i] + db[i-1])
-    value = float((i+offset) * vtl.sr / FFT_SIZE)
-    if not np.isfinite(value) or abs(offset) > 0.500001:
-        raise ValueError("Invalid parabolic interpolation at second resonance")
-    return value
+    return vtl.resonance(q, order=2, fft_size=FFT_SIZE)
 
 
 def physical_panel(states, summary):

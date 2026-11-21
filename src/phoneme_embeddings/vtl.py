@@ -42,6 +42,24 @@ class VocalTractLab:
         return {'lengths_cm':list(lengths),'areas_cm2':list(areas),'articulators':list(articulators),
                 'incisor_cm':incisor.value,'tongue_side':side.value,'velum_cm2':velum.value}
 
+    def resonance(self, shape, order, fft_size=4096):
+        """Interpolate a numbered transfer-function maximum between 100 and 5000 Hz."""
+        spectrum_type = ct.c_double * fft_size
+        magnitude, phase = spectrum_type(), spectrum_type()
+        self.check(self.dll.vtlGetTransferFunction(self.T(*shape), fft_size, magnitude, phase))
+        db = 20 * np.log10(np.maximum(np.array(magnitude[:fft_size // 2]), 1e-9))
+        frequency = np.arange(len(db)) * self.sr / fft_size
+        peaks = np.flatnonzero((db[1:-1] > db[:-2]) & (db[1:-1] >= db[2:])) + 1
+        peaks = peaks[(frequency[peaks] > 100) & (frequency[peaks] < 5000)]
+        if not 1 <= order <= len(peaks):
+            raise ValueError("Requested VTL resonance unavailable in the registered band")
+        i = peaks[order - 1]
+        offset = 0.5 * (db[i - 1] - db[i + 1]) / (db[i - 1] - 2*db[i] + db[i + 1])
+        value = float((i + offset) * self.sr / fft_size)
+        if not np.isfinite(value) or abs(offset) > 0.500001:
+            raise ValueError("Invalid parabolic interpolation of VTL resonance")
+        return value
+
     def synthesize(self,shape,duration=.5,pressure=8000,c_seed=None):
         if c_seed is not None:
             # Experimental Windows runtime hook; validate for the exact DLL/runtime.
