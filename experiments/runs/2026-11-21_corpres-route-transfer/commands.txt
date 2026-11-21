@@ -1,0 +1,10 @@
+# From the repository root, after completing the extraction stage.
+$env:PYTHONPATH='scripts;src'
+$env:CUBLAS_WORKSPACE_CONFIG=':4096:8'
+$realTransfer='experiments/runs/2026-11-21_corpres-route-transfer'
+$realExtract='experiments/runs/2026-11-21_corpres-route-transfer-extraction'
+.venv-awm/Scripts/python.exe scripts/train_corpres_route_transfer.py --phase fit --cache local-data/corpres-route-transfer --run $realTransfer
+.venv-awm/Scripts/python.exe scripts/train_corpres_route_transfer.py --phase evaluate --cache local-data/corpres-route-transfer --run $realTransfer
+.venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase summary --run $realTransfer
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/report_corpres_route_transfer.py --phase figures --run $realTransfer
+.venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase training-manifest --run $realTransfer --extraction $realExtract --commit $realTransferRevision
