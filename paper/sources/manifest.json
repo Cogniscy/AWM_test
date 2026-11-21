@@ -47,6 +47,15 @@
       "analysis": "analysis/chen2021wavlm.md"
     },
     {
+      "citation_key": "qian2022contentvec",
+      "url": "https://proceedings.mlr.press/v162/qian22b/qian22b.pdf",
+      "file": "raw/qian2022contentvec.pdf",
+      "sha256": "63424bd5c9bcbe8879da40695772bfe0dd06aaffd85e20a5f77007b78b036b19",
+      "bytes": 722289,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/qian2022contentvec.md"
+    },
+    {
       "citation_key": "vanniekerk2021soft",
       "url": "https://arxiv.org/pdf/2111.02392v1",
       "file": "raw/vanniekerk2021soft.pdf",
