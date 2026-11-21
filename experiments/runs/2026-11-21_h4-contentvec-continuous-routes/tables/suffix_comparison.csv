@@ -1,0 +1,13 @@
+encoder,family,n,exceeds,crop_max
+HuBERT-Soft,iu,192,192,0.0
+HuBERT-Soft,vz,192,143,0.0
+HuBERT-Soft,tn,192,192,0.0
+HuBERT-Soft,pk,192,192,0.0
+ContentVec L12,iu,192,192,0.0
+ContentVec L12,vz,192,192,0.0
+ContentVec L12,tn,192,192,0.0
+ContentVec L12,pk,192,192,0.0
+ContentVec L0,iu,192,0,0.0
+ContentVec L0,vz,192,2,0.0
+ContentVec L0,tn,192,0,0.0
+ContentVec L0,pk,192,0,0.0

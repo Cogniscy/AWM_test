@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [ContentVec L0 и L12 на тех же непрерывных маршрутах JD2, сравнение с HuBERT-Soft](runs/2026-11-21_h4-contentvec-continuous-routes/README.md).
+
 - [Закрытый тест H4 HuBERT-Soft на четырёх непрерывных артикуляционных маршрутах](runs/2026-11-21_h4-hubert-continuous-routes/README.md).
 
 - [Артикуляционные маршруты JD2 для всех 1722 направленных пар](runs/2026-11-21_articulatory-routes/README.md).
