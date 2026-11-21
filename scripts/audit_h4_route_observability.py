@@ -81,8 +81,9 @@ def inspect(config, split):
                                   identical_crop=equal_crops, silent_crop=silent_crops))
         for encoder, z in vectors.items():
             crop, context = np.linalg.norm(z[hh] - z[bh], axis=-1).T
+            same_crop = np.all(z[hh, 0] == z[bh, 0], axis=-1)
             vector_rows.append(dict(split=split, family=family, encoder=encoder, pairs=count,
-                                    identical_crop=int((crop == 0).sum()), crop_l2_max=float(crop.max()),
+                                    identical_crop=int(same_crop.sum()), crop_l2_max=float(crop.max()),
                                     context_l2_max=float(context.max())))
     return waveform_rows, vector_rows, files
 

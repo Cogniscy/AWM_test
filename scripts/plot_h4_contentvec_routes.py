@@ -9,7 +9,7 @@ from plot_h4_hubert_routes import LABELS
 from render_formal_b1_report import plt, read_rows, save_figure
 
 
-def plot(run):
+def plot(run, unobservable=(), results_output=None):
     reference = read_rows(run / "tables/reference_comparison.csv")
     stats = read_rows(run / "tables/score_comparison.csv")
     joint = read_rows(run / "tables/joint_bounds.csv")
@@ -24,7 +24,10 @@ def plot(run):
         for axis, metric in zip(axes[1:], ("endpoint", "effect"), strict=True):
             selected = {r["family"]: r for r in stats if r["encoder"] == name and r["metric"] == metric
                         and r["input"] == "command"}
-            for index, (family, r) in enumerate((k, selected[k]) for k in LABELS):
+            for index, family in enumerate(LABELS):
+                if metric == "effect" and family in unobservable:
+                    continue
+                r = selected[family]
                 bound = adjusted.get((name, family, metric, r["model"]), r)
                 if r["qualified"] == "True":
                     axis.vlines(index+shift, float(bound["lower"]), float(bound["upper"]), color=color, lw=1.3)
@@ -32,6 +35,9 @@ def plot(run):
                 else:
                     axis.scatter(index+shift, float(r["rate"]), marker="x", color=color, s=23, zorder=3)
     titles = ("Пригодность настоящих концов", "Точность двух шагов", "Сопоставление эффектов A")
+    for index, family in enumerate(LABELS):
+        if family in unobservable:
+            axes[2].axvspan(index-.47, index+.47, color=".91", zorder=0)
     for axis, title, threshold in zip(axes, titles, (.75, .75, .50), strict=True):
         axis.set(title=title, xticks=x, xticklabels=list(LABELS.values()), ylim=(-.025, 1.045))
         axis.axhline(threshold, color=".35", ls="--", lw=1)
@@ -39,10 +45,13 @@ def plot(run):
     axes[0].set_ylabel("Доля независимых основ")
     axes[1].legend(*axes[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(.5, -.12),
                    frameon=False, fontsize=8, ncols=3)
-    save_figure(fig, run / "figures/route_comparison")
+    save_figure(fig, results_output or run / "figures/route_comparison")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run", type=Path, required=True)
-    plot(p.parse_args().run)
+    p.add_argument("--unobservable", choices=LABELS, nargs="*", default=())
+    p.add_argument("--results-output", type=Path, help="Write the summary figure to this stem.")
+    args = p.parse_args()
+    plot(args.run, args.unobservable, args.results_output)

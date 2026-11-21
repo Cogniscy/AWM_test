@@ -2,3 +2,10 @@ $env:PYTHONPATH = 'scripts;src'
 $auditRun = 'experiments/runs/2026-11-21_h4-route-observability-audit'
 $auditCommit = git rev-parse HEAD
 .venv-awm/Scripts/python.exe scripts/audit_h4_route_observability.py --run $auditRun --commit $auditCommit
+
+$env:PYTHONPATH = 'src'
+$plotRuntime = @('--native-tls', 'run', '--quiet', '--no-project', '--python', '3.13', '--with-requirements', 'requirements-research.lock', 'python')
+uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-hubert-continuous-routes --unobservable tn pk --results-output paper/figures/h4_hubert_routes_results
+uv @plotRuntime scripts/plot_h4_contentvec_routes.py --run experiments/runs/2026-11-21_h4-contentvec-continuous-routes --unobservable tn pk --results-output paper/figures/h4_contentvec_route_comparison
+uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12 --unobservable tn pk --results-output paper/figures/h4_speech_jepa_routes_results
+uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12 --unobservable tn pk --results-output paper/figures/h4_wavjepa_routes_results

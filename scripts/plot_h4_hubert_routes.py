@@ -13,7 +13,7 @@ CONTROL_LABELS = {"command": "Команда и основа", "no_action": "Б�
                   "family": "Среднее семьи", "donor": "Подмена основы"}
 
 
-def plot(run):
+def plot(run, unobservable=(), results_output=None):
     path = run / "tables"
     refs = read_rows(path / "held_reference.csv")
     endpoints = [r for r in read_rows(path / "held_decisions.csv") if r["metric"] == "endpoint"]
@@ -31,6 +31,9 @@ def plot(run):
     for ax, (data, title, threshold) in zip(
             axes[1:], ((endpoints,"Точность и сходимость", .75), (effects,"Реакция на A", .50)), strict=True):
         for j, key in enumerate(LABELS):
+            if ax is axes[2] and key in unobservable:
+                ax.axvspan(j-.47, j+.47, color=".91", zorder=0)
+                continue
             subset = [r for r in data if r["family"]==key]
             if not any(r["qualified"]=="True" for r in subset):
                 ax.axvspan(j-.47,j+.47,color=".91",zorder=0)
@@ -45,7 +48,9 @@ def plot(run):
     for ax in axes:
         ax.set(xticks=x,xticklabels=list(LABELS.values()),ylim=(0,1.06))
         ax.grid(axis="y",alpha=.2)
-    save_figure(fig, run / "figures/results")
+    save_figure(fig, results_output or run / "figures/results")
+    if results_output is not None:
+        return
 
     profiles = read_rows(path / "waveform_profiles.csv")
     fig, axes = plt.subplots(1, 4, figsize=(11, 3.1), layout="constrained")
@@ -65,4 +70,7 @@ def plot(run):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
-    plot(parser.parse_args().run)
+    parser.add_argument("--unobservable", choices=LABELS, nargs="*", default=())
+    parser.add_argument("--results-output", type=Path, help="Write only the summary figure to this stem.")
+    args = parser.parse_args()
+    plot(args.run, args.unobservable, args.results_output)
