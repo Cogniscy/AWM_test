@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-21T19:16:40.668504+00:00",
+  "built_utc": "2026-11-21T19:57:54.613505+00:00",
   "sources": {
     "figures/contentvec_f2_layers.pdf": "f0d8c2dd51efb70fac8fab9d66768d6354c1f812197771466302f10b09cfd6d7",
     "figures/contentvec_f2_layers.svg": "9b41799e538e38a99274d7f654e126f329243ea5bdb8a74daffb4561a2dbdf18",
     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
+    "figures/corpres_phoneme_transfer.pdf": "3cee3860de659cb8b5ec77c48e0b51643eef3f801cacee2f9628967f73b7123f",
+    "figures/corpres_phoneme_transfer.svg": "2818df83874a67997a9918c9abee38a14371955a10e4c83f8473e60f5aa162ae",
     "figures/corpus_hours.pdf": "5aeea38bb80ffa352b07d27cc5d03e6a04b8bce85b7d22f1c6ad50b08f91b97f",
     "figures/corpus_hours.svg": "141ac5621ccce7eb9ab5925c451791b4d672be55a47d99ad6527a461f404da1f",
     "figures/development_capacity.pdf": "3b477b217243f65e73d9b6e73653959cc72f2341f41fe93ca52427df58ed8e06",
@@ -36,6 +38,8 @@
     "figures/h4_wavjepa_routes_results.svg": "091edf89f9add03e64b4c3444a0a31ce33cdfba4002bde29764402e27a6ace4b",
     "figures/hubert_capacity_heatmap.pdf": "9dd889322893a0d76ef23e320001612407135a45f1613d3e721d793cbbcfd71b",
     "figures/hubert_capacity_heatmap.svg": "7823a1c79c0ff53d2b409b818e1a02eec2d284f08fc1cbc5ef3dc952e84b1f90",
+    "figures/jd2_initialization.pdf": "86c290d555a86243a374efa261c63d036d6cb6bef3fc61dfd1e3422080a78336",
+    "figures/jd2_initialization.svg": "5773918ddd934d0215154b253ddda1b76ac6bb64a12a15676edf11f2cd1ead7e",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
     "figures/strict_validation_capacity.pdf": "285a20295eb8eb76c10241b5fc79f5720cdf8339193fc697887a977aa2f40e46",
@@ -56,11 +60,12 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "6f1e83841b58213b67123e0c4bb07c13e8bd63850afacc84b64f0d39684a3207",
+    "main.tex": "43d49c6195028eb4231bf003205c3007046165ec2d5d6fa64222859d676e937c",
     "references.bib": "624ab5b083a9cf5b4dacd26920aa6ed389838e27c73cc84b51ae16d22c80b397",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/contentvec_articulatory_routes.tex": "6571990f38e3622f14badef1e8c581fee1962dea03949dd957dea1ed3f1d9049",
     "sections/controlled_vtl_results.tex": "946c0801e2d488b68161ed6c804aa0ebc1fcc9cd8f89ee46c2e7d54b85530cb8",
+    "sections/corpres_route_transfer.tex": "e0a8e25d304189b71f85788c715a81796054f1f2dc8339bab8f91413cdb50c6e",
     "sections/data.tex": "e537fa76fa27c101cae2c8798f3ce48e6bc9bcc2cd07d7776e67adfaad6c0331",
     "sections/extraction_validation.tex": "9d36dfe5882410cc7a5febbf91ce231ae5ca0e954ba5339fefab0b8527a7065f",
     "sections/followup_pilots.tex": "01ae65773e4b023b43002bf9835001d1035a820cce163a7e4156056abc125716",
@@ -88,7 +93,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "a76c8237a7fdfa6faec7aac3fd91d1237343adb7c5f69d72392b1437931cc5c0",
+  "pdf_sha256": "c8a3466d90d8af98cfbea12167f616de6d8d352265569b11046de8fb54406621",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"

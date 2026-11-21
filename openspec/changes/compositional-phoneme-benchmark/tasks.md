@@ -145,4 +145,4 @@ H5 отложена до отдельного будущего change и не я
 - [x] 13.2 Извлечь сопоставимые векторы CORPRES на одних и тех же B1-токенах. [Панель из 29 971 токена](../../../experiments/runs/2026-11-21_corpres-route-transfer-extraction/README.md)
 - [x] 13.3 Обучить фонемные считыватели и операторы и оценить перенос на скрытые последовательности CORPRES. [Таблица](../../../experiments/runs/2026-11-21_corpres-route-transfer/tables/corpres.csv)
 - [x] 13.4 Оценить эффект предобучения на CORPRES для прогноза на JD2. [Отчёт](../../../experiments/runs/2026-11-21_corpres-route-transfer/README.md)
-- [ ] 13.5 Обновить рукопись, графики и PDF.
+- [x] 13.5 Обновить рукопись, графики и PDF. [Раздел](../../../paper/sections/corpres_route_transfer.tex) · [PDF](../../../paper/current.pdf)
