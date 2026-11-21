@@ -106,8 +106,9 @@ def mlp_predictions(x, y, held_x, contrasts, repeats, settings, cfg):
 
 
 def fold_predictions(train, held, baseline_parameters, cfg):
-    baseline = next(exact_models(train, [baseline_parameters]))
-    yield "KRR", project(held["z"], baseline)
+    if baseline_parameters is not None:
+        baseline = next(exact_models(train, [baseline_parameters]))
+        yield "KRR", project(held["z"], baseline)
     z = train["z"].astype(float)
     center = z.mean(axis=0)
     scale = np.sqrt(np.mean((z - center) ** 2))
