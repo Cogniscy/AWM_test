@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_h4-hubert-continuous-routes",
+  "created_utc": "2026-11-21T16:53:50.823072+00:00",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "code": {
+    "commit": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3",
+    "dirty": false,
+    "source_files": {},
+    "repository": "https://github.com/Cogniscy/AWM_test"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T16:37:13.300195+00:00",
+    "device": "NVIDIA GeForce RTX 3070 Ti",
+    "cublas_workspace_config": ":4096:8"
+  },
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026
+    ],
+    "splits": {
+      "train": {
+        "bases": 36,
+        "seed": 272101,
+        "noise": [
+          272107
+        ]
+      },
+      "cal": {
+        "bases": 22,
+        "seed": 272201,
+        "noise": [
+          272207,
+          272209
+        ]
+      },
+      "test": {
+        "bases": 48,
+        "seed": 272301,
+        "noise": [
+          272307,
+          272309
+        ]
+      }
+    },
+    "note": "Train bases, calibration bases and held bases are disjoint. Noise streams are fixed by split."
+  },
+  "data": [
+    {
+      "id": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_articulatory-routes/results/targets.json",
+      "sha256": "6fe434d221331cfef2cda4066211eaec5a167ce57a60c5901c88ec19f4943943"
+    },
+    {
+      "id": "requirements-research.lock",
+      "sha256": "fa0a176aa3478781ba802b9b37fd3e4fc8a1b5a71e0e54921991e4fdb2cde950"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "local-models/vtl/API/msvcp140.dll",
+      "sha256": "f87819ae8c6f7c90d3237a1abb9809e8cba9dcd0c80ac3f0969a5e68ef652ca4"
+    },
+    {
+      "id": "local-models/vtl/API/vcruntime140.dll",
+      "sha256": "61832990e364dca5bfa2c61d930f00acaae6d1aaa3130392403455ae9a1125a5"
+    },
+    {
+      "id": "local-models/vtl/API/vcruntime140_1.dll",
+      "sha256": "6cc4315daceb0522816c60678344466cb452426267f70c7faae925361674e774"
+    },
+    {
+      "id": "C:/Windows/System32/ucrtbase.dll",
+      "sha256": "3c60056371f82e4744185b6f2fa0c69042b1e78804685944132974dd13f3b6d9"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/vectors.npz",
+      "sha256": "578d4cac34174bd44351224e9118118a6ce4e065ac46028c10eab5bffbd008c6"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/encoding.json",
+      "sha256": "0dc5ba45fee45e2aacb6e6be909f46959b7b380e012f34f323ccdf2503418342"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/provenance.json",
+      "sha256": "32a6bb22281aadc567816eb1d1ace1629855174f358ca3799a677152314f3e3e"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/vectors.npz",
+      "sha256": "90c0f95acdad2a34a4a82754d123610fab8bded186fb1586e122e4736d09bc40"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/encoding.json",
+      "sha256": "1fedaf98efbee6a0d5df4c1bea62919014d4e9ad823c85fb7d0237140d8618c9"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/provenance.json",
+      "sha256": "a6f2377edaf50b12ab7a241e5564cf1a42af2606a241d89ad1e762ba24468b79"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/vectors.npz",
+      "sha256": "ef2fa635ffddb3e993b1c907db0253536190512e67a98e2838c317767013a52c"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/encoding.json",
+      "sha256": "0b3ddfe4d6f583ba54d212d2f867628d08e9ee7d30d8e6fa180108e09edc8ec7"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/provenance.json",
+      "sha256": "69d4489022b8e3bbf141dab4e3cb0439ec467cf01bdfa24bda19771bdfafa952"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/cal/vectors.npz",
+      "sha256": "ff5429af08ea89a13a5325b246abf13085bcf15e8c569de1eefcb936465a2737"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/cal/encoding.json",
+      "sha256": "606208f846222d8a7daedb6c5c5d6a1e9e4794a7bd4775593fae0f8d5958a8d5"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/cal/provenance.json",
+      "sha256": "2b207346b542f535217d2c347079539e2fac622bf7d6d0300aae8b52fd71db67"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/test/states.json",
+      "sha256": "3194999cc88f84ffa257238837d81458417ef42337290a7b5eaf1524d26f296a"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/test/vectors.npz",
+      "sha256": "895f088ff6c3fd67b8fa9618c12227b4f384ee347125cff4eb3084a63e2d6aa3"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/test/encoding.json",
+      "sha256": "650019dcb9864addbf3f3f35595e0bc0feb18be74978d17ba1aee5e2aa8588aa"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/late-a/test/provenance.json",
+      "sha256": "4276b7b35fc50352ef1c6bfb94d476abf419348d7c31bb46a64bd96d6268b85d"
+    }
+  ],
+  "models": [
+    {
+      "id": "hubert-soft",
+      "revision": "bshall/hubert/v0.1:hubert-soft-0d54a1f4.pt",
+      "path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "source": "https://github.com/bshall/hubert/releases/download/v0.1/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-32-17.pt",
+      "weights_sha256": "6a237acbafe85a594e40001496866c4546d501ffc89d4b1d13d62dd665077e89",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-32-42.pt",
+      "weights_sha256": "80767c1957ea689b476a4dd193f9fc999327654dc249fd4cfb8229af8bb74832",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-32-2026.pt",
+      "weights_sha256": "314fc2176f5423006ad03968a6626a9a43ad41c005bb05b50b3eb212f9228e32",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-96-17.pt",
+      "weights_sha256": "c1a919257ce289d95f2c7628d12ac650d900898fac84127aa1885333f6f12dd7",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-96-42.pt",
+      "weights_sha256": "39a867d7444b4449f9d17e520c75b720ec1aa74ed57ba2131d39fcf68277da62",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-96-2026.pt",
+      "weights_sha256": "edd8a12b2e37de8d7c93e1b4de1541375c5a7a8d486e2a231a7cc4438888ed45",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/command-192-17.pt",
+      "weights_sha256": "504eb04f831c761a536a33f27309eb7f1c79393513e1d094efe422590146a939",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/command-192-42.pt",
+      "weights_sha256": "fcbaa985c39a2cf6db8ff3d52339d5e84f153d8dfaf03a3caac0ee4217a6358d",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/command-192-2026.pt",
+      "weights_sha256": "609f19da10c305b419c527d4e3b68e47d320a5b1ebf728ca03ecd629432ee360",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-17.pt",
+      "weights_sha256": "3fc4b3bf46db9b6b8a1d4a82dd11d66e74d76614262aca209af80483bf18f296",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-42.pt",
+      "weights_sha256": "b48348d34517b66a7a2d4a886ec2930f91b0d0ef70f98cf3b2ade36308384f50",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-32-2026.pt",
+      "weights_sha256": "ab06090f8f34129be6aedfc53e9f8863021d56804c8aeee28048391c9f71a29b",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-17.pt",
+      "weights_sha256": "eb7779f9476b59e448cf3b9cf85bcd170e29aaeb57d7f4aeb4b41e7811d3852d",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-42.pt",
+      "weights_sha256": "869f25d51b3ddf3db771828aef63a37be4159f994fce7a353626a89368705119",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-96-2026.pt",
+      "weights_sha256": "b3cc4dd22b672247db4edd9db8ff50fb66a45024702b571ecace4ae8a8bdf11f",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-17.pt",
+      "weights_sha256": "6b83892c15028deee9df51416269b37a1e4c026e30724ac0d2d78c752dbdb82d",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-42.pt",
+      "weights_sha256": "9ae2479c0ae89399a55f02f3a57017c11c989aa3964ea4358b6ed7746c183243",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/no_action-192-2026.pt",
+      "weights_sha256": "257188e3fbf444bb10a7d47f90259b4c54a473ae9912502d70f97f3405e0bec9",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-32-17.pt",
+      "weights_sha256": "97853ba5014ab9e6d25ea83f7ef05ad84daf75d74de7a5dacd482d45e5818fa9",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-32-42.pt",
+      "weights_sha256": "6615c725a1c8194c6b15c7fb46368e502b2296998b31f36a2dac3badbf436da5",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-32-2026.pt",
+      "weights_sha256": "71b30bcd3892704de540b5f0a949ad4076d788224d328674d7d2654ebcaa3814",
+      "parameters": 19072,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-96-17.pt",
+      "weights_sha256": "fbb9113bd48c641a86079ea1dfcc9f5b781989105c6e5d8f54d189cad6f539b3",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-96-42.pt",
+      "weights_sha256": "2c43bffa9ab03424f2995e499fb94f5ec0fdbbf046a5c9ce7a93dfbdd44e2f83",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-96-2026.pt",
+      "weights_sha256": "3a034f0c15b79ba62604024a64e5053ce6be5955b25ade027e7db796cf0b9cd1",
+      "parameters": 68992,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-hubert-routes/weights/family-192-17.pt",
+      "weights_sha256": "2591b08d2076110166c64493bb7eed76ad8fc00ae546db059d468ec7668b7c58",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-hubert-routes/weights/family-192-42.pt",
+      "weights_sha256": "10fd5d7492bf4a5c4fb82f82958b7bcc9d183d880fa0d4f55ebaf2d9ad62091e",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    },
+    {
+      "id": "family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-hubert-routes/weights/family-192-2026.pt",
+      "weights_sha256": "0c6d73cc4eb48bc215b3f79f2d4dcd3b1e6ad4a629e361ae0cbf22fac9a7f8d6",
+      "parameters": 174592,
+      "revision": "6cae70dbd38506e4d6cf2f76709eec93d5467dd3"
+    }
+  ],
+  "commands": [
+    "$env:PYTHONPATH = 'scripts;src'",
+    "$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'",
+    "$hubRouteConfig = 'configs/h4_hubert_routes_v1.json'",
+    "$hubRouteCache = 'local-data/h4-hubert-routes'",
+    "$hubRouteRun = 'experiments/runs/2026-11-21_h4-hubert-continuous-routes'",
+    "$hubRouteWeights = 'local-data/h4-hubert-routes/weights'",
+    "$hubRouteLate = Join-Path $hubRouteCache 'late-a'",
+    ".venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split train --output (Join-Path $hubRouteCache 'train') --workers 4",
+    ".venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split cal --output (Join-Path $hubRouteCache 'cal') --workers 4",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'train')",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'cal')",
+    ".venv-awm/Scripts/python.exe scripts/score_h4_hubert_routes.py --phase fit --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun --weights $hubRouteWeights",
+    ".venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split test --output (Join-Path $hubRouteCache 'test') --workers 10",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'test')",
+    ".venv-awm/Scripts/python.exe scripts/score_h4_hubert_routes.py --phase evaluate --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/verify.py --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun",
+    ".venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split cal --output (Join-Path $hubRouteLate 'cal') --workers 6 --late-a",
+    ".venv-awm/Scripts/python.exe scripts/synthesize_h4_hubert_routes.py --config $hubRouteConfig --split test --output (Join-Path $hubRouteLate 'test') --workers 6 --late-a",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteLate 'cal')",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteLate 'test')",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/timing_matched.py --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/matched_suffix.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'test') --run $hubRouteRun",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/diagnostics.py --run $hubRouteRun",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_hubert_routes.py --run $hubRouteRun"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "7877f7b04f05eba18719c9d88d003e2abd1d2b091f2cbb0fe256397bf6f5d45c",
+      "bytes": 3216,
+      "kind": "txt"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "f027fc3654e6593473e22a4b1dfcca63a4197df2a4a8ec02651dcd05c123dc86",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "figures/acoustic_paths.pdf",
+      "sha256": "c099851d6204d02d5da0db44f189a03789d0c93fe9e1446b78cc9f8c86672df0",
+      "bytes": 25198,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/acoustic_paths.svg",
+      "sha256": "21bb9a5a66dbc6fe303eef88dc956d334029b271e1843c9b739451d1b7b1943f",
+      "bytes": 76546,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/results.pdf",
+      "sha256": "a63ce456eddceefb4afa05848af0685e2956286eb48438fdc95aa637ea19e239",
+      "bytes": 25650,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/results.svg",
+      "sha256": "9fe79497645866b98b5b8a9e2301d8ce6d7f9c720b012d2f6c45b6f628bb9995",
+      "bytes": 76032,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ca32a61de2888345cb80bf4bb32caeacc277816a1fdda661b2864518fbd4ff4d",
+      "bytes": 15582,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/diagnostics.py",
+      "sha256": "a63b4776aa50dd38713c1e46d6e2461ef2f74c30ea0bc643f31073e71d07e827",
+      "bytes": 2190,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/manifest.py",
+      "sha256": "f998349bd973b0ef2e7f063239bc0889ff170283abf3fc3e3df9ed0e67dad6ae",
+      "bytes": 3126,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/matched_suffix.py",
+      "sha256": "0bfa0c5249d9b37c343288afc4ef0b39e83eb22762446f7f78c5a37cd0fbc728",
+      "bytes": 3045,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/timing_matched.py",
+      "sha256": "9e59320da14226c17d98599789bf1d87167923cb7ade62749e8157f210f26c71",
+      "bytes": 7556,
+      "kind": "source"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "6fd8f6255bbe4162a98fe2fce8d845b4d53f32482e08cc95a62ad6cb5d693024",
+      "bytes": 4180,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "9f5eea385d8a069fe5e7786f60e831da4463c422a4643a4e14257b4c9b90b49c",
+      "bytes": 131,
+      "kind": "json"
+    },
+    {
+      "path": "results/decision.json",
+      "sha256": "4910e2208617160528b6f03e6bdc13bb1addb90ed34a48b9297fb15ecc6d7792",
+      "bytes": 339,
+      "kind": "json"
+    },
+    {
+      "path": "results/frozen.json",
+      "sha256": "a04452751ce3f5234c01bab4f2b1a4771078c496ec37a15c61ccc744f16c36d8",
+      "bytes": 14601,
+      "kind": "json"
+    },
+    {
+      "path": "results/timing_matched_decision.json",
+      "sha256": "0dcf628b0f994ad7bc38ac1e677c2da6848af023d2dc0db96ff78dea8b76d86d",
+      "bytes": 571,
+      "kind": "json"
+    },
+    {
+      "path": "tables/calibration.csv",
+      "sha256": "c617b17fb131d404b535cf05b993dcf105c74a66be625e32d2c4ecb3ad6f633e",
+      "bytes": 1622,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/endpoint_breakdown.csv",
+      "sha256": "94438363a96c1fc80a9a7629106d05ebfdc595aa64f0fbc0bff6721282d5d5ba",
+      "bytes": 5624,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/held_decisions.csv",
+      "sha256": "cf1e8a8b2888bdffd502d1bdf533cc435a022131dae67bf7df7438dec51b66b0",
+      "bytes": 26295,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/held_predictions.csv",
+      "sha256": "34161da50bb141da2a26dfb6398d7fa9a9092c02ae85e4cf4dff512a1d9a6d2b",
+      "bytes": 2584068,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/held_reference.csv",
+      "sha256": "ca0b3a35910adbebd381780868ac7c4f4ac810c6226744f841511820488fba0a",
+      "bytes": 1621,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/held_tau_sensitivity.csv",
+      "sha256": "a60b29be4b90d9ecaf9a6d764aea069b4d9d53ec31178387ffc144e4b3cd5ada",
+      "bytes": 785,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/matched_suffix.csv",
+      "sha256": "6672bd829237f24d774f098540cb300948af4fb5732f07b1722361523b86f8d0",
+      "bytes": 53850,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/timing_matched_donor_pairs.csv",
+      "sha256": "d79bf2cde364fd36b25327528986b4626e0be1a04aa22e122e77a57612ef3bb7",
+      "bytes": 1136,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/timing_matched_effects.csv",
+      "sha256": "ec4539d0328e1490dcb7ab2e1ca33d94649d134e8ad7a83974a4a318c302817e",
+      "bytes": 11769,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/timing_matched_margins.csv",
+      "sha256": "698c484bd8146e5514c92d19f3846ad58c2c8d0b6b14ed77ad1a26eb8a16b6a5",
+      "bytes": 733389,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/timing_matched_reference.csv",
+      "sha256": "b17250133fb2b48a9bc5bd20dfb365407241433ca175b2dbf2fd9ba189582aa4",
+      "bytes": 959,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/waveform_profiles.csv",
+      "sha256": "99e7b9f9de1ca73827015e69cc9a5afdfc0a44076e946f1304ec66767bd85cfe",
+      "bytes": 7055,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "protocol": "configs/h4_hubert_routes_v1.json",
+    "audit": "results/audit.json",
+    "pre_holdout_freeze": "results/frozen.json",
+    "cache": "local-data/h4-hubert-routes",
+    "heavy_files": "regenerate from commands.txt"
+  }
+}

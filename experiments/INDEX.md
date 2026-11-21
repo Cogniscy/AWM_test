@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Закрытый тест H4 HuBERT-Soft на четырёх непрерывных артикуляционных маршрутах](runs/2026-11-21_h4-hubert-continuous-routes/README.md).
+
 - [Артикуляционные маршруты JD2 для всех 1722 направленных пар](runs/2026-11-21_articulatory-routes/README.md).
 
 - [Внутридикторский разброс F0/F1/F2 в CORPRES и диагностика допуска H4](runs/2026-11-21_h4-corpres-tolerance/README.md).
