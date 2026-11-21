@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Speech-JEPA Base L12 на общей панели непрерывных маршрутов JD2](runs/2026-11-21_h4-speech-jepa-continuous-routes/README.md).
+
 - [ContentVec L0 и L12 на тех же непрерывных маршрутах JD2, сравнение с HuBERT-Soft](runs/2026-11-21_h4-contentvec-continuous-routes/README.md).
 
 - [Закрытый тест H4 HuBERT-Soft на четырёх непрерывных артикуляционных маршрутах](runs/2026-11-21_h4-hubert-continuous-routes/README.md).

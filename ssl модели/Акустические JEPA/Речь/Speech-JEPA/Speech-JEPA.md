@@ -3,7 +3,7 @@ aliases: [Speech-JEPA Base, HAMLET SpeechJEPA]
 tags: [ssl, jepa, speech, jd2-candidate]
 year: 2026
 authors: [HAMLET Lab]
-status: selected
+status: tested
 license: BSD-3-Clause
 revision: 11d06c8e2193c390d4cbef888a56383c12796036
 ---
@@ -32,3 +32,5 @@ revision: 11d06c8e2193c390d4cbef888a56383c12796036
 ## В AWM
 
 Веса скачаны в `local-models/speech-jepa-base`, SHA256 совпал. На обучающих WAV всех четырёх семейств JD2 подтверждены 6 и 61 кадр, 768 измерений и конечные значения на каждом из 13 выходов. Для полноценного теста выбран L12. [Технический прогон](../../../../experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/preflight.json) · [Протокол](../../../../experiments/plans/H4_SPEECH_JEPA_ROUTE_TEST.md)
+
+На закрытой панели ни одна общая цель не прошла критерий различимости от одиночных действий. Для назначения эффектов [t] → [n] и [p] → [k] все условные сети дали 0/48. У [i] → [u] лучшая дала 44/48 и сохранила точность с чужой основой. H4 для проверенных операторов нарушена по реакции на состояние. Точность композиции при непригодном эталоне остаётся без подтверждающей оценки. [Отчёт AWM](../../../../experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/README.md)
