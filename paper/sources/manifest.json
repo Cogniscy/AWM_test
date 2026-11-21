@@ -153,6 +153,15 @@
       "bytes": 131464,
       "retrieved_date": "2026-11-21",
       "analysis": "analysis/jongman2000fricatives.md"
+    },
+    {
+      "citation_key": "browman1992gestures",
+      "url": "https://static1.squarespace.com/static/6463dc0cc0fa823cfe25e5fd/t/647f7f020d69814aad76ea64/1686077192601/BrowmanGoldstein1992.pdf",
+      "file": "raw/browman1992gestures.pdf",
+      "sha256": "9ce537bca54e0f554aca3d1ce095f20494b507f45da5cfca2e73b4c554000585",
+      "bytes": 1998540,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/browman1992gestures.md"
     }
   ]
 }

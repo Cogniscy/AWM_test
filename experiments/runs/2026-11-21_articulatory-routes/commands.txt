@@ -1,0 +1,6 @@
+Из корня проекта. В окружении .venv-awm требуется NumPy. VTL 2.4 и JD2 лежат в local-models/vtl/API.
+$env:PYTHONPATH = 'scripts;src'
+$routeRun = 'experiments/runs/2026-11-21_articulatory-routes'
+.venv-awm/Scripts/python.exe scripts/build_articulatory_routes.py --config configs/articulatory_routes_jd2_v1.json --run $routeRun
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_articulatory-routes/reproduce/verify.py --run $routeRun
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_articulatory_routes.py --run $routeRun

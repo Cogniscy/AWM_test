@@ -1,0 +1,3782 @@
+{
+  "a0": {
+    "id": "a0",
+    "pose": {
+      "HX": 0.1333,
+      "HY": -3.9392,
+      "JX": 0.0,
+      "JA": -3.9498,
+      "LP": 0.0718,
+      "LD": 0.9437,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.0524,
+      "TCY": -1.8333,
+      "TTX": 4.4474,
+      "TTY": -1.194,
+      "TBX": 2.3988,
+      "TBY": -0.575,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 0.1488
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.9498
+      ],
+      "lip_aperture": [
+        0.9437
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.4474,
+        -1.194
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        0.1488
+      ],
+      "tongue_body": [
+        0.0524,
+        -1.8333,
+        2.3988,
+        -0.575
+      ],
+      "hyoid": [
+        0.1333,
+        -3.9392
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "a",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "a",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.3059539266478041,
+      "lip_cm2": 2.520136873275805,
+      "min_section": 4,
+      "min_articulator": 4,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "ff384d80e279c843a2b9e66144af5c08be615a7263327d2c8bab77faa19f5ee9"
+    }
+  },
+  "e0": {
+    "id": "e0",
+    "pose": {
+      "HX": 1.0,
+      "HY": -5.09,
+      "JX": -0.1,
+      "JA": -2.5115,
+      "LP": -0.0449,
+      "LD": 0.8441,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.5169,
+      "TCY": -0.6755,
+      "TTX": 4.6548,
+      "TTY": -0.9206,
+      "TBX": 3.6741,
+      "TBY": 0.7643,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.1,
+        -2.5115
+      ],
+      "lip_aperture": [
+        0.8441
+      ],
+      "lip_protrusion": [
+        -0.0449
+      ],
+      "tongue_tip": [
+        4.6548,
+        -0.9206
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        2.5169,
+        -0.6755,
+        3.6741,
+        0.7643
+      ],
+      "hyoid": [
+        1.0,
+        -5.09
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "e",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "e",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.3233710507559576,
+      "lip_cm2": 2.363565290137467,
+      "min_section": 4,
+      "min_articulator": 4,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "d9f08f0948fc2b588cd9af6584ed1ab0f8f5aed26bb4c7ba8e95bfb258ea7ea4"
+    }
+  },
+  "i0": {
+    "id": "i0",
+    "pose": {
+      "HX": 1.0,
+      "HY": -4.5035,
+      "JX": -0.175,
+      "JA": -2.2308,
+      "LP": -0.0729,
+      "LD": 0.8751,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.5045,
+      "TCY": -0.6055,
+      "TTX": 4.642,
+      "TTY": -0.8664,
+      "TBX": 3.95,
+      "TBY": 0.621,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.175,
+        -2.2308
+      ],
+      "lip_aperture": [
+        0.8751
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.642,
+        -0.8664
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        0.0
+      ],
+      "tongue_body": [
+        2.5045,
+        -0.6055,
+        3.95,
+        0.621
+      ],
+      "hyoid": [
+        1.0,
+        -4.5035
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "i",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "i",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.2542194986325038,
+      "lip_cm2": 1.9101821888020862,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "63f1697f78d20365f59f185d79c533d294a53d822b95d701a5524603ac839bcb"
+    }
+  },
+  "o0": {
+    "id": "o0",
+    "pose": {
+      "HX": 0.4929,
+      "HY": -5.1837,
+      "JX": 0.0,
+      "JA": -6.1869,
+      "LP": 0.6935,
+      "LD": 0.2607,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.1943,
+      "TCY": -1.1121,
+      "TTX": 2.0052,
+      "TTY": -0.8047,
+      "TBX": 1.7447,
+      "TBY": 0.0791,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1056,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -6.1869
+      ],
+      "lip_aperture": [
+        0.2607
+      ],
+      "lip_protrusion": [
+        0.6935
+      ],
+      "tongue_tip": [
+        2.0052,
+        -0.8047
+      ],
+      "tongue_sides": [
+        0.1056,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        -0.1943,
+        -1.1121,
+        1.7447,
+        0.0791
+      ],
+      "hyoid": [
+        0.4929,
+        -5.1837
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "o",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "o",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.3138557501889402,
+      "lip_cm2": 0.37841771238564076,
+      "min_section": 4,
+      "min_articulator": 4,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "5a3ae68f4db565064601e917e6c1500742824edf74d819d95028421f9dc6aa56"
+    }
+  },
+  "u0": {
+    "id": "u0",
+    "pose": {
+      "HX": 1.0,
+      "HY": -6.0,
+      "JX": 0.0,
+      "JA": -3.8826,
+      "LP": 1.0,
+      "LD": 0.3446,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.5154,
+      "TCY": -0.9786,
+      "TTX": 2.7275,
+      "TTY": -1.41,
+      "TBX": 2.3825,
+      "TBY": -0.1163,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.292,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.8826
+      ],
+      "lip_aperture": [
+        0.3446
+      ],
+      "lip_protrusion": [
+        1.0
+      ],
+      "tongue_tip": [
+        2.7275,
+        -1.41
+      ],
+      "tongue_sides": [
+        0.292,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        0.5154,
+        -0.9786,
+        2.3825,
+        -0.1163
+      ],
+      "hyoid": [
+        1.0,
+        -6.0
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "u",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "u",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.32311827169496093,
+      "lip_cm2": 0.335857680332888,
+      "min_section": 3,
+      "min_articulator": 4,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "774b90770fdba4a9c8e3c2984941dc888bb6a4515c70cd8f261d635022ba94fd"
+    }
+  },
+  "y0": {
+    "id": "y0",
+    "pose": {
+      "HX": 1.0,
+      "HY": -4.5035,
+      "JX": -0.175,
+      "JA": -2.2308,
+      "LP": -0.0729,
+      "LD": 0.8751,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.5099500000000001,
+      "TCY": -0.79205,
+      "TTX": 4.642,
+      "TTY": -0.8664,
+      "TBX": 3.16625,
+      "TBY": 0.25235,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.175,
+        -2.2308
+      ],
+      "lip_aperture": [
+        0.8751
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.642,
+        -0.8664
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        0.0
+      ],
+      "tongue_body": [
+        1.5099500000000001,
+        -0.79205,
+        3.16625,
+        0.25235
+      ],
+      "hyoid": [
+        1.0,
+        -4.5035
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "i",
+    "proxy": "central_high_unrounded",
+    "larynx_profile": "voiced",
+    "ipa": "ɨ",
+    "type": "vowel",
+    "tube": {
+      "min_cm2": 0.13421582589915992,
+      "lip_cm2": 1.833244366536046,
+      "min_section": 29,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "697b5e95ad15a822b4284db20582c6fac1745982a40e6fc5b9a171f898dd8a09"
+    }
+  },
+  "p": {
+    "id": "p",
+    "pose": {
+      "HX": 0.2657,
+      "HY": -5.0554,
+      "JX": 0.0,
+      "JA": -3.04,
+      "LP": 0.0718,
+      "LD": -0.9,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.1616,
+      "TCY": -2.2942,
+      "TTX": 4.2381,
+      "TTY": -1.3232,
+      "TBX": 2.5237,
+      "TBY": -0.4736,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.1488
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.04
+      ],
+      "lip_aperture": [
+        -0.9
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.2381,
+        -1.3232
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.1488
+      ],
+      "tongue_body": [
+        -0.1616,
+        -2.2942,
+        2.5237,
+        -0.4736
+      ],
+      "hyoid": [
+        0.2657,
+        -5.0554
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(a)",
+    "proxy": "",
+    "larynx_profile": "voiceless_closure",
+    "ipa": "p",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "d000d339884deec3cf74a9a3c30568f1873dcf1fa0e1da33565544295e7fd213"
+    }
+  },
+  "p'": {
+    "id": "p'",
+    "pose": {
+      "HX": 0.999,
+      "HY": -5.1875,
+      "JX": 0.0,
+      "JA": -5.0964,
+      "LP": -0.0729,
+      "LD": -0.8,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.125,
+      "TCY": -1.125,
+      "TTX": 4.3125,
+      "TTY": -1.6875,
+      "TBX": 3.7813,
+      "TBY": -0.2188,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": -0.1
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -5.0964
+      ],
+      "lip_aperture": [
+        -0.8
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.3125,
+        -1.6875
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        -0.1
+      ],
+      "tongue_body": [
+        2.125,
+        -1.125,
+        3.7813,
+        -0.2188
+      ],
+      "hyoid": [
+        0.999,
+        -5.1875
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_closure",
+    "ipa": "pʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 49,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "21bcb2214a1104de84782ed45756869c8e53eebc010a67ef8f8ecf098fa54bdf"
+    }
+  },
+  "b": {
+    "id": "b",
+    "pose": {
+      "HX": 0.2657,
+      "HY": -5.0554,
+      "JX": 0.0,
+      "JA": -3.04,
+      "LP": 0.0718,
+      "LD": -0.9,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.1616,
+      "TCY": -2.2942,
+      "TTX": 4.2381,
+      "TTY": -1.3232,
+      "TBX": 2.5237,
+      "TBY": -0.4736,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.1488
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.04
+      ],
+      "lip_aperture": [
+        -0.9
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.2381,
+        -1.3232
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.1488
+      ],
+      "tongue_body": [
+        -0.1616,
+        -2.2942,
+        2.5237,
+        -0.4736
+      ],
+      "hyoid": [
+        0.2657,
+        -5.0554
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(a)",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "b",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "d000d339884deec3cf74a9a3c30568f1873dcf1fa0e1da33565544295e7fd213"
+    }
+  },
+  "b'": {
+    "id": "b'",
+    "pose": {
+      "HX": 0.999,
+      "HY": -5.1875,
+      "JX": 0.0,
+      "JA": -5.0964,
+      "LP": -0.0729,
+      "LD": -0.8,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.125,
+      "TCY": -1.125,
+      "TTX": 4.3125,
+      "TTY": -1.6875,
+      "TBX": 3.7813,
+      "TBY": -0.2188,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": -0.1
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -5.0964
+      ],
+      "lip_aperture": [
+        -0.8
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.3125,
+        -1.6875
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        -0.1
+      ],
+      "tongue_body": [
+        2.125,
+        -1.125,
+        3.7813,
+        -0.2188
+      ],
+      "hyoid": [
+        0.999,
+        -5.1875
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "ipa": "bʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 49,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "21bcb2214a1104de84782ed45756869c8e53eebc010a67ef8f8ecf098fa54bdf"
+    }
+  },
+  "m": {
+    "id": "m",
+    "pose": {
+      "HX": 0.2657,
+      "HY": -5.0554,
+      "JX": 0.0,
+      "JA": -3.04,
+      "LP": 0.0718,
+      "LD": -0.9,
+      "VS": 0.4,
+      "VO": 0.7,
+      "TCX": -0.1616,
+      "TCY": -2.2942,
+      "TTX": 4.2381,
+      "TTY": -1.3232,
+      "TBX": 2.5237,
+      "TBY": -0.4736,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.1488
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.04
+      ],
+      "lip_aperture": [
+        -0.9
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.2381,
+        -1.3232
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.1488
+      ],
+      "tongue_body": [
+        -0.1616,
+        -2.2942,
+        2.5237,
+        -0.4736
+      ],
+      "hyoid": [
+        0.2657,
+        -5.0554
+      ],
+      "velum": [
+        0.7
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(a)",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "m",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.7,
+      "near_floor": true,
+      "tube_sha256_1e6": "329462ef21d630d9bbaa8dfff8dc6ed802f09ce57816b0e84814f7ac59e76b78"
+    }
+  },
+  "m'": {
+    "id": "m'",
+    "pose": {
+      "HX": 0.999,
+      "HY": -5.1875,
+      "JX": 0.0,
+      "JA": -5.0964,
+      "LP": -0.0729,
+      "LD": -0.8,
+      "VS": 0.4,
+      "VO": 0.7,
+      "TCX": 2.125,
+      "TCY": -1.125,
+      "TTX": 4.3125,
+      "TTY": -1.6875,
+      "TBX": 3.7813,
+      "TBY": -0.2188,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": -0.1
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -5.0964
+      ],
+      "lip_aperture": [
+        -0.8
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.3125,
+        -1.6875
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        -0.1
+      ],
+      "tongue_body": [
+        2.125,
+        -1.125,
+        3.7813,
+        -0.2188
+      ],
+      "hyoid": [
+        0.999,
+        -5.1875
+      ],
+      "velum": [
+        0.7
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-labial-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "ipa": "mʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 0.0001,
+      "min_section": 49,
+      "min_articulator": 3,
+      "velum_cm2": 0.7,
+      "near_floor": true,
+      "tube_sha256_1e6": "7380c862dea58c183534c18b3e314a3fe88ef04003d099c7ee16d890178a9cc8"
+    }
+  },
+  "f": {
+    "id": "f",
+    "pose": {
+      "HX": 0.1839,
+      "HY": -5.1383,
+      "JX": -0.5,
+      "JA": -2.2703,
+      "LP": -0.3562,
+      "LD": 1.0,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.2771,
+      "TCY": -2.3153,
+      "TTX": 3.7752,
+      "TTY": -1.3097,
+      "TBX": 2.5573,
+      "TBY": -0.4175,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1,
+      "TS2": 0.0168,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.5,
+        -2.2703
+      ],
+      "lip_aperture": [
+        1.0
+      ],
+      "lip_protrusion": [
+        -0.3562
+      ],
+      "tongue_tip": [
+        3.7752,
+        -1.3097
+      ],
+      "tongue_sides": [
+        0.1,
+        0.0168,
+        0.0
+      ],
+      "tongue_body": [
+        0.2771,
+        -2.3153,
+        2.5573,
+        -0.4175
+      ],
+      "hyoid": [
+        0.1839,
+        -5.1383
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-dental-fricative(a)",
+    "proxy": "",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "f",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.15,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "263ec317432c888eb4b55a050402ead2907683cdb3845ffe11225d4ecdf69b28"
+    }
+  },
+  "f'": {
+    "id": "f'",
+    "pose": {
+      "HX": 0.7063,
+      "HY": -4.9894,
+      "JX": -0.5,
+      "JA": -2.7649,
+      "LP": -0.1658,
+      "LD": 0.89,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.7576,
+      "TCY": -1.1004,
+      "TTX": 4.1731,
+      "TTY": -1.07,
+      "TBX": 3.6262,
+      "TBY": 0.4643,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.168,
+      "TS2": 0.0168,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.5,
+        -2.7649
+      ],
+      "lip_aperture": [
+        0.89
+      ],
+      "lip_protrusion": [
+        -0.1658
+      ],
+      "tongue_tip": [
+        4.1731,
+        -1.07
+      ],
+      "tongue_sides": [
+        0.168,
+        0.0168,
+        0.0
+      ],
+      "tongue_body": [
+        1.7576,
+        -1.1004,
+        3.6262,
+        0.4643
+      ],
+      "hyoid": [
+        0.7063,
+        -4.9894
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-dental-fricative(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "fʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.15,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "cebe2e91e976805343477592b7feccb4cbd6fa6fcc289faff6c7160a2fa4ef2a"
+    }
+  },
+  "v": {
+    "id": "v",
+    "pose": {
+      "HX": 0.1839,
+      "HY": -5.1383,
+      "JX": -0.5,
+      "JA": -2.2703,
+      "LP": -0.3562,
+      "LD": 1.0,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.2771,
+      "TCY": -2.3153,
+      "TTX": 3.7752,
+      "TTY": -1.3097,
+      "TBX": 2.5573,
+      "TBY": -0.4175,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1,
+      "TS2": 0.0168,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.5,
+        -2.2703
+      ],
+      "lip_aperture": [
+        1.0
+      ],
+      "lip_protrusion": [
+        -0.3562
+      ],
+      "tongue_tip": [
+        3.7752,
+        -1.3097
+      ],
+      "tongue_sides": [
+        0.1,
+        0.0168,
+        0.0
+      ],
+      "tongue_body": [
+        0.2771,
+        -2.3153,
+        2.5573,
+        -0.4175
+      ],
+      "hyoid": [
+        0.1839,
+        -5.1383
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0998,
+      "x_top": 0.10015,
+      "chink_area": 0.1,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-dental-fricative(a)",
+    "proxy": "",
+    "larynx_profile": "voiced_fricative",
+    "ipa": "v",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.15,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "263ec317432c888eb4b55a050402ead2907683cdb3845ffe11225d4ecdf69b28"
+    }
+  },
+  "v'": {
+    "id": "v'",
+    "pose": {
+      "HX": 0.7063,
+      "HY": -4.9894,
+      "JX": -0.5,
+      "JA": -2.7649,
+      "LP": -0.1658,
+      "LD": 0.89,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.7576,
+      "TCY": -1.1004,
+      "TTX": 4.1731,
+      "TTY": -1.07,
+      "TBX": 3.6262,
+      "TBY": 0.4643,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.168,
+      "TS2": 0.0168,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.5,
+        -2.7649
+      ],
+      "lip_aperture": [
+        0.89
+      ],
+      "lip_protrusion": [
+        -0.1658
+      ],
+      "tongue_tip": [
+        4.1731,
+        -1.07
+      ],
+      "tongue_sides": [
+        0.168,
+        0.0168,
+        0.0
+      ],
+      "tongue_body": [
+        1.7576,
+        -1.1004,
+        3.6262,
+        0.4643
+      ],
+      "hyoid": [
+        0.7063,
+        -4.9894
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0998,
+      "x_top": 0.10015,
+      "chink_area": 0.1,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "ll-dental-fricative(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced_fricative",
+    "ipa": "vʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.15,
+      "min_section": 48,
+      "min_articulator": 3,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "cebe2e91e976805343477592b7feccb4cbd6fa6fcc289faff6c7160a2fa4ef2a"
+    }
+  },
+  "t": {
+    "id": "t",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.6458,
+      "JX": 0.0,
+      "JA": -3.2692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.6893,
+      "TCY": -2.4763,
+      "TTX": 4.7557,
+      "TTY": -0.005,
+      "TBX": 2.5389,
+      "TBY": 0.0119,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.2692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.7557,
+        -0.005
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.0
+      ],
+      "tongue_body": [
+        1.6893,
+        -2.4763,
+        2.5389,
+        0.0119
+      ],
+      "hyoid": [
+        0.2273,
+        -4.6458
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(a)",
+    "proxy": "denti_alveolar",
+    "larynx_profile": "voiceless_closure",
+    "ipa": "t",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.8030890671098354,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "bbb74d2789bc593aa3dcbbd2faf537d767feb81adab85700941deffd1925bb65"
+    }
+  },
+  "t'": {
+    "id": "t'",
+    "pose": {
+      "HX": 0.7365,
+      "HY": -5.1761,
+      "JX": 0.0,
+      "JA": -3.0538,
+      "LP": 0.0771,
+      "LD": 0.9251,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.0989,
+      "TCY": -0.7922,
+      "TTX": 4.7911,
+      "TTY": -0.3237,
+      "TBX": 3.9195,
+      "TBY": 0.6187,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0548,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.0538
+      ],
+      "lip_aperture": [
+        0.9251
+      ],
+      "lip_protrusion": [
+        0.0771
+      ],
+      "tongue_tip": [
+        4.7911,
+        -0.3237
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0548,
+        0.0
+      ],
+      "tongue_body": [
+        2.0989,
+        -0.7922,
+        3.9195,
+        0.6187
+      ],
+      "hyoid": [
+        0.7365,
+        -5.1761
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "affricated_release",
+      "release_pose": "tt-alveolar-fricative(i)"
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_closure",
+    "release_geometry": {
+      "HX": 1.0,
+      "HY": -5.0815,
+      "JX": 0.0,
+      "JA": -2.8332,
+      "LP": 0.0501,
+      "LD": 0.5626,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.5813,
+      "TCY": -1.1493,
+      "TTX": 4.6862,
+      "TTY": -0.4362,
+      "TBX": 3.6257,
+      "TBY": 0.3271,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 1.0
+    },
+    "ipa": "tʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.4509288302370864,
+      "min_section": 42,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "086e739ccb0f9b1136a6ed2294c86b46b6600ceabfcfc5aaf38a16eeade9b494"
+    }
+  },
+  "d": {
+    "id": "d",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.6458,
+      "JX": 0.0,
+      "JA": -3.2692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.6893,
+      "TCY": -2.4763,
+      "TTX": 4.7557,
+      "TTY": -0.005,
+      "TBX": 2.5389,
+      "TBY": 0.0119,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.2692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.7557,
+        -0.005
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.0
+      ],
+      "tongue_body": [
+        1.6893,
+        -2.4763,
+        2.5389,
+        0.0119
+      ],
+      "hyoid": [
+        0.2273,
+        -4.6458
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(a)",
+    "proxy": "denti_alveolar",
+    "larynx_profile": "voiced",
+    "ipa": "d",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.8030890671098354,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "bbb74d2789bc593aa3dcbbd2faf537d767feb81adab85700941deffd1925bb65"
+    }
+  },
+  "d'": {
+    "id": "d'",
+    "pose": {
+      "HX": 0.7365,
+      "HY": -5.1761,
+      "JX": 0.0,
+      "JA": -3.0538,
+      "LP": 0.0771,
+      "LD": 0.9251,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.0989,
+      "TCY": -0.7922,
+      "TTX": 4.7911,
+      "TTY": -0.3237,
+      "TBX": 3.9195,
+      "TBY": 0.6187,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0548,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.0538
+      ],
+      "lip_aperture": [
+        0.9251
+      ],
+      "lip_protrusion": [
+        0.0771
+      ],
+      "tongue_tip": [
+        4.7911,
+        -0.3237
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0548,
+        0.0
+      ],
+      "tongue_body": [
+        2.0989,
+        -0.7922,
+        3.9195,
+        0.6187
+      ],
+      "hyoid": [
+        0.7365,
+        -5.1761
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "affricated_release",
+      "release_pose": "tt-alveolar-fricative(i)"
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "release_geometry": {
+      "HX": 1.0,
+      "HY": -5.0815,
+      "JX": 0.0,
+      "JA": -2.8332,
+      "LP": 0.0501,
+      "LD": 0.5626,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.5813,
+      "TCY": -1.1493,
+      "TTX": 4.6862,
+      "TTY": -0.4362,
+      "TBX": 3.6257,
+      "TBY": 0.3271,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 1.0
+    },
+    "ipa": "dʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.4509288302370864,
+      "min_section": 42,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "086e739ccb0f9b1136a6ed2294c86b46b6600ceabfcfc5aaf38a16eeade9b494"
+    }
+  },
+  "n": {
+    "id": "n",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.6458,
+      "JX": 0.0,
+      "JA": -3.2692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": 0.7,
+      "TCX": 1.6893,
+      "TCY": -2.4763,
+      "TTX": 4.7557,
+      "TTY": -0.005,
+      "TBX": 2.5389,
+      "TBY": 0.0119,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.2692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.7557,
+        -0.005
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.0
+      ],
+      "tongue_body": [
+        1.6893,
+        -2.4763,
+        2.5389,
+        0.0119
+      ],
+      "hyoid": [
+        0.2273,
+        -4.6458
+      ],
+      "velum": [
+        0.7
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(a)",
+    "proxy": "denti_alveolar",
+    "larynx_profile": "voiced",
+    "ipa": "n",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.803089067109836,
+      "min_section": 42,
+      "min_articulator": 1,
+      "velum_cm2": 0.7,
+      "near_floor": true,
+      "tube_sha256_1e6": "4dc2eb845ebf6ce7f317663426622461e0f18fac0d0044ef4d18e0240b45d0e4"
+    }
+  },
+  "n'": {
+    "id": "n'",
+    "pose": {
+      "HX": 0.7365,
+      "HY": -5.1761,
+      "JX": 0.0,
+      "JA": -3.0538,
+      "LP": 0.0771,
+      "LD": 0.9251,
+      "VS": 0.4,
+      "VO": 0.7,
+      "TCX": 2.0989,
+      "TCY": -0.7922,
+      "TTX": 4.7911,
+      "TTY": -0.3237,
+      "TBX": 3.9195,
+      "TBY": 0.6187,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0548,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.0538
+      ],
+      "lip_aperture": [
+        0.9251
+      ],
+      "lip_protrusion": [
+        0.0771
+      ],
+      "tongue_tip": [
+        4.7911,
+        -0.3237
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0548,
+        0.0
+      ],
+      "tongue_body": [
+        2.0989,
+        -0.7922,
+        3.9195,
+        0.6187
+      ],
+      "hyoid": [
+        0.7365,
+        -5.1761
+      ],
+      "velum": [
+        0.7
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "ipa": "nʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.4491506922589146,
+      "min_section": 42,
+      "min_articulator": 1,
+      "velum_cm2": 0.7,
+      "near_floor": true,
+      "tube_sha256_1e6": "917e2d6312ad1d0c57eb8f76a9eaf8f8fde1ec8c2fa118bf1cac22f190ddf843"
+    }
+  },
+  "s": {
+    "id": "s",
+    "pose": {
+      "HX": 0.1253,
+      "HY": -4.5949,
+      "JX": 0.0,
+      "JA": -3.5812,
+      "LP": 0.1226,
+      "LD": 0.3436,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.0633,
+      "TCY": -2.0029,
+      "TTX": 4.74,
+      "TTY": -0.3463,
+      "TBX": 2.0519,
+      "TBY": 0.0436,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.0,
+      "TS2": 0.018,
+      "TS3": 1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.5812
+      ],
+      "lip_aperture": [
+        0.3436
+      ],
+      "lip_protrusion": [
+        0.1226
+      ],
+      "tongue_tip": [
+        4.74,
+        -0.3463
+      ],
+      "tongue_sides": [
+        0.0,
+        0.018,
+        1.0
+      ],
+      "tongue_body": [
+        -0.0633,
+        -2.0029,
+        2.0519,
+        0.0436
+      ],
+      "hyoid": [
+        0.1253,
+        -4.5949
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-fricative(a)",
+    "proxy": "",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "s",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.816919152395041,
+      "min_section": 43,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "0ef51076616f35d37ede562ce3fc2d69fa0b4afd8a1646b90e37dff44f0a1bc8"
+    }
+  },
+  "s'": {
+    "id": "s'",
+    "pose": {
+      "HX": 1.0,
+      "HY": -5.0815,
+      "JX": 0.0,
+      "JA": -2.8332,
+      "LP": 0.0501,
+      "LD": 0.5626,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.5813,
+      "TCY": -1.1493,
+      "TTX": 4.6862,
+      "TTY": -0.4362,
+      "TBX": 3.6257,
+      "TBY": 0.3271,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -2.8332
+      ],
+      "lip_aperture": [
+        0.5626
+      ],
+      "lip_protrusion": [
+        0.0501
+      ],
+      "tongue_tip": [
+        4.6862,
+        -0.4362
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        1.0
+      ],
+      "tongue_body": [
+        1.5813,
+        -1.1493,
+        3.6257,
+        0.3271
+      ],
+      "hyoid": [
+        1.0,
+        -5.0815
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-fricative(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "sʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 1.4097258706306242,
+      "min_section": 43,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "7aeb13c24fda98ec0a00b83b1df0da746edfb5ca5b246dd643b484cc0a3aebdf"
+    }
+  },
+  "z": {
+    "id": "z",
+    "pose": {
+      "HX": 0.1253,
+      "HY": -4.5949,
+      "JX": 0.0,
+      "JA": -3.5812,
+      "LP": 0.1226,
+      "LD": 0.3436,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.0633,
+      "TCY": -2.0029,
+      "TTX": 4.74,
+      "TTY": -0.3463,
+      "TBX": 2.0519,
+      "TBY": 0.0436,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.0,
+      "TS2": 0.018,
+      "TS3": 1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.5812
+      ],
+      "lip_aperture": [
+        0.3436
+      ],
+      "lip_protrusion": [
+        0.1226
+      ],
+      "tongue_tip": [
+        4.74,
+        -0.3463
+      ],
+      "tongue_sides": [
+        0.0,
+        0.018,
+        1.0
+      ],
+      "tongue_body": [
+        -0.0633,
+        -2.0029,
+        2.0519,
+        0.0436
+      ],
+      "hyoid": [
+        0.1253,
+        -4.5949
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0998,
+      "x_top": 0.10015,
+      "chink_area": 0.1,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-fricative(a)",
+    "proxy": "",
+    "larynx_profile": "voiced_fricative",
+    "ipa": "z",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 0.816919152395041,
+      "min_section": 43,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "0ef51076616f35d37ede562ce3fc2d69fa0b4afd8a1646b90e37dff44f0a1bc8"
+    }
+  },
+  "z'": {
+    "id": "z'",
+    "pose": {
+      "HX": 1.0,
+      "HY": -5.0815,
+      "JX": 0.0,
+      "JA": -2.8332,
+      "LP": 0.0501,
+      "LD": 0.5626,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.5813,
+      "TCY": -1.1493,
+      "TTX": 4.6862,
+      "TTY": -0.4362,
+      "TBX": 3.6257,
+      "TBY": 0.3271,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -2.8332
+      ],
+      "lip_aperture": [
+        0.5626
+      ],
+      "lip_protrusion": [
+        0.0501
+      ],
+      "tongue_tip": [
+        4.6862,
+        -0.4362
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        1.0
+      ],
+      "tongue_body": [
+        1.5813,
+        -1.1493,
+        3.6257,
+        0.3271
+      ],
+      "hyoid": [
+        1.0,
+        -5.0815
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0998,
+      "x_top": 0.10015,
+      "chink_area": 0.1,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-fricative(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced_fricative",
+    "ipa": "zʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 1.4097258706306242,
+      "min_section": 43,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "7aeb13c24fda98ec0a00b83b1df0da746edfb5ca5b246dd643b484cc0a3aebdf"
+    }
+  },
+  "c": {
+    "id": "c",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.6458,
+      "JX": 0.0,
+      "JA": -3.2692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.6893,
+      "TCY": -2.4763,
+      "TTX": 4.7557,
+      "TTY": -0.005,
+      "TBX": 2.5389,
+      "TBY": 0.0119,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.2692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.7557,
+        -0.005
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.0
+      ],
+      "tongue_body": [
+        1.6893,
+        -2.4763,
+        2.5389,
+        0.0119
+      ],
+      "hyoid": [
+        0.2273,
+        -4.6458
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "affricated_release",
+      "release_pose": "tt-alveolar-fricative(a)"
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(a)",
+    "proxy": "denti_alveolar",
+    "larynx_profile": "voiceless_closure",
+    "release_geometry": {
+      "HX": 0.1253,
+      "HY": -4.5949,
+      "JX": 0.0,
+      "JA": -3.5812,
+      "LP": 0.1226,
+      "LD": 0.3436,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": -0.0633,
+      "TCY": -2.0029,
+      "TTX": 4.74,
+      "TTY": -0.3463,
+      "TBX": 2.0519,
+      "TBY": 0.0436,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.0,
+      "TS2": 0.018,
+      "TS3": 1.0
+    },
+    "ipa": "t͡s",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.8030890671098354,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "bbb74d2789bc593aa3dcbbd2faf537d767feb81adab85700941deffd1925bb65"
+    }
+  },
+  "ch": {
+    "id": "ch",
+    "pose": {
+      "HX": 0.7367,
+      "HY": -5.996,
+      "JX": 0.0,
+      "JA": -3.0538,
+      "LP": 0.0771,
+      "LD": 0.9251,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.0989,
+      "TCY": -0.7922,
+      "TTX": 4.3898,
+      "TTY": 0.1029,
+      "TBX": 3.5099,
+      "TBY": 0.8008,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.0538
+      ],
+      "lip_aperture": [
+        0.9251
+      ],
+      "lip_protrusion": [
+        0.0771
+      ],
+      "tongue_tip": [
+        4.3898,
+        0.1029
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        2.0989,
+        -0.7922,
+        3.5099,
+        0.8008
+      ],
+      "hyoid": [
+        0.7367,
+        -5.996
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "affricated_release",
+      "release_pose": "tt-postalveolar-fricative(i)"
+    },
+    "hold": "short",
+    "preset": "tt-postalveolar-closure(i)",
+    "proxy": "alveolopalatal_via_postalveolar",
+    "larynx_profile": "voiceless_closure",
+    "release_geometry": {
+      "HX": 0.901,
+      "HY": -4.7363,
+      "JX": 0.0,
+      "JA": -2.0,
+      "LP": 0.6143,
+      "LD": 1.007,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.7585,
+      "TCY": -1.1352,
+      "TTX": 4.1562,
+      "TTY": 0.5312,
+      "TBX": 3.0,
+      "TBY": 1.0625,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1,
+      "TS2": 0.04,
+      "TS3": 1.0
+    },
+    "ipa": "t͡ɕ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.4433827169669624,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "3f318eaed0282192bcb5e21d358c184762a80ccc68ae90dc24bf5cf1bd89f597"
+    }
+  },
+  "sh": {
+    "id": "sh",
+    "pose": {
+      "HX": 0.5452,
+      "HY": -4.7024,
+      "JX": -0.0001,
+      "JA": -2.0,
+      "LP": 0.5,
+      "LD": 1.1115,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.4165,
+      "TCY": -1.7467,
+      "TTX": 4.0312,
+      "TTY": 0.5938,
+      "TBX": 2.8966,
+      "TBY": 1.26,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1001,
+      "TS2": 0.04,
+      "TS3": 0.9994
+    },
+    "geometry": {
+      "jaw": [
+        -0.0001,
+        -2.0
+      ],
+      "lip_aperture": [
+        1.1115
+      ],
+      "lip_protrusion": [
+        0.5
+      ],
+      "tongue_tip": [
+        4.0312,
+        0.5938
+      ],
+      "tongue_sides": [
+        0.1001,
+        0.04,
+        0.9994
+      ],
+      "tongue_body": [
+        0.4165,
+        -1.7467,
+        2.8966,
+        1.26
+      ],
+      "hyoid": [
+        0.5452,
+        -4.7024
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-postalveolar-fricative(a)",
+    "proxy": "postalveolar_not_retroflex",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "ʂ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 2.276099604638368,
+      "min_section": 37,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "9e1225b2241c3f26d5d6bd9193e64033836088c023673b5da38129f5bd56c38d"
+    }
+  },
+  "zh": {
+    "id": "zh",
+    "pose": {
+      "HX": 0.5452,
+      "HY": -4.7024,
+      "JX": -0.0001,
+      "JA": -2.0,
+      "LP": 0.5,
+      "LD": 1.1115,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.4165,
+      "TCY": -1.7467,
+      "TTX": 4.0312,
+      "TTY": 0.5938,
+      "TBX": 2.8966,
+      "TBY": 1.26,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1001,
+      "TS2": 0.04,
+      "TS3": 0.9994
+    },
+    "geometry": {
+      "jaw": [
+        -0.0001,
+        -2.0
+      ],
+      "lip_aperture": [
+        1.1115
+      ],
+      "lip_protrusion": [
+        0.5
+      ],
+      "tongue_tip": [
+        4.0312,
+        0.5938
+      ],
+      "tongue_sides": [
+        0.1001,
+        0.04,
+        0.9994
+      ],
+      "tongue_body": [
+        0.4165,
+        -1.7467,
+        2.8966,
+        1.26
+      ],
+      "hyoid": [
+        0.5452,
+        -4.7024
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0998,
+      "x_top": 0.10015,
+      "chink_area": 0.1,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-postalveolar-fricative(a)",
+    "proxy": "postalveolar_not_retroflex",
+    "larynx_profile": "voiced_fricative",
+    "ipa": "ʐ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 2.276099604638368,
+      "min_section": 37,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "9e1225b2241c3f26d5d6bd9193e64033836088c023673b5da38129f5bd56c38d"
+    }
+  },
+  "sc": {
+    "id": "sc",
+    "pose": {
+      "HX": 0.901,
+      "HY": -4.7363,
+      "JX": 0.0,
+      "JA": -2.0,
+      "LP": 0.6143,
+      "LD": 1.007,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.7585,
+      "TCY": -1.1352,
+      "TTX": 4.1562,
+      "TTY": 0.5312,
+      "TBX": 3.0,
+      "TBY": 1.0625,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.1,
+      "TS2": 0.04,
+      "TS3": 1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -2.0
+      ],
+      "lip_aperture": [
+        1.007
+      ],
+      "lip_protrusion": [
+        0.6143
+      ],
+      "tongue_tip": [
+        4.1562,
+        0.5312
+      ],
+      "tongue_sides": [
+        0.1,
+        0.04,
+        1.0
+      ],
+      "tongue_body": [
+        1.7585,
+        -1.1352,
+        3.0,
+        1.0625
+      ],
+      "hyoid": [
+        0.901,
+        -4.7363
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "long",
+    "preset": "tt-postalveolar-fricative(i)",
+    "proxy": "alveolopalatal_via_postalveolar",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "ɕː",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 1.8467705446028138,
+      "min_section": 37,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "4a26a567b3da5c68fc9367ce38cf193450d638f3c1a035c78cf96ae6e99d2201"
+    }
+  },
+  "l": {
+    "id": "l",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.3458,
+      "JX": -0.05,
+      "JA": -3.3692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.3893,
+      "TCY": -2.4763,
+      "TTX": 4.8726,
+      "TTY": 0.2527,
+      "TBX": 2.7389,
+      "TBY": -0.2881,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3064,
+      "TS2": 0.2884,
+      "TS3": -1.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.05,
+        -3.3692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.8726,
+        0.2527
+      ],
+      "tongue_sides": [
+        0.3064,
+        0.2884,
+        -1.0
+      ],
+      "tongue_body": [
+        1.3893,
+        -2.4763,
+        2.7389,
+        -0.2881
+      ],
+      "hyoid": [
+        0.2273,
+        -4.3458
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "lateral",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-lateral(a)",
+    "proxy": "lateral_without_verified_velarization",
+    "larynx_profile": "voiced",
+    "ipa": "l",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.2,
+      "lip_cm2": 2.7807390515766457,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "1b923c6e20104e407b2bf09cec6ca65039250fa748e14fba1eb11561e7ea45d7"
+    }
+  },
+  "l'": {
+    "id": "l'",
+    "pose": {
+      "HX": 0.9365,
+      "HY": -4.9261,
+      "JX": 0.0,
+      "JA": -3.3038,
+      "LP": 0.0271,
+      "LD": 0.8251,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.7989,
+      "TCY": -1.0922,
+      "TTX": 5.0584,
+      "TTY": -0.1985,
+      "TBX": 4.0,
+      "TBY": 0.7187,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3476,
+      "TS2": 0.0,
+      "TS3": -1.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.3038
+      ],
+      "lip_aperture": [
+        0.8251
+      ],
+      "lip_protrusion": [
+        0.0271
+      ],
+      "tongue_tip": [
+        5.0584,
+        -0.1985
+      ],
+      "tongue_sides": [
+        0.3476,
+        0.0,
+        -1.0
+      ],
+      "tongue_body": [
+        1.7989,
+        -1.0922,
+        4.0,
+        0.7187
+      ],
+      "hyoid": [
+        0.9365,
+        -4.9261
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "lateral",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-lateral(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "ipa": "lʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.2,
+      "lip_cm2": 2.244539830788316,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "8b744ed98074bc2827d527b0676deb2e641586aa427bc5bb7348781565040072"
+    }
+  },
+  "r": {
+    "id": "r",
+    "pose": {
+      "HX": 0.2273,
+      "HY": -4.6458,
+      "JX": 0.0,
+      "JA": -3.2692,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 1.6893,
+      "TCY": -2.4763,
+      "TTX": 4.7557,
+      "TTY": -0.005,
+      "TBX": 2.5389,
+      "TBY": 0.0119,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0384,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.2692
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.7557,
+        -0.005
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0384,
+        0.0
+      ],
+      "tongue_body": [
+        1.6893,
+        -2.4763,
+        2.5389,
+        0.0119
+      ],
+      "hyoid": [
+        0.2273,
+        -4.6458
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "trill",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(a)",
+    "proxy": "dynamic_trill",
+    "larynx_profile": "voiced",
+    "ipa": "r",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.8030890671098354,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "bbb74d2789bc593aa3dcbbd2faf537d767feb81adab85700941deffd1925bb65"
+    }
+  },
+  "r'": {
+    "id": "r'",
+    "pose": {
+      "HX": 0.7365,
+      "HY": -5.1761,
+      "JX": 0.0,
+      "JA": -3.0538,
+      "LP": 0.0771,
+      "LD": 0.9251,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.0989,
+      "TCY": -0.7922,
+      "TTX": 4.7911,
+      "TTY": -0.3237,
+      "TBX": 3.9195,
+      "TBY": 0.6187,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0548,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.0538
+      ],
+      "lip_aperture": [
+        0.9251
+      ],
+      "lip_protrusion": [
+        0.0771
+      ],
+      "tongue_tip": [
+        4.7911,
+        -0.3237
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0548,
+        0.0
+      ],
+      "tongue_body": [
+        2.0989,
+        -0.7922,
+        3.9195,
+        0.6187
+      ],
+      "hyoid": [
+        0.7365,
+        -5.1761
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "tap",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tt-alveolar-closure(i)",
+    "proxy": "dynamic_tap",
+    "larynx_profile": "voiced",
+    "ipa": "rʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.4509288302370864,
+      "min_section": 42,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "086e739ccb0f9b1136a6ed2294c86b46b6600ceabfcfc5aaf38a16eeade9b494"
+    }
+  },
+  "j": {
+    "id": "j",
+    "pose": {
+      "HX": 1.0,
+      "HY": -4.5035,
+      "JX": -0.175,
+      "JA": -2.2308,
+      "LP": -0.0729,
+      "LD": 0.8751,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.45629,
+      "TCY": -0.62071,
+      "TTX": 4.642,
+      "TTY": -0.8664,
+      "TBX": 3.9650000000000003,
+      "TBY": 0.75345,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.0048,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        -0.175,
+        -2.2308
+      ],
+      "lip_aperture": [
+        0.8751
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.642,
+        -0.8664
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.0048,
+        0.0
+      ],
+      "tongue_body": [
+        2.45629,
+        -0.62071,
+        3.9650000000000003,
+        0.75345
+      ],
+      "hyoid": [
+        1.0,
+        -4.5035
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "glide",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "i",
+    "proxy": "palatal_glide",
+    "larynx_profile": "voiced",
+    "ipa": "j",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.2017792172435999,
+      "lip_cm2": 1.9176352584244758,
+      "min_section": 41,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "63aaaf998518bf557f9ae35a68e950805edf88ecd1cc85a0efbb26ca486dad61"
+    }
+  },
+  "k": {
+    "id": "k",
+    "pose": {
+      "HX": 0.1076,
+      "HY": -3.5838,
+      "JX": 0.0,
+      "JA": -3.1552,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.4,
+      "TCY": 0.0,
+      "TTX": 4.0864,
+      "TTY": -1.126,
+      "TBX": 2.6755,
+      "TBY": 0.42,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.1552
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.0864,
+        -1.126
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        0.4,
+        0.0,
+        2.6755,
+        0.42
+      ],
+      "hyoid": [
+        0.1076,
+        -3.5838
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-velar-closure(a)",
+    "proxy": "",
+    "larynx_profile": "voiceless_closure",
+    "ipa": "k",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.683114062094951,
+      "min_section": 23,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "77da8bbf560acfa181a9714d0b0fc30b726ee47ff722012ea359e4008b378683"
+    }
+  },
+  "k'": {
+    "id": "k'",
+    "pose": {
+      "HX": 0.6261,
+      "HY": -4.8068,
+      "JX": 0.0,
+      "JA": -2.3378,
+      "LP": -0.0343,
+      "LD": 0.7378,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.2129,
+      "TCY": -0.3,
+      "TTX": 4.223,
+      "TTY": -0.8529,
+      "TBX": 4.0,
+      "TBY": 0.6036,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -2.3378
+      ],
+      "lip_aperture": [
+        0.7378
+      ],
+      "lip_protrusion": [
+        -0.0343
+      ],
+      "tongue_tip": [
+        4.223,
+        -0.8529
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        2.2129,
+        -0.3,
+        4.0,
+        0.6036
+      ],
+      "hyoid": [
+        0.6261,
+        -4.8068
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.2496,
+      "x_top": 0.24995,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": -1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-velar-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_closure",
+    "ipa": "kʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.0359124632006704,
+      "min_section": 28,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "589d9928556c39c35769003be1fc4697c13f2b229ce827d0991b3175ea619de0"
+    }
+  },
+  "g": {
+    "id": "g",
+    "pose": {
+      "HX": 0.1076,
+      "HY": -3.5838,
+      "JX": 0.0,
+      "JA": -3.1552,
+      "LP": 0.0718,
+      "LD": 0.9937,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.4,
+      "TCY": 0.0,
+      "TTX": 4.0864,
+      "TTY": -1.126,
+      "TBX": 2.6755,
+      "TBY": 0.42,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2064,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.1552
+      ],
+      "lip_aperture": [
+        0.9937
+      ],
+      "lip_protrusion": [
+        0.0718
+      ],
+      "tongue_tip": [
+        4.0864,
+        -1.126
+      ],
+      "tongue_sides": [
+        0.2064,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        0.4,
+        0.0,
+        2.6755,
+        0.42
+      ],
+      "hyoid": [
+        0.1076,
+        -3.5838
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-velar-closure(a)",
+    "proxy": "",
+    "larynx_profile": "voiced",
+    "ipa": "ɡ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.683114062094951,
+      "min_section": 23,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "77da8bbf560acfa181a9714d0b0fc30b726ee47ff722012ea359e4008b378683"
+    }
+  },
+  "g'": {
+    "id": "g'",
+    "pose": {
+      "HX": 0.6261,
+      "HY": -4.8068,
+      "JX": 0.0,
+      "JA": -2.3378,
+      "LP": -0.0343,
+      "LD": 0.7378,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.2129,
+      "TCY": -0.3,
+      "TTX": 4.223,
+      "TTY": -0.8529,
+      "TBX": 4.0,
+      "TBY": 0.6036,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.3,
+      "TS2": 0.0,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -2.3378
+      ],
+      "lip_aperture": [
+        0.7378
+      ],
+      "lip_protrusion": [
+        -0.0343
+      ],
+      "tongue_tip": [
+        4.223,
+        -0.8529
+      ],
+      "tongue_sides": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "tongue_body": [
+        2.2129,
+        -0.3,
+        4.0,
+        0.6036
+      ],
+      "hyoid": [
+        0.6261,
+        -4.8068
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.0403,
+      "x_top": 0.03995,
+      "chink_area": 0.02,
+      "lag": 1.222044,
+      "rel_amp": 1.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "closure_release",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-velar-closure(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiced",
+    "ipa": "ɡʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.0001,
+      "lip_cm2": 2.0359124632006704,
+      "min_section": 28,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": true,
+      "tube_sha256_1e6": "589d9928556c39c35769003be1fc4697c13f2b229ce827d0991b3175ea619de0"
+    }
+  },
+  "h": {
+    "id": "h",
+    "pose": {
+      "HX": 0.0,
+      "HY": -4.4434,
+      "JX": 0.0,
+      "JA": -3.3829,
+      "LP": 0.1206,
+      "LD": 0.6683,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 0.0938,
+      "TCY": -1.0313,
+      "TTX": 4.125,
+      "TTY": -1.4063,
+      "TBX": 2.4375,
+      "TBY": -0.5313,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.078,
+      "TS2": 0.998,
+      "TS3": 0.0
+    },
+    "geometry": {
+      "jaw": [
+        0.0,
+        -3.3829
+      ],
+      "lip_aperture": [
+        0.6683
+      ],
+      "lip_protrusion": [
+        0.1206
+      ],
+      "tongue_tip": [
+        4.125,
+        -1.4063
+      ],
+      "tongue_sides": [
+        0.078,
+        0.998,
+        0.0
+      ],
+      "tongue_body": [
+        0.0938,
+        -1.0313,
+        2.4375,
+        -0.5313
+      ],
+      "hyoid": [
+        0.0,
+        -4.4434
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-uvular-fricative(a)",
+    "proxy": "velar_fricative_via_uvular",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "x",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.23022355388793483,
+      "lip_cm2": 1.6478051329192125,
+      "min_section": 25,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "5357075dd6e1ae744bfc133fb7ec54f513483a582fcfbc4e890fc8b90e77f274"
+    }
+  },
+  "h'": {
+    "id": "h'",
+    "pose": {
+      "HX": 0.8232,
+      "HY": -5.1284,
+      "JX": -0.175,
+      "JA": -2.2308,
+      "LP": -0.0729,
+      "LD": 0.8751,
+      "VS": 0.4,
+      "VO": -0.1,
+      "TCX": 2.3438,
+      "TCY": -0.6562,
+      "TTX": 4.3438,
+      "TTY": -0.8125,
+      "TBX": 4.0,
+      "TBY": 1.0625,
+      "TRX": 0.0,
+      "TRY": 0.0,
+      "TS1": 0.2476,
+      "TS2": 0.504,
+      "TS3": 0.504
+    },
+    "geometry": {
+      "jaw": [
+        -0.175,
+        -2.2308
+      ],
+      "lip_aperture": [
+        0.8751
+      ],
+      "lip_protrusion": [
+        -0.0729
+      ],
+      "tongue_tip": [
+        4.3438,
+        -0.8125
+      ],
+      "tongue_sides": [
+        0.2476,
+        0.504,
+        0.504
+      ],
+      "tongue_body": [
+        2.3438,
+        -0.6562,
+        4.0,
+        1.0625
+      ],
+      "hyoid": [
+        0.8232,
+        -5.1284
+      ],
+      "velum": [
+        -0.1
+      ]
+    },
+    "glottis": {
+      "f0": 120.0,
+      "pressure": 8000.0,
+      "x_bottom": 0.14985,
+      "x_top": 0.1502,
+      "chink_area": 0.0,
+      "lag": 1.222044,
+      "rel_amp": 0.0,
+      "pulse_shape": 0.5,
+      "flutter": 25.0
+    },
+    "oral_timing": {
+      "program": "steady",
+      "release_pose": null
+    },
+    "hold": "short",
+    "preset": "tb-palatal-fricative(i)",
+    "proxy": "palatal_context",
+    "larynx_profile": "voiceless_fricative",
+    "ipa": "xʲ",
+    "type": "consonant",
+    "tube": {
+      "min_cm2": 0.15,
+      "lip_cm2": 2.058115486159679,
+      "min_section": 38,
+      "min_articulator": 1,
+      "velum_cm2": 0.0001,
+      "near_floor": false,
+      "tube_sha256_1e6": "82463a85f8918c58fff5d8c11fb43c9f3f9f8922fd496357caf0627e0cb90cf4"
+    }
+  }
+}

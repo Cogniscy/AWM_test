@@ -1,0 +1,18 @@
+[
+  {
+    "id": "configs/articulatory_routes_jd2_v1.json",
+    "sha256": "29b7756b8ae833116570cada33583c3b495277ba3ec6ce5db2cd90aaa61c9d39"
+  },
+  {
+    "id": "configs/corpres_b1_features_v1.json",
+    "sha256": "98083f5a51d37b99cc09edfff8444eedafd07ddc37c0fa7638dca4c49452fe62"
+  },
+  {
+    "id": "local-models/vtl/API/JD2.speaker",
+    "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+  },
+  {
+    "id": "local-models/vtl/API/VocalTractLabApi.dll",
+    "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+  }
+]

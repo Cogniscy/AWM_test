@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_articulatory-routes",
+  "created_utc": "2026-11-21T16:08:29.944573+00:00",
+  "kind": "articulatory_geometry_audit",
+  "status": "completed",
+  "code": {
+    "commit": "0157a34e29d9064d2d82de6cb62f467753ce667b",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T16:07:31.407477+00:00"
+  },
+  "randomness": {
+    "seeds": [],
+    "note": "Exhaustive directed pairs and deterministic geometry; no audio synthesis."
+  },
+  "data": [
+    {
+      "id": "configs/articulatory_routes_jd2_v1.json",
+      "sha256": "29b7756b8ae833116570cada33583c3b495277ba3ec6ce5db2cd90aaa61c9d39"
+    },
+    {
+      "id": "configs/corpres_b1_features_v1.json",
+      "sha256": "98083f5a51d37b99cc09edfff8444eedafd07ddc37c0fa7638dca4c49452fe62"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    }
+  ],
+  "models": [],
+  "commands": [
+    "$env:PYTHONPATH = 'scripts;src'",
+    "$routeRun = 'experiments/runs/2026-11-21_articulatory-routes'",
+    ".venv-awm/Scripts/python.exe scripts/build_articulatory_routes.py --config configs/articulatory_routes_jd2_v1.json --run $routeRun",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_articulatory-routes/reproduce/verify.py --run $routeRun",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_articulatory_routes.py --run $routeRun"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "8376de7bf2511baea1d479b5a723222205b5fbcd9ff27d2e21a9d26c34eb4a53",
+      "bytes": 640,
+      "kind": "txt"
+    },
+    {
+      "path": "data.json",
+      "sha256": "22784638542b71af3480a790d895d53e51daeb01a3e79163809cc14507431b4f",
+      "bytes": 584,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "306b86f9dfb657c1d033138f9b0d938a64f79cadcdef286f6e959719e03647b5",
+      "bytes": 551,
+      "kind": "json"
+    },
+    {
+      "path": "figures/v_to_z_routes.pdf",
+      "sha256": "67d9fba00b8bc9332f36236beedea7c973199dcd000faf4118bea840b81bbd75",
+      "bytes": 23268,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/v_to_z_routes.svg",
+      "sha256": "df2f459259cc137793a90d7e2e6733b4218a2e6621910df8db66b513d9fd1ae1",
+      "bytes": 81930,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b8bf74607184a1d3452df82fc7b45a7c897073b72f9c5a0fc8745af81ef2303f",
+      "bytes": 13501,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "08036a2c9154ae35f14c491fcfcdc9c71de92c9574f6d8201cc7387e42b8fc7e",
+      "bytes": 3605,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "8bdac2db1ef0d773d789a9f76e797fd6f6f03af8c802b96e38a828efd9370907",
+      "bytes": 110,
+      "kind": "json"
+    },
+    {
+      "path": "results/coverage.json",
+      "sha256": "0c4f6922696f76289480c203a436bfa241d60013212cdb0006f02963fe125b2c",
+      "bytes": 1171,
+      "kind": "json"
+    },
+    {
+      "path": "results/route_orders.json",
+      "sha256": "cab271b269db40fc35f5dca074285c689a35684fccb526f2ab23c938414f09e0",
+      "bytes": 748983,
+      "kind": "json"
+    },
+    {
+      "path": "results/targets.json",
+      "sha256": "6fe434d221331cfef2cda4066211eaec5a167ce57a60c5901c88ec19f4943943",
+      "bytes": 76787,
+      "kind": "json"
+    },
+    {
+      "path": "results/v_to_z_controls.json",
+      "sha256": "1e2bca3a5887de835d8b82b05aae6135cf4479fee4841a8f7e38ba3341c41675",
+      "bytes": 20521,
+      "kind": "json"
+    },
+    {
+      "path": "tables/routes.csv",
+      "sha256": "988810ab8ba493f621c2de6e151b19c44af2349116081318c1417e3e0895be76",
+      "bytes": 2398876,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/v_to_z_geometry.csv",
+      "sha256": "9a766369d50bed6e313c5b34ebe7c876e729cd3294494b5861b8248ca74cc2f4",
+      "bytes": 1988,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "rebuild_and_verify",
+    "limitations": "Requires Windows VTL 2.4 binaries and JD2 model with recorded hashes. Results audit numerical target poses and candidate control orderings."
+  }
+}

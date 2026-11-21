@@ -1,0 +1,70 @@
+{
+  "endpoints": 42,
+  "directed_pairs": 1722,
+  "two_distinct_orders": 1686,
+  "pair_types": {
+    "consonant->consonant": 1260,
+    "consonant->vowel": 216,
+    "vowel->consonant": 216,
+    "vowel->vowel": 30
+  },
+  "step_histogram": {
+    "1": 36,
+    "2": 24,
+    "3": 4,
+    "5": 10,
+    "6": 32,
+    "7": 184,
+    "8": 524,
+    "9": 752,
+    "10": 148,
+    "11": 8
+  },
+  "tract_waypoints": 3372,
+  "routes_with_floor_intermediate": 2644,
+  "tract_steps_without_tube_change": 0,
+  "fixed_glottal": {
+    "f0": 120.0,
+    "pressure": 8000.0
+  },
+  "tract_coords": {
+    "jaw": [
+      "JX",
+      "JA"
+    ],
+    "lip_aperture": [
+      "LD"
+    ],
+    "lip_protrusion": [
+      "LP"
+    ],
+    "tongue_tip": [
+      "TTX",
+      "TTY"
+    ],
+    "tongue_sides": [
+      "TS1",
+      "TS2",
+      "TS3"
+    ],
+    "tongue_body": [
+      "TCX",
+      "TCY",
+      "TBX",
+      "TBY"
+    ],
+    "hyoid": [
+      "HX",
+      "HY"
+    ],
+    "velum": [
+      "VO"
+    ]
+  },
+  "fixed_tract_inputs": {
+    "VS": 0.4,
+    "TRX": 0.0,
+    "TRY": 0.0
+  },
+  "automatic_tongue_root_targets_checked": 42
+}
