@@ -138,6 +138,23 @@ def true_intermediate(frozen, test, refs):
     return rows
 
 
+def transfer_intermediate(scoring, data, run, folder):
+    test = open_split(scoring,data/"test")
+    decisions = table(folder/"tables/held_decisions.csv")
+    refs = {r["family"]:dict(tau=float(r["tau"]),
+                qualified=any(d["family"]==r["family"] and d["metric"]=="endpoint" and d["qualified"]=="True"
+                              for d in decisions))
+            for r in table(folder/"tables/held_reference.csv") if r["mode"]=="crop"}
+    saved = read_json(run/"corpres/fit.json")["models"]["wavlm"]["operators"]
+    models = []
+    for trial in saved:
+        for mode, item in trial["jd2"].items():
+            models.append(dict(mode="command", id=f'{mode}-{trial["width"]}-{trial["seed"]}',
+                               width=trial["width"], path=item["path"], weights_sha256=item["sha256"]))
+    rows = true_intermediate({"models":models},test,refs)
+    write_rows(run/"corpres/tables/true_intermediate.csv",rows)
+
+
 def audit(scoring, data, run, folder):
     calibrated,test = (add_control(scoring,data,split) for split in ("cal","test"))
     visible, excluded = observable(calibrated,test)
@@ -240,7 +257,7 @@ def record(protocol, cache, run, folder, commit, corpres_cache):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase",choices=("select","freeze","audit","record"),required=True)
+    parser.add_argument("--phase",choices=("select","freeze","audit","transfer-intermediate","record"),required=True)
     for key in ("config","cache","run"):
         parser.add_argument("--" + key,type=Path,required=True)
     parser.add_argument("--corpres-cache",type=Path,default=Path("local-data/corpres-route-transfer"))
@@ -258,5 +275,7 @@ if __name__ == "__main__":
         elif args.phase=="audit":
             overview = args.run if layer == f"l{chosen}" else args.run/"literature"
             audit(scoring,args.cache/layer,overview,args.run/layer)
+        elif args.phase=="transfer-intermediate":
+            transfer_intermediate(scoring,args.cache/layer,args.run,args.run/layer)
         else:
             record(args.config,args.cache,args.run,args.run/layer,args.commit,args.corpres_cache)

@@ -81,6 +81,7 @@ if ($Phase -in ('corpres-encode','corpres')) {
     Invoke-WavLMStep @encode --phase corpres
 }
 if ($Phase -eq 'corpres') {
+    $modelRuntime = $env:PYTHONPATH
     $env:PYTHONPATH = 'scripts;src'
     $transfer = @('scripts/train_corpres_route_transfer.py','--cache',$natural,'--run',"$run/corpres",
                   '--wavlm-run',$run,'--wavlm-cache',$cache)
@@ -89,6 +90,8 @@ if ($Phase -eq 'corpres') {
     }
     Invoke-WavLMStep @transfer --phase evaluate
     Invoke-WavLMStep scripts/report_corpres_route_transfer.py --phase summary --run "$run/corpres"
+    $env:PYTHONPATH = $modelRuntime
+    Invoke-WavLMStep @analysis --phase transfer-intermediate
 }
 if ($Phase -eq 'figures') {
     $env:PYTHONPATH = 'src'
