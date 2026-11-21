@@ -36,8 +36,11 @@ def summary(run):
             group = [r for r in measures if r["steps"]==steps]
             mid = {mode:[r for r in group if r["mode"]==mode and r["width"]=="96"]
                    for mode in ("command","no_action","donor","source_mean")}
+            fields = ("accuracy","mse","mse_p50","mse_p90")
+            if steps != "1":
+                fields += ("order_mse",)
             modes = {mode:{key:statistics.mean(float(r[key]) for r in items)
-                           for key in ("accuracy","mse","mse_p50","mse_p90")}
+                           for key in fields}
                      for mode,items in mid.items()}
             for mode in ("identity","target_mean","true_target"):
                 items = [r for r in group if r["mode"]==mode]
