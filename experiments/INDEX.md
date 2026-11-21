@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Общая панель реальных фонем CORPRES для HuBERT-Soft, ContentVec и WavJEPA](runs/2026-11-21_corpres-route-transfer-extraction/README.md).
+
 - [Аудит наблюдаемости до команды и исправленные решения H4 для пяти представлений](runs/2026-11-21_h4-route-observability-audit/README.md).
 
 - [WavJEPA Base L12 на общей панели непрерывных маршрутов JD2](runs/2026-11-21_h4-wavjepa-continuous-routes/README.md). Исходные результаты, решение по реакции уточнено аудитом.

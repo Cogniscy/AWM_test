@@ -1,0 +1,71 @@
+{
+  "model": "contentvec",
+  "checkpoint_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+  "config_sha256": "c9890a299ee9357306c0b15223d8b92adc1cb56cf338a89e04e4f2fd4181f69e",
+  "waveforms_sha256": "b2c05939448377ce08756231726dd0d61a4caa6ebaf3d55e88873d94f2c8f17d",
+  "vectors": {
+    "contentvec-l0": "730e668c531cc9d55181dbbb651d5eb10413ef73ac897725a9c9c0d638c30f07",
+    "contentvec-l12": "4ae9f941e1c98d0436bc7db3ba7827fc2baaa2c2d507ce36a9b1e0f55d08d4a0"
+  },
+  "jd2_crop_max_l2": {
+    "contentvec-l0": 4.989163244317751e-06,
+    "contentvec-l12": 2.4347817088710144e-05
+  },
+  "cudnn_enabled": false,
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "einops": "0.8.1",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "1.33.0",
+      "idna": "3.20",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "regex": "2026.11.19",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "5.2.0",
+      "typer": "0.29.2",
+      "typer-slim": "0.24.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T19:49:11.406748+00:00"
+  },
+  "export_manifest_sha256": "6147ef5bfe250e59b506143515066a7ed5b11e21db5d0d9840db09545f14bb75",
+  "cuda_export_parity": {
+    "crop": {
+      "l0": 2.5197863578796387e-05,
+      "l12": 5.8323144912719727e-05
+    }
+  }
+}

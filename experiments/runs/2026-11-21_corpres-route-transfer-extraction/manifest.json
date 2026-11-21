@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_corpres-route-transfer-extraction",
+  "status": "completed",
+  "kind": "embedding_extraction",
+  "created_utc": "2026-11-21T19:50:35.705735+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "59461987be9be9fc71baa30c39f2e1bcf10f05fa",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "einops": "0.8.1",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "1.33.0",
+      "idna": "3.20",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "regex": "2026.11.19",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "5.2.0",
+      "typer": "0.29.2",
+      "typer-slim": "0.24.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T19:49:42.008963+00:00"
+  },
+  "randomness": {
+    "seeds": [
+      272211
+    ],
+    "note": "Shared tokens, pairs and paired initialization/shuffle seeds where applicable."
+  },
+  "data": [
+    {
+      "id": "local-data/corpres-route-transfer/tokens.json",
+      "sha256": "c7f1e6a404fc9663a92b8a452ac34f3ebf316c9525f2097b8a66009e59fbc183"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/waveforms.npy",
+      "sha256": "b2c05939448377ce08756231726dd0d61a4caa6ebaf3d55e88873d94f2c8f17d"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/sources.json",
+      "sha256": "b021c99aed55b282ca97105611c242e25964612c649794bc64c0478b98384b07"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/hubert.npy",
+      "sha256": "a83f365b7008eb843425b2c90780eb4e1696174c5200885f522dfb4659d661e5"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l0.npy",
+      "sha256": "730e668c531cc9d55181dbbb651d5eb10413ef73ac897725a9c9c0d638c30f07"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l12.npy",
+      "sha256": "4ae9f941e1c98d0436bc7db3ba7827fc2baaa2c2d507ce36a9b1e0f55d08d4a0"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/wavjepa.npy",
+      "sha256": "65a67a486059c44a7273eec1eec03fca2718bd06085879aa76a4297fbd724e47"
+    },
+    {
+      "id": "experiments/runs/2026-11-17_b1-design-audit/tables/inventory.csv",
+      "sha256": "a2c37c7f37b72936c14bf33f0d7177030128c9d613c7edb182576d9277c4677c"
+    },
+    {
+      "id": "configs/corpres_route_transfer_v1.json",
+      "sha256": "53c262fae1c3947db63f255ef1bffaea350a9f29f66d9506265d6c65bb178f1f"
+    },
+    {
+      "id": "local-data/corpres-b1-full/prepared.json",
+      "sha256": "a50137683fb5b884e2b7f9b38d4471451cbc2e2b6c624d2a42b485a14e2e94d8",
+      "corpus_parts": [
+        {
+          "name": "CORPRES.tar.gz.part_aa",
+          "bytes": 1572864000,
+          "sha256": "851cd9050ab490735494f28e8dbec74237b38e128bdfb2dc1420c751a19cb3b8"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ab",
+          "bytes": 1572864000,
+          "sha256": "1a1235ae911bcbe241b4456679582590b86f0573cc0421f1c72bcc99114f3729"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ac",
+          "bytes": 1572864000,
+          "sha256": "36759e6cfb1bb79836ef796eacbc7ce591732d358960dfd26016404c232530f7"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ad",
+          "bytes": 1572864000,
+          "sha256": "76436ddb2468f7bcbc4075cd89a35acc759bf4d4ea5553e7a9d3ce073df16d49"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ae",
+          "bytes": 312756379,
+          "sha256": "b6247a36976fbab145bc9296a39f6a87bfeb12a7f643d659ed50c108061fda4a"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "hubert",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649"
+    },
+    {
+      "name": "contentvec",
+      "revision": "innnky/contentvec@0e23fcd",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "name": "wavjepa",
+      "revision": "labhamlet/wavjepa-base@6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    }
+  ],
+  "commands": [
+    "# From the repository root, with the prepared CORPRES audio and previous encoder runtimes.",
+    "$routeImports='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce'",
+    "$env:PYTHONPATH=$routeImports",
+    "$env:HF_HUB_OFFLINE='1'",
+    "$env:TRANSFORMERS_OFFLINE='1'",
+    "$realExtract='experiments/runs/2026-11-21_corpres-route-transfer-extraction'",
+    ".venv-contentvec/Scripts/python.exe scripts/export_contentvec_route_encoder.py --crop-only --config configs/h4_contentvec_routes_v1.json --development local-data/h4-hubert-routes/train --output local-data/corpres-route-transfer/contentvec-export",
+    "$env:PYTHONPATH=\"$routeImports;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps\"",
+    ".venv-awm/Scripts/python.exe scripts/encode_corpres_route_transfer.py --cache local-data/corpres-route-transfer --run $realExtract",
+    ".venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase extraction-manifest --run $realExtract --commit $realExtractRevision"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "f9181e23c144247aba986348d9c72b3300b3d95674b8ee75c6959382f5a4e356",
+      "bytes": 965,
+      "kind": "txt"
+    },
+    {
+      "path": "contentvec-encoding.json",
+      "sha256": "1f5b68d920a0079a261a1bd967ad0b6565731f06c70a828639f1eaa471fd2aba",
+      "bytes": 2355,
+      "kind": "json"
+    },
+    {
+      "path": "hubert-encoding.json",
+      "sha256": "8efadb2b52a892bb05f25b1c30c23cfc59f868749bda3b452e8142a91fe15048",
+      "bytes": 1971,
+      "kind": "json"
+    },
+    {
+      "path": "panel.json",
+      "sha256": "0b4051d460d7ed1a6ac90649ed59904fcf800ec1b039f5010264be21b6d6da46",
+      "bytes": 3146,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "902553e3c71b38e92974c37f695898e9cb1fb4e6101571e69c85f1039ea99a31",
+      "bytes": 2482,
+      "kind": "md"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "0833c41f036e924a4e30303defc8250bf4ccc30ac60629bf4fa652892730bffb",
+      "bytes": 7282,
+      "kind": "csv"
+    },
+    {
+      "path": "wavjepa-encoding.json",
+      "sha256": "d3c7e2c15366970514a81d70c6b241b31b084cbb0fcca6a14725b05d31d12a3d",
+      "bytes": 1976,
+      "kind": "json"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "CORPRES archive, encoder weights and caches are external.",
+      "Natural pairs across utterances do not observe the physical counterfactual.",
+      "The registered JD2 panel was previously evaluated."
+    ]
+  }
+}
