@@ -1,0 +1,281 @@
+{
+  "mlp_layers": [
+    0,
+    1,
+    2,
+    12
+  ],
+  "ranking": [
+    {
+      "layer": 0,
+      "model": "KRR",
+      "worst_p90_hz": 5.329561278623511,
+      "mean_p90_hz": 3.7766046346565525,
+      "tcy_worst_hz": 4.644372187287173,
+      "lp_tcy_worst_hz": 5.329561278623511,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 1,
+      "model": "KRR",
+      "worst_p90_hz": 6.883950605619169,
+      "mean_p90_hz": 4.946685032414711,
+      "tcy_worst_hz": 6.883950605619169,
+      "lp_tcy_worst_hz": 6.497508372805374,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 2,
+      "model": "KRR",
+      "worst_p90_hz": 7.742761988453643,
+      "mean_p90_hz": 6.077436523827507,
+      "tcy_worst_hz": 7.742761988453643,
+      "lp_tcy_worst_hz": 7.3736363056711545,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 0,
+      "model": "mlp-128-64",
+      "worst_p90_hz": 7.766227286339532,
+      "mean_p90_hz": 6.543600061207933,
+      "tcy_worst_hz": 7.766227286339532,
+      "lp_tcy_worst_hz": 7.747918375522746,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 3,
+      "model": "KRR",
+      "worst_p90_hz": 10.019677227577688,
+      "mean_p90_hz": 7.7338605502084,
+      "tcy_worst_hz": 9.352192804698486,
+      "lp_tcy_worst_hz": 10.019677227577688,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 1,
+      "model": "mlp-128-64",
+      "worst_p90_hz": 13.258696596900133,
+      "mean_p90_hz": 11.08454846230056,
+      "tcy_worst_hz": 13.073081962946391,
+      "lp_tcy_worst_hz": 13.258696596900133,
+      "cells_within_tau": 10
+    },
+    {
+      "layer": 4,
+      "model": "KRR",
+      "worst_p90_hz": 15.320708674273888,
+      "mean_p90_hz": 12.117066785306514,
+      "tcy_worst_hz": 14.971625082251194,
+      "lp_tcy_worst_hz": 15.320708674273888,
+      "cells_within_tau": 9
+    },
+    {
+      "layer": 2,
+      "model": "mlp-128-64",
+      "worst_p90_hz": 17.809958860391408,
+      "mean_p90_hz": 14.535979367426766,
+      "tcy_worst_hz": 17.402187315410107,
+      "lp_tcy_worst_hz": 17.809958860391408,
+      "cells_within_tau": 6
+    },
+    {
+      "layer": 1,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 18.903810280936565,
+      "mean_p90_hz": 13.580266102559222,
+      "tcy_worst_hz": 17.445358198515006,
+      "lp_tcy_worst_hz": 18.903810280936565,
+      "cells_within_tau": 8
+    },
+    {
+      "layer": 2,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 19.74615729037864,
+      "mean_p90_hz": 14.670510197187857,
+      "tcy_worst_hz": 18.672828679039817,
+      "lp_tcy_worst_hz": 19.74615729037864,
+      "cells_within_tau": 5
+    },
+    {
+      "layer": 5,
+      "model": "KRR",
+      "worst_p90_hz": 22.088092879824924,
+      "mean_p90_hz": 17.431285949229455,
+      "tcy_worst_hz": 19.738349774501813,
+      "lp_tcy_worst_hz": 22.088092879824924,
+      "cells_within_tau": 2
+    },
+    {
+      "layer": 3,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 22.17004464254435,
+      "mean_p90_hz": 18.230001117715894,
+      "tcy_worst_hz": 19.62195598123345,
+      "lp_tcy_worst_hz": 22.17004464254435,
+      "cells_within_tau": 2
+    },
+    {
+      "layer": 6,
+      "model": "KRR",
+      "worst_p90_hz": 25.92619982683647,
+      "mean_p90_hz": 21.520714611255578,
+      "tcy_worst_hz": 24.901458697797025,
+      "lp_tcy_worst_hz": 25.92619982683647,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 0,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 29.45869525319151,
+      "mean_p90_hz": 23.566890501537937,
+      "tcy_worst_hz": 24.091450244973274,
+      "lp_tcy_worst_hz": 29.45869525319151,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 7,
+      "model": "KRR",
+      "worst_p90_hz": 33.305842395975276,
+      "mean_p90_hz": 26.563636198458386,
+      "tcy_worst_hz": 30.373615541324938,
+      "lp_tcy_worst_hz": 33.305842395975276,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 4,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 34.22104888127796,
+      "mean_p90_hz": 27.15734644760962,
+      "tcy_worst_hz": 34.22104888127796,
+      "lp_tcy_worst_hz": 30.612752987132087,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 5,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 41.32569275014047,
+      "mean_p90_hz": 32.83552563261893,
+      "tcy_worst_hz": 36.55434684219313,
+      "lp_tcy_worst_hz": 41.32569275014047,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 8,
+      "model": "KRR",
+      "worst_p90_hz": 43.08531266446731,
+      "mean_p90_hz": 31.737939779750015,
+      "tcy_worst_hz": 43.08531266446731,
+      "lp_tcy_worst_hz": 40.543374819001755,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 6,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 51.957819152714556,
+      "mean_p90_hz": 42.15047206205743,
+      "tcy_worst_hz": 51.957819152714556,
+      "lp_tcy_worst_hz": 47.36816762532296,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 9,
+      "model": "KRR",
+      "worst_p90_hz": 52.02640055559198,
+      "mean_p90_hz": 39.94251256569361,
+      "tcy_worst_hz": 52.02640055559198,
+      "lp_tcy_worst_hz": 50.9941296664858,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 10,
+      "model": "KRR",
+      "worst_p90_hz": 54.82014680684467,
+      "mean_p90_hz": 44.199551846302,
+      "tcy_worst_hz": 54.82014680684467,
+      "lp_tcy_worst_hz": 54.3388782195312,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 7,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 56.684151828062554,
+      "mean_p90_hz": 49.45165209144674,
+      "tcy_worst_hz": 52.10200882927911,
+      "lp_tcy_worst_hz": 56.684151828062554,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 8,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 59.618211998934136,
+      "mean_p90_hz": 53.07394810205811,
+      "tcy_worst_hz": 59.618211998934136,
+      "lp_tcy_worst_hz": 57.48486714581828,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 9,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 67.19756508129267,
+      "mean_p90_hz": 54.25528453063316,
+      "tcy_worst_hz": 60.173576278432634,
+      "lp_tcy_worst_hz": 67.19756508129267,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 12,
+      "model": "mlp-128-64",
+      "worst_p90_hz": 83.09816677812125,
+      "mean_p90_hz": 66.09274399994777,
+      "tcy_worst_hz": 76.7802862713037,
+      "lp_tcy_worst_hz": 83.09816677812125,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 10,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 93.89948138551746,
+      "mean_p90_hz": 67.00951943216714,
+      "tcy_worst_hz": 79.84278630594568,
+      "lp_tcy_worst_hz": 93.89948138551746,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 11,
+      "model": "KRR",
+      "worst_p90_hz": 94.28807670151997,
+      "mean_p90_hz": 67.22022604317334,
+      "tcy_worst_hz": 83.92590234923817,
+      "lp_tcy_worst_hz": 94.28807670151997,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 11,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 95.23172638973308,
+      "mean_p90_hz": 81.00844176022675,
+      "tcy_worst_hz": 80.74575036168136,
+      "lp_tcy_worst_hz": 95.23172638973308,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 12,
+      "model": "KRR",
+      "worst_p90_hz": 128.85269947852944,
+      "mean_p90_hz": 88.9885241330165,
+      "tcy_worst_hz": 113.82957806535616,
+      "lp_tcy_worst_hz": 128.85269947852944,
+      "cells_within_tau": 0
+    },
+    {
+      "layer": 12,
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 154.22931635673316,
+      "mean_p90_hz": 120.94583023584,
+      "tcy_worst_hz": 126.3290472166558,
+      "lp_tcy_worst_hz": 154.22931635673316,
+      "cells_within_tau": 0
+    }
+  ],
+  "config_sha256": "6403bbe1f84dc43ef8341cb5b621222b54a792b799d2dc1bdbc5666451efa3dd"
+}

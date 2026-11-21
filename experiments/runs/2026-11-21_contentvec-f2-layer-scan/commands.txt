@@ -1,0 +1,12 @@
+Из корня репозитория с подготовленными окружениями .venv-contentvec и .venv-awm. При повторном запуске подставить новые каталоги для результатов и локального кэша.
+$layerConfig = 'configs/contentvec_h4_f2_layers.json'
+$layerCache = 'local-data/contentvec-h4-layers'
+$layerRun = 'experiments/runs/2026-11-21_contentvec-f2-layer-scan'
+.venv-contentvec/Scripts/python.exe scripts/extract_contentvec_f2_layers.py --config $layerConfig --output $layerCache
+$env:PYTHONPATH = 'scripts;src'
+$env:OPENBLAS_NUM_THREADS = '4'
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+.venv-awm/Scripts/python.exe scripts/compare_contentvec_f2_layers.py --config $layerConfig --cache $layerCache --run $layerRun
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-f2-layer-scan/reproduce/verify.py --run $layerRun
+$env:UV_OFFLINE = '1'
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_contentvec_f2_layers.py --run $layerRun
