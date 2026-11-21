@@ -84,7 +84,9 @@ if ($Phase -eq 'corpres') {
     $env:PYTHONPATH = 'scripts;src'
     $transfer = @('scripts/train_corpres_route_transfer.py','--cache',$natural,'--run',"$run/corpres",
                   '--wavlm-run',$run,'--wavlm-cache',$cache)
-    Invoke-WavLMStep @transfer --phase fit
+    if (-not (Test-Path -LiteralPath "$run/corpres/fit.json")) {
+        Invoke-WavLMStep @transfer --phase fit
+    }
     Invoke-WavLMStep @transfer --phase evaluate
     Invoke-WavLMStep scripts/report_corpres_route_transfer.py --phase summary --run "$run/corpres"
 }
