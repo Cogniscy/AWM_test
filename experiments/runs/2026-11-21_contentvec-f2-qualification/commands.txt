@@ -1,0 +1,7 @@
+.venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/contentvec_h4_qualification_panel.json --run experiments/runs/2026-11-21_contentvec-f2-qualification --output local-data/contentvec-h4-qualification --workers 8
+.venv-contentvec/Scripts/python.exe scripts/extract_contentvec_h4.py --run experiments/runs/2026-11-21_contentvec-f2-qualification --audio local-data/contentvec-h4-qualification --output local-data/contentvec-h4-qualification/embeddings.npz
+$env:OPENBLAS_NUM_THREADS='4'
+.venv-awm/Scripts/python.exe scripts/contentvec_h4_f2.py qualify --config configs/contentvec_h4_f2_fit.json --frozen configs/contentvec_h4_f2_frozen.json --run experiments/runs/2026-11-21_contentvec-f2-qualification
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_falsification.py --run experiments/runs/2026-11-21_contentvec-f2-qualification --phase calibration
+$env:PYTHONPATH='scripts;src'
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-f2-qualification/reproduce/verify.py

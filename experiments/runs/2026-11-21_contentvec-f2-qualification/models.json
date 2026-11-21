@@ -1,0 +1,14 @@
+[
+  {
+    "id": "contentvec-legacy-500-768-l12",
+    "revision": "innnky/contentvec@0e23fcd",
+    "relative_path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+    "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+  },
+  {
+    "id": "contentvec-f2-krr",
+    "revision": "contrast full-rank KRR",
+    "relative_path": "local-data/contentvec-h4-f2/frozen_f2.npz",
+    "weights_sha256": "bfd22e16f758ab8b966bc84617719246c8744414e2c96529ca3cfc67e38fc909"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/states.json",
+    "sha256": "26eb62a0918424e23e579d9f7468d3549273ca98df42a3fc6df9d4c4a92ab07d"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/bases.json",
+    "sha256": "f43c4496dbb2a963c236b2532057d4d9950c6d7dfd6e87b84477be2e2ebe339a"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/summary.json",
+    "sha256": "6261f37b5028b54fc96d9a92881e51b6532e1ffd645d17d7bc174df6760a1a2e"
+  },
+  {
+    "id": "configs/contentvec_h4_f2_fit.json",
+    "sha256": "a069c2b276751ab34fcf5c08c538879718cdf5720cae977d138c54599971ddd8"
+  },
+  {
+    "id": "configs/contentvec_h4_qualification_panel.json",
+    "sha256": "151a409340a08acedaacaae7301ea10544aa3c61be3344c341dd971d1a6424cc"
+  },
+  {
+    "id": "configs/contentvec_h4_f2_frozen.json",
+    "sha256": "10ebc9a6580998f3cedc1061ccaa895f8d13fecd55a6334ffc67b870b247bbad"
+  },
+  {
+    "id": "local-data/contentvec-h4-qualification/embeddings.npz",
+    "sha256": "3c79b8e6e28cda07793721daddaabad1d2bcaf9bd35a544ff97a3e4f61dc4f75"
+  },
+  {
+    "id": "experiments/runs/2026-11-21_contentvec-f2-fit/manifest.json",
+    "sha256": "1c95cc2f80821851f91addf096ede013a8de041621e68e7fbabf41ce04803f09"
+  }
+]

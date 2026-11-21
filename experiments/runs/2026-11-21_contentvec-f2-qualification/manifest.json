@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_contentvec-f2-qualification",
+  "created_utc": "2026-11-21T09:09:19.519323+00:00",
+  "kind": "observer_qualification",
+  "status": "completed",
+  "code": {
+    "commit": "25a4bf92250f7fc39d4f8f9f93ba4af02646f515",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T09:06:28.094291+00:00",
+    "contentvec_extraction": {
+      "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+      "torch": "2.2.2",
+      "torchaudio": "2.2.2",
+      "fairseq": "0.12.2",
+      "numpy": "1.26.4",
+      "device": "cpu"
+    }
+  },
+  "models": [
+    {
+      "id": "contentvec-legacy-500-768-l12",
+      "revision": "innnky/contentvec@0e23fcd",
+      "relative_path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "id": "contentvec-f2-krr",
+      "revision": "contrast full-rank KRR",
+      "relative_path": "local-data/contentvec-h4-f2/frozen_f2.npz",
+      "weights_sha256": "bfd22e16f758ab8b966bc84617719246c8744414e2c96529ca3cfc67e38fc909"
+    }
+  ],
+  "randomness": {
+    "deterministic": false,
+    "note": "Fixed extraction seed; GPU bit identity not guaranteed.",
+    "seeds": [
+      261501,
+      261519,
+      261527,
+      7350
+    ]
+  },
+  "data": [
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/states.json",
+      "sha256": "26eb62a0918424e23e579d9f7468d3549273ca98df42a3fc6df9d4c4a92ab07d"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/bases.json",
+      "sha256": "f43c4496dbb2a963c236b2532057d4d9950c6d7dfd6e87b84477be2e2ebe339a"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/summary.json",
+      "sha256": "6261f37b5028b54fc96d9a92881e51b6532e1ffd645d17d7bc174df6760a1a2e"
+    },
+    {
+      "id": "configs/contentvec_h4_f2_fit.json",
+      "sha256": "a069c2b276751ab34fcf5c08c538879718cdf5720cae977d138c54599971ddd8"
+    },
+    {
+      "id": "configs/contentvec_h4_qualification_panel.json",
+      "sha256": "151a409340a08acedaacaae7301ea10544aa3c61be3344c341dd971d1a6424cc"
+    },
+    {
+      "id": "configs/contentvec_h4_f2_frozen.json",
+      "sha256": "10ebc9a6580998f3cedc1061ccaa895f8d13fecd55a6334ffc67b870b247bbad"
+    },
+    {
+      "id": "local-data/contentvec-h4-qualification/embeddings.npz",
+      "sha256": "3c79b8e6e28cda07793721daddaabad1d2bcaf9bd35a544ff97a3e4f61dc4f75"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-fit/manifest.json",
+      "sha256": "1c95cc2f80821851f91addf096ede013a8de041621e68e7fbabf41ce04803f09"
+    }
+  ],
+  "commands": [
+    ".venv-awm/Scripts/python.exe scripts/build_vtl_calibration.py --protocol configs/contentvec_h4_qualification_panel.json --run experiments/runs/2026-11-21_contentvec-f2-qualification --output local-data/contentvec-h4-qualification --workers 8",
+    ".venv-contentvec/Scripts/python.exe scripts/extract_contentvec_h4.py --run experiments/runs/2026-11-21_contentvec-f2-qualification --audio local-data/contentvec-h4-qualification --output local-data/contentvec-h4-qualification/embeddings.npz",
+    "$env:OPENBLAS_NUM_THREADS='4'",
+    ".venv-awm/Scripts/python.exe scripts/contentvec_h4_f2.py qualify --config configs/contentvec_h4_f2_fit.json --frozen configs/contentvec_h4_f2_frozen.json --run experiments/runs/2026-11-21_contentvec-f2-qualification",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_falsification.py --run experiments/runs/2026-11-21_contentvec-f2-qualification --phase calibration",
+    "$env:PYTHONPATH='scripts;src'",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-f2-qualification/reproduce/verify.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "5a440ed813db51ded8c97fd3af1565b88de0ea2724a2c1b599986af2558879ef",
+      "bytes": 1088,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "43fae7f167aa17e604d6d0b5b236a290435e81f498bd2ff5febb20211bb51f81",
+      "bytes": 1407,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "01b0f49a52e4e30386dddb771d51db9baf816c772fd37b66c44dc5b67d4ae7da",
+      "bytes": 1321,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "31a853ff9ce0b130b6bfddb05889300c4fde1c62d3f74da837a07ec179463166",
+      "bytes": 808,
+      "kind": "json"
+    },
+    {
+      "path": "execution_code.json",
+      "sha256": "d1b5b61eee2d1cd9d35b04149a54b9d82f4f5d6545b06bb3cd7de327211896ca",
+      "bytes": 104,
+      "kind": "json"
+    },
+    {
+      "path": "figures/h4_instrument.pdf",
+      "sha256": "32e2c72122c441e78a812b2ab3d6031759bd1e076a26dcc1579ac79585c6b7a2",
+      "bytes": 20666,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/h4_instrument.svg",
+      "sha256": "1fb9c71756ee4a324c081c2c99473c85529abffb6bb544516c81cf89cc200655",
+      "bytes": 49935,
+      "kind": "svg"
+    },
+    {
+      "path": "models.json",
+      "sha256": "48fc42cc6620c85ffdb292a369cce0ab5c92d8440c7f6dd59dcbdfae9cbef65a",
+      "bytes": 521,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "19577966c18869217a503bfc3c9e92a6a02d0e9ddf9f4738cb3436fb9f2e9c88",
+      "bytes": 2891,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "f81516ae3a37d436de89c7cc6523fb06052a29fc41c9452ae9ccfdaf0d360fe0",
+      "bytes": 2123,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "9a74219a73b9a8ccb8e3de1a6eb814696157df8fb671f8b628f4ef33c75dcc6e",
+      "bytes": 307,
+      "kind": "json"
+    },
+    {
+      "path": "results/bases.json",
+      "sha256": "f43c4496dbb2a963c236b2532057d4d9950c6d7dfd6e87b84477be2e2ebe339a",
+      "bytes": 53922,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4,
+      "kind": "json"
+    },
+    {
+      "path": "results/qualification.json",
+      "sha256": "99cbf5311c679e78f9f0528ac1b248ccaab598689f0a7361a38c8f32c1f9b978",
+      "bytes": 843,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json",
+      "sha256": "26eb62a0918424e23e579d9f7468d3549273ca98df42a3fc6df9d4c4a92ab07d",
+      "bytes": 466961,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "6261f37b5028b54fc96d9a92881e51b6532e1ffd645d17d7bc174df6760a1a2e",
+      "bytes": 478,
+      "kind": "json"
+    },
+    {
+      "path": "tables/f2_errors.csv",
+      "sha256": "ad757105684f59328dbe87dd0ad055f6287335d48b364898c482c6054d3d77b8",
+      "bytes": 31447,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/f2_qualification.csv",
+      "sha256": "cd48b791219fee9f40b12cf0ac0c2cf8d69e262067b9e5742bdac5bace91d6f2",
+      "bytes": 281,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/instrument.csv",
+      "sha256": "8cdcbd604e2af25eb5518261d3acf32ed3457d7a49242cf31c6fd5d5c5d41194",
+      "bytes": 214,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "27db556af1382f3df210dd8ff1acba133b0df8e7fb7a04f2f3dbd9e7d0d6ac21",
+      "bytes": 57904,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Read README for scope, exclusions and observational interpretation.",
+      "Large cache remains external with checksums."
+    ]
+  }
+}
