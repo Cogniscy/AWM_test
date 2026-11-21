@@ -129,31 +129,45 @@ def create_model(dims, actions, width, seed, conditional=True):
     return SharedPredictor(dims, actions, width, depth=1, conditional=conditional).cuda()
 
 
-def fit_operator(model, x, y, codes, cfg, seed):
+def fit_adam(model, objective, count, cfg, seed):
     rng = np.random.default_rng(seed)
-    optimizer = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])
-    samples = torch.as_tensor(rng.integers(len(x), size=(cfg["updates"],cfg["batch"])),device="cuda")
-    for ix in samples:
-        predicted = F.normalize(model.step(x[ix], codes[ix]), dim=-1)
-        loss = (predicted-y[ix]).square().mean()
-        optimizer.zero_grad(set_to_none=True)
-        loss.backward()
-        optimizer.step()
+    samples = torch.as_tensor(rng.integers(count, size=(cfg["updates"],cfg["batch"])),device="cuda")
+    opt = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"], capturable=True, foreach=False)
+    warm_steps = 3
+    stream = torch.cuda.Stream()
+    stream.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(stream):
+        for i in samples[:warm_steps]:
+            opt.zero_grad(set_to_none=True)
+            objective(i).backward()
+            opt.step()
+    torch.cuda.current_stream().wait_stream(stream)
+    if len(samples) > warm_steps:
+        static = samples[warm_steps].clone()
+        graph = torch.cuda.CUDAGraph()
+        opt.zero_grad(set_to_none=True)
+        # Capture records the static graph. Each replay uses one registered minibatch.
+        with torch.cuda.graph(graph):
+            objective(static).backward()
+            opt.step()
+        for indices in samples[warm_steps:]:
+            static.copy_(indices)
+            graph.replay()
+        torch.cuda.current_stream().synchronize()
     return model
+
+
+def fit_operator(model, x, y, codes, cfg, seed):
+    def objective(i):
+        predicted = F.normalize(model.step(x[i], codes[i]), dim=-1)
+        return (predicted-y[i]).square().mean()
+    return fit_adam(model,objective,len(x),cfg,seed)
 
 
 def fit_readout(x, y, classes, cfg, seed):
     torch.manual_seed(seed)
-    rng = np.random.default_rng(seed)
     model = PhonemeReadout(x.shape[1], classes).cuda()
-    opt = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])
-    samples = torch.as_tensor(rng.integers(len(x), size=(cfg["updates"],cfg["batch"])),device="cuda")
-    for i in samples:
-        loss = F.cross_entropy(model(x[i]), y[i])
-        opt.zero_grad(set_to_none=True)
-        loss.backward()
-        opt.step()
-    return model
+    return fit_adam(model,lambda i:F.cross_entropy(model(x[i]),y[i]),len(x),cfg,seed)
 
 
 def save_weights(model, root, name):
