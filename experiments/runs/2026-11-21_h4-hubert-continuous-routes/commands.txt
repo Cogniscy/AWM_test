@@ -21,4 +21,5 @@ $hubRouteLate = Join-Path $hubRouteCache 'late-a'
 .venv-awm/Scripts/python.exe scripts/encode_h4_hubert_routes.py --config $hubRouteConfig --input (Join-Path $hubRouteLate 'test')
 .venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/timing_matched.py --config $hubRouteConfig --cache $hubRouteCache --run $hubRouteRun
 .venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/matched_suffix.py --config $hubRouteConfig --input (Join-Path $hubRouteCache 'test') --run $hubRouteRun
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce/diagnostics.py --run $hubRouteRun
 uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_hubert_routes.py --run $hubRouteRun
