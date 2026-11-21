@@ -18,14 +18,18 @@ def plot(run):
     upper = max(values.values())
     for ax, action in zip(axes, ("TCY", "LP+TCY"), strict=True):
         matrix = np.array([[values[m, p, action] for p in panels] for m in models])
-        heat = ax.imshow(matrix, vmin=0, vmax=upper, cmap="GnBu", aspect="auto")
+        heat = ax.pcolormesh(np.arange(len(panels) + 1) - .5,
+                             np.arange(len(models) + 1) - .5,
+                             matrix, vmin=0, vmax=upper, cmap="GnBu")
+        ax.set_ylim(len(models) - .5, -.5)
         for (i, j), val in np.ndenumerate(matrix):
             color = "white" if val > .68 * upper else "#17242b"
             ax.text(j, i, f"{val:.0f}", ha="center", va="center", color=color)
         ax.set(xticks=range(len(panels)), xticklabels=panels, yticks=range(len(models)),
                yticklabels=models, title=action)
     fig.supxlabel("Панель, оставленная для оценки")
-    fig.colorbar(heat, ax=axes, label="P90 абсолютной ошибки сдвига F2, Гц")
+    colorbar = fig.colorbar(heat, ax=axes, label="P90 абсолютной ошибки сдвига F2, Гц")
+    colorbar.solids.set_rasterized(False)
     save_figure(fig, run / "figures/readout_p90")
 
 
