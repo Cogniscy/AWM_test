@@ -55,19 +55,27 @@ if ($Phase -eq 'development') {
 
 $layer = 'l' + (Get-Content -Raw "$run/layer_selection.json" | ConvertFrom-Json).layer
 $layerRun = "$run/$layer"
-$score = @('--config', "$cache/scoring_config.json", '--cache', "$cache/$layer", '--run', $layerRun)
+$layers = @(@($layer,'l24') | Select-Object -Unique)
 if ($Phase -eq 'freeze') {
-    Invoke-WavLMStep scripts/score_h4_hubert_routes.py @score --weights "$cache/$layer/weights" --phase fit
-    Invoke-WavLMStep scripts/freeze_contentvec_route_effects.py --cache $cache --run $run --layers $layer
-    Invoke-WavLMStep @analysis --phase freeze
+    foreach ($candidate in $layers) {
+        $candidateRun = "$run/$candidate"
+        if (Test-Path -LiteralPath "$candidateRun/results/additive.json") { continue }
+        $score = @('--config', "$cache/scoring_config.json", '--cache', "$cache/$candidate", '--run', $candidateRun)
+        Invoke-WavLMStep scripts/score_h4_hubert_routes.py @score --weights "$cache/$candidate/weights" --phase fit
+        Invoke-WavLMStep scripts/freeze_contentvec_route_effects.py --cache $cache --run $run --layers $candidate
+        Invoke-WavLMStep @analysis --phase freeze --layer ($candidate.Substring(1))
+    }
 }
 if ($Phase -eq 'held') {
-    Invoke-WavLMStep @encode --phase held
-    Invoke-WavLMStep scripts/score_h4_hubert_routes.py @score --phase evaluate
-    Invoke-WavLMStep "$prior/reproduce/verify.py" @score
-    Invoke-WavLMStep "$prior/reproduce/timing_matched.py" @score
-    Invoke-WavLMStep @encode --phase matched
-    Invoke-WavLMStep @analysis --phase audit
+    Invoke-WavLMStep @encode --phase held --literature-layer 24
+    foreach ($candidate in $layers) {
+        $score = @('--config', "$cache/scoring_config.json", '--cache', "$cache/$candidate", '--run', "$run/$candidate")
+        Invoke-WavLMStep scripts/score_h4_hubert_routes.py @score --phase evaluate --layer-comparisons $layers.Length
+        Invoke-WavLMStep "$prior/reproduce/verify.py" @score
+        Invoke-WavLMStep "$prior/reproduce/timing_matched.py" @score
+        Invoke-WavLMStep @analysis --phase audit --layer ($candidate.Substring(1))
+    }
+    Invoke-WavLMStep @encode --phase matched --literature-layer 24
 }
 if ($Phase -eq 'corpres') {
     Invoke-WavLMStep @encode --phase corpres
@@ -82,8 +90,13 @@ if ($Phase -eq 'figures') {
     $options = @('--native-tls','run','--quiet','--no-project','--python','3.13',
                  '--with-requirements','requirements-research.lock','python')
     $unknown = (Get-Content -Raw "$run/decision.json" | ConvertFrom-Json).effect_unidentifiable
-    uv @options scripts/plot_h4_hubert_routes.py --run $layerRun --unobservable @unknown
+    uv @options scripts/plot_h4_hubert_routes.py --run $layerRun --unobservable @unknown --additive "$run/tables/additive.csv"
     if ($LASTEXITCODE -ne 0) { throw 'JD2 figure generation failed' }
+    if ($layers.Length -gt 1) {
+        $unknown = (Get-Content -Raw "$run/literature/decision.json" | ConvertFrom-Json).effect_unidentifiable
+        uv @options scripts/plot_h4_hubert_routes.py --run "$run/l24" --unobservable @unknown --additive "$run/literature/tables/additive.csv"
+        if ($LASTEXITCODE -ne 0) { throw 'Literature comparison figure generation failed' }
+    }
     uv @options scripts/report_corpres_route_transfer.py --phase figures --run "$run/corpres"
     if ($LASTEXITCODE -ne 0) { throw 'CORPRES figure generation failed' }
 }

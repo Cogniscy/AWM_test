@@ -266,7 +266,7 @@ def score_rows(model, fi, panel, mean, mode, family, tau, hold):
                        effect_a_error=float(branch_a_error[k]), effect_a_after_b_error=float(branch_b_error[k]))
 
 
-def evaluate(config, cache, run):
+def evaluate(config, cache, run, layer_comparisons=1):
     cfg = read_json(config)
     freeze = read_json(run / "results/frozen.json")
     if freeze["config_sha256"] != sha256(config):
@@ -286,7 +286,7 @@ def evaluate(config, cache, run):
         raise ValueError("Family prototypes have changed")
     means = np.load(means_meta["path"])
     variants = len(freeze["models"])+sum(m["mode"]=="command" for m in freeze["models"])
-    alpha = cfg["alpha"]/(2*2*len(test)*variants)
+    alpha = cfg["alpha"]/(2*2*len(test)*variants*layer_comparisons)
     all_rows, statistics = [], []
     for info in freeze["models"]:
         path = Path(info["path"])
@@ -330,9 +330,12 @@ if __name__ == "__main__":
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--layer-comparisons", type=int, default=1)
     args = parser.parse_args()
     torch.use_deterministic_algorithms(True)
     if args.phase == "fit":
         fit(args.config,args.cache,args.run,args.weights)
     else:
-        evaluate(args.config,args.cache,args.run)
+        if args.layer_comparisons < 1:
+            parser.error("--layer-comparisons must be positive")
+        evaluate(args.config,args.cache,args.run,args.layer_comparisons)

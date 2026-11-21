@@ -13,11 +13,12 @@ CONTROL_LABELS = {"command": "Команда и основа", "no_action": "Б�
                   "family": "Среднее семьи", "donor": "Подмена основы"}
 
 
-def plot(run, unobservable=(), results_output=None):
+def plot(run, unobservable=(), results_output=None, additive=None):
     path = run / "tables"
     refs = read_rows(path / "held_reference.csv")
     endpoints = [r for r in read_rows(path / "held_decisions.csv") if r["metric"] == "endpoint"]
     effects = read_rows(path / "timing_matched_effects.csv")
+    control = {(r["family"],r["metric"]):r for r in read_rows(additive)} if additive else {}
     x = np.arange(len(LABELS))
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.05), layout="constrained")
     for mode, offset, label, color in (("crop", -.16, "Изолированное окно", "#00776e"),
@@ -28,8 +29,9 @@ def plot(run, unobservable=(), results_output=None):
     axes[0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(.5, -.12))
     axes[0].set(title="Сходимость эталонов", ylabel="Доля независимых основ")
     axes[0].axhline(.75, color=".3", ls="--", lw=1)
-    for ax, (data, title, threshold) in zip(
-            axes[1:], ((endpoints,"Точность и сходимость", .75), (effects,"Реакция на A", .50)), strict=True):
+    for ax, (data, title, threshold, metric) in zip(
+            axes[1:], ((endpoints,"Точность и сходимость", .75,"endpoint"),
+                       (effects,"Реакция на A", .50,"effect")), strict=True):
         for j, key in enumerate(LABELS):
             if ax is axes[2] and key in unobservable:
                 ax.axvspan(j-.47, j+.47, color=".91", zorder=0)
@@ -37,11 +39,17 @@ def plot(run, unobservable=(), results_output=None):
             subset = [r for r in data if r["family"]==key]
             if not any(r["qualified"]=="True" for r in subset):
                 ax.axvspan(j-.47,j+.47,color=".91",zorder=0)
-            for shift, (mode,color) in zip((-.26,-.08,.08,.26), COLORS.items(), strict=True):
+            shifts = (-.30,-.15,0.,.15) if control else (-.26,-.08,.08,.26)
+            for shift, (mode,color) in zip(shifts, COLORS.items(), strict=True):
                 best = max((r for r in subset if r["input"]==mode),key=lambda r:float(r["rate"]))
                 ax.vlines(j+shift,float(best["lower"]),float(best["upper"]), color=color, linewidth=1.3)
                 ax.scatter(j+shift,float(best["rate"]),color=color,s=21,
                            label=CONTROL_LABELS[mode] if j==0 else None,zorder=3)
+            if control:
+                item = control[key,metric]
+                ax.vlines(j+.30,float(item["lower"]),float(item["upper"]),color=".15",linewidth=1.3)
+                ax.scatter(j+.30,int(item["hits"])/int(item["n"]),color=".15",marker="D",s=20,
+                           label="Сумма сдвигов" if j==0 else None,zorder=3)
         ax.axhline(threshold, color=".3", ls="--", lw=1)
         ax.set(title=title)
     axes[2].legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(.5, -.12), ncols=2)
@@ -72,5 +80,6 @@ if __name__ == "__main__":
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--unobservable", choices=LABELS, nargs="*", default=())
     parser.add_argument("--results-output", type=Path, help="Write only the summary figure to this stem.")
+    parser.add_argument("--additive", type=Path, help="Show the frozen additive control.")
     args = parser.parse_args()
-    plot(args.run, args.unobservable, args.results_output)
+    plot(args.run, args.unobservable, args.results_output, args.additive)

@@ -129,9 +129,14 @@ def run_phase(args):
         if selection["config_sha256"] != sha256(args.config) or read_json(resolved) != scoring:
             raise ValueError("WavLM selection or scoring configuration changed")
         layers = [selection["layer"]]
+        if args.phase != "corpres" and args.literature_layer is not None and args.literature_layer not in layers:
+            if args.literature_layer not in config["layers"]:
+                raise ValueError("Literature comparison must use a screened layer")
+            layers.append(args.literature_layer)
     torch.set_num_threads(4)
     torch.backends.cudnn.enabled = False
     torch.set_float32_matmul_precision("highest")
+    transformers.utils.logging.disable_progress_bar()
     model = WavLM(config, layers)
     if args.phase == "corpres":
         corpres(model, args.config, config, args.run, args.corpres_cache, frozen_selection)
@@ -140,12 +145,15 @@ def run_phase(args):
         matched(model, settings, args.source / "test", args.run, layers, encode=encode, crop_atol=1e-4)
         return
     if args.phase == "held":
-        frozen = args.run / f"l{layers[0]}/results"
-        references = read_json(frozen / "frozen.json")
-        timing = read_json(frozen / "timing_calibration.json")
-        if references["config_sha256"] != sha256(resolved) or any(
-                sha256(Path(row["path"])) != row["sha256"] for row in timing["inputs"]):
-            raise ValueError("WavLM calibration was changed after freezing")
+        for layer in layers:
+            frozen = args.run / f"l{layer}/results"
+            references = read_json(frozen / "frozen.json")
+            timing = read_json(frozen / "timing_calibration.json")
+            shifts = read_json(frozen / "additive.json")
+            inputs = timing["inputs"] + selection["calibration"] + [shifts["shifts"]]
+            if references["config_sha256"] != sha256(resolved) or any(
+                    sha256(Path(row["path"])) != row["sha256"] for row in inputs):
+                raise ValueError("WavLM calibration was changed after freezing")
     else:
         preflight(model, settings, args.source, args.run)
     registered = read_json(args.source_manifest)
@@ -171,4 +179,5 @@ if __name__ == "__main__":
     for key in ("config","source","source-manifest","cache","run"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--corpres-cache", type=Path, default=Path("local-data/corpres-route-transfer"))
+    parser.add_argument("--literature-layer", type=int)
     run_phase(parser.parse_args())

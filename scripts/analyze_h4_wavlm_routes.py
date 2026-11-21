@@ -199,19 +199,23 @@ def audit(scoring, data, run, folder):
 def record(protocol, cache, run, folder, commit, corpres_cache):
     cfg = read_json(protocol)
     selected = read_json(run/"layer_selection.json")
-    data = cache / folder.name
-    fit = read_json(folder/"results/frozen.json")
     used = [protocol,Path(cfg["route_config"]),cache/"scoring_config.json",AUDIT/"manifest.json",
             RUNS/"2026-11-21_h4-hubert-continuous-routes/manifest.json",
             CORPRES/"manifest.json",corpres_cache/"tokens.json",corpres_cache/"waveforms.npy",
             corpres_cache/"wavlm.npy"]
-    used.extend(data/split/f for split in ("train","cal","test","late-a/cal","late-a/test")
-                for f in ("states.json","vectors.npz","provenance.json","encoding.json"))
-    inputs = [stamp(p) for p in used] + selected["calibration"]
     checkpoint = Path(cfg["checkpoint"])
+    used.extend(checkpoint.parent / name for name in cfg["release_files"])
     models = [dict(id=cfg["repository"], revision=cfg["revision"],weights_sha256=cfg["checkpoint_sha256"],
                    path=checkpoint.as_posix(),source=f'https://huggingface.co/{cfg["repository"]}/resolve/{cfg["revision"]}/{checkpoint.name}')]
-    models.extend(dict(m,revision=commit) for m in fit["models"])
+    for name in dict.fromkeys((folder.name,"l24")):
+        data = cache / name
+        used.extend(data/split/f for split in ("train","cal","test","late-a/cal","late-a/test")
+                    for f in ("states.json","vectors.npz","provenance.json","encoding.json"))
+        fit = read_json(run/name/"results/frozen.json")
+        models.extend(dict(m, id=f'{name}-{m["id"]}', revision=commit) for m in fit["models"])
+    corp = read_json(run/"corpres/fit.json")
+    inputs = [stamp(p) for p in used] + selected["calibration"]
+    inputs += corp["training_inputs"] + read_json(run/"corpres/evaluation_inputs.json")
     save_json(run/"manifest.json",dict(schema_version=1,run_id=run.name,kind="model_evaluation",status="completed",
              created_utc=utc_now(),code=dict(repository="https://github.com/Cogniscy/AWM_test",commit=commit,
                                            dirty=False,source_files={}),environment=environment(),
@@ -229,15 +233,18 @@ if __name__ == "__main__":
         parser.add_argument("--" + key,type=Path,required=True)
     parser.add_argument("--corpres-cache",type=Path,default=Path("local-data/corpres-route-transfer"))
     parser.add_argument("--commit")
+    parser.add_argument("--layer",type=int)
     args = parser.parse_args()
     if args.phase=="select":
         select(args.config,args.cache,args.run)
     else:
-        layer = f'l{read_json(args.run/"layer_selection.json")["layer"]}'
+        chosen = read_json(args.run/"layer_selection.json")["layer"]
+        layer = f'l{args.layer if args.layer is not None else chosen}'
         scoring = args.cache/"scoring_config.json"
         if args.phase=="freeze":
             freeze_additive(scoring,args.cache/layer,args.run/layer)
         elif args.phase=="audit":
-            audit(scoring,args.cache/layer,args.run,args.run/layer)
+            overview = args.run if layer == f"l{chosen}" else args.run/"literature"
+            audit(scoring,args.cache/layer,overview,args.run/layer)
         else:
             record(args.config,args.cache,args.run,args.run/layer,args.commit,args.corpres_cache)
