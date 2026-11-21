@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_h4-wavjepa-continuous-routes",
+  "created_utc": "2026-11-21T18:48:42.318083+00:00",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "code": {
+    "commit": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e",
+    "dirty": false,
+    "source_files": {},
+    "repository": "https://github.com/Cogniscy/AWM_test"
+  },
+  "environment": {
+    "encoding": {
+      "layer": 12,
+      "environment": {
+        "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "packages": {
+          "Jinja2": "3.1.6",
+          "MarkupSafe": "3.0.3",
+          "PyYAML": "6.0.4",
+          "Pygments": "2.21.0",
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "certifi": "2026.11.20",
+          "click": "8.5.1",
+          "colorama": "0.4.6",
+          "einops": "0.8.1",
+          "filelock": "4.2.4",
+          "fsspec": "2026.9.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore": "1.0.9",
+          "httpx": "0.28.1",
+          "huggingface_hub": "1.33.0",
+          "idna": "3.20",
+          "markdown-it-py": "4.3.0",
+          "mdurl": "0.1.2",
+          "mpmath": "1.3.0",
+          "networkx": "3.7",
+          "numpy": "2.3.5",
+          "packaging": "26.3",
+          "pydantic": "2.14.4",
+          "pydantic_core": "2.50.5",
+          "regex": "2026.11.19",
+          "rich": "15.0.0",
+          "safetensors": "0.8.0",
+          "setuptools": "78.1.0",
+          "shellingham": "1.5.4",
+          "sympy": "1.14.0",
+          "tokenizers": "0.22.2",
+          "torch": "2.8.0+cu128",
+          "torchaudio": "2.8.0+cu128",
+          "tqdm": "4.70.1",
+          "transformers": "5.2.0",
+          "typer": "0.29.2",
+          "typer-slim": "0.24.0",
+          "typing-inspection": "0.4.5",
+          "typing_extensions": "4.16.0"
+        },
+        "captured_utc": "2026-11-21T18:44:37.464677+00:00"
+      },
+      "device": "cuda",
+      "parity": null,
+      "checkpoint_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0",
+      "vectors_sha256": "181fcd04385a2379272cc66a1cd1b2d5c04741e1dfe75e1d78ba17912c0caceb",
+      "prefix_groups": 384
+    },
+    "training": {
+      "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "packages": {
+        "Jinja2": "3.1.6",
+        "MarkupSafe": "3.0.3",
+        "PyYAML": "6.0.4",
+        "Pygments": "2.21.0",
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "certifi": "2026.11.20",
+        "click": "8.5.1",
+        "colorama": "0.4.6",
+        "einops": "0.8.1",
+        "filelock": "4.2.4",
+        "fsspec": "2026.9.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "huggingface_hub": "1.33.0",
+        "idna": "3.20",
+        "markdown-it-py": "4.3.0",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "networkx": "3.7",
+        "numpy": "2.3.5",
+        "packaging": "26.3",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "regex": "2026.11.19",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "setuptools": "78.1.0",
+        "shellingham": "1.5.4",
+        "sympy": "1.14.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.8.0+cu128",
+        "torchaudio": "2.8.0+cu128",
+        "tqdm": "4.70.1",
+        "transformers": "5.2.0",
+        "typer": "0.29.2",
+        "typer-slim": "0.24.0",
+        "typing-inspection": "0.4.5",
+        "typing_extensions": "4.16.0"
+      },
+      "captured_utc": "2026-11-21T18:43:48.482394+00:00"
+    }
+  },
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026
+    ],
+    "splits": {
+      "train": {
+        "bases": 36,
+        "seed": 272101,
+        "noise": [
+          272107
+        ]
+      },
+      "cal": {
+        "bases": 22,
+        "seed": 272201,
+        "noise": [
+          272207,
+          272209
+        ]
+      },
+      "test": {
+        "bases": 48,
+        "seed": 272301,
+        "noise": [
+          272307,
+          272309
+        ]
+      }
+    },
+    "note": "Fixed noise streams and disjoint geometry splits shared with HuBERT-Soft and ContentVec."
+  },
+  "data": [
+    {
+      "id": "configs/h4_wavjepa_routes_v1.json",
+      "sha256": "97def612e6f978a108ea4f9fe9a1aa269b4540d4678b00f054057c0baa2373ca"
+    },
+    {
+      "id": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/scoring_config.json",
+      "sha256": "b73845bd731c646538a9f1ca8355073c671fd373e69cbd99d88e840ef52062fe"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/manifest.json",
+      "sha256": "7d34737e3701e1dcba75e9a603919270d975b380a8886bfd77208b51a4e39dae"
+    },
+    {
+      "id": "local-models/wavjepa-base/audio_extractor.py",
+      "sha256": "e835245f5767af1b52159d0a28244df3449a5533c8aa59caeef8d5c8a853a900"
+    },
+    {
+      "id": "local-models/wavjepa-base/config.json",
+      "sha256": "5892fbd80edacbe8c744d85a6795729e82dae76dbe33b7c04838103919151d00"
+    },
+    {
+      "id": "local-models/wavjepa-base/configuration_wavjepa.py",
+      "sha256": "2ab6f20485e0f2c507ea300fc3723f013ee4cd33912d01313a3d51c6b64f06cc"
+    },
+    {
+      "id": "local-models/wavjepa-base/feature_extraction_wavjepa.py",
+      "sha256": "b7c4e924957f03fc272e3ea31d600afbb2715df7d8dead6e5456d75a9122cf6e"
+    },
+    {
+      "id": "local-models/wavjepa-base/model.py",
+      "sha256": "084e697736ff40e083bbcd6d102156b7a6a491e92001f11ff100af369d88ed4e"
+    },
+    {
+      "id": "local-models/wavjepa-base/modeling_wavjepa.py",
+      "sha256": "2cd40ab3b0cf1991fabf1384d084dd0bb8aa8ca069b17122eda2588e8d56d88f"
+    },
+    {
+      "id": "local-models/wavjepa-base/pos_embed.py",
+      "sha256": "e1be3bd33db28b3243a03acc0e9bfa7c31186a96c27535a053db252dde1ac68a"
+    },
+    {
+      "id": "local-models/wavjepa-base/preprocessor_config.json",
+      "sha256": "cc09b7d5db568bf0ec48b9118c9d2505060801abff69935cd2b126f5109c8ed0"
+    },
+    {
+      "id": "local-models/wavjepa-base/types.py",
+      "sha256": "59079bd4f4b07977cf9953cd1af01560b2a4b0eee9f832219916d68ad9e513b3"
+    },
+    {
+      "id": "local-models/wavjepa-base/utils.py",
+      "sha256": "0215596a3ec5226766a4cfe3ea87282e4904ce5014923e29859cd013eeb152f5"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/vectors.npz",
+      "sha256": "acdb3959375fb4c20071f3c82c19a4528da2250d252b2b908b49393a84b31467"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/encoding.json",
+      "sha256": "aeb1e5de5a1e9af10f4379de2141948f55f518dedbb5800d32d3e3152e73b3a2"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/provenance.json",
+      "sha256": "ddb1d902f87c219ab0e086bb33d7adce165481865ac08d2f82a7c0192d4a48a1"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/vectors.npz",
+      "sha256": "81ab60b0593d9589c1c0f4ec9e9405abbc7889e338457075701fd63c39a36d96"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/encoding.json",
+      "sha256": "9b000d3da0d2e6b730bbbef1b997b73cecc19d383d2cfde242bfec55741ee56a"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/provenance.json",
+      "sha256": "807a334c8ad442a9b4ae08ea5a0ba40ab310b6718f5af483a2e1b9d05600e1de"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/vectors.npz",
+      "sha256": "181fcd04385a2379272cc66a1cd1b2d5c04741e1dfe75e1d78ba17912c0caceb"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/encoding.json",
+      "sha256": "32e817f92d7cee593c50382bdd2dac0969393397fc50d988230f5ebc941a0c5e"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/provenance.json",
+      "sha256": "f007c4e4775623213df63dc99f2738b4aad4bcc945aa6ac1a3041836a3bd89bb"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/cal/vectors.npz",
+      "sha256": "e97309023ed3a8f64378322948c49c53a594e55494fe092eec5530a517980a7c"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/cal/encoding.json",
+      "sha256": "3b61bd2c855970954c2ad1abeba9b516216beac994f670ef0196e0865e2d6491"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/cal/provenance.json",
+      "sha256": "74ca2841eb45ee276c1d9945dfb6156dc2d4bc5edc1fa2cf52f5145ba9bcdd65"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/test/states.json",
+      "sha256": "3194999cc88f84ffa257238837d81458417ef42337290a7b5eaf1524d26f296a"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/test/vectors.npz",
+      "sha256": "1181251fdf9cbfa76fb8d610a0f0d348794550f64ab6b40ab587c127574f38b9"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/test/encoding.json",
+      "sha256": "732baee36dc09fa4602445063550fd2d5487e1c24bbd6e380f1a20d12173ee89"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/late-a/test/provenance.json",
+      "sha256": "45fb18dd98eeb9cdd3c879f18c6294d83939499d01e031b61f5a34136c82410e"
+    }
+  ],
+  "models": [
+    {
+      "id": "labhamlet/wavjepa-base",
+      "revision": "6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "path": "local-models/wavjepa-base/model.safetensors",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0",
+      "source": "https://huggingface.co/labhamlet/wavjepa-base/resolve/6be4a5093f6c9adbbd55e00b6e5b8f067aa03345/model.safetensors"
+    },
+    {
+      "id": "command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-32-17.pt",
+      "weights_sha256": "193dfe6abc03a210d470060275de678e4ec7a7135163b9a8466775c899dd355c",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-32-42.pt",
+      "weights_sha256": "fd264b954480e54d47e185e825c8d61e2dbef19f8b73349cbb535e045f440388",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-32-2026.pt",
+      "weights_sha256": "f46de87651b9802cc7a5aa1f1038ea87b7e039609ce88a96132b9879a60b1e0c",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-96-17.pt",
+      "weights_sha256": "609a6d8af4a27c20c107060ff5683c00051014d7ef6da0b4f1554da9e5a552b0",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-96-42.pt",
+      "weights_sha256": "0124e65c15b40ba5a1ddd7a4297021da064f0f418de19783ffdc408415252c56",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-96-2026.pt",
+      "weights_sha256": "e3596c29529596043d212f78c82ccaba85eeac23def8f202673e73bdafee9faf",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-192-17.pt",
+      "weights_sha256": "577f9dba6921767f409348a9da43101b53a70120334eac1aeb776d8b398284e8",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-192-42.pt",
+      "weights_sha256": "ffbef472064fd41c650c0771955c8d86d7f0b4efec320d2a5132edd4c94a1a3b",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/command-192-2026.pt",
+      "weights_sha256": "defe0ad11e4631e26d0db07ce0a2e3a6c11f33da904ae90472348c488be63a29",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-32-17.pt",
+      "weights_sha256": "837b241153f1e96b369e01021171ab621d30d13daf6bd7505f6a141f413a66c5",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-32-42.pt",
+      "weights_sha256": "04c2495ef2c0c9077eb50793fb121203904bff4c907fd8ad6d5c5c3c99c75ebb",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-32-2026.pt",
+      "weights_sha256": "3a9c78dbe9920da4ebedee7fb8ad90a17128d04940afa5615842c9dbd754ec11",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-96-17.pt",
+      "weights_sha256": "9a1a3d53b29afeefaf1212d2a640ea70320efd1814e3a85e05355f6bde01fa9f",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-96-42.pt",
+      "weights_sha256": "1e9102e81bf36893ab2d044f8fc1be14e3c734fbc36d200b949d86c8f1ecda2d",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-96-2026.pt",
+      "weights_sha256": "d9ea0f784a30f5dba2e26d5c4b9668d08034b28dfe43dd3164d54d87f2f27c6f",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-192-17.pt",
+      "weights_sha256": "77fc278fba511d2b2ff229cbff3f713beed1ab3a8c694ca9380ef3f755b4550d",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-192-42.pt",
+      "weights_sha256": "5ced36c34c25d8b33d572b68b36aadb7724cd73f703207914ced890939361988",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/no_action-192-2026.pt",
+      "weights_sha256": "6d89c71eef305b4c7d38bdcf536c0307a6303748cb1a7776741980fdfafc4742",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-32-17.pt",
+      "weights_sha256": "2694cf5d82daa39af7ad7731f824ecf99059259a8932d6f8fe8c797ba147522a",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-32-42.pt",
+      "weights_sha256": "2c5bdb926ba8dd3dc5d775977e87b1803c7d46975334c724f131594676b322e4",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-32-2026.pt",
+      "weights_sha256": "e99e9c9dd6ae9f47329055c791a1315057547669054d208950765c74331a7dca",
+      "parameters": 52352,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-96-17.pt",
+      "weights_sha256": "97bdc163aad799a14ad38cbdd3c109144f9095f982976d062307c19d9b63ff79",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-96-42.pt",
+      "weights_sha256": "d5a454b53605bcfd2c4068a5be7e1bd4a5d0bdda3b1939a7b0ffcfbdda7a8383",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-96-2026.pt",
+      "weights_sha256": "f64625c03e7abde5597b72a6c43a14c216bfed72637bab9b82a19801d3e5c786",
+      "parameters": 167808,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-192-17.pt",
+      "weights_sha256": "00cb2a2e3bbdfe75a5f823257178ffe5375968a714e1ff76a4e833dc1065dfd4",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-192-42.pt",
+      "weights_sha256": "e786885711dfa825b2458ca06339e92c1c8b21103dee4aa576d454003b247aca",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    },
+    {
+      "id": "family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-wavjepa-routes/l12/weights/family-192-2026.pt",
+      "weights_sha256": "8819fb7e708a46406eb8c6405c7a16865adc66451cf464393e1f1952f41ec48d",
+      "parameters": 371712,
+      "revision": "f76aba2dac8a49fc5a54af6c7874f47f775eee0e"
+    }
+  ],
+  "commands": [
+    "param(",
+    "    [Parameter(Mandatory = $true)][ValidateSet('preflight','development','held','report')][string]$Phase,",
+    "    [string]$CodeCommit = 'HEAD'",
+    ")",
+    "",
+    "$ErrorActionPreference = 'Stop'",
+    "Set-Location -LiteralPath (Resolve-Path (Join-Path $PSScriptRoot '../../..'))",
+    "$prior = 'experiments/runs/2026-11-21_h4-hubert-continuous-routes'",
+    "$source = 'local-data/h4-hubert-routes'",
+    "$cache = 'local-data/h4-wavjepa-routes'",
+    "$run = 'experiments/runs/2026-11-21_h4-wavjepa-continuous-routes'",
+    "$config = 'configs/h4_wavjepa_routes_v1.json'",
+    "$env:PYTHONPATH = \"scripts;src;$prior/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps\"",
+    "$env:HF_HUB_OFFLINE = '1'",
+    "$env:TRANSFORMERS_OFFLINE = '1'",
+    "$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'",
+    "",
+    "function Invoke-WavJEPAStep {",
+    "    & .venv-awm/Scripts/python.exe @args",
+    "    if ($LASTEXITCODE -ne 0) { throw \"WavJEPA step failed: $args\" }",
+    "}",
+    "",
+    "$encode = @('scripts/encode_h4_wavjepa_routes.py', '--config', $config, '--source', $source,",
+    "            '--source-manifest', \"$prior/manifest.json\", '--cache', $cache, '--run', $run)",
+    "$score = @('--config', \"$cache/scoring_config.json\", '--cache', \"$cache/l12\", '--run', \"$run/l12\")",
+    "",
+    "if ($Phase -eq 'preflight') {",
+    "    Invoke-WavJEPAStep @encode --phase preflight",
+    "}",
+    "if ($Phase -eq 'development') {",
+    "    Invoke-WavJEPAStep @encode --phase development",
+    "    Invoke-WavJEPAStep scripts/score_h4_hubert_routes.py @score --weights \"$cache/l12/weights\" --phase fit",
+    "    Invoke-WavJEPAStep scripts/freeze_contentvec_route_effects.py --cache $cache --run $run --layers l12",
+    "}",
+    "if ($Phase -eq 'held') {",
+    "    Invoke-WavJEPAStep @encode --phase test",
+    "    Invoke-WavJEPAStep scripts/score_h4_hubert_routes.py @score --phase evaluate",
+    "    Invoke-WavJEPAStep \"$prior/reproduce/verify.py\" @score",
+    "    Invoke-WavJEPAStep \"$prior/reproduce/timing_matched.py\" @score",
+    "    Invoke-WavJEPAStep @encode --phase matched",
+    "}",
+    "if ($Phase -eq 'report') {",
+    "    $encodingPath = $env:PYTHONPATH",
+    "    try {",
+    "        $env:PYTHONPATH = 'src'",
+    "        uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_hubert_routes.py --run \"$run/l12\"",
+    "        if ($LASTEXITCODE -ne 0) { throw 'WavJEPA figure generation failed' }",
+    "    }",
+    "    finally { $env:PYTHONPATH = $encodingPath }",
+    "    $revision = git rev-parse $CodeCommit",
+    "    Invoke-WavJEPAStep scripts/record_h4_speech_jepa_routes.py --config $config --cache $cache --source-run $prior --run $run --code-commit $revision",
+    "}"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.ps1",
+      "sha256": "479c8cde079316e21c62bbdc555901284ae295502ef64a37f6adf6e80893e312",
+      "bytes": 2457,
+      "kind": "ps1"
+    },
+    {
+      "path": "l12/environment.json",
+      "sha256": "a6923a47a821ac64b1c06d521d50043ecb23df13d749fcec30f5a3ed0be9d3bc",
+      "bytes": 1363,
+      "kind": "json"
+    },
+    {
+      "path": "l12/figures/acoustic_paths.pdf",
+      "sha256": "89c2bdb49993ac2873cfc052304ce5fca5f4d0868acb3936a48cf7bfa827524d",
+      "bytes": 25198,
+      "kind": "pdf"
+    },
+    {
+      "path": "l12/figures/acoustic_paths.svg",
+      "sha256": "9f578d227fe3aa8cbfd758f726ae56f32c1ee9f0ee691ff1c8f3284ec47da789",
+      "bytes": 76546,
+      "kind": "svg"
+    },
+    {
+      "path": "l12/figures/results.pdf",
+      "sha256": "18d8aaeb59ec02c60bc8db1c4ac513fd60b3c416f539fd2133816bf99b40aeb1",
+      "bytes": 25529,
+      "kind": "pdf"
+    },
+    {
+      "path": "l12/figures/results.svg",
+      "sha256": "bbb664fbcaeb3589a674fa8f056a732b76fd1ae92a12bb0967fbde78bb4cce1e",
+      "bytes": 76338,
+      "kind": "svg"
+    },
+    {
+      "path": "l12/results/audit.json",
+      "sha256": "9f5eea385d8a069fe5e7786f60e831da4463c422a4643a4e14257b4c9b90b49c",
+      "bytes": 131,
+      "kind": "json"
+    },
+    {
+      "path": "l12/results/decision.json",
+      "sha256": "4910e2208617160528b6f03e6bdc13bb1addb90ed34a48b9297fb15ecc6d7792",
+      "bytes": 339,
+      "kind": "json"
+    },
+    {
+      "path": "l12/results/frozen.json",
+      "sha256": "8ba8a4047fb639e596c7a775f5ebad97407f472311387460f3bc50995687dcf5",
+      "bytes": 14790,
+      "kind": "json"
+    },
+    {
+      "path": "l12/results/timing_calibration.json",
+      "sha256": "9822357136c73669d8aabbef950880f9de62d58870fd88d0d83b9f6936c9b1c5",
+      "bytes": 2728,
+      "kind": "json"
+    },
+    {
+      "path": "l12/results/timing_matched_decision.json",
+      "sha256": "0dcf628b0f994ad7bc38ac1e677c2da6848af023d2dc0db96ff78dea8b76d86d",
+      "bytes": 571,
+      "kind": "json"
+    },
+    {
+      "path": "l12/tables/calibration.csv",
+      "sha256": "29fcc1fbe5ae25c31acc176f364765cba9a19fc6fcec80f5a01dc53a26f8ec98",
+      "bytes": 1622,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/endpoint_breakdown.csv",
+      "sha256": "fb62b0e6e1b2f004d0fb0b8c4a1dd5f240c1d76a182e67eabf25d5696870dc94",
+      "bytes": 5597,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/held_decisions.csv",
+      "sha256": "25ea929f81e010a14133d58cb99f327370c1d1dbea9f7b236a3c7cbca0e7366e",
+      "bytes": 25848,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/held_predictions.csv",
+      "sha256": "064ca70a6709e84527a11dcf530a32d7274652677b2baed0ad8b61afbbd4a31e",
+      "bytes": 2600912,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/held_reference.csv",
+      "sha256": "a14be099f1405fe2217cbc17066d97f2155ad3cf1f665b1ed31a3f2e2886204b",
+      "bytes": 1623,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/matched_suffix.csv",
+      "sha256": "c0e3d7013d091e72e7b54ded96a79bd84348a99eb6d2c26c4ff8f5d546ec2e6e",
+      "bytes": 62888,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/timing_matched_effects.csv",
+      "sha256": "53450fd78768a456b8dba1b38872028a44dcfb4d4acc1620585bf6f860b6002a",
+      "bytes": 11724,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/timing_matched_margins.csv",
+      "sha256": "92eef04c53b2ae4be189466cbccf2b58096c2cf24e2a7e0ac0d872d041ee7bfe",
+      "bytes": 740483,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/timing_matched_reference.csv",
+      "sha256": "e8053237a70ba7b23a86e7ceff2908fc02e3c7fa8900958ea39e7faea066e2e2",
+      "bytes": 957,
+      "kind": "csv"
+    },
+    {
+      "path": "l12/tables/waveform_profiles.csv",
+      "sha256": "99e7b9f9de1ca73827015e69cc9a5afdfc0a44076e946f1304ec66767bd85cfe",
+      "bytes": 7055,
+      "kind": "csv"
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "b9a9659ff473730a75b3b1b76f5c14a35ae6440a6195ad905f2ba37126c93cd6",
+      "bytes": 2100,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7a9a6c5a9efedafc9cdf98ec2ff90c79928aef2224aff98c45e4cef0a1adb439",
+      "bytes": 10190,
+      "kind": "md"
+    },
+    {
+      "path": "runtime.lock",
+      "sha256": "1820760b39a3fc31783c7013c96b7f9d797a697a78c1ae4d0c538f4378bfed74",
+      "bytes": 619,
+      "kind": "lock"
+    },
+    {
+      "path": "tables/paired_controls.csv",
+      "sha256": "4977d11a03e788360ce443a609d25a55c34060ff89a690b35639316f0d90e4bb",
+      "bytes": 5880,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "A frozen L12 encoder with external operators on fixed synthetic routes.",
+      "WAV, weights and embeddings are external with hashes."
+    ],
+    "cache": "local-data/h4-wavjepa-routes",
+    "protocol": "configs/h4_wavjepa_routes_v1.json"
+  }
+}
