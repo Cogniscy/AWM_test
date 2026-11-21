@@ -153,6 +153,6 @@ H5 отложена до отдельного будущего change и не я
 
 - [x] 14.1 Зафиксировать релиз, послойный выбор и аддитивный контроль.
 - [x] 14.2 Проверить веса, сетку кадров и выбрать слой на калибровке. [Отчёт калибровки](../../../experiments/runs/2026-11-22_h4-wavlm-continuous-routes/development.md)
-- [ ] 14.3 Оценить оба порядка, реакцию, контроли и предысторию на JD2.
-- [ ] 14.4 Обучить фонемный считыватель и оператор CORPRES и проверить перенос на JD2.
-- [ ] 14.5 Обновить отчёт, статью, каталог и PDF.
+- [x] 14.3 Оценить оба порядка, реакцию, контроли и предысторию на JD2. [L0](../../../experiments/runs/2026-11-22_h4-wavlm-continuous-routes/decision.json) · [L24](../../../experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/decision.json)
+- [x] 14.4 Обучить фонемный считыватель и оператор CORPRES и проверить перенос на JD2. [Таблицы](../../../experiments/runs/2026-11-22_h4-wavlm-continuous-routes/corpres/tables/) · [Отчёт](../../../experiments/runs/2026-11-22_h4-wavlm-continuous-routes/README.md)
+- [x] 14.5 Обновить отчёт, статью, каталог и PDF. [Рукопись](../../../paper/current.pdf) · [Источник Choi](../../../paper/sources/analysis/choi2026phonologicalarithmetic.md)
