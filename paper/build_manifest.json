@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-21T18:04:24.741149+00:00",
+  "built_utc": "2026-11-21T18:49:08.164180+00:00",
   "sources": {
     "figures/contentvec_f2_layers.pdf": "f0d8c2dd51efb70fac8fab9d66768d6354c1f812197771466302f10b09cfd6d7",
     "figures/contentvec_f2_layers.svg": "9b41799e538e38a99274d7f654e126f329243ea5bdb8a74daffb4561a2dbdf18",
@@ -32,6 +32,8 @@
     "figures/h4_specificity.svg": "5946230dff87d42a9b1f7aff7d567c6659b7414aae15d815af11a782be03fec7",
     "figures/h4_speech_jepa_routes_results.pdf": "2d3c954e067ec598ba1de40e9448f6bae75cd58d28cfe170a5a37ef1deaad0ec",
     "figures/h4_speech_jepa_routes_results.svg": "3e6ce6704d13a24d57d10c87a3178f437b07f3eea8bbe856bedd12aef1784815",
+    "figures/h4_wavjepa_routes_results.pdf": "18d8aaeb59ec02c60bc8db1c4ac513fd60b3c416f539fd2133816bf99b40aeb1",
+    "figures/h4_wavjepa_routes_results.svg": "bbb664fbcaeb3589a674fa8f056a732b76fd1ae92a12bb0967fbde78bb4cce1e",
     "figures/hubert_capacity_heatmap.pdf": "9dd889322893a0d76ef23e320001612407135a45f1613d3e721d793cbbcfd71b",
     "figures/hubert_capacity_heatmap.svg": "7823a1c79c0ff53d2b409b818e1a02eec2d284f08fc1cbc5ef3dc952e84b1f90",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
@@ -54,8 +56,8 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "4a4216cf2c75ed10600b76a3f5bcb4e84c381c8c0df5f8960d56528c7534027c",
-    "references.bib": "36b47982cfdc1aa62c20d1fe8e2340292e3559a4e63f1ae51d672a2f65948bb1",
+    "main.tex": "9f7d317fcc6f6133748d968a23581fa8594a05b1a15b21167ab1899a4684eca9",
+    "references.bib": "624ab5b083a9cf5b4dacd26920aa6ed389838e27c73cc84b51ae16d22c80b397",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/contentvec_articulatory_routes.tex": "bc5bc5b6b108143b6a14535e7b4cc467d85a38fe0a6c2850652f3e29f5c18cc7",
     "sections/controlled_vtl_results.tex": "946c0801e2d488b68161ed6c804aa0ebc1fcc9cd8f89ee46c2e7d54b85530cb8",
@@ -77,6 +79,7 @@
     "sections/stage_reports.tex": "7fd55ae22a79e91203c7e79e0418455e9d9be994436eac8ab246bf6c9c71696f",
     "sections/status.tex": "c4909a622a6fa9246315a1ed3f7c506c19cb2fc33a30271bd435d429836a0265",
     "sections/vtl_factorization.tex": "c8de48a91948f8471f2e1b74107c2107e3d9fa831fb9193d7048fe4bdbc76006",
+    "sections/wavjepa_articulatory_routes.tex": "9dcdb470b0ef26bdbf32f2396896e201279d95b6fe2f6d393482e0783dd0c189",
     "tables/corpus_speakers.tex": "a9c466017c085a567e1a2dbcccc3843f4fb78a89047d52558528e29ae468b2e4",
     "tables/formal_transition_catalog.tex": "d0d815a636445158258a06a363850225a35a238a5b0b313c2d5da82945ec73a2",
     "tables/formal_transition_matrices.tex": "607f1375b9a02c9afca4d80eb875adb41379877688e6e8bec9275089413a8b96",
@@ -84,7 +87,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "9c3b42c16b34447f895f29a23ceea4be686a39678f187769b9e76c12bd4008cc",
+  "pdf_sha256": "c11a4a466c22bf4864b6e4e3ab018263eab7bc7bfe8150c38f8094234fcecc49",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
