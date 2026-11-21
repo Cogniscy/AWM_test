@@ -1,0 +1,11 @@
+Из корня репозитория с окружением .venv-awm. Для повторного запуска подставить новый каталог; для проверки сохранённых таблиц использовать исходный.
+$readoutRun = 'experiments/runs/2026-11-21_contentvec-f2-readout-comparison'
+$readoutConfig = 'configs/contentvec_h4_f2_readouts.json'
+$env:PYTHONPATH = 'scripts;src'
+$env:OPENBLAS_NUM_THREADS = '4'
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+.venv-awm/Scripts/python.exe scripts/compare_contentvec_f2_readouts.py --config $readoutConfig --run $readoutRun
+Copy-Item -LiteralPath $readoutConfig -Destination (Join-Path $readoutRun 'config.json')
+.venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-f2-readout-comparison/reproduce/verify.py --run $readoutRun
+$env:UV_OFFLINE = '1'
+uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_contentvec_f2_readouts.py --run $readoutRun

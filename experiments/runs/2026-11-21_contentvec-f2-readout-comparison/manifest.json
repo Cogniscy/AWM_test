@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_contentvec-f2-readout-comparison",
+  "created_utc": "2026-11-21T11:18:53.955093+00:00",
+  "kind": "observer_fit",
+  "status": "completed",
+  "code": {
+    "commit": "2280e99208876dac45c3c16572799de9f5806a6a",
+    "dirty": false,
+    "source_files": {},
+    "figure_commit": "72264eb698bc278da8a90bcad4f79596b7ebd8fc"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T11:17:37.128047+00:00",
+    "mlp_device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3070 Ti",
+    "numpy_build": "{'Compilers': {'c': {'name': 'msvc', 'linker': 'link', 'version': '19.44.35219', 'commands': 'cl'}, 'cython': {'name': 'cython', 'linker': 'cython', 'version': '3.2.1', 'commands': 'cython'}, 'c++': {'name': 'msvc', 'linker': 'link', 'version': '19.44.35219', 'commands': 'cl'}}, 'Machine Information': {'host': {'cpu': 'x86_64', 'family': 'x86_64', 'endian': 'little', 'system': 'windows'}, 'build': {'cpu': 'x86_64', 'family': 'x86_64', 'endian': 'little', 'system': 'windows'}}, 'Build Dependencies': {'blas': {'name': 'scipy-openblas', 'found': True, 'version': '0.3.30', 'detection method': 'pkgconfig', 'include directory': 'C:/Users/runneradmin/AppData/Local/Temp/cibw-run-q7k2ejt3/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include', 'lib directory': 'C:/Users/runneradmin/AppData/Local/Temp/cibw-run-q7k2ejt3/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib', 'openblas configuration': 'OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24', 'pc file directory': 'D:/a/numpy-release/numpy-release/.openblas'}, 'lapack': {'name': 'scipy-openblas', 'found': True, 'version': '0.3.30', 'detection method': 'pkgconfig', 'include directory': 'C:/Users/runneradmin/AppData/Local/Temp/cibw-run-q7k2ejt3/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include', 'lib directory': 'C:/Users/runneradmin/AppData/Local/Temp/cibw-run-q7k2ejt3/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib', 'openblas configuration': 'OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24', 'pc file directory': 'D:/a/numpy-release/numpy-release/.openblas'}}, 'Python Information': {'path': 'C:\\\\Users\\\\runneradmin\\\\AppData\\\\Local\\\\Temp\\\\build-env-fls87aak\\\\Scripts\\\\python.exe', 'version': '3.12'}, 'SIMD Extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'], 'found': ['SSSE3', 'SSE41', 'POPCNT', 'SSE42', 'AVX', 'F16C', 'FMA3', 'AVX2'], 'not found': ['AVX512F', 'AVX512CD', 'AVX512_SKX', 'AVX512_CLX', 'AVX512_CNL', 'AVX512_ICL']}}"
+  },
+  "randomness": {
+    "seeds": [
+      17017
+    ],
+    "note": "One MLP initialization per fold and variant. Full-batch training. Fixed development panels."
+  },
+  "data": [
+    {
+      "id": "local-data/contentvec-h4-open/old.npz",
+      "sha256": "6ae7c228332bbf47d84f6413294884da23661c5dcd3df77576d52a2d73636d8c"
+    },
+    {
+      "id": "local-data/h4-f2-transfer-data/old.npz",
+      "sha256": "1d27517a92606200fb02ce3920d5cce46b557ad82a237221e47aac2494bc26e8"
+    },
+    {
+      "id": "local-data/contentvec-h4-open/rep.npz",
+      "sha256": "a25abbddc3af3a6080fc662b423a3f4d00ce97098c32b80a8d9904b283004b7b"
+    },
+    {
+      "id": "local-data/h4-f2-transfer-data/rep.npz",
+      "sha256": "50bf298e620c953cfb0c87f66d9ef7bfff684420cd228cc76ec5745945aaee62"
+    },
+    {
+      "id": "local-data/contentvec-h4-open/obs.npz",
+      "sha256": "6aca3fc8a6e3b7e3efe85bd9b5898018ff4a73ba17bbcb7db1bad5d0203bdb45"
+    },
+    {
+      "id": "local-data/h4-f2-transfer-data/obs.npz",
+      "sha256": "de478952d955b769e8759b5f83213431d49f9f865d68a484b067132718866a1d"
+    },
+    {
+      "id": "local-data/contentvec-h4-open/atlas.npz",
+      "sha256": "97c99fd91807477001528a40cebe574ef2ac1caa8daf455d65e93c699cedbcca"
+    },
+    {
+      "id": "local-data/h4-f2-transfer-data/atlas.npz",
+      "sha256": "e5b7c83fec77f9ed1c0207cdc323d48f83555fa74c96dee82c4e0bb99a45af01"
+    },
+    {
+      "id": "local-data/contentvec-h4-open/cal.npz",
+      "sha256": "65b587becbb355c99477ebbc2a60f14f90a6085f17464ccb9f0f0ddfb249e767"
+    },
+    {
+      "id": "local-data/h4-f2-transfer-data/cal.npz",
+      "sha256": "8a26decf95fff5dd134596bc761caa29c9a4e01596c09c1a9a2ada74f9bc4687"
+    },
+    {
+      "id": "configs/contentvec_h4_f2_readouts.json",
+      "sha256": "1fdd4bbcb6dd3360c7f4614d846a3e44e94442de422f3f029e7eb7ac482f993b"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-fit/tables/cross_panel.csv",
+      "sha256": "99ccb0c53331e67869c62becf8e3538908c4014d0f3c40b7268aac7847289c49"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_contentvec-f2-fit/results/fit.json",
+      "sha256": "e65ba724d6c715d3543b8bc4531bd1573c164a72f3a00f3e80d5a18c7e78fb80"
+    }
+  ],
+  "models": [
+    {
+      "id": "contentvec-legacy-500-768-l12",
+      "revision": "innnky/contentvec@0e23fcd",
+      "relative_path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    }
+  ],
+  "commands": [
+    "$readoutRun = 'experiments/runs/2026-11-21_contentvec-f2-readout-comparison'",
+    "$readoutConfig = 'configs/contentvec_h4_f2_readouts.json'",
+    "$env:PYTHONPATH = 'scripts;src'",
+    "$env:OPENBLAS_NUM_THREADS = '4'",
+    "$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'",
+    ".venv-awm/Scripts/python.exe scripts/compare_contentvec_f2_readouts.py --config $readoutConfig --run $readoutRun",
+    "Copy-Item -LiteralPath $readoutConfig -Destination (Join-Path $readoutRun 'config.json')",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-11-21_contentvec-f2-readout-comparison/reproduce/verify.py --run $readoutRun",
+    "$env:UV_OFFLINE = '1'",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_contentvec_f2_readouts.py --run $readoutRun"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "6cece03817333b8fa347c3846a4a16ce372e924f6ef462ba21aa77dc44bcc974",
+      "bytes": 1026,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "1fdd4bbcb6dd3360c7f4614d846a3e44e94442de422f3f029e7eb7ac482f993b",
+      "bytes": 787,
+      "kind": "json"
+    },
+    {
+      "path": "data.json",
+      "sha256": "d2bec63813fcfce892e785e2a778d97e6eaabbcf930bf41c36ed75d29d0d1d95",
+      "bytes": 1956,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "9d466b63b66f7b55e4bd38a2869b52f26fc7dabcf46d49e1fbbefd0bfb0c0140",
+      "bytes": 2680,
+      "kind": "json"
+    },
+    {
+      "path": "figures/readout_p90.pdf",
+      "sha256": "e5c5fce0b453e6fae6fa6aa5f66c5fec59b8bfed79b54e0c879d4c52084ef3d9",
+      "bytes": 35503,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/readout_p90.svg",
+      "sha256": "a9a8f2e3074b73560396254dccb005a1ea67e3b20d4a4a8b2d56503668b0cb4d",
+      "bytes": 138021,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "00fc3ccba9c8bb92aff9c127441309db558dacfb0aad4ce21c087c484447e13d",
+      "bytes": 5732,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "ab128ad2ee8e44d155d35ea4c991aa969fe276144f0804abc1b9c9021aea178a",
+      "bytes": 4333,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "2920bf61d0dfec2a9c4b96be11461d8cefbc3894803b41b596d64c22c5bb5da0",
+      "bytes": 130,
+      "kind": "json"
+    },
+    {
+      "path": "results/comparison.json",
+      "sha256": "5b8d52de20c85214544d609bf4aa3a5dc76dc25d34d551bbaa25f2903785c0a2",
+      "bytes": 1711,
+      "kind": "json"
+    },
+    {
+      "path": "tables/by_vowel.csv",
+      "sha256": "19bef6e328ee1bc0effdcbd4c0fee61fabcc06596279b1a2b0847607fac89c8e",
+      "bytes": 13723,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/contrasts.csv",
+      "sha256": "dd23d80d072fc1734248ff4d375b1144411cf96be87ddd3288fc96ddc5dad88b",
+      "bytes": 1007904,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/cross_panel.csv",
+      "sha256": "fa0f30c536ef6e769e56708a479332b25373f5abe13a1cfab5208e8d191ff91e",
+      "bytes": 4565,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/ranking.csv",
+      "sha256": "96a7d5de416388d5207319b274902bb027f89f638f689a265f328017b7347388",
+      "bytes": 494,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "retrain_and_verify",
+    "limitations": "Requires the ten existing local caches and recorded CUDA environment. Fold readouts are recreated during comparison. Use numerical tolerance across platforms."
+  }
+}

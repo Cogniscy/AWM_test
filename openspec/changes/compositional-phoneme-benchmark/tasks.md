@@ -117,4 +117,4 @@ H5 отложена до отдельного будущего change и не я
 
 ### Доработка считывания F2
 
-- [ ] 11.9 Сравнить KRR, ridge и MLP на 4132 готовых векторах L12. [План](../../../experiments/plans/CONTENTVEC_H4_FOLLOWUP.md) · [Зафиксированная сетка](../../../configs/contentvec_h4_f2_readouts.json).
+- [x] 11.9 Сравнить KRR, ridge и MLP на 4132 готовых векторах L12. Лучший MLP снизил худшую P90 до 69,16 Гц. Допуск 15 Гц не достигнут ни в одном из десяти сочетаний панели и контраста. [Отчёт](../../../experiments/runs/2026-11-21_contentvec-f2-readout-comparison/README.md).

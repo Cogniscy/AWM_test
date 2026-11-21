@@ -1,0 +1,20 @@
+{
+  "baseline_fit": "experiments/runs/2026-11-21_contentvec-f2-fit",
+  "development_states": 4132,
+  "tau_hz": 15,
+  "torch_seed": 17017,
+  "mlp_device": "cuda",
+  "mlp_updates": 1600,
+  "mlp_learning_rate": 0.002,
+  "mlp_weight_decay": 0.01,
+  "ridge": [
+    {"id": "ridge-1e-4", "penalty": 0.0001, "contrast_weight": 5, "noise_weight": 8},
+    {"id": "ridge-1e-2", "penalty": 0.01, "contrast_weight": 5, "noise_weight": 8},
+    {"id": "ridge-1", "penalty": 1, "contrast_weight": 5, "noise_weight": 8}
+  ],
+  "mlp": [
+    {"id": "mlp-64", "widths": [64], "contrast_weight": 5, "noise_weight": 8},
+    {"id": "mlp-128-64", "widths": [128, 64], "contrast_weight": 5, "noise_weight": 8},
+    {"id": "mlp-128-64-pairs", "widths": [128, 64], "contrast_weight": 20, "noise_weight": 20}
+  ]
+}

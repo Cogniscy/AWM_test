@@ -1,0 +1,67 @@
+{
+  "ranking": [
+    {
+      "model": "mlp-128-64",
+      "worst_p90_hz": 69.16381137314669,
+      "mean_p90_hz": 51.69240756658409,
+      "worst_panel": "rep",
+      "worst_action": "TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "mlp-128-64-pairs",
+      "worst_p90_hz": 70.97878915986398,
+      "mean_p90_hz": 54.4213004850482,
+      "worst_panel": "obs",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "mlp-64",
+      "worst_p90_hz": 105.79027137400605,
+      "mean_p90_hz": 71.93380781123201,
+      "worst_panel": "obs",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "KRR",
+      "worst_p90_hz": 108.10183899450094,
+      "mean_p90_hz": 71.8980547541107,
+      "worst_panel": "obs",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "ridge-1e-2",
+      "worst_p90_hz": 132.78730725243264,
+      "mean_p90_hz": 105.6096295810926,
+      "worst_panel": "rep",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "ridge-1e-4",
+      "worst_p90_hz": 139.30616739618424,
+      "mean_p90_hz": 119.03477955933167,
+      "worst_panel": "rep",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    },
+    {
+      "model": "ridge-1",
+      "worst_p90_hz": 205.10775984744768,
+      "mean_p90_hz": 139.5730161416037,
+      "worst_panel": "rep",
+      "worst_action": "LP+TCY",
+      "cells_within_tau": 0
+    }
+  ],
+  "config_sha256": "1fdd4bbcb6dd3360c7f4614d846a3e44e94442de422f3f029e7eb7ac482f993b",
+  "baseline_parameters": [
+    2.0,
+    1e-05,
+    5,
+    8
+  ]
+}
