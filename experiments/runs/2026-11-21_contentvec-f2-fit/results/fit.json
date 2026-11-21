@@ -1,0 +1,35 @@
+{
+  "option": 7,
+  "parameters": [
+    2.0,
+    1e-05,
+    5,
+    8
+  ],
+  "states": 4132,
+  "max_p90": 108.10183899450094,
+  "mean_p90": 71.8980547541107,
+  "weights_sha256": "bfd22e16f758ab8b966bc84617719246c8744414e2c96529ca3cfc67e38fc909",
+  "training_inputs": {
+    "old": {
+      "embeddings": "6ae7c228332bbf47d84f6413294884da23661c5dcd3df77576d52a2d73636d8c",
+      "reference": "1d27517a92606200fb02ce3920d5cce46b557ad82a237221e47aac2494bc26e8"
+    },
+    "rep": {
+      "embeddings": "a25abbddc3af3a6080fc662b423a3f4d00ce97098c32b80a8d9904b283004b7b",
+      "reference": "50bf298e620c953cfb0c87f66d9ef7bfff684420cd228cc76ec5745945aaee62"
+    },
+    "obs": {
+      "embeddings": "6aca3fc8a6e3b7e3efe85bd9b5898018ff4a73ba17bbcb7db1bad5d0203bdb45",
+      "reference": "de478952d955b769e8759b5f83213431d49f9f865d68a484b067132718866a1d"
+    },
+    "atlas": {
+      "embeddings": "97c99fd91807477001528a40cebe574ef2ac1caa8daf455d65e93c699cedbcca",
+      "reference": "e5b7c83fec77f9ed1c0207cdc323d48f83555fa74c96dee82c4e0bb99a45af01"
+    },
+    "cal": {
+      "embeddings": "65b587becbb355c99477ebbc2a60f14f90a6085f17464ccb9f0f0ddfb249e767",
+      "reference": "8a26decf95fff5dd134596bc761caa29c9a4e01596c09c1a9a2ada74f9bc4687"
+    }
+  }
+}

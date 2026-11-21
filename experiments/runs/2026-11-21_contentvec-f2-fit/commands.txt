@@ -1,0 +1,2 @@
+$env:OPENBLAS_NUM_THREADS='4'
+.venv-awm/Scripts/python.exe scripts/contentvec_h4_f2.py fit --config configs/contentvec_h4_f2_fit.json --run experiments/runs/2026-11-21_contentvec-f2-fit --weights local-data/contentvec-h4-f2/frozen_f2.npz
