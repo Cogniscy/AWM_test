@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-21T17:34:20.511996+00:00",
+  "built_utc": "2026-11-21T18:04:24.741149+00:00",
   "sources": {
     "figures/contentvec_f2_layers.pdf": "f0d8c2dd51efb70fac8fab9d66768d6354c1f812197771466302f10b09cfd6d7",
     "figures/contentvec_f2_layers.svg": "9b41799e538e38a99274d7f654e126f329243ea5bdb8a74daffb4561a2dbdf18",
@@ -30,6 +30,8 @@
     "figures/h4_resonance_family_bounds.svg": "0d16aaa624aa35ca4d518d543405d27e371a0c9050592c1b9ae933d76181038c",
     "figures/h4_specificity.pdf": "cddacc755c92b18bd72049410577642eb9906f77736faf7fd402a00cead02cfd",
     "figures/h4_specificity.svg": "5946230dff87d42a9b1f7aff7d567c6659b7414aae15d815af11a782be03fec7",
+    "figures/h4_speech_jepa_routes_results.pdf": "2d3c954e067ec598ba1de40e9448f6bae75cd58d28cfe170a5a37ef1deaad0ec",
+    "figures/h4_speech_jepa_routes_results.svg": "3e6ce6704d13a24d57d10c87a3178f437b07f3eea8bbe856bedd12aef1784815",
     "figures/hubert_capacity_heatmap.pdf": "9dd889322893a0d76ef23e320001612407135a45f1613d3e721d793cbbcfd71b",
     "figures/hubert_capacity_heatmap.svg": "7823a1c79c0ff53d2b409b818e1a02eec2d284f08fc1cbc5ef3dc952e84b1f90",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
@@ -52,8 +54,8 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "757f0a40c8666f433665fdf80b015c99d4a5c8a12ef2e2b8de42439b623375e2",
-    "references.bib": "655b8f9fd6e679ce40ddfa897b0fc3df842237d6c520b7664705569898d10fa6",
+    "main.tex": "4a4216cf2c75ed10600b76a3f5bcb4e84c381c8c0df5f8960d56528c7534027c",
+    "references.bib": "36b47982cfdc1aa62c20d1fe8e2340292e3559a4e63f1ae51d672a2f65948bb1",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/contentvec_articulatory_routes.tex": "bc5bc5b6b108143b6a14535e7b4cc467d85a38fe0a6c2850652f3e29f5c18cc7",
     "sections/controlled_vtl_results.tex": "946c0801e2d488b68161ed6c804aa0ebc1fcc9cd8f89ee46c2e7d54b85530cb8",
@@ -71,6 +73,7 @@
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
     "sections/research_protocol.tex": "28fea04b1f333738be6f9454a8418f550eae021befcb0f4c6276db5120cb9135",
     "sections/source_spectrum.tex": "810e43037bf8a696487d091a4f12519badcd90a5d95e64550f9f6321396219e0",
+    "sections/speech_jepa_articulatory_routes.tex": "f1055e6a6f12a06c2a750b45204452a3ea0b559db9d4352e4d51450d951bef56",
     "sections/stage_reports.tex": "7fd55ae22a79e91203c7e79e0418455e9d9be994436eac8ab246bf6c9c71696f",
     "sections/status.tex": "c4909a622a6fa9246315a1ed3f7c506c19cb2fc33a30271bd435d429836a0265",
     "sections/vtl_factorization.tex": "c8de48a91948f8471f2e1b74107c2107e3d9fa831fb9193d7048fe4bdbc76006",
@@ -81,7 +84,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "1b73fc241b57575f2f5fb046fffdd8a4202a0b6b3ee40d1cb4c1f20b414a89e0",
+  "pdf_sha256": "9c3b42c16b34447f895f29a23ceea4be686a39678f187769b9e76c12bd4008cc",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
