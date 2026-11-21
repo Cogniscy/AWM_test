@@ -1,0 +1,25 @@
+{
+  "interpretation": "diagnostic_only_after_failed_f2_qualification",
+  "sampling_seed": 261701,
+  "noise_seeds": [261709, 261731],
+  "bases_per_category": 24,
+  "fit_per_category": 0,
+  "tcy_pct": -8,
+  "h4_primary_panel": true,
+  "final_test_generated": true,
+  "width": 59,
+  "seed": 17,
+  "updates": 800,
+  "batch": 96,
+  "lr": 0.001,
+  "tau_hz": 15,
+  "hubert": {
+    "width": 128,
+    "variable": "variable-128-17-native",
+    "no_action": "no_action-128-17-native",
+    "observer_path": "local-data/h4-f2-transfer-exact/frozen_f2_transfer.npz",
+    "observer_sha256": "c39e73440eb0723fd3e514e1eb2c04afee1afa2f8551642c065bb972eaab76b7"
+  },
+  "bootstrap_seed": 261743,
+  "bootstrap_replicates": 10000
+}

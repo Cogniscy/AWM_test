@@ -19,6 +19,10 @@ ROUTES = {"LP":[0], "TCY":[1], "LP-TCY":[0,1], "TCY-LP":[1,0]}
 
 def panel(run, flags):
     states, z = cached(run)
+    return panel_vectors(states, z, flags)
+
+
+def panel_vectors(states, z, flags):
     idx = {(r["base"],r["noise_seed"],tuple(r["flags"])):i for i,r in enumerate(states)}
     keys = sorted((b,n) for b,n,f in idx if f==(0,0,0))
     assert len(idx)==len(states) and len(keys)==len(set(keys))
