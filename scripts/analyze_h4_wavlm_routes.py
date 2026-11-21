@@ -183,7 +183,7 @@ def audit(scoring, data, run, folder):
                 losses = sum(other[k] and not v for k,v in own.items())
                 p = sum(math.comb(wins+losses,k) for k in range(wins,wins+losses+1))/2**(wins+losses)
                 comparisons.append(dict(metric=metric,family=family,model=model,control=mode,wins=wins,losses=losses,
-                                        p_adjusted=min(1.,p*9*4*2*4)))
+                                        p_adjusted=min(1.,p*9*4*2*4*2)))
     if comparisons:
         write_rows(run/"tables/paired_controls.csv",comparisons)
     rejected_c1 = {e["model"] for e in end if e["decision"]=="reject"}
@@ -214,6 +214,18 @@ def record(protocol, cache, run, folder, commit, corpres_cache):
         fit = read_json(run/name/"results/frozen.json")
         models.extend(dict(m, id=f'{name}-{m["id"]}', revision=commit) for m in fit["models"])
     corp = read_json(run/"corpres/fit.json")
+    natural = corp["models"]["wavlm"]
+    for trial in natural["readouts"]:
+        models.append(dict(id=f'corpres-readout-{trial["seed"]}', revision=commit,
+                           weights_sha256=trial["sha256"], path=trial["path"]))
+    for trial in natural["operators"]:
+        for domain in ("real","jd2"):
+            for mode,w in trial[domain].items():
+                tag = f'corpres-{domain}-{mode}-{trial["width"]}-{trial["seed"]}'
+                models.append(dict(id=tag,revision=commit,weights_sha256=w["sha256"],path=w["path"]))
+    for model in models:
+        if sha256(Path(model["path"])) != model["weights_sha256"]:
+            raise ValueError(f'Model weights do not match the run record: {model["id"]}')
     inputs = [stamp(p) for p in used] + selected["calibration"]
     inputs += corp["training_inputs"] + read_json(run/"corpres/evaluation_inputs.json")
     save_json(run/"manifest.json",dict(schema_version=1,run_id=run.name,kind="model_evaluation",status="completed",
