@@ -1,0 +1,82 @@
+{
+  "inputs": [
+    {
+      "path": "local-data/h4-wavlm-routes/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/cal/vectors.npz",
+      "sha256": "b910a4eb5722f47b4c4aef7fe3e3397d77a0ef600f8fc2487619c3ba3d9a0aff"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/cal/encoding.json",
+      "sha256": "619a8d3169f9f6080cdeedcdf6b1758c9de4287a02fab6d171ccd1fe360a206f"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/cal/provenance.json",
+      "sha256": "0afa4dc6279c14957d84291ed2b1f80f6213721c9cdcfbcf96ec2bca43c52ac3"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/late-a/cal/vectors.npz",
+      "sha256": "8c85e130fd4e43e3257bbf58ae977bdcc44fdb42a08aba162184c808a91e5051"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/late-a/cal/encoding.json",
+      "sha256": "bf863b3990a721767bb612d84ba6e56ad4858a0abb0ed94388ef78314d600a6d"
+    },
+    {
+      "path": "local-data/h4-wavlm-routes/l0/late-a/cal/provenance.json",
+      "sha256": "9305a2034d2533587fac3d370795a3cd612c5f51bcbfcc1f573719743961500e"
+    }
+  ],
+  "families": [
+    {
+      "family": "iu",
+      "n": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "effect_tau": 0.06621747463941574,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "vz",
+      "n": 22,
+      "effect_a_p50": -11.054575895530867,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.679790050940291,
+      "noise_p90": 2.627736371520791,
+      "effect_tau": 0.1962774246931076,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "tn",
+      "n": 22,
+      "effect_a_p50": 61.85441426973756,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 39.96366035238244,
+      "noise_p90": 0.7386553998266142,
+      "effect_tau": 0.21963666379451752,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "pk",
+      "n": 22,
+      "effect_a_p50": 79.45861534156866,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.45861534156866,
+      "noise_p90": 1.8735370309878192,
+      "effect_tau": 0.14255529642105103,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    }
+  ]
+}

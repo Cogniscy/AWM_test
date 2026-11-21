@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-wavlm-routes/l0/additive_shifts.npy",
+    "sha256": "2ccb96b91a18c5e8ff711a61fe926203b518fc1b6ffe3a9219a8a850c0c7eaa5"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "a940bdea7b74c7fb5a0df388757320ab401bccc74a1cf0d6f0b05c64d0827ed1"
+}
