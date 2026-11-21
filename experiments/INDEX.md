@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Обучение двух пошаговых сетей ContentVec](runs/2026-11-21_contentvec-hidden-train/README.md) · [Диагностическая оценка на 72 новых основах JD2](runs/2026-11-21_contentvec-hidden-diagnostic/README.md).
+
 - [ContentVec, обучение считывателя F2 на пяти открытых панелях](runs/2026-11-21_contentvec-f2-fit/README.md) · [Независимая квалификация и решение по обоим контрастам](runs/2026-11-21_contentvec-f2-qualification/README.md).
 
 ## Этапы, завершённые 19 ноября

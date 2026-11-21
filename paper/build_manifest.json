@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-21T09:10:10.748924+00:00",
+  "built_utc": "2026-11-21T09:29:30.573555+00:00",
   "sources": {
     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
@@ -51,7 +51,7 @@
     "sections/formal_transition_appendix.tex": "64ca5f0d019ad397de843fe0046377bd7e45cb62b01dd7c4dedbf56fa8561b26",
     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
-    "sections/h4_falsification.tex": "42729e14a9f6a9c9f8a4d6aa3d72659b68632bb4438562c88fe47f8e9cf39308",
+    "sections/h4_falsification.tex": "1743b8602ea31f40f124d820520fbc185d9df92e26ed18eec0e5b1c40117c0af",
     "sections/hubert_hidden.tex": "2ce135db02980d472d8443cd00a4164324bea82931e3fdfad3926dd9172a01eb",
     "sections/introduction.tex": "93cf4e18e261274fd7963b8a9ab55f235987a8af7091e46731ba50a5fd3f6a41",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
@@ -66,7 +66,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "ac838aae15064e50a55a5995e2db3d155bd834ce25a7e2c215583f410488d2ba",
+  "pdf_sha256": "8a0904b763288881f7dc61254692b612aaa686d7cd742c81e49c8cc9932c33f4",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
