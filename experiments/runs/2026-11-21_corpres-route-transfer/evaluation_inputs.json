@@ -1,0 +1,66 @@
+[
+  {
+    "path": "local-data/h4-hubert-routes/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-hubert-routes/test/vectors.npz",
+    "sha256": "ef2fa635ffddb3e993b1c907db0253536190512e67a98e2838c317767013a52c"
+  },
+  {
+    "path": "local-data/h4-hubert-routes/test/encoding.json",
+    "sha256": "0b3ddfe4d6f583ba54d212d2f867628d08e9ee7d30d8e6fa180108e09edc8ec7"
+  },
+  {
+    "path": "local-data/h4-hubert-routes/test/provenance.json",
+    "sha256": "69d4489022b8e3bbf141dab4e3cb0439ec467cf01bdfa24bda19771bdfafa952"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l0/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l0/test/vectors.npz",
+    "sha256": "a0a0d35c14e0ecc52b0a8deaa4a090d7783fc395b3935cc47bd393f515cc4416"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l0/test/encoding.json",
+    "sha256": "b2dd42131f9b8c35a034b3a4a53e93f5f66dc32f75c318f3ad3e7f5e8996319c"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l0/test/provenance.json",
+    "sha256": "6488360bfd0831a3c73617c44ae572a63bc85df614a1e77df9fdb91e96c024d8"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l12/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l12/test/vectors.npz",
+    "sha256": "fbe6370e407de48c2ecac9bf02d8ee7657ab25be3b28c5be1246680caf1cb2bf"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l12/test/encoding.json",
+    "sha256": "0298c0cb3a5d891fd87efdbe8acdf76eecb08318895a99a33e3f82bd2730cb2c"
+  },
+  {
+    "path": "local-data/h4-contentvec-routes-cuda/l12/test/provenance.json",
+    "sha256": "6488360bfd0831a3c73617c44ae572a63bc85df614a1e77df9fdb91e96c024d8"
+  },
+  {
+    "path": "local-data/h4-wavjepa-routes/l12/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-wavjepa-routes/l12/test/vectors.npz",
+    "sha256": "181fcd04385a2379272cc66a1cd1b2d5c04741e1dfe75e1d78ba17912c0caceb"
+  },
+  {
+    "path": "local-data/h4-wavjepa-routes/l12/test/encoding.json",
+    "sha256": "32e817f92d7cee593c50382bdd2dac0969393397fc50d988230f5ebc941a0c5e"
+  },
+  {
+    "path": "local-data/h4-wavjepa-routes/l12/test/provenance.json",
+    "sha256": "f007c4e4775623213df63dc99f2738b4aad4bcc945aa6ac1a3041836a3bd89bb"
+  }
+]

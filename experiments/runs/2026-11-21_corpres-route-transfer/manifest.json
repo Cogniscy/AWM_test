@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_corpres-route-transfer",
+  "status": "completed",
+  "kind": "training",
+  "created_utc": "2026-11-21T19:57:29.717721+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "a3033a71e615ca37ef8e4a1e24b1aac6f79d92b4",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T19:52:30.741178+00:00"
+  },
+  "randomness": {
+    "seeds": [
+      272211,
+      17,
+      42,
+      2026
+    ],
+    "note": "Shared tokens, pairs and paired initialization/shuffle seeds where applicable."
+  },
+  "data": [
+    {
+      "id": "local-data/corpres-route-transfer/tokens.json",
+      "sha256": "c7f1e6a404fc9663a92b8a452ac34f3ebf316c9525f2097b8a66009e59fbc183"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/waveforms.npy",
+      "sha256": "b2c05939448377ce08756231726dd0d61a4caa6ebaf3d55e88873d94f2c8f17d"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/sources.json",
+      "sha256": "b021c99aed55b282ca97105611c242e25964612c649794bc64c0478b98384b07"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/hubert.npy",
+      "sha256": "a83f365b7008eb843425b2c90780eb4e1696174c5200885f522dfb4659d661e5"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l0.npy",
+      "sha256": "730e668c531cc9d55181dbbb651d5eb10413ef73ac897725a9c9c0d638c30f07"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l12.npy",
+      "sha256": "4ae9f941e1c98d0436bc7db3ba7827fc2baaa2c2d507ce36a9b1e0f55d08d4a0"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/wavjepa.npy",
+      "sha256": "65a67a486059c44a7273eec1eec03fca2718bd06085879aa76a4297fbd724e47"
+    },
+    {
+      "id": "experiments/runs/2026-11-17_b1-design-audit/tables/inventory.csv",
+      "sha256": "a2c37c7f37b72936c14bf33f0d7177030128c9d613c7edb182576d9277c4677c"
+    },
+    {
+      "id": "configs/corpres_route_transfer_v1.json",
+      "sha256": "53c262fae1c3947db63f255ef1bffaea350a9f29f66d9506265d6c65bb178f1f"
+    },
+    {
+      "id": "local-data/corpres-b1-full/prepared.json",
+      "sha256": "a50137683fb5b884e2b7f9b38d4471451cbc2e2b6c624d2a42b485a14e2e94d8",
+      "corpus_parts": [
+        {
+          "name": "CORPRES.tar.gz.part_aa",
+          "bytes": 1572864000,
+          "sha256": "851cd9050ab490735494f28e8dbec74237b38e128bdfb2dc1420c751a19cb3b8"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ab",
+          "bytes": 1572864000,
+          "sha256": "1a1235ae911bcbe241b4456679582590b86f0573cc0421f1c72bcc99114f3729"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ac",
+          "bytes": 1572864000,
+          "sha256": "36759e6cfb1bb79836ef796eacbc7ce591732d358960dfd26016404c232530f7"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ad",
+          "bytes": 1572864000,
+          "sha256": "76436ddb2468f7bcbc4075cd89a35acc759bf4d4ea5553e7a9d3ce073df16d49"
+        },
+        {
+          "name": "CORPRES.tar.gz.part_ae",
+          "bytes": 312756379,
+          "sha256": "b6247a36976fbab145bc9296a39f6a87bfeb12a7f643d659ed50c108061fda4a"
+        }
+      ]
+    },
+    {
+      "id": "configs/corpres_route_transfer_v1.json",
+      "sha256": "53c262fae1c3947db63f255ef1bffaea350a9f29f66d9506265d6c65bb178f1f"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/tokens.json",
+      "sha256": "c7f1e6a404fc9663a92b8a452ac34f3ebf316c9525f2097b8a66009e59fbc183"
+    },
+    {
+      "id": "configs/corpres_b1_graph_v1.json",
+      "sha256": "9151f3a50e533c0d54d36ecb8d5857548070440d6e7868018694ae49919d23dc"
+    },
+    {
+      "id": "experiments/runs/2026-11-17_b1-design-audit/tables/inventory.csv",
+      "sha256": "a2c37c7f37b72936c14bf33f0d7177030128c9d613c7edb182576d9277c4677c"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/hubert.npy",
+      "sha256": "a83f365b7008eb843425b2c90780eb4e1696174c5200885f522dfb4659d661e5"
+    },
+    {
+      "id": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/results/frozen.json",
+      "sha256": "a04452751ce3f5234c01bab4f2b1a4771078c496ec37a15c61ccc744f16c36d8"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/vectors.npz",
+      "sha256": "578d4cac34174bd44351224e9118118a6ce4e065ac46028c10eab5bffbd008c6"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/encoding.json",
+      "sha256": "0dc5ba45fee45e2aacb6e6be909f46959b7b380e012f34f323ccdf2503418342"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/train/provenance.json",
+      "sha256": "32a6bb22281aadc567816eb1d1ace1629855174f358ca3799a677152314f3e3e"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l0.npy",
+      "sha256": "730e668c531cc9d55181dbbb651d5eb10413ef73ac897725a9c9c0d638c30f07"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/scoring_config.json",
+      "sha256": "0e7dcd5680b68947599d339ef34a0422f873b0486945ef2b13a0c7952698493b"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/results/frozen.json",
+      "sha256": "a03f4541dc9688fb5c4ff1506343a910c7fce6ed9c831ce778cad68be417c310"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/train/vectors.npz",
+      "sha256": "c3497360919033ff0bbcf358ed1551d4dd6cd486f11cbd391254990eb9cb554a"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/train/encoding.json",
+      "sha256": "063b5dae3c3abc8e36746323c88002aceaf0abf8195cc3ef261cea91813e1e96"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/train/provenance.json",
+      "sha256": "73bffc935c9840d2e210f9defb2e19d2768c507b74a09c874e635e8074215d24"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/contentvec-l12.npy",
+      "sha256": "4ae9f941e1c98d0436bc7db3ba7827fc2baaa2c2d507ce36a9b1e0f55d08d4a0"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/results/frozen.json",
+      "sha256": "517e6812c3650576ea89d2f672c28f4c2083902061703df0e7bb51a0ae189a2c"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/train/vectors.npz",
+      "sha256": "8a7fe2c9659ee3e836810607fdb646492d9610d8a64cc712ba3072843cc286c2"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/train/encoding.json",
+      "sha256": "a09fd02de966bcc29f40e2b654f0a5e26f90b38384f1c6bc806741741c3e76ed"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/train/provenance.json",
+      "sha256": "73bffc935c9840d2e210f9defb2e19d2768c507b74a09c874e635e8074215d24"
+    },
+    {
+      "id": "local-data/corpres-route-transfer/wavjepa.npy",
+      "sha256": "65a67a486059c44a7273eec1eec03fca2718bd06085879aa76a4297fbd724e47"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/scoring_config.json",
+      "sha256": "b73845bd731c646538a9f1ca8355073c671fd373e69cbd99d88e840ef52062fe"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/results/frozen.json",
+      "sha256": "8ba8a4047fb639e596c7a775f5ebad97407f472311387460f3bc50995687dcf5"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/vectors.npz",
+      "sha256": "acdb3959375fb4c20071f3c82c19a4528da2250d252b2b908b49393a84b31467"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/encoding.json",
+      "sha256": "aeb1e5de5a1e9af10f4379de2141948f55f518dedbb5800d32d3e3152e73b3a2"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/train/provenance.json",
+      "sha256": "ddb1d902f87c219ab0e086bb33d7adce165481865ac08d2f82a7c0192d4a48a1"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/vectors.npz",
+      "sha256": "ef2fa635ffddb3e993b1c907db0253536190512e67a98e2838c317767013a52c"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/encoding.json",
+      "sha256": "0b3ddfe4d6f583ba54d212d2f867628d08e9ee7d30d8e6fa180108e09edc8ec7"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/provenance.json",
+      "sha256": "69d4489022b8e3bbf141dab4e3cb0439ec467cf01bdfa24bda19771bdfafa952"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/vectors.npz",
+      "sha256": "a0a0d35c14e0ecc52b0a8deaa4a090d7783fc395b3935cc47bd393f515cc4416"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/encoding.json",
+      "sha256": "b2dd42131f9b8c35a034b3a4a53e93f5f66dc32f75c318f3ad3e7f5e8996319c"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/provenance.json",
+      "sha256": "6488360bfd0831a3c73617c44ae572a63bc85df614a1e77df9fdb91e96c024d8"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/vectors.npz",
+      "sha256": "fbe6370e407de48c2ecac9bf02d8ee7657ab25be3b28c5be1246680caf1cb2bf"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/encoding.json",
+      "sha256": "0298c0cb3a5d891fd87efdbe8acdf76eecb08318895a99a33e3f82bd2730cb2c"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/provenance.json",
+      "sha256": "6488360bfd0831a3c73617c44ae572a63bc85df614a1e77df9fdb91e96c024d8"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/vectors.npz",
+      "sha256": "181fcd04385a2379272cc66a1cd1b2d5c04741e1dfe75e1d78ba17912c0caceb"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/encoding.json",
+      "sha256": "32e817f92d7cee593c50382bdd2dac0969393397fc50d988230f5ebc941a0c5e"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/provenance.json",
+      "sha256": "f007c4e4775623213df63dc99f2738b4aad4bcc945aa6ac1a3041836a3bd89bb"
+    },
+    {
+      "id": "paper/tables/formal_transition_catalog.csv",
+      "sha256": "5ed5037cd3d3f93fc89b3c67c1f6c06ff2b9bf0ee56256a324e44e343b8a32fc"
+    },
+    {
+      "id": "configs/corpres_b1_features_v1.json",
+      "sha256": "98083f5a51d37b99cc09edfff8444eedafd07ddc37c0fa7638dca4c49452fe62"
+    },
+    {
+      "id": "configs/corpres_b1_graph_v1.json",
+      "sha256": "9151f3a50e533c0d54d36ecb8d5857548070440d6e7868018694ae49919d23dc"
+    },
+    {
+      "id": "configs/corpres_b1_benchmark_paths_v1.json",
+      "sha256": "c039e3a5d94ec4c457adc837e6be6c3e44dee8aea9fcc764ca0845840f813bdd"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_corpres-route-transfer-extraction/manifest.json",
+      "sha256": "4150a79cf356395f06812d3563e04767c1aec36a2f35c80de4443af7052ae9b3"
+    }
+  ],
+  "models": [
+    {
+      "name": "hubert",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649"
+    },
+    {
+      "name": "contentvec",
+      "revision": "innnky/contentvec@0e23fcd",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "name": "wavjepa",
+      "revision": "labhamlet/wavjepa-base@6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    }
+  ],
+  "commands": [
+    "# From the repository root, after completing the extraction stage.",
+    "$env:PYTHONPATH='scripts;src'",
+    "$env:CUBLAS_WORKSPACE_CONFIG=':4096:8'",
+    "$realTransfer='experiments/runs/2026-11-21_corpres-route-transfer'",
+    "$realExtract='experiments/runs/2026-11-21_corpres-route-transfer-extraction'",
+    ".venv-awm/Scripts/python.exe scripts/train_corpres_route_transfer.py --phase fit --cache local-data/corpres-route-transfer --run $realTransfer",
+    ".venv-awm/Scripts/python.exe scripts/train_corpres_route_transfer.py --phase evaluate --cache local-data/corpres-route-transfer --run $realTransfer",
+    ".venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase summary --run $realTransfer",
+    "uv --native-tls run --quiet --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/report_corpres_route_transfer.py --phase figures --run $realTransfer",
+    ".venv-awm/Scripts/python.exe scripts/report_corpres_route_transfer.py --phase training-manifest --run $realTransfer --extraction $realExtract --commit $realTransferRevision"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "320dc3a7e7fa25f6020ed3c4c19615a7f189c5dfa1acb5f369e7736b3f7f09e6",
+      "bytes": 1036,
+      "kind": "txt"
+    },
+    {
+      "path": "evaluation_inputs.json",
+      "sha256": "700df7f19a28530022150c2f8dafca9ac6c56c6579f7466b4e918bff4750fa4b",
+      "bytes": 2613,
+      "kind": "json"
+    },
+    {
+      "path": "figures/corpres_phoneme_transfer.pdf",
+      "sha256": "3cee3860de659cb8b5ec77c48e0b51643eef3f801cacee2f9628967f73b7123f",
+      "bytes": 31296,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/corpres_phoneme_transfer.svg",
+      "sha256": "2818df83874a67997a9918c9abee38a14371955a10e4c83f8473e60f5aa162ae",
+      "bytes": 75098,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/jd2_initialization.pdf",
+      "sha256": "86c290d555a86243a374efa261c63d036d6cb6bef3fc61dfd1e3422080a78336",
+      "bytes": 24240,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/jd2_initialization.svg",
+      "sha256": "5773918ddd934d0215154b253ddda1b76ac6bb64a12a15676edf11f2cd1ead7e",
+      "bytes": 61247,
+      "kind": "svg"
+    },
+    {
+      "path": "fit.json",
+      "sha256": "434c22850ab564d4fd64d3347463c5442be2112129ddc2750e642955220335ec",
+      "bytes": 60106,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1942a73c2ea5f9ac7396cb7de36c78486711b8740f0af9267e8c1a64d29d53e7",
+      "bytes": 9240,
+      "kind": "md"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "10ece630979b78aa459172e2cb892cf9038145daad5b05516afdf893e98c70d8",
+      "bytes": 36094,
+      "kind": "json"
+    },
+    {
+      "path": "tables/corpres.csv",
+      "sha256": "91972e0e11f1e9ab96c298932c61e5d5705a4e95c104f524d633d5e890bb4472",
+      "bytes": 150682,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jd2.csv",
+      "sha256": "65b68228e2e9232dddc785445d17971f291867e26ec22220752f72b22d6e2cde",
+      "bytes": 77371,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/phoneme_readouts.csv",
+      "sha256": "40960f5dd541b9b497d5cc5fa28c624377d9e49d2bdc54befb467799dd699b19",
+      "bytes": 1697,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/route_support.csv",
+      "sha256": "30762160083cd8069fad871c0bcb39712631c12f5a4d48b2a933213d91813ea7",
+      "bytes": 23386,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "CORPRES archive, encoder weights and caches are external.",
+      "Natural pairs across utterances do not observe the physical counterfactual.",
+      "The registered JD2 panel was previously evaluated."
+    ]
+  }
+}
