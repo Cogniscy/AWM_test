@@ -88,7 +88,7 @@ def qualify(config, protocol, run):
     panel = dict(z=estimate, base=np.array([s["base"] for s in states]),
                  noise=np.array([s["noise_seed"] for s in states]),
                  flags=np.array([s["flags"] for s in states]))
-    rows, pairs = [], []
+    rows, pairs, instrument = [], [], []
     for action, (source, target) in edge_indices(panel).items():
         cats = np.array([states[i]["category"] for i in source])
         effects = truth[target] - truth[source]
@@ -100,14 +100,20 @@ def qualify(config, protocol, run):
                     and all(np.count_nonzero(cats == c) == expected for c in "aiu"))
         medians = {c: float(np.median(abs(effects[cats == c]))) for c in "aiu" if c in cats}
         p90 = float(np.quantile(errors, .9))
-        passed = complete and min(medians.values()) >= config["min_effect_hz"] and p90 <= config["tau_hz"]
+        min_effect = min(medians.values())
+        passed = complete and min_effect >= config["min_effect_hz"] and p90 <= config["tau_hz"]
         rows.append(dict(action=action, n=len(source), complete=complete, p90_hz=p90, qualified=passed,
+                         within_tolerance=int(np.count_nonzero(errors <= config["tau_hz"])),
                          **{f"median_hz_{c}": medians.get(c) for c in "aiu"}))
+        instrument.append(dict(metric="resonance_hz", edge=action, stratum="all", n=len(source), p90=p90,
+                               tau=config["tau_hz"], min_effect=min_effect,
+                               min_required=config["min_effect_hz"], qualified=passed))
         pairs.extend(dict(action=action, source=ids[i], target=ids[j], category=c,
                           measured_hz=y, estimated_hz=z, absolute_error_hz=e)
                      for i, j, c, y, z, e in zip(source, target, cats, effects, predicted, errors))
     write_csv(run / "tables/f2_qualification.csv", rows)
     write_csv(run / "tables/f2_errors.csv", pairs)
+    write_csv(run / "tables/instrument.csv", instrument)
     save_json(run / "results/qualification.json", dict(
         passed=all(row["qualified"] for row in rows), contrasts=rows, states=len(ids),
         weights_sha256=sha256(weights), embeddings_sha256=sha256(embedding_file)))
