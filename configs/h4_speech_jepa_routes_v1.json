@@ -1,0 +1,16 @@
+{
+  "route_config": "configs/h4_hubert_routes_v1.json",
+  "repository": "labhamlet/speech-jepa-base",
+  "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+  "checkpoint": "local-models/speech-jepa-base/model.safetensors",
+  "checkpoint_sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa",
+  "release_files": {
+    "config.json": "4a007db422bfc0947a30e2d6e8d4053bc06b548e51f0e51646be07c878449088",
+    "preprocessor_config.json": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+    "configuration_speech_jepa.py": "898b12f9d8af6b5ef810455285c75e0314d220d5d488d1afad1c58dddc8dfa47",
+    "modeling_speech_jepa.py": "d22107ced7770cd46131fea56fa7e2be6ea7cc782493e2886ac6739f368b626b"
+  },
+  "layers": [12],
+  "transformers": "5.2.0",
+  "batch": 12
+}

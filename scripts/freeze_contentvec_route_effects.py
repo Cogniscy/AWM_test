@@ -7,9 +7,9 @@ from research_common import save_json, sha256
 from timing_matched import add_control, reference
 
 
-def freeze(cache, run):
+def freeze(cache, run, layers=("l0", "l12")):
     config = cache / "scoring_config.json"
-    for layer in ("l0", "l12"):
+    for layer in layers:
         data = cache / layer
         panel = add_control(config, data, "cal")
         inputs = [data / split / name for split in ("cal", "late-a/cal")
@@ -24,5 +24,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("cache", "run"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--layers", nargs="+", default=("l0", "l12"))
     args = parser.parse_args()
-    freeze(args.cache, args.run)
+    freeze(args.cache, args.run, args.layers)

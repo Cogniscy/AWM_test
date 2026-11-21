@@ -65,16 +65,17 @@ def features(encoder, source, verify=False):
     return frames
 
 
-def encode_batch(encoder, batch, cfg, verify=False):
+def encode_batch(encoder, batch, cfg, verify=False, *, frame_features=features, frame_center=None):
     rates, full, windows, centers, metrics = zip(*batch, strict=True)
     if len(set(rates)) != 1:
         raise ValueError("Mixed audio sample rates in the matched panel")
     isolated = resample(torch.from_numpy(np.concatenate(windows)), rates[0], 16000)
     whole = resample(torch.from_numpy(np.stack(full)), rates[0], 16000)
-    local = features(encoder, isolated, verify=verify)
-    context = features(encoder, whole)
+    local = frame_features(encoder, isolated, verify=verify)
+    context = frame_features(encoder, whole)
     # Same center convention as the HuBERT-Soft route test.
-    grid = (np.arange(context[0].shape[1]) * encoder.hop + encoder.hop / 2) / 16000
+    offset = encoder.hop / 2 if frame_center is None else frame_center
+    grid = (np.arange(context[0].shape[1]) * encoder.hop + offset) / 16000
     pooled = []
     for crop, layer in zip(local, context, strict=True):
         local_z = normalized(crop.mean(1)).reshape(len(batch), 3, -1)
@@ -84,7 +85,7 @@ def encode_batch(encoder, batch, cfg, verify=False):
     return np.stack(pooled), np.asarray(metrics)
 
 
-def materialize(config, source, run_cache, split, encoder, cfg, resolved, expected):
+def materialize(config, source, run_cache, split, encoder, cfg, resolved, expected, *, encode=encode_batch):
     directory = source / split
     states_path = directory / "states.json"
     provenance = directory / "provenance.json"
@@ -95,7 +96,7 @@ def materialize(config, source, run_cache, split, encoder, cfg, resolved, expect
     vectors, acoustic, prefixes = [], [], {}
     for i in range(0, len(records), config["batch"]):
         batch = [wave_data(directory, row, cfg, prefixes) for row in records[i:i+config["batch"]]]
-        z, metrics = encode_batch(encoder, batch, cfg, verify=i == 0)
+        z, metrics = encode(encoder, batch, cfg, verify=i == 0)
         vectors.append(z)
         acoustic.append(metrics)
         if i % 240 == 0:
@@ -128,7 +129,7 @@ def materialize(config, source, run_cache, split, encoder, cfg, resolved, expect
     print(split, len(records), "verified WAV", flush=True)
 
 
-def matched(encoder, cfg, source, run, layers):
+def matched(encoder, cfg, source, run, layers, *, encode=encode_batch):
     limits = {layer: {r["family"]: r["tau"] for r in read_json(run / f"l{layer}/results/frozen.json")["calibration"]
                       if r["mode"] == "context"} for layer in layers}
     grouped = defaultdict(dict)
@@ -143,7 +144,7 @@ def matched(encoder, cfg, source, run, layers):
             edge = round((routes["AB"]["starts"][-1] + .20) * ab[0])
             batch.extend((ab, with_suffix(ba, ab, edge, cfg), ba, with_suffix(ab, ba, edge, cfg)))
             keys.extend(((*key, "AB"), (*key, "BA")))
-        z, _ = encode_batch(encoder, batch, cfg)
+        z, _ = encode(encoder, batch, cfg)
         distances = np.linalg.norm(z[:, ::2, :, -1] - z[:, 1::2, :, -1], axis=-1)
         for layer, values in zip(layers, distances, strict=True):
             for (family, basis, noise, tail), (crop, context) in zip(keys, values, strict=True):
