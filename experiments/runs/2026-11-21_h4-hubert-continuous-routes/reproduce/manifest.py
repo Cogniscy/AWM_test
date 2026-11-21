@@ -40,7 +40,11 @@ def record(config, cache, run, code_commit):
         "models": models,
         "commands": (run / "commands.txt").read_text(encoding="utf-8").splitlines()[1:],
         "artifacts": artifact_inventory(run),
-        "reproducibility": {"protocol": config.as_posix(), "audit": "results/audit.json",
+        "reproducibility": {"level": "completed_stage_with_sources_and_exact_commands",
+                            "limitations": ["Requires Windows and VocalTractLab with the JD2 speaker.",
+                                            "CUDA inference and training were verified on the recorded GPU.",
+                                            "Cache and model weights are external with hashes."],
+                            "protocol": config.as_posix(), "audit": "results/audit.json",
                             "pre_holdout_freeze": "results/frozen.json",
                             "cache": cache.as_posix(), "heavy_files": "regenerate from commands.txt"},
     })
