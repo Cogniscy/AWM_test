@@ -135,6 +135,24 @@
       "bytes": 3695,
       "retrieved_date": "2026-11-21",
       "analysis": "analysis/traunmuller1981openness.md"
+    },
+    {
+      "citation_key": "byrd2009nasals",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A20046892%20AND%20SRC%3AMED&resultType=core&format=json",
+      "file": "raw/byrd2009nasals.json",
+      "sha256": "252c1a97b7e2e389e8a49212fe7aa4cc2c9e493e9e91e5a83b0429ca10751331",
+      "bytes": 4761,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/byrd2009nasals.md"
+    },
+    {
+      "citation_key": "jongman2000fricatives",
+      "url": "https://kuscholarworks.ku.edu/server/api/core/bitstreams/9d82b21d-4d9d-434e-a233-43d0f2472146/content",
+      "file": "raw/jongman2000fricatives.pdf",
+      "sha256": "5a010de87d1367bb28f446b3e52c0970a4ce4d71de056503f257117ffe20729e",
+      "bytes": 131464,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/jongman2000fricatives.md"
     }
   ]
 }

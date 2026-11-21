@@ -44,6 +44,7 @@ MATRIX_GROUPS = {
     ],
 }
 
+NASAL_COUNTERPARTS = {frozenset(pair) for pair in (("b", "m"), ("b'", "m'"), ("d", "n"), ("d'", "n'"))}
 
 def matrix_panels(kind, labels, members, pairs):
     groups = MATRIX_GROUPS[kind]
@@ -53,6 +54,11 @@ def matrix_panels(kind, labels, members, pairs):
     codes = {feature: code for feature, code, _ in FEATURES[kind]}
     cells = {frozenset((a, b)): codes[changes[0][0]] if len(changes) == 1 else r"\(\cdot\)"
              for a, b, changes in pairs}
+    if kind == "consonant":
+        for pair in NASAL_COUNTERPARTS:
+            if cells[pair] != "M":
+                raise ValueError(f"Oral and nasal counterparts should differ only in B1 manner: {pair}")
+            cells[pair] = r"\(M^{N}\)"
     group_starts = {group[0] for group in groups}
     panels = []
     for start in range(0, len(order), 18):
@@ -80,7 +86,7 @@ def matrix_panels(kind, labels, members, pairs):
             panels.extend([r"\clearpage", r"\noindent\textit{Одношаговые переходы.} "
                            r"$V$ --- звонкость, $P$ --- место, $M$ --- способ, "
                            r"$S$ --- вторичная палатализация, $L$ --- долгота. "
-                           r"Точка означает два и более различия.\par\medskip"])
+                           r"$M^N$ --- ротовая и носовая смычка. Точка означает два и более различия.\par\medskip"])
     return panels
 
 
@@ -105,6 +111,62 @@ def recoding_summary(labels, pairs):
         rows.append(name + " & " + " & ".join(str(histogram[i]) for i in range(1, 6)) + r" \\")
     rows.extend([r"\bottomrule\end{tabular}\end{center}",
                  f"При перекодировке щ длина меняется у {affected} из {len(pairs)} пар согласных."])
+    return "\n".join(rows) + "\n"
+
+
+def recoding_examples(labels, pairs):
+    """Compare complete feature codings so coarsening exposes label collisions."""
+    base = {key: entry["features"] for key, entry in labels.items()
+            if entry["features"]["type"] == "consonant"}
+    nasal, denti, post, coronal = ({key: dict(values) for key, values in base.items()} for _ in range(4))
+    for key, values in base.items():
+        is_nasal = values["manner"] == "nasal"
+        nasal[key]["nasality"] = is_nasal
+        if is_nasal:
+            nasal[key]["manner"] = "stop"
+        if values["place"] in {"dental", "alveolar"}:
+            denti[key]["place"] = "denti-alveolar"
+        if key in {"ch", "sc"}:
+            post[key].update(place="postalveolar", secondary_palatalization=True)
+            coronal[key]["secondary_palatalization"] = True
+        if values["place"] in {"dental", "alveolar", "postalveolar", "alveolo-palatal"}:
+            coronal[key]["place"] = "coronal"
+    codes = {feature: code for feature, code, _ in FEATURES["consonant"]}
+    codes["nasality"] = "N"
+
+    def changes(table, a, b):
+        return [code for feature, code in codes.items() if feature in table[a] and table[a][feature] != table[b][feature]]
+
+    def display(table, a, b):
+        return "$" + "+".join(changes(table, a, b)) + "$"
+
+    rows = [r"\begin{center}\small",
+            r"\begin{tabular}{@{}llll@{}}\toprule",
+            r"Пара & B1 v1 & При перекодировке & Условие \\ \midrule"]
+    for a, b, alternate, label in (
+        ("b", "m", nasal, "Отдельная носовость"),
+        ("d", "n", nasal, "Отдельная носовость"),
+        ("t", "n", nasal, "Отдельная носовость"),
+        ("t", "c", denti, "Общее зубно-альвеолярное место"),
+        ("ch", "sh", post, "Общее постальвеолярное место"),
+        ("r", "zh", coronal, "Общее корональное место"),
+    ):
+        ipa_a, ipa_b = (labels[key]["ipa"] for key in (a, b))
+        rows.append(rf"\mbox{{[{ipa_a}] \(\leftrightarrow\) [{ipa_b}]}} & {display(base, a, b)} & "
+                    rf"{display(alternate, a, b)} & {label} \\")
+    rows += [r"\bottomrule\end{tabular}", r"\end{center}", "",
+             r"\begin{center}\small",
+             r"\begin{tabular}{@{}lrrrrrrr@{}}\toprule",
+             r"Кодировка & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule"]
+    for name, table in (("B1 v1", base), ("Отдельная носовость", nasal),
+                        ("Зубно-альвеолярное место", denti), ("Постальвеолярные ч и щ", post),
+                        ("Корональное место", coronal)):
+        histogram = Counter(len(changes(table, a, b)) for a, b, _ in pairs)
+        rows.append(name + " & " + " & ".join(str(histogram[i]) for i in range(7)) + r" \\")
+    collisions = [(a, b) for a, b, _ in pairs if not changes(coronal, a, b)]
+    examples = ", ".join(rf"[{labels[a]['ipa']}]--[{labels[b]['ipa']}]" for a, b in collisions)
+    rows.extend([r"\bottomrule\end{tabular}", r"\end{center}",
+                 f"При корональном укрупнении одинаковые векторы получают {examples}."])
     return "\n".join(rows) + "\n"
 
 
@@ -159,6 +221,7 @@ def render_catalog():
         matrices[kind] = matrix_panels(kind, labels, members, pairs)
         if kind == "consonant":
             sensitivity = recoding_summary(labels, pairs)
+            recodings = recoding_examples(labels, pairs)
         histogram = " & ".join(str(counts[n]) for n in range(1, width + 1))
         tex.append(f"{title} & {histogram} & {len(pairs)} " + r"\\")
 
@@ -205,6 +268,7 @@ def render_catalog():
         "formal_transition_catalog.csv": stream.getvalue(),
         "formal_transition_matrices.tex": "\n".join(matrices["vowel"] + matrices["consonant"]) + "\n",
         "formal_transition_sensitivity.tex": sensitivity,
+        "formal_transition_recodings.tex": recodings,
     }
 
 
