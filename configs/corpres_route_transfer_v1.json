@@ -1,0 +1,18 @@
+{
+  "inventory": "experiments/runs/2026-11-17_b1-design-audit/tables/inventory.csv",
+  "corpus": "local-data/corpres-b1-full",
+  "graph": "configs/corpres_b1_graph_v1.json",
+  "window_s": 0.14,
+  "minimum_phone_s": 0.035,
+  "tokens_per_speaker_label": {"train": 96, "validation": 128, "test": 128},
+  "seed": 272211,
+  "extraction_batch": 24,
+  "pairs_per_speaker_edge": 32,
+  "evaluation_pairs": 48,
+  "composition_lengths": [2, 3],
+  "widths": [32, 96, 192],
+  "seeds": [17, 42, 2026],
+  "updates": 1000,
+  "batch": 128,
+  "learning_rate": 0.001
+}
