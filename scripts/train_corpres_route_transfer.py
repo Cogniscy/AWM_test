@@ -191,7 +191,7 @@ def pair_digests(design):
     return {name:hashlib.sha256(a.tobytes()).hexdigest() for name,a in batches.items()}
 
 
-def fit(cfg, protocol, cache, run, design):
+def fit(cfg, protocol, cache, run, design, routes=JD2):
     output = run / "fit.json"
     if output.exists():
         raise FileExistsError(f"Fit already frozen: {output}")
@@ -207,7 +207,7 @@ def fit(cfg, protocol, cache, run, design):
     y = torch.as_tensor(design["token_labels"][selected], device="cuda")
     metadata = {}
     train_parts = [protocol, cache / "tokens.json", Path(cfg["graph"]), Path(cfg["inventory"])]
-    for name,(jdconfig, directory, previous) in JD2.items():
+    for name,(jdconfig, directory, previous) in routes.items():
         bank = torch.as_tensor(embeddings(cache,name)[selected], device="cuda")
         dim = bank.shape[1]
         weights = cache / "weights" / name
@@ -297,7 +297,7 @@ def corpus_metrics(vectors, labels, means, readout, trained, paths, mode):
 
 
 @torch.inference_mode()
-def evaluate(cfg, cache, run, design):
+def evaluate(cfg, cache, run, design, routes=JD2):
     frozen = read_json(run / "fit.json")
     for item in frozen["training_inputs"]:
         check(item)
@@ -308,7 +308,9 @@ def evaluate(cfg, cache, run, design):
     labels = torch.as_tensor(design["token_labels"],device="cuda")
     readout_rows, natural, causal = [], [], []
     inputs = []
-    for name,(jdconfig,directory,previous) in JD2.items():
+    if set(frozen["models"]) != set(routes):
+        raise ValueError("Evaluation does not reference the same registered encoders")
+    for name,(jdconfig,directory,previous) in routes.items():
         z = torch.as_tensor(np.array(embeddings(cache,name)),device="cuda")
         stored = frozen["models"][name]
         dim = z.shape[1]
@@ -334,7 +336,7 @@ def evaluate(cfg, cache, run, design):
         calibration = {(r["family"],r["mode"]):r for r in prior["calibration"]}
         target = read_json(jdconfig)["threshold"]
         reference = {r["family"]:r for r in observe(panel,target,calibration) if r["mode"]=="crop"}
-        alpha = .05/(2*len(JD2)*len(panel)*len(INITIALIZATIONS)*len(stored["operators"]))
+        alpha = .05/(2*len(routes)*len(panel)*len(INITIALIZATIONS)*len(stored["operators"]))
         inputs.extend(directory/"test"/f for f in ("states.json","vectors.npz","encoding.json","provenance.json"))
         for entry in stored["operators"]:
             width, seed = entry["width"], entry["seed"]
@@ -385,6 +387,8 @@ if __name__ == "__main__":
     parser.add_argument("--config",type=Path,default=Path("configs/corpres_route_transfer_v1.json"))
     parser.add_argument("--cache",type=Path,required=True)
     parser.add_argument("--run",type=Path,required=True)
+    parser.add_argument("--wavlm-run",type=Path,help="Use the WavLM-only transfer registered in this JD2 run.")
+    parser.add_argument("--wavlm-cache",type=Path)
     args = parser.parse_args()
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
@@ -392,7 +396,13 @@ if __name__ == "__main__":
     torch.set_float32_matmul_precision("highest")
     config = read_json(args.config)
     design = prepare_design(config,args.cache)
+    routes = JD2
+    if args.wavlm_run is not None:
+        if args.wavlm_cache is None:
+            parser.error("--wavlm-cache is required with --wavlm-run")
+        layer = f'l{read_json(args.wavlm_run/"layer_selection.json")["layer"]}'
+        routes = {"wavlm": (args.wavlm_cache/"scoring_config.json", args.wavlm_cache/layer, args.wavlm_run/layer)}
     if args.phase=="fit":
-        fit(config,args.config,args.cache,args.run,design)
+        fit(config,args.config,args.cache,args.run,design,routes)
     else:
-        evaluate(config,args.cache,args.run,design)
+        evaluate(config,args.cache,args.run,design,routes)

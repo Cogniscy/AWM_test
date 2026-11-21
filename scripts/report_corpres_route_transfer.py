@@ -9,7 +9,7 @@ from research_common import artifact_inventory, save_json, sha256, utc_now
 
 
 NAMES = {"hubert": "HuBERT-Soft", "contentvec-l0": "ContentVec L0",
-         "contentvec-l12": "ContentVec L12", "wavjepa": "WavJEPA L12"}
+         "contentvec-l12": "ContentVec L12", "wavjepa": "WavJEPA L12", "wavlm": "WavLM Large"}
 
 
 def read(path):
@@ -27,7 +27,7 @@ def summary(run):
     jd2 = [r for r in rows(run/"tables/jd2.csv") if r["qualified"] == "True"]
     readouts = [r for r in rows(run/"tables/phoneme_readouts.csv") if r["fold"] == "test"]
     results = {}
-    for name in NAMES:
+    for name in dict.fromkeys(r["encoder"] for r in readouts):
         measures = [r for r in natural if r["encoder"]==name]
         head = [r for r in readouts if r["encoder"]==name]
         decoder = {field:statistics.mean(float(r[field]) for r in head) for field in ("accuracy", "macro_accuracy")}
@@ -85,8 +85,11 @@ def figures(run, data):
     modes = ("command","no_action","donor","true_target")
     categories = ("С командой","Без команды","Чужой вход той же метки","Настоящий целевой вектор")
     x = np.arange(3)
-    fig, axes = plt.subplots(1,4,figsize=(11,3.4),sharey=True,layout="constrained")
-    for ax,(name, label) in zip(axes,NAMES.items(),strict=True):
+    labels = {name:NAMES.get(name,name) for name in data}
+    fig, axes = plt.subplots(1,len(data),figsize=(11 if len(data)>1 else 7,3.4),
+                             squeeze=False,sharey=True,layout="constrained")
+    axes = axes[0]
+    for ax,(name, label) in zip(axes,labels.items(),strict=True):
         for mode,color,category in zip(modes,palette,categories,strict=True):
             y = [100*data[name]["corpres"][str(s)]["modes"][mode]["accuracy"] for s in (1,2,3)]
             ax.plot(x,y,"o-",color=color,label=category,ms=4)
@@ -97,9 +100,10 @@ def figures(run, data):
     save_figure(fig,run/"figures/corpres_phoneme_transfer")
 
     family_names = {"iu":"и→у","vz":"в→з","tn":"т→н","pk":"п→к"}
-    short = ("HuBERT","CV L0","CV L12","WavJEPA")
-    combinations = [(name,family,label) for (name,value),label in zip(data.items(),short,strict=True)
-                    for family in value["jd2"]]
+    short = {"hubert":"HuBERT","contentvec-l0":"CV L0","contentvec-l12":"CV L12","wavjepa":"WavJEPA","wavlm":"WavLM"}
+    combinations = [(name,family,short.get(name,name)) for name,value in data.items() for family in value["jd2"]]
+    if not combinations:
+        return
     fig,ax = plt.subplots(figsize=(10,3.8),layout="constrained")
     for i,(name,family,_) in enumerate(combinations):
         cell = data[name]["jd2"][family]

@@ -1,0 +1,16 @@
+{
+  "route_config": "configs/h4_hubert_routes_v1.json",
+  "repository": "microsoft/wavlm-large",
+  "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+  "checkpoint": "local-models/wavlm-large/pytorch_model.bin",
+  "checkpoint_sha256": "fdee460e529396ddb2f8c8e8ce0ad74cfb747b726bc6f612e666c7c1e1963c9d",
+  "release_files": {
+    "config.json": "a3d8fe831aaf63d725b54a8ac36f3549cd4365c5086774b2c89cabbc6f9e129d",
+    "preprocessor_config.json": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf"
+  },
+  "input_normalization": "official_per_clip_mean_variance_1e-7",
+  "transformers": "5.2.0",
+  "layers": [0, 8, 16, 24],
+  "batch": 12,
+  "corpres_batch": 24
+}
