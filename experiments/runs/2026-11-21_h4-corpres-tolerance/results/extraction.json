@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "Alexander": {
+      "utterances": 800,
+      "labeled": 8794,
+      "short": 4625,
+      "retained": 3960,
+      "unvoiced": 199,
+      "bad_formants": 10
+    },
+    "Galina": {
+      "utterances": 800,
+      "labeled": 17289,
+      "short": 10380,
+      "retained": 6714,
+      "unvoiced": 178,
+      "bad_formants": 17
+    },
+    "Maria": {
+      "utterances": 800,
+      "labeled": 9809,
+      "retained": 5538,
+      "bad_formants": 27,
+      "short": 4227,
+      "unvoiced": 17
+    },
+    "Mikhail": {
+      "utterances": 800,
+      "labeled": 15679,
+      "short": 9551,
+      "unvoiced": 325,
+      "retained": 5796,
+      "bad_formants": 7
+    },
+    "Petr": {
+      "utterances": 800,
+      "labeled": 8193,
+      "short": 3326,
+      "retained": 4547,
+      "unvoiced": 304,
+      "bad_formants": 16
+    },
+    "Victoria": {
+      "utterances": 800,
+      "labeled": 17348,
+      "short": 8685,
+      "retained": 8485,
+      "unvoiced": 145,
+      "bad_formants": 33
+    },
+    "Vladimir": {
+      "utterances": 800,
+      "labeled": 16827,
+      "short": 6015,
+      "unvoiced": 985,
+      "retained": 9787,
+      "bad_formants": 40
+    }
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jun 12 2025, 12:42:35) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pip": "24.3.1",
+      "praat-parselmouth": "0.4.6"
+    },
+    "captured_utc": "2026-11-21T12:16:09.777181+00:00",
+    "praat": "6.1.38"
+  }
+}

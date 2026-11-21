@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_h4-corpres-tolerance",
+  "created_utc": "2026-11-21T12:23:12.033647+00:00",
+  "kind": "acoustic_audit",
+  "status": "completed",
+  "code": {
+    "commit": "ea6b5809517eddb1db2dae1c180d4538d937cc14",
+    "extraction_commit": "11c761cd9a43dc2349a8fa900636ded19c229b19",
+    "analysis_commit": "e1e96fd3c413b839f4334b680c7456f6669de835",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jun 12 2025, 12:42:35) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pip": "24.3.1",
+      "praat-parselmouth": "0.4.6"
+    },
+    "captured_utc": "2026-11-21T12:16:09.777181+00:00",
+    "praat": "6.1.38"
+  },
+  "randomness": {
+    "seeds": [
+      261121,
+      261123
+    ],
+    "note": "Fixed corpus utterance subsampling and matched token pairing. JD2 panel and predictor outputs reused."
+  },
+  "data": [
+    {
+      "id": "configs/h4_f2_corpus_audit.json",
+      "sha256": "f9193528f2a7e0c24ba3c0a41e220d900af7ae3dae79dccb08490fb083353c9a"
+    },
+    {
+      "id": "local-data/corpres-b1-full/selection.json",
+      "sha256": "5e62670cb890214406272289dc322073ec8d8100e2db2bd7e81d13fa69fadbdd"
+    },
+    {
+      "id": "local-data/corpres-b1-full/prepared.json",
+      "sha256": "a50137683fb5b884e2b7f9b38d4471451cbc2e2b6c624d2a42b485a14e2e94d8"
+    },
+    {
+      "id": "local-data/h4-corpres-formants/measurements.csv",
+      "sha256": "916dd6bb60a08b1815a7f994029155a0c871214001b98242b0f78f65a3b8ce81"
+    },
+    {
+      "id": "local-data/h4-corpres-formants/inputs.json",
+      "sha256": "db6d3616466ba2d7491f91140a98449b94a0e8452b3407b348a8627a4b77e20f"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-f2-v2-test/results/states.json",
+      "sha256": "d587de2acec9a564a7ea1d3c0eb4f5e3c2e099ba004c0983bbaadf5d47a93f75"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-f2-v2-test/results/summary.json",
+      "sha256": "9bc4cc188a7440a494cda47de365db783ad837151810bd8c2dbdedad0152f96a"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv",
+      "sha256": "d10065b12d1fa7a0e238037d7bbf33b5ebacfe0ceda933e44e7a0186d857c109"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/true_contrasts.csv",
+      "sha256": "547ec80e64f9dca86a36099970eb98aa6e2cd2aab47c5d3a76745eaaacede233"
+    },
+    {
+      "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/acoustic_predictions.csv",
+      "sha256": "6f0a82daa8a488b942f4dc3a59a06db04eff7386ad9c784efdbcc451b767d647"
+    }
+  ],
+  "models": [],
+  "commands": [
+    "$toleranceConfig = 'configs/h4_f2_corpus_audit.json'",
+    "$toleranceCache = 'local-data/h4-corpres-formants'",
+    "$toleranceRun = 'experiments/runs/2026-11-21_h4-corpres-tolerance'",
+    "$env:PYTHONPATH = 'src'",
+    "uv --native-tls run --no-project --python 3.13 --with 'praat-parselmouth==0.4.6' --with 'numpy==2.5.5' python scripts/audit_h4_corpus_formants.py --config $toleranceConfig --output $toleranceCache",
+    "uv --native-tls run --no-project --python 3.13 --with 'praat-parselmouth==0.4.6' --with 'numpy==2.5.5' python scripts/analyze_h4_corpus_tolerance.py --config $toleranceConfig --cache $toleranceCache --run $toleranceRun",
+    "uv --native-tls run --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_corpus_tolerance.py --cache $toleranceCache --run $toleranceRun",
+    "$env:PYTHONPATH = 'scripts;src'",
+    "uv --native-tls run --no-project --python 3.13 --with 'numpy==2.5.5' python experiments/runs/2026-11-21_h4-corpres-tolerance/reproduce/verify.py --cache $toleranceCache --run $toleranceRun"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "ff26edb5bddc53cd6a07af7ee9fd522289e94e202c497008185772d95499a584",
+      "bytes": 1180,
+      "kind": "txt"
+    },
+    {
+      "path": "data.json",
+      "sha256": "0ca751f5d5106eda66b5ae05faa4f220c064ba76033878e65f7fe004b0f5dc04",
+      "bytes": 1614,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "1cc7829b3a70a60835a29467f06b14fd29e23cdd7b540ec5a441c5c9383b8854",
+      "bytes": 309,
+      "kind": "json"
+    },
+    {
+      "path": "figures/corpus_variation.pdf",
+      "sha256": "8aa98c2d3a095281bcb7427e4682727aa775637d43685ad0fb0962819a8e76a2",
+      "bytes": 46354,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/corpus_variation.svg",
+      "sha256": "a5b8a103a8a35a6718d6818eebe27b51647c93f8d720cf19e3b9a97a06ea1cd8",
+      "bytes": 145037,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/tolerance_sweep.pdf",
+      "sha256": "317bc4bfc2c4010a0692144c587cb8a78445255cff7d569dc01e87e514ede220",
+      "bytes": 19943,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/tolerance_sweep.svg",
+      "sha256": "c5f59fa3d08ee7f64118b9214aa1bfedae165ab23516ce65f92c3277350839b5",
+      "bytes": 45922,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "52ea425f83e6af99bdd793deb2f78e608e5e72eb0cfae00cb8a857dc2dfba505",
+      "bytes": 12877,
+      "kind": "md"
+    },
+    {
+      "path": "reproduce/verify.py",
+      "sha256": "54288515b67cba7aee04b7afb65ea04164ce218982bc54cc2a4b177cd1cfcf9b",
+      "bytes": 3888,
+      "kind": "source"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "fe32eb09a57ab2491b5377ad9303a89756eb131ad9b142810dc4d73d81471896",
+      "bytes": 222,
+      "kind": "json"
+    },
+    {
+      "path": "results/extraction.json",
+      "sha256": "5f317f40e79a2fbe7324af6783a9b7c2004568d7df72be14e328fd516b5f8a56",
+      "bytes": 1584,
+      "kind": "json"
+    },
+    {
+      "path": "results/sweep.json",
+      "sha256": "c44e1cd1aab933b07ad78d6bd1582b4595746c39aa9c77a71e204a9d20b1be6c",
+      "bytes": 109,
+      "kind": "json"
+    },
+    {
+      "path": "results/vtl.json",
+      "sha256": "7e6520f73ba252367a68df23b13bb077bdd67fb56c52c854e8994eb5230e47fc",
+      "bytes": 67,
+      "kind": "json"
+    },
+    {
+      "path": "tables/ceiling_stable_context.csv",
+      "sha256": "2f3e1c87ba6186181c2028caf15c2c24cfa9fe8a96b17b046bee4abc29b28510",
+      "bytes": 1103,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/central_frequencies.csv",
+      "sha256": "81f32bbcb89e904ff5e4632f5d424862f5cb81c5cd062571c0a9ebc15ce5329e",
+      "bytes": 9411,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/h4_tolerance_sweep.csv",
+      "sha256": "5c385bcfda06eb48519ab129b51d9a2e586663e9a35acba2702e6f51bf285952",
+      "bytes": 1776,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/normalization.csv",
+      "sha256": "50901b8e4771d4d6cb04bc712ab8979949995d638d66f48dc4e1c1c0ff5bc67f",
+      "bytes": 3702,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/token_pairs.csv",
+      "sha256": "70a48a9ced6a8125af5d9d3eedb4976ec9cc06747fade087df4f1d1192f7610e",
+      "bytes": 5732560,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/vtl_physical_covariation.csv",
+      "sha256": "c7e719dcc7fb3b3014cc135f02f6223bb7622b7b3ed248370094f352e76869fc",
+      "bytes": 70145,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/within_speaker.csv",
+      "sha256": "b17a6e7986d7e33098bb6a01dfc63a081971954d453e835ea4fe6be8dcc3688c",
+      "bytes": 34086,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "extract_recompute_verify",
+    "limitations": "Requires the retained WAV/B1 and JD2 archives, the indexed frozen prediction tables and Windows VTL runtime. No new model training."
+  }
+}

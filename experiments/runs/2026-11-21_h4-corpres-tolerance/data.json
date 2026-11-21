@@ -1,0 +1,42 @@
+[
+  {
+    "id": "configs/h4_f2_corpus_audit.json",
+    "sha256": "f9193528f2a7e0c24ba3c0a41e220d900af7ae3dae79dccb08490fb083353c9a"
+  },
+  {
+    "id": "local-data/corpres-b1-full/selection.json",
+    "sha256": "5e62670cb890214406272289dc322073ec8d8100e2db2bd7e81d13fa69fadbdd"
+  },
+  {
+    "id": "local-data/corpres-b1-full/prepared.json",
+    "sha256": "a50137683fb5b884e2b7f9b38d4471451cbc2e2b6c624d2a42b485a14e2e94d8"
+  },
+  {
+    "id": "local-data/h4-corpres-formants/measurements.csv",
+    "sha256": "916dd6bb60a08b1815a7f994029155a0c871214001b98242b0f78f65a3b8ce81"
+  },
+  {
+    "id": "local-data/h4-corpres-formants/inputs.json",
+    "sha256": "db6d3616466ba2d7491f91140a98449b94a0e8452b3407b348a8627a4b77e20f"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-test/results/states.json",
+    "sha256": "d587de2acec9a564a7ea1d3c0eb4f5e3c2e099ba004c0983bbaadf5d47a93f75"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-test/results/summary.json",
+    "sha256": "9bc4cc188a7440a494cda47de365db783ad837151810bd8c2dbdedad0152f96a"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv",
+    "sha256": "d10065b12d1fa7a0e238037d7bbf33b5ebacfe0ceda933e44e7a0186d857c109"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/true_contrasts.csv",
+    "sha256": "547ec80e64f9dca86a36099970eb98aa6e2cd2aab47c5d3a76745eaaacede233"
+  },
+  {
+    "id": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/acoustic_predictions.csv",
+    "sha256": "6f0a82daa8a488b942f4dc3a59a06db04eff7386ad9c784efdbcc451b767d647"
+  }
+]

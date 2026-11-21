@@ -1,0 +1,10 @@
+Из корня проекта. Для повторного расчёта подставить новые каталоги для кэша и результатов.
+$toleranceConfig = 'configs/h4_f2_corpus_audit.json'
+$toleranceCache = 'local-data/h4-corpres-formants'
+$toleranceRun = 'experiments/runs/2026-11-21_h4-corpres-tolerance'
+$env:PYTHONPATH = 'src'
+uv --native-tls run --no-project --python 3.13 --with 'praat-parselmouth==0.4.6' --with 'numpy==2.5.5' python scripts/audit_h4_corpus_formants.py --config $toleranceConfig --output $toleranceCache
+uv --native-tls run --no-project --python 3.13 --with 'praat-parselmouth==0.4.6' --with 'numpy==2.5.5' python scripts/analyze_h4_corpus_tolerance.py --config $toleranceConfig --cache $toleranceCache --run $toleranceRun
+uv --native-tls run --no-project --python 3.13 --with-requirements requirements-research.lock python scripts/plot_h4_corpus_tolerance.py --cache $toleranceCache --run $toleranceRun
+$env:PYTHONPATH = 'scripts;src'
+uv --native-tls run --no-project --python 3.13 --with 'numpy==2.5.5' python experiments/runs/2026-11-21_h4-corpres-tolerance/reproduce/verify.py --cache $toleranceCache --run $toleranceRun

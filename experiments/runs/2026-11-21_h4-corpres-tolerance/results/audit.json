@@ -1,0 +1,10 @@
+{
+  "corpus_tokens": 44827,
+  "hashed_corpus_pairs": 5554,
+  "corpus_token_pairs": {
+    "label_only": 22395,
+    "matched_context": 4487
+  },
+  "vtl_physical_pairs": 576,
+  "registered_conditional_models": 18
+}

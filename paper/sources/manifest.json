@@ -81,6 +81,60 @@
       "bytes": 164822,
       "retrieved_date": "2026-11-20",
       "analysis": "analysis/yanushevskaya2015russian.md"
+    },
+    {
+      "citation_key": "adank2004vowel",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15603155%20AND%20SRC%3AMED&resultType=core&format=json",
+      "file": "raw/adank2004vowel.json",
+      "sha256": "ffcc211faf6fcb6009ffe3a811f84ed7ec0e926d61f954de9a9b1b6ea826c65c",
+      "bytes": 4152,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/adank2004vowel.md"
+    },
+    {
+      "citation_key": "goudbeek2009emotion",
+      "url": "https://www.isca-archive.org/interspeech_2009/goudbeek09_interspeech.pdf",
+      "file": "raw/goudbeek2009emotion.pdf",
+      "sha256": "5a6d807c3b086c202ba04ed2acba7e43b4f4f8feb9302d38068030eaf7ac7555",
+      "bytes": 359433,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/goudbeek2009emotion.md"
+    },
+    {
+      "citation_key": "kewleyport1994discrimination",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A8120259%20AND%20SRC%3AMED&resultType=core&format=json",
+      "file": "raw/kewleyport1994discrimination.json",
+      "sha256": "62b69a78dfc014b910223ea059a8473e6073128fcc04dc3e8a8727b22404f586",
+      "bytes": 4269,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/kewleyport1994discrimination.md"
+    },
+    {
+      "citation_key": "kewleyport1995context",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A7759654%20AND%20SRC%3AMED&resultType=core&format=json",
+      "file": "raw/kewleyport1995context.json",
+      "sha256": "c33fe02a5a32f8ae601b6d93ededeafecbb43f3ad75a5fb994887b9977cebbf5",
+      "bytes": 4281,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/kewleyport1995context.md"
+    },
+    {
+      "citation_key": "padgett2005reduction",
+      "url": "https://www.coli.uni-saarland.de/andreeva/Courses/WS2023/Slavic/PadgettTabian.pdf",
+      "file": "raw/padgett2005reduction.pdf",
+      "sha256": "ca57967e1866d12a706fc1a30ff5a759eb6a438f29c8363436af6897b21c32c3",
+      "bytes": 412469,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/padgett2005reduction.md"
+    },
+    {
+      "citation_key": "traunmuller1981openness",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A7240581%20AND%20SRC%3AMED&resultType=core&format=json",
+      "file": "raw/traunmuller1981openness.json",
+      "sha256": "80b3c74e410417347fd2b1988711d40f94083f6496e72eed97cd49684fc350d0",
+      "bytes": 3695,
+      "retrieved_date": "2026-11-21",
+      "analysis": "analysis/traunmuller1981openness.md"
     }
   ]
 }

@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [Внутридикторский разброс F0/F1/F2 в CORPRES и диагностика допуска H4](runs/2026-11-21_h4-corpres-tolerance/README.md).
+
 - [Послойное считывание F2 из ContentVec на 1962 одинаковых звуках](runs/2026-11-21_contentvec-f2-layer-scan/README.md).
 
 - [Сравнение семи считывателей F2 на готовых векторах ContentVec L12](runs/2026-11-21_contentvec-f2-readout-comparison/README.md).
