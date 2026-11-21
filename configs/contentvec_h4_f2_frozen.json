@@ -1,0 +1,7 @@
+{
+  "weights": "local-data/contentvec-h4-f2/frozen_f2.npz",
+  "weights_sha256": "bfd22e16f758ab8b966bc84617719246c8744414e2c96529ca3cfc67e38fc909",
+  "fit_config": "configs/contentvec_h4_f2_fit.json",
+  "panel": "configs/contentvec_h4_qualification_panel.json",
+  "embeddings": "local-data/contentvec-h4-qualification/embeddings.npz"
+}
