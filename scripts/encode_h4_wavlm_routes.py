@@ -43,18 +43,31 @@ class WavLM:
             raise ValueError("Unexpected WavLM Large architecture")
 
     @torch.inference_mode()
-    def frames(self, source, verify=False):
+    def frames(self, source, verify=False, frontend_only=False):
         signal = source.to(self.device)
         variance, center = torch.var_mean(signal, dim=-1, correction=0, keepdim=True)
         values = (signal - center) / torch.sqrt(variance + 1e-7)
         if verify:
             reference = self.processor(source[:2].cpu().numpy(), sampling_rate=16000, return_tensors="pt")
             torch.testing.assert_close(values[:2], reference.input_values.cuda(), atol=4e-6, rtol=1e-5)
-        output = self.model(values, output_hidden_states=True)
+        if frontend_only:
+            if self.layers != [0] or not self.model.config.do_stable_layer_norm:
+                raise ValueError("Frontend shortcut applies only to the registered L0")
+            frontend = self.model.feature_extractor(values).transpose(1,2)
+            state, _ = self.model.feature_projection(frontend)
+            encoder = self.model.encoder
+            state = encoder.dropout(state + encoder.pos_conv_embed(state))
+            if verify:
+                full = self.model(values, output_hidden_states=True).hidden_states[0]
+                torch.testing.assert_close(state, full, atol=1e-6, rtol=1e-6)
+            outputs = (state,)
+        else:
+            output = self.model(values, output_hidden_states=True)
+            outputs = tuple(output.hidden_states[layer] for layer in self.layers)
         expected = (source.shape[-1] - self.field) // self.hop + 1
-        if output.last_hidden_state.shape != (len(source), expected, self.model.config.hidden_size):
+        if any(x.shape != (len(source), expected, self.model.config.hidden_size) for x in outputs):
             raise ValueError("WavLM frame grid changed")
-        return tuple(output.hidden_states[layer] for layer in self.layers)
+        return outputs
 
 
 def encode(model, batch, settings, verify=False):
@@ -95,9 +108,10 @@ def corpres(model, protocol, config, run, corpres_cache, chosen):
     else:
         blocks = []
         batch = config["corpres_batch"]
+        frontend_only = model.layers == [0]
         for start in range(0, len(bank), batch):
             samples = torch.from_numpy(bank[start:start+batch].copy())
-            frames, = model.frames(samples, verify=start == 0)
+            frames, = model.frames(samples, verify=start == 0, frontend_only=frontend_only)
             blocks.append(normalized(frames.mean(1)))
             if start % (batch * 100) == 0:
                 print("CORPRES WavLM", start, "/", len(bank), flush=True)
@@ -109,7 +123,7 @@ def corpres(model, protocol, config, run, corpres_cache, chosen):
         record = dict(tokens=len(bank), layer=model.layers[0], checkpoint_sha256=config["checkpoint_sha256"],
                       vectors={"wavlm": sha256(file)}, config_sha256=sha256(protocol),
                       selection_sha256=sha256(chosen), tokens_sha256=sha256(tokens),
-                      waveforms_sha256=sha256(source), environment=environment())
+                      waveforms_sha256=sha256(source), frontend_parity_checked=frontend_only, environment=environment())
         save_json(marker, record)
     save_json(run / "corpres-encoding.json", record)
 

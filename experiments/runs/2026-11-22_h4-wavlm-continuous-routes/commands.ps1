@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('acquire','development','freeze','held','corpres','figures','record')][string]$Phase,
+    [ValidateSet('acquire','development','freeze','held','corpres-encode','corpres','figures','record')][string]$Phase,
     [string]$CodeCommit = 'HEAD'
 )
 
@@ -77,8 +77,11 @@ if ($Phase -eq 'held') {
     }
     Invoke-WavLMStep @encode --phase matched --literature-layer 24
 }
-if ($Phase -eq 'corpres') {
+if ($Phase -in ('corpres-encode','corpres')) {
     Invoke-WavLMStep @encode --phase corpres
+}
+if ($Phase -eq 'corpres') {
+    $env:PYTHONPATH = 'scripts;src'
     $transfer = @('scripts/train_corpres_route_transfer.py','--cache',$natural,'--run',"$run/corpres",
                   '--wavlm-run',$run,'--wavlm-cache',$cache)
     Invoke-WavLMStep @transfer --phase fit

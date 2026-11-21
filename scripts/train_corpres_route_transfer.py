@@ -400,6 +400,9 @@ if __name__ == "__main__":
     if args.wavlm_run is not None:
         if args.wavlm_cache is None:
             parser.error("--wavlm-cache is required with --wavlm-run")
+        preceding = read_json(RUNS/"2026-11-21_corpres-route-transfer/fit.json")
+        if pair_digests(design) != preceding["pair_sha256"]:
+            raise ValueError("WavLM CORPRES pairs differ from the common benchmark")
         layer = f'l{read_json(args.wavlm_run/"layer_selection.json")["layer"]}'
         routes = {"wavlm": (args.wavlm_cache/"scoring_config.json", args.wavlm_cache/layer, args.wavlm_run/layer)}
     if args.phase=="fit":
