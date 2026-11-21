@@ -1,0 +1,4 @@
+$env:PYTHONPATH = 'scripts;src'
+$auditRun = 'experiments/runs/2026-11-21_h4-route-observability-audit'
+$auditCommit = git rev-parse HEAD
+.venv-awm/Scripts/python.exe scripts/audit_h4_route_observability.py --run $auditRun --commit $auditCommit
