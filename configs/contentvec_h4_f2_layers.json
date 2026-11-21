@@ -1,0 +1,16 @@
+{
+  "readout_config": "configs/contentvec_h4_f2_readouts.json",
+  "panels": ["old", "rep", "obs", "atlas", "cal"],
+  "flags": [[0, 0, 0], [0, 1, 0], [1, 1, 0]],
+  "noises_per_base": 2,
+  "expected_bases": 327,
+  "expected_states": 1962,
+  "layers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "checkpoint_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+  "batch": 12,
+  "extraction_threads": 4,
+  "ridge_id": "ridge-1e-2",
+  "mlp_id": "mlp-128-64",
+  "mlp_top_layers": 3,
+  "comparison_tolerance_hz": 15
+}
