@@ -1,0 +1,9 @@
+split,family,pairs,identical_prefix,identical_embeddings,maximum_l2
+cal,iu,44,0,0,0.5815127491950989
+cal,vz,44,0,0,0.4784969389438629
+cal,tn,44,44,44,0.0
+cal,pk,44,44,44,0.0
+test,iu,96,0,0,0.6016430258750916
+test,vz,96,0,0,0.5499846339225769
+test,tn,96,96,96,0.0
+test,pk,96,96,96,0.0
