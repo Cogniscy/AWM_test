@@ -1,0 +1,123 @@
+{
+  "HuBERT-Soft": {
+    "operators": 9,
+    "unidentifiable_effects": [
+      "pk",
+      "tn"
+    ],
+    "rejected_endpoints": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "rejected_effects": [
+      "command-32-17",
+      "command-32-42"
+    ],
+    "unresolved": []
+  },
+  "ContentVec L0": {
+    "operators": 9,
+    "unidentifiable_effects": [
+      "pk",
+      "tn"
+    ],
+    "rejected_endpoints": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "rejected_effects": [
+      "command-192-2026",
+      "command-32-17"
+    ],
+    "unresolved": []
+  },
+  "ContentVec L12": {
+    "operators": 9,
+    "unidentifiable_effects": [
+      "pk",
+      "tn"
+    ],
+    "rejected_endpoints": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "rejected_effects": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-96-42"
+    ],
+    "unresolved": []
+  },
+  "Speech-JEPA L12": {
+    "operators": 9,
+    "unidentifiable_effects": [
+      "pk",
+      "tn"
+    ],
+    "rejected_endpoints": [],
+    "rejected_effects": [],
+    "unresolved": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ]
+  },
+  "WavJEPA L12": {
+    "operators": 9,
+    "unidentifiable_effects": [
+      "pk",
+      "tn"
+    ],
+    "rejected_endpoints": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "rejected_effects": [
+      "command-192-17",
+      "command-192-2026",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "unresolved": []
+  }
+}

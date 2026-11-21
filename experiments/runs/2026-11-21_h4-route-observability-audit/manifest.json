@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-21_h4-route-observability-audit",
+  "created_utc": "2026-11-21T19:16:01.188543+00:00",
+  "kind": "observability_audit",
+  "status": "completed",
+  "code": {
+    "commit": "3d23c3f9a829cce5f4c6ff01c3fc08594cf42eba",
+    "dirty": false,
+    "source_files": {},
+    "repository": "https://github.com/Cogniscy/AWM_test"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "filelock": "4.2.4",
+      "fsspec": "2026.9.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0"
+    },
+    "captured_utc": "2026-11-21T19:16:01.259879+00:00"
+  },
+  "randomness": {
+    "seeds": [],
+    "note": "Deterministic audit of frozen recordings and outputs."
+  },
+  "data": [
+    {
+      "id": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/vectors.npz",
+      "sha256": "90c0f95acdad2a34a4a82754d123610fab8bded186fb1586e122e4736d09bc40"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/cal/encoding.json",
+      "sha256": "1fedaf98efbee6a0d5df4c1bea62919014d4e9ad823c85fb7d0237140d8618c9"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/cal/vectors.npz",
+      "sha256": "290aadf3624e03ecd7a1b742738ced1160a6ed0d9fa09d09a49deb48d940f713"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/cal/encoding.json",
+      "sha256": "ecf60c6b20f43dbd1368d0dca4497491c5d07b028079188e2ef827a4294bb149"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/cal/vectors.npz",
+      "sha256": "ce326fd32c101d0bb92fbc04910f46bbb119e8e3493593c6bc474bc67e0857e4"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/cal/encoding.json",
+      "sha256": "8d727fbde8f4ef21dfe90a6d5276342c5254611116e1297e22d8822374ffbf0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-routes/l12/cal/vectors.npz",
+      "sha256": "beab5a142e6cc87a62d5b1ac17aa62fb3defe4eb6591a0f5e1a2f6892e6fedb9"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-routes/l12/cal/encoding.json",
+      "sha256": "a94060dfdaf0a7fab55e8e4d4bf1e6f54cd71f6d640a037997c8dd186b34b623"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/vectors.npz",
+      "sha256": "81ab60b0593d9589c1c0f4ec9e9405abbc7889e338457075701fd63c39a36d96"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/cal/encoding.json",
+      "sha256": "9b000d3da0d2e6b730bbbef1b997b73cecc19d383d2cfde242bfec55741ee56a"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/vectors.npz",
+      "sha256": "ef2fa635ffddb3e993b1c907db0253536190512e67a98e2838c317767013a52c"
+    },
+    {
+      "id": "local-data/h4-hubert-routes/test/encoding.json",
+      "sha256": "0b3ddfe4d6f583ba54d212d2f867628d08e9ee7d30d8e6fa180108e09edc8ec7"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/vectors.npz",
+      "sha256": "a0a0d35c14e0ecc52b0a8deaa4a090d7783fc395b3935cc47bd393f515cc4416"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l0/test/encoding.json",
+      "sha256": "b2dd42131f9b8c35a034b3a4a53e93f5f66dc32f75c318f3ad3e7f5e8996319c"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/vectors.npz",
+      "sha256": "fbe6370e407de48c2ecac9bf02d8ee7657ab25be3b28c5be1246680caf1cb2bf"
+    },
+    {
+      "id": "local-data/h4-contentvec-routes-cuda/l12/test/encoding.json",
+      "sha256": "0298c0cb3a5d891fd87efdbe8acdf76eecb08318895a99a33e3f82bd2730cb2c"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-routes/l12/test/vectors.npz",
+      "sha256": "df69bdbb3f6a3b73062c562567e944000d2340858ab7821d70181a10e7fb7fdb"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-routes/l12/test/encoding.json",
+      "sha256": "0d25b64246906a10c95a0dc5507f571bc85d1a0443789daefb7cf36d441d876e"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/vectors.npz",
+      "sha256": "181fcd04385a2379272cc66a1cd1b2d5c04741e1dfe75e1d78ba17912c0caceb"
+    },
+    {
+      "id": "local-data/h4-wavjepa-routes/l12/test/encoding.json",
+      "sha256": "32e817f92d7cee593c50382bdd2dac0969393397fc50d988230f5ebc941a0c5e"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv",
+      "sha256": "cf1e8a8b2888bdffd502d1bdf533cc435a022131dae67bf7df7438dec51b66b0"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv",
+      "sha256": "ec4539d0328e1490dcb7ab2e1ca33d94649d134e8ad7a83974a4a318c302817e"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_margins.csv",
+      "sha256": "698c484bd8146e5514c92d19f3846ad58c2c8d0b6b14ed77ad1a26eb8a16b6a5"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv",
+      "sha256": "1cebebe31594be1bc68553abf3983e73ac50f85fd6ffd11f5a3308dd11c1a686"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv",
+      "sha256": "e73be4823452d5e39e33fe6eef80c82aca5f50aaf3e5c9c5d528ef79eb98d6ec"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_margins.csv",
+      "sha256": "cf70221a100391ea0f229d9e4c01f6d02d853df8b17335ada6fcd5204c4c0a93"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv",
+      "sha256": "d521dbff0b2a8f3e78a4fdce0627aa94728938bd3ced81f94e44b2b8ef52ba14"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv",
+      "sha256": "fcc8514077d79827582a966163f00c037b6a526f845f54879079cdb0eec12aa7"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_margins.csv",
+      "sha256": "46f15b389b3425517a415fa0cc249eb088706d9004d7f1698c6692580d49abf4"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv",
+      "sha256": "df09d0e7440854f44d0cbe8979f8d0bb35459ccfa078c9c0f1925c3a1547bc7b"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv",
+      "sha256": "0d4e82bd668334c98f9e1a4affc5773c48d4589de8490112f14a00d669c46080"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_margins.csv",
+      "sha256": "e8466430353e8524e28d2ec23459a104f69b95dcbbe09b89eb6716bb5f576f99"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv",
+      "sha256": "25ea929f81e010a14133d58cb99f327370c1d1dbea9f7b236a3c7cbca0e7366e"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv",
+      "sha256": "53450fd78768a456b8dba1b38872028a44dcfb4d4acc1620585bf6f860b6002a"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_margins.csv",
+      "sha256": "92eef04c53b2ae4be189466cbccf2b58096c2cf24e2a7e0ac0d872d041ee7bfe"
+    }
+  ],
+  "models": [],
+  "commands": [
+    "$env:PYTHONPATH = 'scripts;src'",
+    "$auditRun = 'experiments/runs/2026-11-21_h4-route-observability-audit'",
+    "$auditCommit = git rev-parse HEAD",
+    ".venv-awm/Scripts/python.exe scripts/audit_h4_route_observability.py --run $auditRun --commit $auditCommit",
+    "",
+    "$env:PYTHONPATH = 'src'",
+    "$plotRuntime = @('--native-tls', 'run', '--quiet', '--no-project', '--python', '3.13', '--with-requirements', 'requirements-research.lock', 'python')",
+    "uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-hubert-continuous-routes --unobservable tn pk --results-output paper/figures/h4_hubert_routes_results",
+    "uv @plotRuntime scripts/plot_h4_contentvec_routes.py --run experiments/runs/2026-11-21_h4-contentvec-continuous-routes --unobservable tn pk --results-output paper/figures/h4_contentvec_route_comparison",
+    "uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12 --unobservable tn pk --results-output paper/figures/h4_speech_jepa_routes_results",
+    "uv @plotRuntime scripts/plot_h4_hubert_routes.py --run experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12 --unobservable tn pk --results-output paper/figures/h4_wavjepa_routes_results"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "c969eaa9d789bee5f87148a3fa9a8ea5eaeb45dbef2f63a4faa505715b582f4d",
+      "bytes": 1205,
+      "kind": "txt"
+    },
+    {
+      "path": "decision.json",
+      "sha256": "a9cf3a19635351529703ed3ab382797327774af06c0d5b9fdb59a60ea48ba495",
+      "bytes": 2583,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1921905a05c17d9f752d36092116ea433741be7dd9e6c16e8a8e55888dd09e6c",
+      "bytes": 7852,
+      "kind": "md"
+    },
+    {
+      "path": "tables/corrected_effect_decisions.csv",
+      "sha256": "9b3ef1166c6656e0220874ddd19483ddd0f59bff7e9c2fc14c69a35b0f57137b",
+      "bytes": 10456,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/pre_action_embeddings.csv",
+      "sha256": "60f805fdbd305975d1c635997aa4ead5bc1d6022237f0a3dd8cbb8bd5eb62627",
+      "bytes": 2135,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/pre_action_waveforms.csv",
+      "sha256": "2088785149e394f1faa8c0e08b72d37c8bf10de151b9e5c825ba2c5dd17caa92",
+      "bytes": 207,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Checks exact input collapses on the fixed panel.",
+      "Partial observability above noise requires a separate qualification rule."
+    ]
+  }
+}

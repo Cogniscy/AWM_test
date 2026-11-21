@@ -1,0 +1,181 @@
+encoder,family,model,hits,n,original_decision,corrected_decision
+HuBERT-Soft,iu,command-32-17,46,48,support,support
+HuBERT-Soft,vz,command-32-17,5,48,reject,reject
+HuBERT-Soft,tn,command-32-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-32-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-32-42,47,48,support,support
+HuBERT-Soft,vz,command-32-42,3,48,reject,reject
+HuBERT-Soft,tn,command-32-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-32-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-32-2026,47,48,support,support
+HuBERT-Soft,vz,command-32-2026,24,48,open,open
+HuBERT-Soft,tn,command-32-2026,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-32-2026,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-96-17,44,48,support,support
+HuBERT-Soft,vz,command-96-17,23,48,open,open
+HuBERT-Soft,tn,command-96-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-96-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-96-42,44,48,support,support
+HuBERT-Soft,vz,command-96-42,33,48,open,open
+HuBERT-Soft,tn,command-96-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-96-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-96-2026,40,48,support,support
+HuBERT-Soft,vz,command-96-2026,18,48,open,open
+HuBERT-Soft,tn,command-96-2026,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-96-2026,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-192-17,29,48,open,open
+HuBERT-Soft,vz,command-192-17,35,48,open,open
+HuBERT-Soft,tn,command-192-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-192-17,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-192-42,39,48,support,support
+HuBERT-Soft,vz,command-192-42,36,48,open,open
+HuBERT-Soft,tn,command-192-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-192-42,0,48,reject,unidentifiable_input
+HuBERT-Soft,iu,command-192-2026,39,48,support,support
+HuBERT-Soft,vz,command-192-2026,35,48,open,open
+HuBERT-Soft,tn,command-192-2026,0,48,reject,unidentifiable_input
+HuBERT-Soft,pk,command-192-2026,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-32-17,48,48,support,support
+ContentVec L0,vz,command-32-17,10,48,reject,reject
+ContentVec L0,tn,command-32-17,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-32-17,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-32-42,48,48,support,support
+ContentVec L0,vz,command-32-42,48,48,support,support
+ContentVec L0,tn,command-32-42,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-32-42,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-32-2026,48,48,support,support
+ContentVec L0,vz,command-32-2026,48,48,support,support
+ContentVec L0,tn,command-32-2026,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-32-2026,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-96-17,48,48,support,support
+ContentVec L0,vz,command-96-17,48,48,support,support
+ContentVec L0,tn,command-96-17,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-96-17,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-96-42,48,48,support,support
+ContentVec L0,vz,command-96-42,48,48,support,support
+ContentVec L0,tn,command-96-42,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-96-42,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-96-2026,48,48,support,support
+ContentVec L0,vz,command-96-2026,47,48,support,support
+ContentVec L0,tn,command-96-2026,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-96-2026,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-192-17,48,48,support,support
+ContentVec L0,vz,command-192-17,23,48,open,open
+ContentVec L0,tn,command-192-17,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-192-17,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-192-42,48,48,support,support
+ContentVec L0,vz,command-192-42,48,48,support,support
+ContentVec L0,tn,command-192-42,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-192-42,0,48,reject,unidentifiable_input
+ContentVec L0,iu,command-192-2026,48,48,support,support
+ContentVec L0,vz,command-192-2026,10,48,reject,reject
+ContentVec L0,tn,command-192-2026,0,48,reject,unidentifiable_input
+ContentVec L0,pk,command-192-2026,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-32-17,4,48,reject,reject
+ContentVec L12,vz,command-32-17,25,48,open,open
+ContentVec L12,tn,command-32-17,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-32-17,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-32-42,18,48,open,open
+ContentVec L12,vz,command-32-42,33,48,open,open
+ContentVec L12,tn,command-32-42,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-32-42,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-32-2026,47,48,support,support
+ContentVec L12,vz,command-32-2026,31,48,open,open
+ContentVec L12,tn,command-32-2026,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-32-2026,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-96-17,26,48,open,open
+ContentVec L12,vz,command-96-17,33,48,open,open
+ContentVec L12,tn,command-96-17,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-96-17,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-96-42,8,48,reject,reject
+ContentVec L12,vz,command-96-42,36,48,open,open
+ContentVec L12,tn,command-96-42,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-96-42,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-96-2026,18,48,open,open
+ContentVec L12,vz,command-96-2026,27,48,open,open
+ContentVec L12,tn,command-96-2026,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-96-2026,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-192-17,4,48,reject,reject
+ContentVec L12,vz,command-192-17,33,48,open,open
+ContentVec L12,tn,command-192-17,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-192-17,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-192-42,1,48,reject,reject
+ContentVec L12,vz,command-192-42,34,48,open,open
+ContentVec L12,tn,command-192-42,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-192-42,0,48,reject,unidentifiable_input
+ContentVec L12,iu,command-192-2026,0,48,reject,reject
+ContentVec L12,vz,command-192-2026,33,48,open,open
+ContentVec L12,tn,command-192-2026,0,48,reject,unidentifiable_input
+ContentVec L12,pk,command-192-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-32-17,43,48,support,support
+Speech-JEPA L12,vz,command-32-17,12,48,open,open
+Speech-JEPA L12,tn,command-32-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-32-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-32-42,44,48,support,support
+Speech-JEPA L12,vz,command-32-42,17,48,open,open
+Speech-JEPA L12,tn,command-32-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-32-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-32-2026,44,48,support,support
+Speech-JEPA L12,vz,command-32-2026,15,48,open,open
+Speech-JEPA L12,tn,command-32-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-32-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-96-17,43,48,support,support
+Speech-JEPA L12,vz,command-96-17,14,48,open,open
+Speech-JEPA L12,tn,command-96-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-96-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-96-42,43,48,support,support
+Speech-JEPA L12,vz,command-96-42,17,48,open,open
+Speech-JEPA L12,tn,command-96-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-96-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-96-2026,43,48,support,support
+Speech-JEPA L12,vz,command-96-2026,17,48,open,open
+Speech-JEPA L12,tn,command-96-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-96-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-192-17,43,48,support,support
+Speech-JEPA L12,vz,command-192-17,22,48,open,open
+Speech-JEPA L12,tn,command-192-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-192-17,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-192-42,43,48,support,support
+Speech-JEPA L12,vz,command-192-42,19,48,open,open
+Speech-JEPA L12,tn,command-192-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-192-42,0,48,reject,unidentifiable_input
+Speech-JEPA L12,iu,command-192-2026,43,48,support,support
+Speech-JEPA L12,vz,command-192-2026,17,48,open,open
+Speech-JEPA L12,tn,command-192-2026,0,48,reject,unidentifiable_input
+Speech-JEPA L12,pk,command-192-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-32-17,33,48,open,open
+WavJEPA L12,vz,command-32-17,2,48,reject,reject
+WavJEPA L12,tn,command-32-17,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-32-17,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-32-42,0,48,reject,reject
+WavJEPA L12,vz,command-32-42,4,48,reject,reject
+WavJEPA L12,tn,command-32-42,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-32-42,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-32-2026,7,48,reject,reject
+WavJEPA L12,vz,command-32-2026,2,48,reject,reject
+WavJEPA L12,tn,command-32-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-32-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-96-17,29,48,open,open
+WavJEPA L12,vz,command-96-17,1,48,reject,reject
+WavJEPA L12,tn,command-96-17,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-96-17,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-96-42,36,48,open,open
+WavJEPA L12,vz,command-96-42,1,48,reject,reject
+WavJEPA L12,tn,command-96-42,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-96-42,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-96-2026,34,48,open,open
+WavJEPA L12,vz,command-96-2026,1,48,reject,reject
+WavJEPA L12,tn,command-96-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-96-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-192-17,34,48,open,open
+WavJEPA L12,vz,command-192-17,7,48,reject,reject
+WavJEPA L12,tn,command-192-17,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-192-17,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-192-42,30,48,open,open
+WavJEPA L12,vz,command-192-42,12,48,open,open
+WavJEPA L12,tn,command-192-42,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-192-42,0,48,reject,unidentifiable_input
+WavJEPA L12,iu,command-192-2026,29,48,open,open
+WavJEPA L12,vz,command-192-2026,5,48,reject,reject
+WavJEPA L12,tn,command-192-2026,0,48,reject,unidentifiable_input
+WavJEPA L12,pk,command-192-2026,0,48,reject,unidentifiable_input
