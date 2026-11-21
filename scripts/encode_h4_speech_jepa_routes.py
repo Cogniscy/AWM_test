@@ -80,25 +80,27 @@ def preflight(encoder, config, cfg, source, run):
     print("Verified Speech-JEPA frame grid", padded, flush=True)
 
 
-def main(args):
+def run_routes(args, encoder_factory, preflight_fn, encode_fn):
     config = read_json(args.config)
     cfg = read_json(ROOT / config["route_config"])
     transformers.utils.logging.disable_progress_bar()
     torch.set_num_threads(4)
     torch.backends.cudnn.allow_tf32 = False
     torch.set_float32_matmul_precision("highest")
-    model = SpeechJEPA(config)
+    model = encoder_factory(config)
     resolved = args.cache / "scoring_config.json"
     expected_cfg = dict(cfg, encoder=config["checkpoint"], encoder_sha256=config["checkpoint_sha256"])
+    if "input_normalization" in config:
+        expected_cfg["encoder_config_sha256"] = sha256(args.config)
     if args.phase == "preflight":
-        preflight(model, config, cfg, args.source / "train", args.run)
+        preflight_fn(model, config, cfg, args.source / "train", args.run)
         return
     if args.phase == "development":
         save_json(resolved, expected_cfg)
     elif read_json(resolved) != expected_cfg:
         raise ValueError("The resolved configuration changed after fitting")
     if args.phase == "matched":
-        matched(model, cfg, args.source / "test", args.run, config["layers"], encode=encode)
+        matched(model, cfg, args.source / "test", args.run, config["layers"], encode=encode_fn)
         return
     if args.phase == "test":
         freeze = read_json(args.run / "l12/results/frozen.json")
@@ -111,12 +113,16 @@ def main(args):
     expected = {r["id"].removeprefix(prefix): r["sha256"] for r in reference["data"] if r["id"].startswith(prefix)}
     splits = ("train", "cal", "late-a/cal") if args.phase == "development" else ("test", "late-a/test")
     for split in splits:
-        materialize(config, args.source, args.cache, split, model, cfg, resolved, expected, encode=encode)
+        materialize(config, args.source, args.cache, split, model, cfg, resolved, expected, encode=encode_fn)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def route_args(description):
+    parser = argparse.ArgumentParser(description=description)
     for item in ("config", "source", "source-manifest", "cache", "run"):
         parser.add_argument("--" + item, type=Path, required=True)
     parser.add_argument("--phase", choices=("preflight", "development", "test", "matched"), required=True)
-    main(parser.parse_args())
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run_routes(route_args(__doc__), SpeechJEPA, preflight, encode)

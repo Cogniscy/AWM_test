@@ -1,0 +1,23 @@
+{
+  "route_config": "configs/h4_hubert_routes_v1.json",
+  "repository": "labhamlet/wavjepa-base",
+  "revision": "6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+  "checkpoint": "local-models/wavjepa-base/model.safetensors",
+  "checkpoint_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0",
+  "release_files": {
+    "audio_extractor.py": "e835245f5767af1b52159d0a28244df3449a5533c8aa59caeef8d5c8a853a900",
+    "config.json": "5892fbd80edacbe8c744d85a6795729e82dae76dbe33b7c04838103919151d00",
+    "configuration_wavjepa.py": "2ab6f20485e0f2c507ea300fc3723f013ee4cd33912d01313a3d51c6b64f06cc",
+    "feature_extraction_wavjepa.py": "b7c4e924957f03fc272e3ea31d600afbb2715df7d8dead6e5456d75a9122cf6e",
+    "model.py": "084e697736ff40e083bbcd6d102156b7a6a491e92001f11ff100af369d88ed4e",
+    "modeling_wavjepa.py": "2cd40ab3b0cf1991fabf1384d084dd0bb8aa8ca069b17122eda2588e8d56d88f",
+    "pos_embed.py": "e1be3bd33db28b3243a03acc0e9bfa7c31186a96c27535a053db252dde1ac68a",
+    "preprocessor_config.json": "cc09b7d5db568bf0ec48b9118c9d2505060801abff69935cd2b126f5109c8ed0",
+    "types.py": "59079bd4f4b07977cf9953cd1af01560b2a4b0eee9f832219916d68ad9e513b3",
+    "utils.py": "0215596a3ec5226766a4cfe3ea87282e4904ce5014923e29859cd013eeb152f5"
+  },
+  "layers": [12],
+  "transformers": "5.2.0",
+  "input_normalization": "official_padded_mean_std_then_valid_attention",
+  "batch": 12
+}
