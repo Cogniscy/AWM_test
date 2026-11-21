@@ -57,7 +57,7 @@ def reference_poses(vtl, source, target, family, rng, fraction, require_closure)
     raise ValueError("No in-range basis with the registered closure")
 
 
-def stages_for(vtl, states, carrier, route, d):
+def stages_for(vtl, states, carrier, sequence, d):
     ramp, intro, transition, hold, final = (int(vtl.sr*d[k]) for k in
                                           ("ramp", "carrier", "transition", "hold", "final_hold"))
     q, g = carrier
@@ -66,7 +66,7 @@ def stages_for(vtl, states, carrier, route, d):
     start = [(0, q, muted), (ramp, q, g), (intro, q, g)]
     q0, g0 = states["0"]
     start += [(transition, q0, g0), (hold, q0, g0)]
-    for key, dur in zip(ROUTES[route][1:], (hold, final), strict=True):
+    for key, dur in zip(sequence[1:], (hold, final), strict=True):
         q, g = states[key]
         start += [(transition, q, g), (dur, q, g)]
     starts = [ramp+intro+transition, ramp+intro+hold+2*transition, ramp+intro+2*hold+3*transition]
@@ -74,7 +74,7 @@ def stages_for(vtl, states, carrier, route, d):
 
 
 def render_chunk(job):
-    name, split, part, seed, offset, count, cfg, targets, output = job
+    name, split, part, seed, offset, count, cfg, targets, output, routes = job
     route_cfg = cfg["families"][name]
     source, target = (targets[route_cfg[key]] for key in ("source", "target"))
     vtl = VocalTractLab(ROOT / cfg["audio_model"])
@@ -88,11 +88,11 @@ def render_chunk(job):
                                          cfg["perturbation_fraction"], name in ("pk", "tn"))
             basis = f"{split}-{name}-{i:03}"
             for noise in part["noise"]:
-                for route, states in ROUTES.items():
-                    stages, starts = stages_for(vtl, poses, carrier, route, cfg["durations_s"])
+                for route, states in routes.items():
+                    stages, starts = stages_for(vtl, poses, carrier, states, cfg["durations_s"])
                     x = render(vtl, noise, stages)
                     digest = hashlib.sha256(x.tobytes()).hexdigest()
-                    if i == offset and route in ("AB", "BA"):
+                    if i == offset and route in ("AB", "BA", "HA"):
                         if not np.array_equal(x, render(vtl, noise, stages)):
                             raise ValueError(f"VTL repeat differs for {basis}, {route}")
                     gen = f"{basis}-{noise}-{route}"
@@ -112,7 +112,7 @@ def render_chunk(job):
         vtl.close()
 
 
-def synthesize(config, split, output, workers):
+def synthesize(config, split, output, workers, routes=ROUTES):
     cfg = json.loads(config.read_bytes())
     targets = json.loads((ROOT / cfg["targets"]).read_bytes())
     part = cfg["splits"][split]
@@ -121,7 +121,7 @@ def synthesize(config, split, output, workers):
     for f, name in enumerate(cfg["families"]):
         for start in range(0, part["bases"], 6):
             seed = part["seed"]+1000*f+start
-            jobs.append((name, split, part, seed, start, min(6, part["bases"]-start), cfg, targets, output))
+            jobs.append((name, split, part, seed, start, min(6, part["bases"]-start), cfg, targets, output, routes))
     rows = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for chunk in pool.map(render_chunk, jobs):
@@ -138,5 +138,7 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=("train", "cal", "test"), required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--late-a", action="store_true", help="Render only hold-then-A, with the same bases and noise")
     args = parser.parse_args()
-    synthesize(args.config, args.split, args.output, args.workers)
+    synthesize(args.config, args.split, args.output, args.workers,
+               {"HA": ("0", "0", "A")} if args.late_a else ROUTES)
