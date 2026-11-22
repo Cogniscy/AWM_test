@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-mms-routes/l0/additive_shifts.npy",
+    "sha256": "36810fbdd662aab98c7f92286ce6e1c4f0b44235b1d30a5e39e2b09412433b1c"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "67dfc51120997abf2383af230b6cf3cfc962ee8c8fd3076232def862bd6d3d9a"
+}

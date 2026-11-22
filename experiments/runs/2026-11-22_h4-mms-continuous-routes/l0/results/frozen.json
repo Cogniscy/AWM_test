@@ -1,0 +1,441 @@
+{
+  "config_sha256": "67dfc51120997abf2383af230b6cf3cfc962ee8c8fd3076232def862bd6d3d9a",
+  "models": [
+    {
+      "id": "command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/command-32-17.pt",
+      "weights_sha256": "9f21b5156b55a9d6e7414d476e54f29e38c2ae3a5da11ad1ce3ac2e091f9c1e3",
+      "parameters": 68992
+    },
+    {
+      "id": "command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/command-32-42.pt",
+      "weights_sha256": "6b1eabed9527098b6580485a3cd94ea7452dcc940ab891787a830b0a19850842",
+      "parameters": 68992
+    },
+    {
+      "id": "command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/command-32-2026.pt",
+      "weights_sha256": "ca6980830556fb5c222c10059c9760c14bec729e293ed9ec6bb7b56c65016151",
+      "parameters": 68992
+    },
+    {
+      "id": "command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/command-96-17.pt",
+      "weights_sha256": "fdd0c1272085c7d30076d0c33b04ba3301eeb9428b27396a6d4b7d9de4bd8790",
+      "parameters": 217216
+    },
+    {
+      "id": "command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/command-96-42.pt",
+      "weights_sha256": "f5c77b80499ef49601b9f639f92116035068e4188c8024d72c4ad202833c25dc",
+      "parameters": 217216
+    },
+    {
+      "id": "command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/command-96-2026.pt",
+      "weights_sha256": "152d647fe870b8ab8d7e5a5d3906504ea8578d5044805c77f2e3d1c41c328eff",
+      "parameters": 217216
+    },
+    {
+      "id": "command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/command-192-17.pt",
+      "weights_sha256": "fdfd6fc16db24980d6b817ccc2baecce8b6c7a2168567ba4ef59b0eed927e077",
+      "parameters": 470272
+    },
+    {
+      "id": "command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/command-192-42.pt",
+      "weights_sha256": "40a00510c9ca2c61dd1d11876372d17d0e009bf5da1b148932a1ef9a6d765d3a",
+      "parameters": 470272
+    },
+    {
+      "id": "command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/command-192-2026.pt",
+      "weights_sha256": "37c5d51ef5e52ec738139dbfe2327acc32a6006a4267881ed06dfedbd2814176",
+      "parameters": 470272
+    },
+    {
+      "id": "no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-32-17.pt",
+      "weights_sha256": "edc1a26f127c1e26a85993f6eba686841672afda849bb649f0e7a77fe0f09df7",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-32-42.pt",
+      "weights_sha256": "b33f0cd0239cb6540c77f1a7e6b05f29a1a9cb265d0f466679c420a593c66512",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-32-2026.pt",
+      "weights_sha256": "d56abb9da51d30ec6aad41615583e305f5e637efe9cf359dd53425d24d7464c0",
+      "parameters": 68992
+    },
+    {
+      "id": "no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-96-17.pt",
+      "weights_sha256": "ddc0c1168131161cf573c41a978a44c33f521167d7f893c681e559ca7e4d96af",
+      "parameters": 217216
+    },
+    {
+      "id": "no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-96-42.pt",
+      "weights_sha256": "5a1450d5a4c51196a425ac2ff0535e2d78c7012d05edafcd7e5f65255f05af04",
+      "parameters": 217216
+    },
+    {
+      "id": "no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-96-2026.pt",
+      "weights_sha256": "677e32f996a523e1542378300cb1e2132d20b1850ab47687de17ac70a21e9946",
+      "parameters": 217216
+    },
+    {
+      "id": "no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-192-17.pt",
+      "weights_sha256": "e7f89a36be4cd536511c905ef17518dc242b79b2d4918a135574effe5ddfc64d",
+      "parameters": 470272
+    },
+    {
+      "id": "no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-192-42.pt",
+      "weights_sha256": "f482a2f230b87afcdad9b962f3b31b906e80d9160085d19699b23d45531acb23",
+      "parameters": 470272
+    },
+    {
+      "id": "no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/no_action-192-2026.pt",
+      "weights_sha256": "2ee6526a93fab7f712aae3b65fec44eaa6676f406e7ef5b2cc52ee0ecb0553ed",
+      "parameters": 470272
+    },
+    {
+      "id": "family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/family-32-17.pt",
+      "weights_sha256": "9e326cdce1350ea94e3374061af40c7fb28771991db3329bad3342116a3a36bd",
+      "parameters": 68992
+    },
+    {
+      "id": "family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/family-32-42.pt",
+      "weights_sha256": "1bdd4efaf39b8123f210f34f34ee9ebeb0bd67e6a388bf9e6e6401539a47e2c6",
+      "parameters": 68992
+    },
+    {
+      "id": "family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/family-32-2026.pt",
+      "weights_sha256": "f412d913d70f10af934d03882e4171ff4bdffafc325f86e8166f56a09fb6f611",
+      "parameters": 68992
+    },
+    {
+      "id": "family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/family-96-17.pt",
+      "weights_sha256": "707a6b5e98ac42ed9c140a9f5e9423fbfe02676a7d2474deada413381683c102",
+      "parameters": 217216
+    },
+    {
+      "id": "family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/family-96-42.pt",
+      "weights_sha256": "4e803408f1d6b33db22b4131c80630043c85adf26cb5abed99e7ab6b8b801b27",
+      "parameters": 217216
+    },
+    {
+      "id": "family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/family-96-2026.pt",
+      "weights_sha256": "bfb1b8f615365f8d09bc46a63c11a95ce1d056ba74529ffeba16177cb4c27623",
+      "parameters": 217216
+    },
+    {
+      "id": "family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-mms-routes/l0/weights/family-192-17.pt",
+      "weights_sha256": "246b319d43469ed2d1fb6af21b506b8290b53c2e2a3b527173b71e5cd47adaf1",
+      "parameters": 470272
+    },
+    {
+      "id": "family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-mms-routes/l0/weights/family-192-42.pt",
+      "weights_sha256": "304b7a48091abe265dd92f4ca9a7518a6ae5991e09ccf8856ea73e552daa2434",
+      "parameters": 470272
+    },
+    {
+      "id": "family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-mms-routes/l0/weights/family-192-2026.pt",
+      "weights_sha256": "ac80bc8b6b90c871934d66abe8f295494d60002ff450c15c14cf796ee3474ebf",
+      "parameters": 470272
+    }
+  ],
+  "calibration": [
+    {
+      "family": "iu",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.0743500366806984,
+      "repeat_p90": 0.0743500366806984,
+      "cross_order_p90": 0.025296632200479507,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.08061268925666809,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "iu",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.06288395822048187,
+      "repeat_p90": 0.06288395822048187,
+      "cross_order_p90": 0.09443608671426773,
+      "converges": 0,
+      "distinct": 22,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.06935626268386841,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.17308031022548676,
+      "repeat_p90": 0.17308031022548676,
+      "cross_order_p90": 0.13349398970603943,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.21807846426963806,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "vz",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.15524251759052277,
+      "repeat_p90": 0.15524251759052277,
+      "cross_order_p90": 0.13918060064315796,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.19650967419147491,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": -11.146209660485937,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.930714910297908,
+      "noise_p90": 2.1301341072537316,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.2622581124305725,
+      "repeat_p90": 0.2622581124305725,
+      "cross_order_p90": 0.01791069284081459,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.2879248559474945,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "tn",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.17470701038837433,
+      "repeat_p90": 0.17470701038837433,
+      "cross_order_p90": 0.04236852750182152,
+      "converges": 22,
+      "distinct": 22,
+      "joint": 22,
+      "endpoint_qualified": true,
+      "effect_tau": 0.18494483828544617,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 60.0309487678708,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 41.907231212127314,
+      "noise_p90": 1.8752981875472756,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "crop",
+      "n": 22,
+      "tau": 0.1687474548816681,
+      "repeat_p90": 0.1687474548816681,
+      "cross_order_p90": 0.0,
+      "converges": 22,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.18582969903945923,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    },
+    {
+      "family": "pk",
+      "mode": "context",
+      "n": 22,
+      "tau": 0.11941863596439362,
+      "repeat_p90": 0.11941863596439362,
+      "cross_order_p90": 0.12746372818946838,
+      "converges": 0,
+      "distinct": 0,
+      "joint": 0,
+      "endpoint_qualified": false,
+      "effect_tau": 0.13190583884716034,
+      "latent_effect_distinct": 22,
+      "effect_a_p50": 79.13270148760327,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.13270148760327,
+      "noise_p90": 1.1442822307894758,
+      "interaction_qualified": true
+    }
+  ],
+  "means": {
+    "path": "local-data/h4-mms-routes/l0/weights/means.npy",
+    "sha256": "538eabbecc034522d9c729690244aa25314c162d78b6047a150ea1fe5510e67a"
+  },
+  "inputs": [
+    {
+      "path": "local-data/h4-mms-routes/l0/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/train/vectors.npz",
+      "sha256": "bee0b515489d3ee14ac015c9decd7cadc8b983c7b988fb221acb52a3806436b3"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/train/encoding.json",
+      "sha256": "f13fcadd0beed0e7b5f05d12cbb2583abf4eb1a90f553c35bc6e32da565701e1"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/train/provenance.json",
+      "sha256": "52e02f1e4136fc61ec0811a337369e8565e5318bd6086b41a95f59a408eb1336"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/vectors.npz",
+      "sha256": "3a34649d3d8c33448720c8d88052b1517d1108d21a4eb7022fab26510a3dc625"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/encoding.json",
+      "sha256": "e3553cf168d2a0a0f3fa701649389dfc804db2a2af2f8f1c253976c32e16c7b9"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    }
+  ],
+  "train_atomic_pairs": 432
+}

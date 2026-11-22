@@ -1,0 +1,82 @@
+{
+  "inputs": [
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/vectors.npz",
+      "sha256": "3a34649d3d8c33448720c8d88052b1517d1108d21a4eb7022fab26510a3dc625"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/encoding.json",
+      "sha256": "e3553cf168d2a0a0f3fa701649389dfc804db2a2af2f8f1c253976c32e16c7b9"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/late-a/cal/vectors.npz",
+      "sha256": "4dbe108febc2dc6dfa2bacb8aefa181e4b8a076581fda954eb8372650ece15e2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/late-a/cal/encoding.json",
+      "sha256": "e9a924287d5d89e12e5d476aaffd0d7923041bd3e61aa40eb2f48a6412ca58ec"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/late-a/cal/provenance.json",
+      "sha256": "7a426af025cc13cfcce65cd6e14fd0aeecd7eb5b0d628e2ba5eb07bfac68074e"
+    }
+  ],
+  "families": [
+    {
+      "family": "iu",
+      "n": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "effect_tau": 0.08240967988967896,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "vz",
+      "n": 22,
+      "effect_a_p50": -11.054575895530867,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.679790050940291,
+      "noise_p90": 2.627736371520791,
+      "effect_tau": 0.21824689209461212,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "tn",
+      "n": 22,
+      "effect_a_p50": 61.85441426973756,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 39.96366035238244,
+      "noise_p90": 0.7386553998266142,
+      "effect_tau": 0.29595398902893066,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "pk",
+      "n": 22,
+      "effect_a_p50": 79.45861534156866,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.45861534156866,
+      "noise_p90": 1.8735370309878192,
+      "effect_tau": 0.1924525797367096,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    }
+  ]
+}
