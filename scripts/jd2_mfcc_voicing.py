@@ -245,8 +245,10 @@ def score_direction(vectors, shifts, donor, target, name, indices, view_name, i)
         lo, hi = None, None
     target_mean = truth.mean(axis=(0, 1))
     norm_product = np.linalg.norm(delta)*np.linalg.norm(target_mean)
+    target_noise_mse = float(((pair[:, 0, 1, :] - pair[:, 1, 1, :])**2).mean())
     result = dict(direction=name, view=view_name, n=len(truth), identity_mse=float(loss_before.mean()),
                   transfer_mse=float(loss_after.mean()), reverse_sign_mse=float(loss_reverse.mean()),
+                  target_noise_mse=target_noise_mse,
                   gain=ratio_gain(loss_before, loss_after), gain_lower_95=lo, gain_upper_95=hi,
                   improved_bases=int(np.sum(loss_after < loss_before)),
                   cosine_of_mean_shifts=float(delta @ target_mean / norm_product) if norm_product else None,
