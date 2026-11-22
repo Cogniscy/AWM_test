@@ -9,7 +9,7 @@ from research_common import artifact_inventory, save_json, sha256, utc_now
 
 
 NAMES = {"hubert": "HuBERT-Soft", "contentvec-l0": "ContentVec L0",
-         "contentvec-l12": "ContentVec L12", "wavjepa": "WavJEPA L12", "wavlm": "WavLM Large"}
+         "contentvec-l12": "ContentVec L12", "wavjepa": "WavJEPA L12", "wavlm": "WavLM Large", "mms": "MMS-300M"}
 
 
 def read(path):
@@ -100,7 +100,8 @@ def figures(run, data):
     save_figure(fig,run/"figures/corpres_phoneme_transfer")
 
     family_names = {"iu":"и→у","vz":"в→з","tn":"т→н","pk":"п→к"}
-    short = {"hubert":"HuBERT","contentvec-l0":"CV L0","contentvec-l12":"CV L12","wavjepa":"WavJEPA","wavlm":"WavLM"}
+    short = {"hubert":"HuBERT","contentvec-l0":"CV L0","contentvec-l12":"CV L12","wavjepa":"WavJEPA",
+             "wavlm":"WavLM","mms":"MMS"}
     combinations = [(name,family,short.get(name,name)) for name,value in data.items() for family in value["jd2"]]
     if not combinations:
         return

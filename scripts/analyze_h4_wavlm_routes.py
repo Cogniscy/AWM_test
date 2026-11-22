@@ -1,4 +1,4 @@
-"""Freeze WavLM layer selection, evaluate additive controls and audit C1/C2."""
+"""Freeze speech encoder layer selection and audit intervention test controls."""
 
 import argparse
 import math
@@ -29,6 +29,7 @@ def select(protocol, cache, run):
     scoring = cache / "scoring_config.json"
     threshold = read_json(scoring)["threshold"]
     rows, files = [], []
+    priorities = set(config.get("priority_families", ()))
     for layer in config["layers"]:
         folder = cache / f"l{layer}/cal"
         reference = observe(open_split(scoring, folder), threshold)
@@ -36,12 +37,17 @@ def select(protocol, cache, run):
         files.extend(stamp(folder / f) for f in ("states.json","vectors.npz","provenance.json","encoding.json"))
     def rank(layer):
         crop = [r for r in rows if r["layer"] == layer and r["mode"] == "crop"]
-        return sum(r["endpoint_qualified"] for r in crop), sum(r["joint"] for r in crop), layer
+        qualified = [r for r in crop if r["endpoint_qualified"]]
+        return sum(r["family"] in priorities for r in qualified), len(qualified), sum(r["joint"] for r in crop), layer
     choice = max(config["layers"], key=rank)
     write_rows(run / "tables/layer_screen.csv", rows)
-    save_json(run / "layer_selection.json", dict(layer=choice, config_sha256=sha256(protocol), calibration=files,
-              ranking=[dict(layer=v, qualified=rank(v)[0], joint=rank(v)[1]) for v in config["layers"]]))
-    print(f"Selected WavLM L{choice} using calibration only", flush=True)
+    ranking = [dict(layer=v, qualified=rank(v)[1], joint=rank(v)[2]) for v in config["layers"]]
+    if priorities:
+        for item in ranking:
+            item["priority_qualified"] = rank(item["layer"])[0]
+    save_json(run / "layer_selection.json", dict(layer=choice, config_sha256=sha256(protocol),
+                                                calibration=files, ranking=ranking))
+    print(f'Selected {config["repository"]} L{choice} using calibration only', flush=True)
 
 
 def freeze_additive(scoring, data, layer):
@@ -118,7 +124,7 @@ def true_intermediate(frozen, test, refs):
             continue
         weights = Path(info["path"])
         if sha256(weights) != info["weights_sha256"]:
-            raise ValueError("WavLM predictor weights changed")
+            raise ValueError("Predictor weights changed")
         width = int(info["width"])
         model = SharedPredictor(1024, 2*len(test)+1, width, depth=1).cuda().eval()
         model.load_state_dict(torch.load(weights, weights_only=True))
@@ -138,14 +144,14 @@ def true_intermediate(frozen, test, refs):
     return rows
 
 
-def transfer_intermediate(scoring, data, run, folder):
+def transfer_intermediate(scoring, data, run, folder, name):
     test = open_split(scoring,data/"test")
     decisions = table(folder/"tables/held_decisions.csv")
     refs = {r["family"]:dict(tau=float(r["tau"]),
                 qualified=any(d["family"]==r["family"] and d["metric"]=="endpoint" and d["qualified"]=="True"
                               for d in decisions))
             for r in table(folder/"tables/held_reference.csv") if r["mode"]=="crop"}
-    saved = read_json(run/"corpres/fit.json")["models"]["wavlm"]["operators"]
+    saved = read_json(run/"corpres/fit.json")["models"][name]["operators"]
     models = []
     for trial in saved:
         for mode, item in trial["jd2"].items():
@@ -155,7 +161,7 @@ def transfer_intermediate(scoring, data, run, folder):
     write_rows(run/"corpres/tables/true_intermediate.csv",rows)
 
 
-def audit(scoring, data, run, folder):
+def audit(scoring, data, run, folder, layer_comparisons):
     calibrated,test = (add_control(scoring,data,split) for split in ("cal","test"))
     visible, excluded = observable(calibrated,test)
     write_rows(run / "tables/observability.csv",visible)
@@ -200,7 +206,7 @@ def audit(scoring, data, run, folder):
                 losses = sum(other[k] and not v for k,v in own.items())
                 p = sum(math.comb(wins+losses,k) for k in range(wins,wins+losses+1))/2**(wins+losses)
                 comparisons.append(dict(metric=metric,family=family,model=model,control=mode,wins=wins,losses=losses,
-                                        p_adjusted=min(1.,p*9*4*2*4*2)))
+                                        p_adjusted=min(1.,p*9*4*2*4*layer_comparisons)))
     if comparisons:
         write_rows(run/"tables/paired_controls.csv",comparisons)
     rejected_c1 = {e["model"] for e in end if e["decision"]=="reject"}
@@ -215,23 +221,25 @@ def audit(scoring, data, run, folder):
 
 def record(protocol, cache, run, folder, commit, corpres_cache):
     cfg = read_json(protocol)
+    tag = cfg.get("name", "wavlm")
     selected = read_json(run/"layer_selection.json")
     used = [protocol,Path(cfg["route_config"]),cache/"scoring_config.json",AUDIT/"manifest.json",
             RUNS/"2026-11-21_h4-hubert-continuous-routes/manifest.json",
             CORPRES/"manifest.json",corpres_cache/"tokens.json",corpres_cache/"waveforms.npy",
-            corpres_cache/"wavlm.npy"]
+            corpres_cache/f"{tag}.npy"]
     checkpoint = Path(cfg["checkpoint"])
     used.extend(checkpoint.parent / name for name in cfg["release_files"])
     models = [dict(id=cfg["repository"], revision=cfg["revision"],weights_sha256=cfg["checkpoint_sha256"],
                    path=checkpoint.as_posix(),source=f'https://huggingface.co/{cfg["repository"]}/resolve/{cfg["revision"]}/{checkpoint.name}')]
-    for name in dict.fromkeys((folder.name,"l24")):
+    scored_layers = dict.fromkeys((folder.name,"l24")) if tag == "wavlm" else (folder.name,)
+    for name in scored_layers:
         data = cache / name
         used.extend(data/split/f for split in ("train","cal","test","late-a/cal","late-a/test")
                     for f in ("states.json","vectors.npz","provenance.json","encoding.json"))
         fit = read_json(run/name/"results/frozen.json")
         models.extend(dict(m, id=f'{name}-{m["id"]}', revision=commit) for m in fit["models"])
     corp = read_json(run/"corpres/fit.json")
-    natural = corp["models"]["wavlm"]
+    natural = corp["models"][tag]
     for trial in natural["readouts"]:
         models.append(dict(id=f'corpres-readout-{trial["seed"]}', revision=commit,
                            weights_sha256=trial["sha256"], path=trial["path"]))
@@ -252,7 +260,7 @@ def record(protocol, cache, run, folder, commit, corpres_cache):
              data=[dict(id=r["path"],sha256=r["sha256"]) for r in {r["path"]:r for r in inputs}.values()],models=models,
              commands=(run/"commands.ps1").read_text(encoding="utf-8").splitlines(),artifacts=artifact_inventory(run),
              reproducibility=dict(level="completed_stage_with_sources_and_exact_commands",cache=cache.as_posix(),
-                limitations=["Reuse of the previously benchmarked JD2 panel.", "Frozen WavLM layer and external operators."])))
+                limitations=["Reuse of the previously benchmarked JD2 panel.", "Frozen speech encoder and external operators."])))
 
 
 if __name__ == "__main__":
@@ -267,6 +275,8 @@ if __name__ == "__main__":
     if args.phase=="select":
         select(args.config,args.cache,args.run)
     else:
+        config = read_json(args.config)
+        name = config.get("name", "wavlm")
         chosen = read_json(args.run/"layer_selection.json")["layer"]
         layer = f'l{args.layer if args.layer is not None else chosen}'
         scoring = args.cache/"scoring_config.json"
@@ -274,8 +284,8 @@ if __name__ == "__main__":
             freeze_additive(scoring,args.cache/layer,args.run/layer)
         elif args.phase=="audit":
             overview = args.run if layer == f"l{chosen}" else args.run/"literature"
-            audit(scoring,args.cache/layer,overview,args.run/layer)
+            audit(scoring,args.cache/layer,overview,args.run/layer,layer_comparisons=2 if name == "wavlm" and chosen != 24 else 1)
         elif args.phase=="transfer-intermediate":
-            transfer_intermediate(scoring,args.cache/layer,args.run,args.run/layer)
+            transfer_intermediate(scoring,args.cache/layer,args.run,args.run/layer,name)
         else:
             record(args.config,args.cache,args.run,args.run/layer,args.commit,args.corpres_cache)

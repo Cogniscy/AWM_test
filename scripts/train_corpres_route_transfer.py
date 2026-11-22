@@ -387,8 +387,10 @@ if __name__ == "__main__":
     parser.add_argument("--config",type=Path,default=Path("configs/corpres_route_transfer_v1.json"))
     parser.add_argument("--cache",type=Path,required=True)
     parser.add_argument("--run",type=Path,required=True)
-    parser.add_argument("--wavlm-run",type=Path,help="Use the WavLM-only transfer registered in this JD2 run.")
-    parser.add_argument("--wavlm-cache",type=Path)
+    parser.add_argument("--ssl-run","--wavlm-run",dest="ssl_run",type=Path,
+                        help="Use only the encoder selected in this JD2 run.")
+    parser.add_argument("--ssl-cache","--wavlm-cache",dest="ssl_cache",type=Path)
+    parser.add_argument("--ssl-name",choices=("wavlm","mms"),default="wavlm")
     args = parser.parse_args()
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
@@ -397,14 +399,14 @@ if __name__ == "__main__":
     config = read_json(args.config)
     design = prepare_design(config,args.cache)
     routes = JD2
-    if args.wavlm_run is not None:
-        if args.wavlm_cache is None:
-            parser.error("--wavlm-cache is required with --wavlm-run")
+    if args.ssl_run is not None:
+        if args.ssl_cache is None:
+            parser.error("--ssl-cache is required with --ssl-run")
         preceding = read_json(RUNS/"2026-11-21_corpres-route-transfer/fit.json")
         if pair_digests(design) != preceding["pair_sha256"]:
-            raise ValueError("WavLM CORPRES pairs differ from the common benchmark")
-        layer = f'l{read_json(args.wavlm_run/"layer_selection.json")["layer"]}'
-        routes = {"wavlm": (args.wavlm_cache/"scoring_config.json", args.wavlm_cache/layer, args.wavlm_run/layer)}
+            raise ValueError("CORPRES pairs differ from the common benchmark")
+        layer = f'l{read_json(args.ssl_run/"layer_selection.json")["layer"]}'
+        routes = {args.ssl_name: (args.ssl_cache/"scoring_config.json", args.ssl_cache/layer, args.ssl_run/layer)}
     if args.phase=="fit":
         fit(config,args.config,args.cache,args.run,design,routes)
     else:

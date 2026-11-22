@@ -1,4 +1,4 @@
-"""Version-pinned WavLM Large encoding for JD2 and the matched CORPRES panel."""
+"""Version-pinned WavLM Large or MMS-300M encoding for JD2 and CORPRES."""
 
 import argparse
 from pathlib import Path
@@ -14,23 +14,29 @@ from research_common import environment, save_json, sha256
 from score_h4_hubert_routes import read_json
 
 
-class WavLM:
+class SpeechEncoder:
     def __init__(self, config, layers):
         checkpoint = Path(config["checkpoint"])
         files = {**config["release_files"], checkpoint.name: config["checkpoint_sha256"]}
         if any(sha256(checkpoint.parent / name) != digest for name, digest in files.items()):
-            raise ValueError("WavLM release differs from the pinned checkpoint")
+            raise ValueError("Encoder release differs from the pinned checkpoint")
         if transformers.__version__ != config["transformers"]:
             raise ValueError("Unexpected Transformers version")
         self.processor = transformers.Wav2Vec2FeatureExtractor.from_pretrained(
             checkpoint.parent, local_files_only=True)
         if not self.processor.do_normalize or self.processor.sampling_rate != 16000:
-            raise ValueError("Unexpected WavLM input processing")
-        model, loading = transformers.WavLMModel.from_pretrained(
+            raise ValueError("Unexpected speech encoder input processing")
+        name = config.get("name", "wavlm")
+        architecture = {"wavlm": transformers.WavLMModel, "mms": transformers.Wav2Vec2Model}[name]
+        model, loading = architecture.from_pretrained(
             checkpoint.parent, local_files_only=True, use_safetensors=False,
             weights_only=True, output_loading_info=True)
         if loading.get("missing_keys") or loading.get("mismatched_keys") or loading.get("error_msgs"):
-            raise ValueError(f"Incomplete WavLM encoder load: {loading}")
+            raise ValueError(f"Incomplete {name} encoder load: {loading}")
+        allowed_unused = {"project_hid.", "project_q.", "quantizer."} if name == "mms" else set()
+        unexpected = loading.get("unexpected_keys", ())
+        if any(not any(key.startswith(prefix) for prefix in allowed_unused) for key in unexpected):
+            raise ValueError(f"Unexpected weights outside the {name} encoder: {unexpected}")
         self.model = model.cuda().eval().requires_grad_(False)
         self.loading = {key: list(value) for key, value in loading.items() if value}
         self.layers = layers
@@ -40,7 +46,7 @@ class WavLM:
             self.field += (kernel - 1) * self.hop
             self.hop *= stride
         if (model.config.num_hidden_layers, model.config.hidden_size, self.hop, self.field) != (24, 1024, 320, 400):
-            raise ValueError("Unexpected WavLM Large architecture")
+            raise ValueError("Unexpected 24-layer speech encoder architecture")
 
     @torch.inference_mode()
     def frames(self, source, verify=False, frontend_only=False):
@@ -66,7 +72,7 @@ class WavLM:
             outputs = tuple(output.hidden_states[layer] for layer in self.layers)
         expected = (source.shape[-1] - self.field) // self.hop + 1
         if any(x.shape != (len(source), expected, self.model.config.hidden_size) for x in outputs):
-            raise ValueError("WavLM frame grid changed")
+            raise ValueError("Speech encoder frame grid changed")
         return outputs
 
 
@@ -84,7 +90,7 @@ def preflight(model, settings, source, run):
         waveform = resample(torch.from_numpy(samples), rate, 16000)
         outputs = model.frames(waveform, verify=True)
         if not all(torch.isfinite(layer).all() for layer in outputs):
-            raise ValueError("WavLM preflight returned invalid frames")
+            raise ValueError("Speech encoder preflight returned invalid frames")
         records[mode] = {"samples": waveform.shape[-1], "frames": outputs[0].shape[1]}
     save_json(run / "preflight.json", dict(grid=records, hop=model.hop, field=model.field,
                                          loading=model.loading, layers=model.layers,
@@ -98,13 +104,14 @@ def corpres(model, protocol, config, run, corpres_cache, chosen):
     if sha256(source) != panel["waveforms"]["sha256"] or sha256(tokens) != panel["tokens"]["sha256"]:
         raise ValueError("CORPRES panel differs from the shared benchmark")
     bank = np.load(source, mmap_mode="r")
-    marker = corpres_cache / "wavlm-encoding.json"
-    file = corpres_cache / "wavlm.npy"
+    name = config.get("name", "wavlm")
+    marker = corpres_cache / f"{name}-encoding.json"
+    file = corpres_cache / f"{name}.npy"
     if marker.exists():
         record = read_json(marker)
         if (record["config_sha256"] != sha256(protocol) or record["selection_sha256"] != sha256(chosen)
-                or record["vectors"]["wavlm"] != sha256(file)):
-            raise ValueError("Prior CORPRES WavLM embeddings differ")
+                or record["vectors"][name] != sha256(file)):
+            raise ValueError(f"Prior CORPRES {name} embeddings differ")
     else:
         blocks = []
         batch = config["corpres_batch"]
@@ -114,14 +121,14 @@ def corpres(model, protocol, config, run, corpres_cache, chosen):
             frames, = model.frames(samples, verify=start == 0, frontend_only=frontend_only)
             blocks.append(normalized(frames.mean(1)))
             if start % (batch * 100) == 0:
-                print("CORPRES WavLM", start, "/", len(bank), flush=True)
+                print("CORPRES", name, start, "/", len(bank), flush=True)
         values = np.concatenate(blocks)
         if (not np.isfinite(values).all() or values.shape != (len(bank), 1024)
                 or not np.allclose(np.linalg.norm(values, axis=1), 1., atol=1e-5)):
-            raise ValueError("Invalid WavLM CORPRES features")
+            raise ValueError(f"Invalid {name} CORPRES features")
         np.save(file, values, allow_pickle=False)
         record = dict(tokens=len(bank), layer=model.layers[0], checkpoint_sha256=config["checkpoint_sha256"],
-                      vectors={"wavlm": sha256(file)}, config_sha256=sha256(protocol),
+                      vectors={name: sha256(file)}, config_sha256=sha256(protocol),
                       selection_sha256=sha256(chosen), tokens_sha256=sha256(tokens),
                       waveforms_sha256=sha256(source), frontend_parity_checked=frontend_only, environment=environment())
         save_json(marker, record)
@@ -141,7 +148,7 @@ def run_phase(args):
     else:
         selection = read_json(frozen_selection)
         if selection["config_sha256"] != sha256(args.config) or read_json(resolved) != scoring:
-            raise ValueError("WavLM selection or scoring configuration changed")
+            raise ValueError("Layer selection or scoring configuration changed")
         layers = [selection["layer"]]
         if args.phase != "corpres" and args.literature_layer is not None and args.literature_layer not in layers:
             if args.literature_layer not in config["layers"]:
@@ -151,7 +158,7 @@ def run_phase(args):
     torch.backends.cudnn.enabled = False
     torch.set_float32_matmul_precision("highest")
     transformers.utils.logging.disable_progress_bar()
-    model = WavLM(config, layers)
+    model = SpeechEncoder(config, layers)
     if args.phase == "corpres":
         corpres(model, args.config, config, args.run, args.corpres_cache, frozen_selection)
         return
@@ -167,7 +174,7 @@ def run_phase(args):
             inputs = timing["inputs"] + selection["calibration"] + [shifts["shifts"]]
             if references["config_sha256"] != sha256(resolved) or any(
                     sha256(Path(row["path"])) != row["sha256"] for row in inputs):
-                raise ValueError("WavLM calibration was changed after freezing")
+                raise ValueError("Calibration was changed after freezing")
     else:
         preflight(model, settings, args.source, args.run)
     registered = read_json(args.source_manifest)
