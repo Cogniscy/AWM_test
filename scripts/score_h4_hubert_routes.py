@@ -59,7 +59,8 @@ def open_split(config, directory):
                           z={k: z[v] for k, v in by_route.items()},
                           acoustic={k: acoustic[v][..., names.index(family["metric"])] for k, v in by_route.items()})
         for i, j in zip(by_route["AB"].flat, by_route["BA"].flat, strict=True):
-            if records[i]["geom"][-1] != records[j]["geom"][-1]:
+            controls_name = "tract" if "tract" in records[i] else "geom"
+            if records[i][controls_name][-1] != records[j][controls_name][-1]:
                 raise ValueError("Terminal geometries differ across the two orders")
     return data
 
@@ -69,12 +70,18 @@ def verify_independence(cache, splits):
     noises = set()
     for split in splits:
         rows = read_json(cache / split / "states.json")
-        geometry = {(tuple(g["tract"]), tuple(g["glottis"])) for row in rows for g in row["geom"]}
+        geometry = {geometry_key for row in rows for geometry_key in geometry_keys(row)}
         noise = {r["noise"] for r in rows}
         if occupied & geometry or noises & noise:
             raise ValueError(f"Overlapping geometries or noise across data splits: {split}")
         occupied.update(geometry)
         noises.update(noise)
+
+
+def geometry_keys(row):
+    if "tract" in row:
+        return [tuple(sorted(controls.items())) for controls in row["tract"]]
+    return [(tuple(state["tract"]), tuple(state["glottis"])) for state in row["geom"]]
 
 
 def reference_profiles(directory):
@@ -87,10 +94,10 @@ def reference_profiles(directory):
             subset = [i for i,r in enumerate(records) if r["family"]==name and r["route"]==route]
             for stage, key in enumerate(ROUTES[route]):
                 data = values[subset,stage]
-                geom = [records[i]["geom"][stage] for i in subset]
+                geom = [records[i]["geom"][stage] for i in subset if "geom" in records[i]]
                 rows.append(dict(family=name, route=route, stage=stage, state=key, n=len(subset),
-                                 area_p50=float(np.median([g["min_area"] for g in geom])),
-                                 velum_p50=float(np.median([g["velum"] for g in geom])),
+                                 area_p50=float(np.median([g["min_area"] for g in geom])) if geom else "",
+                                 velum_p50=float(np.median([g["velum"] for g in geom])) if geom else "",
                                  **{label:float(np.median(data[:,j])) if np.isfinite(data[:,j]).all() else ""
                                     for j,label in enumerate(names)}))
     return rows

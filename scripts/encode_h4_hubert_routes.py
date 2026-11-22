@@ -49,13 +49,15 @@ def wave_data(directory, row, cfg, prefixes):
     wave = read_wav(path)
     signal = wave.samples[:, 0]
     t0, t1, t2 = row["starts"]
-    centers = [t0-.012 if row["family"] in ("tn", "pk") else t0+.145, t1+.145, t2+.30]
+    centers = cfg.get("centers_s", [t0-.012 if row["family"] in ("tn", "pk") else t0+.145, t1+.145, t2+.30])
     prefix = hashlib.sha256(signal[:round((t0+.18)*wave.sample_rate)].tobytes()).hexdigest()
     if prefixes.setdefault((row["basis"], row["noise"]), prefix) != prefix:
         raise ValueError(f"Initial trajectory depends on the requested command: {path}")
     windows = [centered(signal, wave.sample_rate, t, cfg["window_s"]) for t in centers]
+    readings = row.get("acoustic", row.get("geom"))
+    metric_centers = cfg.get("centers_s", (t0+.145, t1+.145, t2+.30))
     metrics = [acoustic(centered(signal, wave.sample_rate, c, cfg["acoustic_window_s"]),
-                        wave.sample_rate, g["f2"]) for c, g in zip((t0+.145, t1+.145, t2+.30), row["geom"], strict=True)]
+                        wave.sample_rate, g["f2"]) for c, g in zip(metric_centers, readings, strict=True)]
     return wave.sample_rate, signal, np.stack(windows), centers, metrics
 
 
