@@ -1,6 +1,7 @@
 """Generate a crossed [aCa] voicing panel in JD2 and test additive MFCC transfer."""
 
 import argparse
+import hashlib
 import json
 import wave
 import xml.etree.ElementTree as ET
@@ -20,6 +21,10 @@ WINDOWS = {"main": tuple(range(-45, 46, 10)), "closure": (-45, -35, -25),
            "release": (-15, -5, 5, 15), "after_release": (25, 35, 45),
            "matched_vowel": (80, 90, 100, 110, 120)}
 VIEWS = ("main", "main_c0", "closure", "release", "after_release", "matched_vowel")
+
+
+def config_digest(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def verify_vtl(cfg):
@@ -115,7 +120,7 @@ def synthesize(config, split, folder, workers):
         for result in pool.map(render_block, jobs):
             records.extend(result)
             print(split, len(records), "/", count*cfg["replicates"]*4, "WAV", flush=True)
-    save_json(folder / "waveforms.json", dict(config_sha256=sha256(config), records=records))
+    save_json(folder / "waveforms.json", dict(config_sha256=config_digest(config), records=records))
 
 
 class Mfcc:
@@ -161,7 +166,7 @@ class Mfcc:
 def collect(config, folder, split):
     cfg = json.loads(config.read_bytes())
     source = json.loads((folder / "waveforms.json").read_bytes())
-    if source["config_sha256"] != sha256(config):
+    if source["config_sha256"] != config_digest(config):
         raise ValueError("The WAV split was synthesized using another configuration")
     records = source["records"]
     rate = records[0]["sample_rate"]
@@ -213,7 +218,7 @@ def fit(config, cache):
     delta = (train[..., 1::2, :, :] - train[..., ::2, :, :]).mean(axis=(0, 1))
     if not np.array_equal(delta[:, VIEWS.index("matched_vowel")], np.zeros((2, 13))):
         raise ValueError("Pretreatment negative control differs")
-    save_json(cache / "frozen.json", dict(config_sha256=sha256(config),
+    save_json(cache / "frozen.json", dict(config_sha256=config_digest(config),
                                          train_manifest_sha256=sha256(cache / "train/waveforms.json"),
                                          train_wavs=len(records), donor_labels=[list(x[:2]) for x in PLACES],
                                          views=VIEWS, shift=delta.tolist()))
@@ -266,7 +271,7 @@ def evaluate(config, cache, run):
     frozen_path = cache / "frozen.json"
     frozen = json.loads(frozen_path.read_bytes())
     train_manifest_path = cache / "train/waveforms.json"
-    if frozen["config_sha256"] != sha256(config) or frozen["train_manifest_sha256"] != sha256(train_manifest_path):
+    if frozen["config_sha256"] != config_digest(config) or frozen["train_manifest_sha256"] != sha256(train_manifest_path):
         raise ValueError("The protocol or training records changed after freeze")
     train_records = json.loads(train_manifest_path.read_bytes())["records"]
     if any(a & b for a, b in zip(identities(train_records), identities(test_records), strict=True)):
