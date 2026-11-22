@@ -1,0 +1,69 @@
+{
+  "panel_config": "configs/jd2_mfcc_voicing_v1.json",
+  "panel_cache": "local-data/jd2-mfcc-voicing",
+  "cache": "local-data/jd2-ssl-voicing",
+  "sample_rate": 16000,
+  "batch_size": 16,
+  "pool_ms": 45,
+  "views": {
+    "main": {"length_ms": 140},
+    "context": {"length_ms": 280},
+    "matched_vowel": {"length_ms": 140, "center_ms": 95}
+  },
+  "models": {
+    "w2vbert": {
+      "name": "facebook/w2v-bert-2.0",
+      "repository": "facebook/w2v-bert-2.0",
+      "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+      "directory": "local-models/w2v-bert-2",
+      "weights": "model.safetensors",
+      "files": {
+        "model.safetensors": "eb890c9660ed6e3414b6812e27257b8ce5454365d5490d3ad581ea60b93be043",
+        "config.json": "f5572bd5998b68182e9c328a43127ed21fed687f6910497136b91a4e3b0e3675",
+        "preprocessor_config.json": "8e6281aad64f97e40534135a59dcc5d33571efae376f2a25adf5551951897ab4"
+      },
+      "layers": ["fbank", "L0", "L6", "L12", "L18", "L24"]
+    },
+    "pantagruel": {
+      "name": "Pantagruel Base 14K",
+      "repository": "PantagrueLLM/speech-base-14K",
+      "revision": "7e45da3d3002637a204f5282c8377e4a14fa2df1",
+      "directory": "local-models/pantagruel-14k",
+      "weights": "model.safetensors",
+      "files": {
+        "model.safetensors": "5dbcf213fe3788463d7943517104f440757db6d376ad1f2cafda3dde5e47dbc5",
+        "config.json": "401e157668ff824d463e1f5ce2c5e781401fba2964b647237ddf7339d8c13c2a",
+        "preprocessor_config.json": "6334d6e0c5f2084c9a99b85ddff243cbc79dbaa4aa790bcddf8c41c496fab6fb",
+        "modeling_pantagruel_uni.py": "b732a880737057ba41111b4b375e70036969451f80405c881207e1a18d577514",
+        "configuration_pantagruel_uni.py": "e1882b877b5305b153825f308ad6baba29bc1b208fc38d78f1448bcaece3d289",
+        "utils_pantagruel_uni.py": "5095213a4f525b7d42eb16693bf602629bf7584520c457f0e81ada246ce51f10"
+      },
+      "layers": ["L0", "L3", "L6", "L9", "L12"]
+    },
+    "cpc": {
+      "name": "CPC Libri-Light 60K",
+      "repository": "https://github.com/facebookresearch/CPC_audio.git",
+      "revision": "b98a1bdf1fe9ea219816db7a6c28115d404a3510",
+      "directory": "local-models/cpc-librilight-60k",
+      "weights": "60k_epoch4-d0f474de.pt",
+      "weight_url": "https://dl.fbaipublicfiles.com/librilight/CPC_checkpoints/60k_epoch4-d0f474de.pt",
+      "files": {
+        "60k_epoch4-d0f474de.pt": "d0f474de968c7243c20f43dee1626681618f2f150d3e638e82b79e22563b17f1"
+      },
+      "layers": ["conv", "LSTM"]
+    },
+    "wavlm": {
+      "name": "WavLM Large",
+      "repository": "microsoft/wavlm-large",
+      "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+      "directory": "local-models/wavlm-large",
+      "weights": "pytorch_model.bin",
+      "files": {
+        "pytorch_model.bin": "fdee460e529396ddb2f8c8e8ce0ad74cfb747b726bc6f612e666c7c1e1963c9d",
+        "config.json": "a3d8fe831aaf63d725b54a8ac36f3549cd4365c5086774b2c89cabbc6f9e129d",
+        "preprocessor_config.json": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf"
+      },
+      "layers": ["L0", "L6", "L12", "L18", "L24"]
+    }
+  }
+}

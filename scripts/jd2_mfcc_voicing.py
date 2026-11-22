@@ -228,8 +228,9 @@ def ratio_gain(before, after):
     return 1 - after.mean()/before.mean() if before.mean() else None
 
 
-def score_direction(vectors, shifts, donor, target, name, indices, view_name, i):
-    coefficients = slice(0, None) if view_name == "main_c0" else slice(1, None)
+def score_direction(vectors, shifts, donor, target, name, indices, view_name, i, coefficients=None):
+    if coefficients is None:
+        coefficients = slice(0, None) if view_name == "main_c0" else slice(1, None)
     pair = vectors[..., 2*target:2*target+2, i, coefficients]
     truth = pair[..., 1, :] - pair[..., 0, :]
     delta = shifts[donor, i, coefficients]
@@ -258,7 +259,7 @@ def score_direction(vectors, shifts, donor, target, name, indices, view_name, i)
              for basis, (before, after, reverse) in enumerate(zip(loss_before, loss_after, loss_reverse, strict=True))]
     weight_rows = [dict(direction=name, view=view_name, coefficient=coefficient,
                         donor_shift=float(d), test_target_shift=float(t))
-                   for coefficient, d, t in zip(np.arange(13)[coefficients], delta, target_mean, strict=True)]
+                   for coefficient, d, t in zip(np.arange(vectors.shape[-1])[coefficients], delta, target_mean, strict=True)]
     return result, pairs, weight_rows
 
 
