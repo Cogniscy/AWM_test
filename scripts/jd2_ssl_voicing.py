@@ -178,7 +178,7 @@ def encode(config, cfg, key, split, device):
                     center = (batch.shape[-1] - 1) / 2
                     offsets = (first + step * np.arange(states.shape[1]) - center) * 1000 / rate
                     select = np.flatnonzero(np.abs(offsets) <= cfg["pool_ms"])
-                    if not len(select) or valid is not None and not valid[:, select].all():
+                    if not len(select) or (valid is not None and not valid[:, select].all()):
                         raise ValueError(f"Invalid frame grid or padding in {key}/{view}/{layer}")
                     frame_info[f"{view}/{layer}"] = offsets[select].tolist()
                     chunks[layer].append(states[:, select].mean(dim=1).cpu().numpy())
@@ -190,6 +190,9 @@ def encode(config, cfg, key, split, device):
                     raise ValueError(f"Identical inputs produced different states in {key}/{layer}")
                 output[f"{view}/{layer}"] = vectors
             print(f"{key} {split} {view}: {len(batch)} WAV", flush=True)
+    for layer in model["layers"]:
+        if frame_info[f"main/{layer}"] != frame_info[f"context/{layer}"]:
+            raise ValueError(f"Different pooling centers across contexts in {key}/{layer}")
     stem = cache / f"{split}-{key}"
     cache.mkdir(parents=True, exist_ok=True)
     np.savez(stem.with_suffix(".npz"), **output)

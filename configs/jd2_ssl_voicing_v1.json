@@ -7,7 +7,7 @@
   "pool_ms": 45,
   "views": {
     "main": {"length_ms": 140},
-    "context": {"length_ms": 280},
+    "context": {"length_ms": 260},
     "matched_vowel": {"length_ms": 140, "center_ms": 95}
   },
   "models": {
