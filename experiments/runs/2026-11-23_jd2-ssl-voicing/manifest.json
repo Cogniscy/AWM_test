@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-23_jd2-ssl-voicing",
+  "kind": "contrast_transfer",
+  "status": "completed",
+  "created_utc": "2026-11-22T22:06:58.882036+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "0aa60450162181b4d447b73c2f3188835f619cca",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-22T22:06:59.092450+00:00"
+  },
+  "models": [
+    {
+      "name": "facebook/w2v-bert-2.0",
+      "revision": "da985ba0987f70aaeb84a80f2851cfac8c697a7b",
+      "repository": "facebook/w2v-bert-2.0",
+      "weights_sha256": "eb890c9660ed6e3414b6812e27257b8ce5454365d5490d3ad581ea60b93be043"
+    },
+    {
+      "name": "Pantagruel Base 14K",
+      "revision": "7e45da3d3002637a204f5282c8377e4a14fa2df1",
+      "repository": "PantagrueLLM/speech-base-14K",
+      "weights_sha256": "5dbcf213fe3788463d7943517104f440757db6d376ad1f2cafda3dde5e47dbc5"
+    },
+    {
+      "name": "CPC Libri-Light 60K",
+      "revision": "b98a1bdf1fe9ea219816db7a6c28115d404a3510",
+      "repository": "https://github.com/facebookresearch/CPC_audio.git",
+      "weights_sha256": "d0f474de968c7243c20f43dee1626681618f2f150d3e638e82b79e22563b17f1"
+    },
+    {
+      "name": "WavLM Large",
+      "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+      "repository": "microsoft/wavlm-large",
+      "weights_sha256": "fdee460e529396ddb2f8c8e8ce0ad74cfb747b726bc6f612e666c7c1e1963c9d"
+    }
+  ],
+  "data": [
+    {
+      "id": "configs/jd2_ssl_voicing_v1.json",
+      "sha256": "93b1ae81a5254ab2f5f6a2e064b1c7e2ef52bcb5050d91cd13706e054f2a438a"
+    },
+    {
+      "id": "configs/jd2_mfcc_voicing_v1.json",
+      "sha256": "e39832ee4f6ba2285de1fc9b0ff12be85cba3a9d5f7976eca7fd12f919ef7723"
+    },
+    {
+      "id": "local-data/jd2-mfcc-voicing/train/waveforms.json",
+      "sha256": "613b6d0a973336a53ebde4fb89641542fc7f522fe7ac6264ffd029f7c0640a89"
+    },
+    {
+      "id": "local-data/jd2-mfcc-voicing/test/waveforms.json",
+      "sha256": "b4a625e6d41dc23e2da87bbcf92822d3d8ad39a86eb4858e8dbaedb6bd323575"
+    },
+    {
+      "id": "experiments/runs/2026-11-22_jd2-mfcc-voicing/manifest.json",
+      "sha256": "e66737f85acc7925cbbdfde4f7dbb4425093d48b4501887402d617325ca7aa64"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      276101,
+      276201,
+      276901
+    ],
+    "note": "Same matched synthetic waveforms and paired bootstrap as MFCC; no stochastic fit."
+  },
+  "commands": [
+    "commands.ps1 -Phase download",
+    "commands.ps1 -Phase train",
+    "commands.ps1 -Phase test",
+    "commands.ps1 -Phase report",
+    "commands.ps1 -Phase record -Commit 0aa60450162181b4d447b73c2f3188835f619cca"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.ps1",
+      "sha256": "4c4f38316e5a2b89f5d0adc2b5417f30fdebbe7d6715c06fd66ef09a13f1d3b8",
+      "bytes": 3404,
+      "kind": "ps1"
+    },
+    {
+      "path": "figures/jd2_ssl_voicing.pdf",
+      "sha256": "39a3977efce6edda988e6475087be54415a95c2ff691ef5155b2b33e97efb4e9",
+      "bytes": 20737,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/jd2_ssl_voicing.svg",
+      "sha256": "f6fbded4e9d196020b4e82097abbcbb27205d3de6725fd65e1cd25bbc896c183",
+      "bytes": 93769,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "044d2adecfe3c7728ae5b3aacb449214c830c79d1df88943832d1b13d46bcebc",
+      "bytes": 12996,
+      "kind": "md"
+    },
+    {
+      "path": "results/frozen.json",
+      "sha256": "328326eb41f47ed1eb4effc7c01619c18eac9ad28c9eb99c76023b5fec68f988",
+      "bytes": 2387996,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "a94c24df39750c685a59716d9bb46be352a44b6bcd8a48bbd4c7ef53d24eb3ed",
+      "bytes": 35731,
+      "kind": "json"
+    },
+    {
+      "path": "tables/per_basis.csv",
+      "sha256": "842433a5bc78074e5c3a397a26ce5b977632ab18f98ffa68b183f50cf810036c",
+      "bytes": 1749211,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/transfer.csv",
+      "sha256": "dafd307d13c8b3c0a496a10f3e5d24d9faa516f8a1bb1e3ae49844222df17589",
+      "bytes": 47485,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "one synthetic speaker, one vowel, two places, one action",
+      "GPU arithmetic can differ slightly across hardware and torch builds"
+    ]
+  }
+}

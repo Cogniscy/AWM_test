@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-22T20:51:54.538836+00:00",
+  "built_utc": "2026-11-22T22:07:25.312608+00:00",
   "sources": {
     "figures/alternate_route_f2.pdf": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
     "figures/alternate_route_f2.svg": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
@@ -48,6 +48,8 @@
     "figures/jd2_initialization.svg": "5773918ddd934d0215154b253ddda1b76ac6bb64a12a15676edf11f2cd1ead7e",
     "figures/jd2_mfcc_voicing.pdf": "33e3d59dcb886a444b64c362e636a04805c10ee085f770b648003ca5e4fc4bd7",
     "figures/jd2_mfcc_voicing.svg": "acdf53e84df01e8a9a6feaaafb38fa1a3ea6986c5bd3a808a79831d28d00b03b",
+    "figures/jd2_ssl_voicing.pdf": "39a3977efce6edda988e6475087be54415a95c2ff691ef5155b2b33e97efb4e9",
+    "figures/jd2_ssl_voicing.svg": "f6fbded4e9d196020b4e82097abbcbb27205d3de6725fd65e1cd25bbc896c183",
     "figures/planned_pipeline.pdf": "57a8189e61c9d71562003b36cc4631333aa39175911090e5ae6dccaf728e821f",
     "figures/planned_pipeline.svg": "9bae6a752b62463a8e1cf0bd6fd5aa517d4bdb4450d637f4a0a22d85387af69e",
     "figures/strict_validation_capacity.pdf": "285a20295eb8eb76c10241b5fc79f5720cdf8339193fc697887a977aa2f40e46",
@@ -68,7 +70,7 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "cc839620bf9b52962d82db33f9ff5de29193e3221485447d059bab2968a74569",
+    "main.tex": "f7eee7e4067601191cf01c3753753f3fac4486b52bf36dbe168bf0040a1909ef",
     "references.bib": "55fb94ec1480a837190ab9aa6fa7f4ed30996a22c4c1a113b1dfec2d76dc5ac7",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/alternate_articulatory_synthesis.tex": "e056042ab1b1fb6e1bf29237d84806315c7966755e04ee61f40ea445277a6377",
@@ -87,6 +89,7 @@
     "sections/hubert_hidden.tex": "2ce135db02980d472d8443cd00a4164324bea82931e3fdfad3926dd9172a01eb",
     "sections/introduction.tex": "64b9b3b25bd2ca4c479dc3a13eef281c4305243aee5202b4254743baaf3faa29",
     "sections/jd2_mfcc_voicing.tex": "5549f5ce0e313ac96a15147a2eece5a7fc5b68bbea31eba57d1f78342738c806",
+    "sections/jd2_ssl_voicing.tex": "296cec76e1ace446b91ded9782a3f391da0ed760e70f5d36f20cb6ba9305f2e7",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
     "sections/mms_articulatory_routes.tex": "e2994f20c3d1d4c4f6de4798575b926b8a064e3de7f23693697d27134293da48",
     "sections/research_protocol.tex": "28fea04b1f333738be6f9454a8418f550eae021befcb0f4c6276db5120cb9135",
@@ -105,7 +108,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "1a02f4cc1dbc02054fb4da9f4c5c085050bb93657595607b3c3f386be933c3ec",
+  "pdf_sha256": "48d62234ebbdca79971fba3233ef108b9233bed347e1aed6e547d0fe1abc6652",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
