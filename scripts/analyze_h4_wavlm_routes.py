@@ -10,7 +10,7 @@ import torch
 from audit_h4_route_observability import table
 from phoneme_embeddings.compositional import SharedPredictor
 from research_common import artifact_inventory, environment, save_json, sha256, utc_now
-from score_h4_hubert_routes import binomial_upper, ids, l2, observe, open_split, read_json, step, train_dataset, write_rows
+from score_h4_hubert_routes import binomial_upper, ids, l2, observe, open_split, read_json, step, train_dataset, true_intermediate, write_rows
 from summarize_h4_contentvec_routes import paired_hits
 from timing_matched import add_control
 
@@ -114,34 +114,6 @@ def additive(shifts, test, reference, effect_ref, excluded, alpha):
                                 end_l2_p50=float(np.median(np.maximum(ab,ba)))))
             outcomes[family,metric] = dict(zip(data["bases"],success,strict=True))
     return results,outcomes
-
-
-@torch.inference_mode()
-def true_intermediate(frozen, test, refs):
-    rows = []
-    for info in frozen["models"]:
-        if info["mode"] != "command":
-            continue
-        weights = Path(info["path"])
-        if sha256(weights) != info["weights_sha256"]:
-            raise ValueError("Predictor weights changed")
-        width = int(info["width"])
-        model = SharedPredictor(1024, 2*len(test)+1, width, depth=1).cuda().eval()
-        model.load_state_dict(torch.load(weights, weights_only=True))
-        for i,(family,panel) in enumerate(test.items()):
-            ref = refs[family]
-            a,b = ids(i)
-            errors, predictions = [], []
-            for route, action in (("AB",b),("BA",a)):
-                z = panel["z"][route][...,0,:,:]
-                intermediate = torch.as_tensor(z[...,1,:].reshape(-1,1024),device="cuda")
-                answer = step(model,intermediate,action).cpu().numpy().reshape(z[...,2,:].shape)
-                predictions.append(answer)
-                errors.append(l2(answer,z[...,2,:]))
-            maximum = np.maximum.reduce((*errors,l2(*predictions)))
-            rows.append(dict(model=info["id"],family=family,qualified=ref["qualified"],n=len(maximum),
-                             hits=int((maximum<=ref["tau"]).all(1).sum()),l2_p50=float(np.median(maximum))))
-    return rows
 
 
 def transfer_intermediate(scoring, data, run, folder, name):

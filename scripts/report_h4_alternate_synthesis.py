@@ -11,7 +11,7 @@ import numpy as np
 import parselmouth
 
 from research_common import ROOT, artifact_inventory, environment, save_json, sha256, utc_now
-from score_h4_hubert_routes import observe, open_split, write_rows
+from score_h4_hubert_routes import l2, observe, open_split, train_dataset, true_intermediate, write_rows
 from synthesize_h4_praat_routes import ROUTES, acoustic_readings, summarize
 
 LOCAL = ROOT / "local-data"
@@ -20,14 +20,14 @@ PRAAT = ROOT / "configs/h4_praat_routes_v1.json"
 JASS = ROOT / "configs/h4_artisynth_routes_v1.json"
 
 
-def acoustic_summary(path):
+def qualified_acoustics(path):
     with path.open(encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     groups = {}
     for row in rows:
         groups.setdefault(row["basis"], []).append(row["qualified"] == "True")
-    return dict(repeats_pass=sum(sum(v) for v in groups.values()), repeats=len(rows),
-                bases_pass=sum(all(v) for v in groups.values()), bases=len(groups))
+    return groups, dict(repeats_pass=sum(sum(v) for v in groups.values()), repeats=len(rows),
+                        bases_pass=sum(all(v) for v in groups.values()), bases=len(groups))
 
 
 def probes(run, cfg):
@@ -40,7 +40,7 @@ def probes(run, cfg):
             writer.setparams((1, 2, 10000, 0, "NONE", None))
             writer.writeframes(pcm.tobytes())
 
-    summary, endpoint_rows, wavs = {}, [], []
+    summary, endpoint_rows = {}, []
     for name, folder in (("CASY", tada), ("JASS Webster", LOCAL / "h4-artisynth-routes/webster"),
                          ("JASS Kelly–Lochbaum", LOCAL / "h4-artisynth-routes/kelly")):
         records = []
@@ -56,7 +56,6 @@ def probes(run, cfg):
                 endpoint_rows.append(dict(engine=name, route=route, stage=stage, time_s=center,
                                           **measurement, rms=float(np.sqrt(np.mean(crop**2)))))
             records.append(dict(basis=name, noise=0, route=route, acoustic=acoustics, tract=[None]))
-            wavs.append(wav)
         summary[name] = summarize(records, cfg["screen"])[0]
 
     metrics_dir = run / "tables"
@@ -68,9 +67,8 @@ def probes(run, cfg):
         sound = parselmouth.Sound(str(wav))
         examples.append(dict(name=f"a {name}", sample_rate=int(sound.sampling_frequency),
                              samples=sound.n_samples, duration_s=sound.duration, sha256=sha256(wav)))
-        wavs.append(wav)
     write_rows(metrics_dir / "tubetalker_demo_files.csv", examples)
-    return summary, endpoint_rows, wavs
+    return summary, endpoint_rows
 
 
 def plot(rows, run):
@@ -97,11 +95,35 @@ def plot(rows, run):
     plt.close(fig)
 
 
+def jass_diagnostics(run, jass):
+    cache = LOCAL / "h4-artisynth-panel"
+    held = open_split(JASS, cache / "test")
+    panel = held["iu"]
+    frozen = json.loads((jass / "results/frozen.json").read_bytes())
+    tau = next(item["tau"] for item in frozen["calibration"] if item["mode"] == "crop")
+    z = {route: value[..., 0, :, :] for route, value in panel["z"].items()}
+    ends = {route: value[..., 2, :] for route, value in z.items()}
+    true_geometry = ((l2(ends["AB"], ends["BA"]) <= tau)
+                     & (np.minimum(l2(ends["AB"], ends["AH"]), l2(ends["BA"], ends["BH"])) > tau)).all(axis=1)
+    acoustic, _ = qualified_acoustics(cache / "test/acoustic.csv")
+    common_gate = np.array([all(acoustic[basis]) for basis in panel["bases"]]) & true_geometry
+    train_x, train_y, ids, *_ = (value.cpu().numpy() for value in train_dataset(open_split(JASS, cache / "train")))
+    shifts = [(train_y[ids == i] - train_x[ids == i]).mean(0, dtype=np.float64) for i in (0, 1)]
+    pred = z["HH"][..., 0, :] + shifts[0] + shifts[1]
+    pred /= np.maximum(np.linalg.norm(pred, axis=-1, keepdims=True), 1e-12)
+    additive_l2 = np.maximum(l2(pred, ends["AB"]), l2(pred, ends["BA"]))
+    write_rows(run / "tables/jass_hubert_true_intermediate.csv",
+               true_intermediate(frozen, held, {"iu": {"tau": tau, "qualified": bool(true_geometry.mean() >= .75)}}))
+    return dict(n=len(common_gate), passes_both=int(common_gate.sum()),
+                additive_hits=int((additive_l2 <= tau).all(axis=1).sum()),
+                additive_end_l2_p50=float(np.median(additive_l2)))
+
+
 def report(run):
     tables = run / "tables"
     tables.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(PRAAT.read_bytes())
-    pilot, windows, _ = probes(run, cfg)
+    pilot, windows = probes(run, cfg)
     plot(windows, run)
     sources = {
         "praat_initial_cal": LOCAL / "h4-praat-routes/cal/acoustic.csv",
@@ -112,7 +134,7 @@ def report(run):
     stat = {}
     for key, source in sources.items():
         if source.is_file():
-            stat[key] = acoustic_summary(source)
+            _, stat[key] = qualified_acoustics(source)
             shutil.copyfile(source, tables / f"{key}.csv")
     praat = open_split(PRAAT, LOCAL / "h4-praat-routes-v1/cal")
     write_rows(tables / "praat_hubert_calibration.csv", observe(praat, cfg["threshold"]))
@@ -125,7 +147,8 @@ def report(run):
             destination = run / "results" / f"jass_hubert_{filename}"
             destination.parent.mkdir(exist_ok=True)
             shutil.copyfile(source, destination)
-    save_json(run / "results/summary.json", dict(acoustic=stat, single_basis=pilot))
+    diagnostics = jass_diagnostics(run, jass)
+    save_json(run / "results/summary.json", dict(acoustic=stat, single_basis=pilot, jass_diagnostics=diagnostics))
 
 
 def record(run, commit):
@@ -143,7 +166,9 @@ def record(run, commit):
             if path.is_file():
                 data.append(dict(id=path.relative_to(ROOT).as_posix(), sha256=sha256(path)))
     for route in ROUTES:
-        paths = sorted((LOCAL / "h4-tada-routes-v1" / route).glob("*.csv"))
+        casy = LOCAL / "h4-tada-routes-v1" / route
+        paths = [*sorted(casy.glob("*.csv")), casy / f"{route}.wav",
+                 *(LOCAL / f"h4-artisynth-routes/{solver}/{route}.wav" for solver in ("kelly", "webster"))]
         data.extend(dict(id=p.relative_to(ROOT).as_posix(), sha256=sha256(p)) for p in paths)
     cfg = json.loads(JASS.read_bytes())
     save_json(run / "manifest.json", dict(schema_version=1, run_id=run.name, status="completed",

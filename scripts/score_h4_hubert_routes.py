@@ -273,6 +273,35 @@ def score_rows(model, fi, panel, mean, mode, family, tau, hold):
                        effect_a_error=float(branch_a_error[k]), effect_a_after_b_error=float(branch_b_error[k]))
 
 
+@torch.inference_mode()
+def true_intermediate(frozen, test, refs):
+    rows = []
+    for info in frozen["models"]:
+        if info["mode"] != "command":
+            continue
+        weights = Path(info["path"])
+        if sha256(weights) != info["weights_sha256"]:
+            raise ValueError("Predictor weights changed")
+        width = int(info["width"])
+        dimension = next(iter(test.values()))["z"]["AB"].shape[-1]
+        model = SharedPredictor(dimension, 2*len(test)+1, width, depth=1).cuda().eval()
+        model.load_state_dict(torch.load(weights, weights_only=True))
+        for i,(family,panel) in enumerate(test.items()):
+            ref = refs[family]
+            a,b = ids(i)
+            errors, predictions = [], []
+            for route, action in (("AB",b),("BA",a)):
+                z = panel["z"][route][...,0,:,:]
+                intermediate = torch.as_tensor(z[...,1,:].reshape(-1,dimension),device="cuda")
+                answer = step(model,intermediate,action).cpu().numpy().reshape(z[...,2,:].shape)
+                predictions.append(answer)
+                errors.append(l2(answer,z[...,2,:]))
+            maximum = np.maximum.reduce((*errors,l2(*predictions)))
+            rows.append(dict(model=info["id"],family=family,qualified=ref["qualified"],n=len(maximum),
+                             hits=int((maximum<=ref["tau"]).all(1).sum()),l2_p50=float(np.median(maximum))))
+    return rows
+
+
 def evaluate(config, cache, run, layer_comparisons=1):
     cfg = read_json(config)
     freeze = read_json(run / "results/frozen.json")
