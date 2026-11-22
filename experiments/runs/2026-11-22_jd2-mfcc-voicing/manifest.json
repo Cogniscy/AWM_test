@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-22_jd2-mfcc-voicing",
+  "kind": "contrast_transfer",
+  "status": "completed",
+  "created_utc": "2026-11-22T20:51:26.900324+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "985d5a12795a269cee1fb31b175608cda12c6e5a",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6"
+    },
+    "captured_utc": "2026-11-22T20:51:27.061540+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/jd2_mfcc_voicing_v1.json",
+      "sha256": "e39832ee4f6ba2285de1fc9b0ff12be85cba3a9d5f7976eca7fd12f919ef7723"
+    },
+    {
+      "id": "configs/articulatory_routes_jd2_v1.json",
+      "sha256": "29b7756b8ae833116570cada33583c3b495277ba3ec6ce5db2cd90aaa61c9d39"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "local-data/jd2-mfcc-voicing/train/waveforms.json",
+      "sha256": "613b6d0a973336a53ebde4fb89641542fc7f522fe7ac6264ffd029f7c0640a89"
+    },
+    {
+      "id": "local-data/jd2-mfcc-voicing/test/waveforms.json",
+      "sha256": "b4a625e6d41dc23e2da87bbcf92822d3d8ad39a86eb4858e8dbaedb6bd323575"
+    },
+    {
+      "id": "local-data/jd2-mfcc-voicing/frozen.json",
+      "sha256": "3db68a364f22000e6ee5056f4a17cc68ee0262f4ac25553fbfc42dd76ad4efcf"
+    }
+  ],
+  "models": [
+    {
+      "name": "VocalTractLab 2.4 / JD2",
+      "revision": "Geometric glottis 2025",
+      "weights_sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      276001,
+      276101,
+      276201,
+      276901
+    ],
+    "note": "Each synthetic basis has two matched noise realizations. Bootstrap resamples test bases."
+  },
+  "commands": [
+    "commands.ps1 -Phase train",
+    "commands.ps1 -Phase test",
+    "commands.ps1 -Phase record -Commit 985d5a12795a269cee1fb31b175608cda12c6e5a"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.ps1",
+      "sha256": "fe4b46dfe7b661baa3eb60d3b5f6716d98953c6ad36684295bb394a88a11c073",
+      "bytes": 1508,
+      "kind": "ps1"
+    },
+    {
+      "path": "figures/jd2_mfcc_voicing.pdf",
+      "sha256": "33e3d59dcb886a444b64c362e636a04805c10ee085f770b648003ca5e4fc4bd7",
+      "bytes": 18363,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/jd2_mfcc_voicing.svg",
+      "sha256": "acdf53e84df01e8a9a6feaaafb38fa1a3ea6986c5bd3a808a79831d28d00b03b",
+      "bytes": 65341,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a2d40d14f4a275202b69d3d35988f67ec2e3cd653554017af28473ab2cef0fd6",
+      "bytes": 8893,
+      "kind": "md"
+    },
+    {
+      "path": "results/frozen.json",
+      "sha256": "3db68a364f22000e6ee5056f4a17cc68ee0262f4ac25553fbfc42dd76ad4efcf",
+      "bytes": 4881,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "0b9d46149b6a45fc1f0b9e26f454d6b01c5fac71499f1fd336a6053f562ef34b",
+      "bytes": 1780,
+      "kind": "json"
+    },
+    {
+      "path": "tables/closure_acoustics.csv",
+      "sha256": "f2831fcfdfe53565c934fdccbd5a797e06af28236fca6dd3937f22315822fa92",
+      "bytes": 42172,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/coefficient_shifts.csv",
+      "sha256": "5b6531a1f9458327f6e358941d76352751663dd347fb042597767307a2ab5b3f",
+      "bytes": 18311,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/per_basis.csv",
+      "sha256": "118e418959868f23be070da3631438e475ec619e21754f80329b37b4cac413a1",
+      "bytes": 180550,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/transfer.csv",
+      "sha256": "7ea60b6d05a9fc253239b9dab60acd5fe38edb76890dfa205f75f2e2597f9b45",
+      "bytes": 4917,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "one synthetic speaker and one vowel context",
+      "two consonant places and one glottal contrast"
+    ]
+  }
+}
