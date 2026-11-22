@@ -74,6 +74,7 @@ def probes(run, cfg):
 def plot(rows, run):
     import matplotlib
     matplotlib.use("Agg")
+    matplotlib.rcParams["pdf.fonttype"] = 42
     import matplotlib.pyplot as plt
 
     fig, axes = plt.subplots(1, 2, figsize=(8.1, 3.1), constrained_layout=True, sharey=True)

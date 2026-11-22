@@ -198,6 +198,42 @@
       "bytes": 1743631,
       "retrieved_date": "2026-11-22",
       "analysis": "analysis/pratap2023mms.md"
+    },
+    {
+      "citation_key": "boersma1998functional",
+      "url": "https://www.fon.hum.uva.nl/paul/papers/funphon.pdf",
+      "file": "raw/boersma1998functional.pdf",
+      "sha256": "a18e4ccb64e57b1b0c10a6bc500ab1dfa85daa4af43666c4b08cb732ec5f071e",
+      "bytes": 3593623,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/boersma1998functional.md"
+    },
+    {
+      "citation_key": "rubin1996casy",
+      "url": "https://www.isca-archive.org/spm_1996/rubin96_spm.pdf",
+      "file": "raw/rubin1996casy.pdf",
+      "sha256": "a1363ba08649b604c71d0d1fe00e7c4ece138fc7cf1c3bc306335808c2edb09a",
+      "bytes": 417516,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/rubin1996casy.md"
+    },
+    {
+      "citation_key": "fels2005artisynth",
+      "url": "https://www.isca-archive.org/avsp_2005/fels05_avsp.pdf",
+      "file": "raw/fels2005artisynth.pdf",
+      "sha256": "41e74234f80e00989d4c444862efd99fb1459477e16e1047faa669b50a6a1037",
+      "bytes": 575034,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/fels2005artisynth.md"
+    },
+    {
+      "citation_key": "story2011tubetalker",
+      "url": "https://bpb-us-e2.wpmucdn.com/sites.arizona.edu/dist/f/80/files/2023/10/Story-2011_0-1.pdf",
+      "file": "raw/story2011tubetalker.pdf",
+      "sha256": "bddc842a8e38b67331802bf2b216ca1fc073085bfd5c3d0f88badbfbae4c423e",
+      "bytes": 3462041,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/story2011tubetalker.md"
     }
   ]
 }
