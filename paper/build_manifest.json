@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-22T09:16:12.976356+00:00",
+  "built_utc": "2026-11-22T09:28:40.292109+00:00",
   "sources": {
     "figures/contentvec_f2_layers.pdf": "f0d8c2dd51efb70fac8fab9d66768d6354c1f812197771466302f10b09cfd6d7",
     "figures/contentvec_f2_layers.svg": "9b41799e538e38a99274d7f654e126f329243ea5bdb8a74daffb4561a2dbdf18",
@@ -26,6 +26,8 @@
     "figures/h4_hubert_routes_acoustic_paths.svg": "c86cafed83ecdaf4bb5ab9528b24f11770bf7b6d8f7c2ae44f3f47db8279ef19",
     "figures/h4_hubert_routes_results.pdf": "baa239690c29e085f3585095fd0f04725fed331d1e9efdb749acb5a89586631f",
     "figures/h4_hubert_routes_results.svg": "84d730e075eb0be7cd2c01e1b299c54667be8448848fe90b6e399b31561c79c8",
+    "figures/h4_mms_l0_results.pdf": "eb58cc6402b4e7ca5f87315fc5d4e26ceac725a2ec9de0b5b58c2014bd6832c8",
+    "figures/h4_mms_l0_results.svg": "1de3f941e6221279683089b36394a34be8eed425419a50b4f24c8edf334ceb94",
     "figures/h4_resonance_errors.pdf": "bf481a4a845c099af1388d221ca05b53b7a535f25813a6001533bac827988ee1",
     "figures/h4_resonance_errors.svg": "2126056f98a24977e7dc7a0caf952557d5187dc690fc7b4d27fe26e3eb9f7e61",
     "figures/h4_resonance_family_bounds.pdf": "2e1ee384a0b12250b11647bccbdaf34ae514dcdd6d5bbf8a83779c92c37fa4dd",
@@ -62,7 +64,7 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "f928f9ee87101de1d84ccbc4dd16328afddc1ec7c2daef06505002a2eb7e0c4a",
+    "main.tex": "bbc94199f1593fae2280f5a845e633682b6393086cc71aa357ef00640690c3c9",
     "references.bib": "7966347857f6e9740f3b6df011023ead95954665818053d08ab855902dcf3dd5",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/contentvec_articulatory_routes.tex": "6571990f38e3622f14badef1e8c581fee1962dea03949dd957dea1ed3f1d9049",
@@ -80,6 +82,7 @@
     "sections/hubert_hidden.tex": "2ce135db02980d472d8443cd00a4164324bea82931e3fdfad3926dd9172a01eb",
     "sections/introduction.tex": "64b9b3b25bd2ca4c479dc3a13eef281c4305243aee5202b4254743baaf3faa29",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
+    "sections/mms_articulatory_routes.tex": "e2994f20c3d1d4c4f6de4798575b926b8a064e3de7f23693697d27134293da48",
     "sections/research_protocol.tex": "28fea04b1f333738be6f9454a8418f550eae021befcb0f4c6276db5120cb9135",
     "sections/route_observability_audit.tex": "f525304c72b85ea8a46560eda3be4754c0cf4637d05a8098469945fe9c72ab3e",
     "sections/source_spectrum.tex": "810e43037bf8a696487d091a4f12519badcd90a5d95e64550f9f6321396219e0",
@@ -96,7 +99,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "e9c9e8350682146227fbb36a1d81901f24f6573ff9d48ff92e219612bb523867",
+  "pdf_sha256": "dd2c95ee88fe80c4d923715f454358e1a54158ae6d669f1090f388ee0fa7ac93",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
