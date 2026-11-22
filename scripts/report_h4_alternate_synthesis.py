@@ -172,18 +172,25 @@ def record(run, commit):
                  *(LOCAL / f"h4-artisynth-routes/{solver}/{route}.wav" for solver in ("kelly", "webster"))]
         data.extend(dict(id=p.relative_to(ROOT).as_posix(), sha256=sha256(p)) for p in paths)
     cfg = json.loads(JASS.read_bytes())
+    praat_parts = json.loads(PRAAT.read_bytes())["splits"]
+    split_specs = [praat_parts[key] for key in ("smoke", "train", "cal")] + list(cfg["splits"].values())
+    seeds = sorted({*cfg["train_seeds"], 274201, 274207, 274209, 274021, 274027,
+                    *(seed for part in split_specs for seed in (part["seed"], *part["noise"]))})
     save_json(run / "manifest.json", dict(schema_version=1, run_id=run.name, status="completed",
               kind="model_evaluation", created_utc=utc_now(), code=dict(
                   repository="https://github.com/Cogniscy/AWM_test", commit=commit, dirty=False, source_files={}),
               environment=environment() | {"praat_synthesis": "7.0.03 Windows x64v3", "octave": "11.1.0 WSL Ubuntu 26.04",
                                           "java": "OpenJDK 25.0.5.1 WSL Ubuntu 26.04"},
-              randomness=dict(seeds={"praat": json.loads(PRAAT.read_bytes())["splits"],
-                                     "jass": cfg["splits"], "predictors": cfg["train_seeds"]}),
+              randomness=dict(seeds=seeds, note="Геометрии и шумы разделены по панелям. Обучение и калибровка предшествуют закрытой оценке JASS.",
+                              split_settings={"praat": praat_parts, "jass": cfg["splits"], "predictors": cfg["train_seeds"]}),
               data=data, models=[dict(name="HuBERT-Soft", revision="hubert-soft-0d54a1f4",
                                      weights_sha256=cfg["encoder_sha256"])],
-              commands=[{"entry_point": "commands.ps1"}], artifacts=artifact_inventory(run),
-              reproducibility=dict(wavs="Regenerate locally, with per-WAV SHA256 in states.json",
-                                   qualification="Both noise repeats must pass per independent geometry")))
+              commands=[f"commands.ps1 -Phase {phase}" for phase in ("praat", "preflight", "jass-train", "jass-test", "report")]
+                       + [f"commands.ps1 -Phase record -Commit {commit}"], artifacts=artifact_inventory(run),
+              reproducibility=dict(level="completed_stage_with_sources_and_exact_commands",
+                                   limitations=["TubeTalker author demos only", "CASY preflight on one geometry",
+                                                "JASS tests a tube-area proxy for the organ motions"],
+                                   wavs="Regenerate locally, with per-WAV SHA256 in states.json")))
 
 
 if __name__ == "__main__":
