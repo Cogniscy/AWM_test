@@ -1,0 +1,18 @@
+[
+  {
+    "path": "local-data/h4-mms-routes/l0/test/states.json",
+    "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+  },
+  {
+    "path": "local-data/h4-mms-routes/l0/test/vectors.npz",
+    "sha256": "3868e9b3439b6b0854fbb071a843ccce12e7cd581a82f70dc91e902ca9fe3ef6"
+  },
+  {
+    "path": "local-data/h4-mms-routes/l0/test/encoding.json",
+    "sha256": "ca3d1dd9a98fc5c66565851a1d3e625f978f9a9be9316fc680dc80c97387cf91"
+  },
+  {
+    "path": "local-data/h4-mms-routes/l0/test/provenance.json",
+    "sha256": "dfbcfb2ece55af5059454d5e3deaf88f423cbd156a1bf900bb79fb7cbba2b0b7"
+  }
+]

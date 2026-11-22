@@ -2,6 +2,8 @@
 
 ## Этапы, завершённые 21 ноября
 
+- [MMS-300M L0 на JD2 и CORPRES](runs/2026-11-22_h4-mms-continuous-routes/README.md).
+
 - [WavLM Large L0/L24 на JD2 и L0 на естественной речи CORPRES](runs/2026-11-22_h4-wavlm-continuous-routes/README.md).
 
 - [Обучение предикторов на CORPRES и перенос на JD2 для HuBERT-Soft, ContentVec и WavJEPA](runs/2026-11-21_corpres-route-transfer/README.md).
