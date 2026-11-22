@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-22_h4-alternate-synthesis",
+  "status": "completed",
+  "kind": "model_evaluation",
+  "created_utc": "2026-11-22T12:23:23.041421+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "20d12204821c8612401d61a6dea5c12955244aec",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6"
+    },
+    "captured_utc": "2026-11-22T12:23:23.140453+00:00",
+    "praat_synthesis": "7.0.03 Windows x64v3",
+    "octave": "11.1.0 WSL Ubuntu 26.04",
+    "java": "OpenJDK 25.0.5.1 WSL Ubuntu 26.04"
+  },
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026,
+      274001,
+      274007,
+      274009,
+      274021,
+      274027,
+      274101,
+      274107,
+      274201,
+      274207,
+      274209,
+      274221,
+      274227,
+      274229,
+      275101,
+      275107,
+      275201,
+      275207,
+      275209,
+      275301,
+      275307,
+      275309
+    ],
+    "note": "Геометрии и шумы разделены по панелям. Обучение и калибровка предшествуют закрытой оценке JASS.",
+    "split_settings": {
+      "praat": {
+        "smoke": {
+          "bases": 1,
+          "seed": 274001,
+          "noise": [
+            274007,
+            274009
+          ]
+        },
+        "train": {
+          "bases": 36,
+          "seed": 274101,
+          "noise": [
+            274107
+          ]
+        },
+        "cal": {
+          "bases": 22,
+          "seed": 274221,
+          "noise": [
+            274227,
+            274229
+          ]
+        },
+        "test": {
+          "bases": 48,
+          "seed": 274301,
+          "noise": [
+            274307,
+            274309
+          ]
+        }
+      },
+      "jass": {
+        "train": {
+          "bases": 36,
+          "seed": 275101,
+          "noise": [
+            275107
+          ]
+        },
+        "cal": {
+          "bases": 22,
+          "seed": 275201,
+          "noise": [
+            275207,
+            275209
+          ]
+        },
+        "test": {
+          "bases": 48,
+          "seed": 275301,
+          "noise": [
+            275307,
+            275309
+          ]
+        }
+      },
+      "predictors": [
+        17,
+        42,
+        2026
+      ]
+    }
+  },
+  "data": [
+    {
+      "id": "local-models/alternate-articulation/praat7003.zip",
+      "sha256": "393622c0e148a660f4dbc69ab7b44e7fa786c53d399c80486dc0f94c829fd657"
+    },
+    {
+      "id": "local-models/alternate-articulation/praat7003/Praat.exe",
+      "sha256": "a30cd81414ec6a41935f26147bea5cc6182f2f1e03d3edfad6c11c85387d5e2d"
+    },
+    {
+      "id": "local-models/alternate-articulation/TADAver0982.zip",
+      "sha256": "9dad74181263bcd23edf49cfc7496d6414d0bf63a651f61d2b7d15e475047a52"
+    },
+    {
+      "id": "local-models/alternate-articulation/artisynth_core_3.9.zip",
+      "sha256": "d7550d5890eb3d66c7605aa31f6c23610708fc1133da6d089623e7cc1834a65f"
+    },
+    {
+      "id": "local-models/alternate-articulation/artisynth39/artisynth_core/lib/jass.jar",
+      "sha256": "3eeb2a290e388c27a7cba256532140ab4fc2ae740507a6f5679cccc68932e700"
+    },
+    {
+      "id": "local-models/alternate-articulation/artisynth-tube/story_tubeshapes.txt",
+      "sha256": "0f782e9a8de823dd7e4bd5857ddfd2666081cdc4841d11f87cdcc04ddcdbb2be"
+    },
+    {
+      "id": "local-models/alternate-articulation/tube-a-tick.wav",
+      "sha256": "8f5b548738318c838463eeb54837fb5fa2cb29fc9d4a20cc54c305e3f1973960"
+    },
+    {
+      "id": "local-models/alternate-articulation/tube-a-kick.wav",
+      "sha256": "e49f3a125a0dc1a1cb4eebf70e0a6fbcf6c466522eb3533f7eae7e5dbcf5efc5"
+    },
+    {
+      "id": "local-data/h4-praat-routes/cal/states.json",
+      "sha256": "377e4616b07bebd28235ecaba3b046de08fbaf6379738e3e2f7ee40bfe4c7e10"
+    },
+    {
+      "id": "local-data/h4-praat-routes/cal/provenance.json",
+      "sha256": "4fa645b2e1a73d7dfda24897891a05c04c568e9f44659256446d7bffdf12d289"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/train/states.json",
+      "sha256": "1e85ba8fcdec5dfb9e14158910efecad4db241cccdfa26f9a517587c58b1e883"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/train/provenance.json",
+      "sha256": "556573f69da48c7cc505d8653e8088ba4179f8057c6c5795eef2b818583cec71"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/train/encoding.json",
+      "sha256": "a72155d8290303ac6848d020a9fce150202a252a3837b14fa0c825c53eedad6c"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/cal/states.json",
+      "sha256": "13bc92aa4068a76c53ef968514d1b20e46c0f2d18b2158eaea934bfe276a7487"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/cal/provenance.json",
+      "sha256": "c3d555d4e511a86b6b946fd18fd6759818cb484f93a6de5bd19f1db6f6f76dda"
+    },
+    {
+      "id": "local-data/h4-praat-routes-v1/cal/encoding.json",
+      "sha256": "58072fc74b88d3093ca7d478a87b902ae2945f9a38ff8b7e8546f573fbfe80aa"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/train/states.json",
+      "sha256": "d707dea7b98d391541e8f39dd3c660c31469e7708db989916c9e1565f4b381c3"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/train/provenance.json",
+      "sha256": "ca4b75740795b45c41cce63bd0a00c28d295eacf9a3a7e94f8337bfbaaa12f80"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/train/encoding.json",
+      "sha256": "3eee59ba81cfc850d5b50c6178e23751a364a2049d54f2b93ef1f9fa3d2172d5"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/cal/states.json",
+      "sha256": "54646b4e310905c4fab770d036cf707f355d9fe3aff4f75776fb08081ca44ffa"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/cal/provenance.json",
+      "sha256": "45db4763629a2908f6ab2e6f735ce3183f22254eab4154e516c7c5a1d2fa99d6"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/cal/encoding.json",
+      "sha256": "12e766f3283646b67e82fc6c3f62dc602b13413e027648bea02791113ff4271a"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/test/states.json",
+      "sha256": "3a45e913447f3cc0c86176a6c408ac184493b0be04c7e2790b7791f49a00fa1e"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/test/provenance.json",
+      "sha256": "c51c198abfb42b3851eb307af59afcafe1902cfeb1562e95bef1d35c66d9cab4"
+    },
+    {
+      "id": "local-data/h4-artisynth-panel/test/encoding.json",
+      "sha256": "7f6e3479eeb8e643e8909a1d9ed718a8b4142f3aeffe0da401406b7c89c3ea83"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AB/AB_formants.csv",
+      "sha256": "e4fc64391c5b4abfdd37a6db6cc9ab930f1273c42661d85f677f7bf4c50842d8"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AB/AB_signal.csv",
+      "sha256": "9390011bb8b16ee21f0d3e68e08ed4306c4c114d97a26975defa4fc86bb59a63"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AB/AB_tract.csv",
+      "sha256": "6dce913e0e6b08094b65f2473504091de88f2579e6b90a4af6c47b920f6c6780"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AB/AB.wav",
+      "sha256": "abffc105f5c2cfa295a12338583de3fb681816f08da786d40ef1860785ebd0a0"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/kelly/AB.wav",
+      "sha256": "3462798ae9e3be81b470970e7ef7e590fcd5c902486d80009707180424c64f9c"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/webster/AB.wav",
+      "sha256": "0a4860bf331270f58610d418a23db517b8f65e58a923d5c1ed477ade4339b5f5"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BA/BA_formants.csv",
+      "sha256": "7a6a3d5ccdd52095178dc0aff36275f5f840922459d1671f27204196967dc5a7"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BA/BA_signal.csv",
+      "sha256": "0b035360120be162ca736b5c7da5f45d195c545947cfe282e0d6af923e4aeb47"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BA/BA_tract.csv",
+      "sha256": "6d6255f670589723041c35b7164c458b656c7e4fbb1847669f06e86bce7c75a8"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BA/BA.wav",
+      "sha256": "9e1f57a8a169bc900b2fb1b978307ba669cb8d976e7c8795816dc24309835643"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/kelly/BA.wav",
+      "sha256": "c58ef50d495f579b46b2a3fb59fafe1b66621985a64b5c036cf0d1921f2bfa6e"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/webster/BA.wav",
+      "sha256": "0a4860bf331270f58610d418a23db517b8f65e58a923d5c1ed477ade4339b5f5"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AH/AH_formants.csv",
+      "sha256": "24e0bd540589754ce9763106abb1e204b6eb4b0b492ab7a93283ad2c0f7a9c83"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AH/AH_signal.csv",
+      "sha256": "0c53abb675cc781a6b9ef55248c7b5fb03bb39477ab550ab0830d93ee9c756b6"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AH/AH_tract.csv",
+      "sha256": "355ca2d0ad2f8f9177c4f6dc95e39889fb848f4132aa14fc092e8d4ac1580fad"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/AH/AH.wav",
+      "sha256": "d2e70e1e36fefa0ddf37c26f91eec23e47e499d233bb7aeaaa44ec5f031d7d91"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/kelly/AH.wav",
+      "sha256": "2c8283db0e0edee7159a62fe60c327f37132aa587a58a7fa0f5941cc1c1214d5"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/webster/AH.wav",
+      "sha256": "0a4860bf331270f58610d418a23db517b8f65e58a923d5c1ed477ade4339b5f5"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BH/BH_formants.csv",
+      "sha256": "4c56a8439db6e553c380bf088e2ce8562c2939327871c4b7a3102e6378cabf12"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BH/BH_signal.csv",
+      "sha256": "29f6581db4857b3f08745ac360d7cdc948396c899185b19cc3d5d86d0e4bb21d"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BH/BH_tract.csv",
+      "sha256": "7930a5e328b2969401b4fef7986d1fa467da6a23acb17a952dedd12e87a880e0"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/BH/BH.wav",
+      "sha256": "f628b3d416fee44aa38c1e0136566d1b0eb5acaf0bcf251a0a5c0d70617232ff"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/kelly/BH.wav",
+      "sha256": "78e1dc69c9dc6c90968ad1ef580664cd30541523dafd4482c6a5e6b247f29bf8"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/webster/BH.wav",
+      "sha256": "0a4860bf331270f58610d418a23db517b8f65e58a923d5c1ed477ade4339b5f5"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/HH/HH_formants.csv",
+      "sha256": "c58ea18bd8e90cb0606cd6b89a9acb9eff4b73536439f7f722b50cb636905f03"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/HH/HH_signal.csv",
+      "sha256": "92ae6bf43c07688d25b4e1a7324c1e3f25d59261dc7df3738a89f95252a9747d"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/HH/HH_tract.csv",
+      "sha256": "4999ca03b53f0c9d2bdbed97f67b71046fe936362aba9243cb6e6b655a608f88"
+    },
+    {
+      "id": "local-data/h4-tada-routes-v1/HH/HH.wav",
+      "sha256": "0e67f63cd73c1c47b8affbe7b8e050fd48a4816eac8e0c1b0aec735d667e81c4"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/kelly/HH.wav",
+      "sha256": "1e3494c66529630afbcd67f1a76db03ff2799eb91480d9e2c5d4763330425503"
+    },
+    {
+      "id": "local-data/h4-artisynth-routes/webster/HH.wav",
+      "sha256": "0a4860bf331270f58610d418a23db517b8f65e58a923d5c1ed477ade4339b5f5"
+    }
+  ],
+  "models": [
+    {
+      "name": "HuBERT-Soft",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649"
+    }
+  ],
+  "commands": [
+    "commands.ps1 -Phase praat",
+    "commands.ps1 -Phase preflight",
+    "commands.ps1 -Phase jass-train",
+    "commands.ps1 -Phase jass-test",
+    "commands.ps1 -Phase report",
+    "commands.ps1 -Phase record -Commit 20d12204821c8612401d61a6dea5c12955244aec"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.ps1",
+      "sha256": "91104263eb3fb0388498f62725da87535d66e995a1e23e7ad51ea225a7c18a89",
+      "bytes": 4199,
+      "kind": "ps1"
+    },
+    {
+      "path": "figures/alternate_route_f2.pdf",
+      "sha256": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
+      "bytes": 16494,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/alternate_route_f2.svg",
+      "sha256": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
+      "bytes": 52241,
+      "kind": "svg"
+    },
+    {
+      "path": "README.md",
+      "sha256": "af22fb1b78feb33145ce3cc30e609358fd9d92ce6f2e6e7e4936bdd20eb3f2ef",
+      "bytes": 11394,
+      "kind": "md"
+    },
+    {
+      "path": "results/jass_hubert_decision.json",
+      "sha256": "d4e81340dd6896d930df2ae49c17d07443b42617c9dee808aed5c1b2fd099fc0",
+      "bytes": 340,
+      "kind": "json"
+    },
+    {
+      "path": "results/jass_hubert_frozen.json",
+      "sha256": "43e5cc4a24afa36b9efd6f6ef5593d94786592a196761b712153be832e14c8f2",
+      "bytes": 11177,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "eca67edc066ba7e63f18e86b1c15686fdf7e42c8b15c7ae0492f1f15ccc58abd",
+      "bytes": 3534,
+      "kind": "json"
+    },
+    {
+      "path": "tables/jass_cal.csv",
+      "sha256": "5d26d51db402ebd605d386a15deb2bc0f35d9ddc45d1d933e016d4354df42143",
+      "bytes": 18832,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_calibration.csv",
+      "sha256": "54f03d97cd60c0c1c735e72dd7ba44b5cb8cae1597f06539e572b536b19b6c94",
+      "bytes": 586,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_held_decisions.csv",
+      "sha256": "16e1cb4bb3056960da0d527928152dc80da0521abebf6d6d5a97cee68413eb34",
+      "bytes": 6494,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_held_predictions.csv",
+      "sha256": "894d07df70672d0166f34dd2b4bbe7d7455d6e1600ca1e10121116d11bfa08b5",
+      "bytes": 670829,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_held_reference.csv",
+      "sha256": "51359f674f14be43b3a6e8421d587a24c36a1bcf2c0de8531b6f872ddfd3cec9",
+      "bytes": 585,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_true_intermediate.csv",
+      "sha256": "f395935e1db8e4444cd575c0941d841d80f638c05598198238b290c966abef60",
+      "bytes": 456,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_hubert_waveform_profiles.csv",
+      "sha256": "7f26f32487077ae765a3a0717d38155bbcdef97af66442387355b09f5b712980",
+      "bytes": 2046,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/jass_test.csv",
+      "sha256": "bb1aaf9b3d34066c5b37d16630b80967f18f73c63c8bd58773191c016478f2fa",
+      "bytes": 40901,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/praat_hubert_calibration.csv",
+      "sha256": "d0db60f688bbc64753c8c9cbd0c280822645f36ab214b37a82e2a6ebe8e75632",
+      "bytes": 580,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/praat_initial_cal.csv",
+      "sha256": "d51da41774f7b6cc9f2f918fd6b625220d078b6c52b58266fcfac3be09ea4e15",
+      "bytes": 18233,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/praat_second_cal.csv",
+      "sha256": "685bd72f30535da4993f25bff928bd3169446ab5b2678c156d095e4055a8a49c",
+      "bytes": 17738,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/probe_endpoints.csv",
+      "sha256": "4ad0c93c8f97d2a7666d4f1faf91c56eba7a54085d30864bd14c2353f5b0d377",
+      "bytes": 1373,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/probe_windows.csv",
+      "sha256": "19fd4a18f75fa774888e614e78433fffc4c7d5c8e43e4ed30f02f486c92f557f",
+      "bytes": 4190,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/tubetalker_demo_files.csv",
+      "sha256": "37e8c66603bfbfe9b43ce09a087f61e9d7b04982f26fbeb553acb4e9e9db0aea",
+      "bytes": 249,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "TubeTalker author demos only",
+      "CASY preflight on one geometry",
+      "JASS tests a tube-area proxy for the organ motions"
+    ],
+    "wavs": "Regenerate locally, with per-WAV SHA256 in states.json"
+  }
+}

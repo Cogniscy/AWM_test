@@ -1,0 +1,117 @@
+{
+  "acoustic": {
+    "praat_initial_cal": {
+      "repeats_pass": 30,
+      "repeats": 44,
+      "bases_pass": 15,
+      "bases": 22
+    },
+    "praat_second_cal": {
+      "repeats_pass": 10,
+      "repeats": 44,
+      "bases_pass": 5,
+      "bases": 22
+    },
+    "jass_cal": {
+      "repeats_pass": 42,
+      "repeats": 44,
+      "bases_pass": 21,
+      "bases": 22
+    },
+    "jass_test": {
+      "repeats_pass": 83,
+      "repeats": 96,
+      "bases_pass": 41,
+      "bases": 48
+    }
+  },
+  "single_basis": {
+    "CASY": {
+      "basis": "CASY",
+      "noise": 0,
+      "order_f2_hz": 0.060327903282995976,
+      "controls_f2_hz": 470.47814083862136,
+      "source_target_f2_hz": 881.1382757585366,
+      "source_f1_hz": 362.8560402529391,
+      "source_f2_hz": 2060.8705080839027,
+      "source_f0_hz": 99.01191373710947,
+      "hh_voiced_fraction": 1.0,
+      "AB_f1_hz": 403.64929291395504,
+      "AB_f2_hz": 1179.732232325366,
+      "AB_f0_hz": 99.00609609430754,
+      "BA_f1_hz": 403.6413089260734,
+      "BA_f2_hz": 1179.6719044220831,
+      "BA_f0_hz": 99.0062014198707,
+      "AH_f1_hz": 322.2660584975868,
+      "AH_f2_hz": 1827.1266128676425,
+      "AH_f0_hz": 99.00752500102531,
+      "BH_f1_hz": 404.08787134285444,
+      "BH_f2_hz": 1650.2103731639875,
+      "BH_f0_hz": 99.00854186896109,
+      "HH_f1_hz": 360.76792781961575,
+      "HH_f2_hz": 2053.5143002542663,
+      "HH_f0_hz": 99.009318246868,
+      "qualified": true
+    },
+    "JASS Webster": {
+      "basis": "JASS Webster",
+      "noise": 0,
+      "order_f2_hz": 0.0,
+      "controls_f2_hz": 0.0,
+      "source_target_f2_hz": -1.3777864676385434,
+      "source_f1_hz": 1387.8686299496328,
+      "source_f2_hz": 4908.846109975256,
+      "source_f0_hz": null,
+      "hh_voiced_fraction": 0.0,
+      "AB_f1_hz": 1331.6643176877074,
+      "AB_f2_hz": 4910.223896442894,
+      "AB_f0_hz": null,
+      "BA_f1_hz": 1331.6643176877074,
+      "BA_f2_hz": 4910.223896442894,
+      "BA_f0_hz": null,
+      "AH_f1_hz": 1331.6643176877074,
+      "AH_f2_hz": 4910.223896442894,
+      "AH_f0_hz": null,
+      "BH_f1_hz": 1331.6643176877074,
+      "BH_f2_hz": 4910.223896442894,
+      "BH_f0_hz": null,
+      "HH_f1_hz": 1331.6643176877074,
+      "HH_f2_hz": 4910.223896442894,
+      "HH_f0_hz": null,
+      "qualified": false
+    },
+    "JASS Kelly–Lochbaum": {
+      "basis": "JASS Kelly–Lochbaum",
+      "noise": 0,
+      "order_f2_hz": 0.4401831393665816,
+      "controls_f2_hz": 458.21282275916747,
+      "source_target_f2_hz": 1227.8845774228566,
+      "source_f1_hz": 220.03680262713394,
+      "source_f2_hz": 2494.144184130435,
+      "source_f0_hz": 114.94684647449668,
+      "hh_voiced_fraction": 1.0,
+      "AB_f1_hz": 245.10063867883778,
+      "AB_f2_hz": 1265.8194235682117,
+      "AB_f0_hz": 114.9594909290243,
+      "BA_f1_hz": 245.33500152226452,
+      "BA_f2_hz": 1266.2596067075783,
+      "BA_f0_hz": 114.95846986671123,
+      "AH_f1_hz": 216.69725011200202,
+      "AH_f2_hz": 2460.0516171254603,
+      "AH_f0_hz": 114.95058689463656,
+      "BH_f1_hz": 256.63830290237775,
+      "BH_f2_hz": 1724.4724294667458,
+      "BH_f0_hz": 114.9595240998613,
+      "HH_f1_hz": 219.9395226984169,
+      "HH_f2_hz": 2494.0111088200592,
+      "HH_f0_hz": 114.9512225249764,
+      "qualified": true
+    }
+  },
+  "jass_diagnostics": {
+    "n": 48,
+    "passes_both": 33,
+    "additive_hits": 0,
+    "additive_end_l2_p50": 0.7877860064119726
+  }
+}
