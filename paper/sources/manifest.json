@@ -180,6 +180,24 @@
       "bytes": 2651616,
       "retrieved_date": "2026-11-22",
       "analysis": "analysis/choi2026phonologicalarithmetic.md"
+    },
+    {
+      "citation_key": "pollio2026bilingual",
+      "url": "https://arxiv.org/pdf/2606.31527",
+      "file": "raw/pollio2026bilingual.pdf",
+      "sha256": "ec0a73b70e3c1c334d4443c41c76472ebb609eb222b41442388b57c01ecf7f16",
+      "bytes": 329542,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/pollio2026bilingual.md"
+    },
+    {
+      "citation_key": "pratap2023mms",
+      "url": "https://arxiv.org/pdf/2305.13516",
+      "file": "raw/pratap2023mms.pdf",
+      "sha256": "f83bf79e989b901b8fbf344d5940b1820534d67fd4bb3af5695d844825fbe490",
+      "bytes": 1743631,
+      "retrieved_date": "2026-11-22",
+      "analysis": "analysis/pratap2023mms.md"
     }
   ]
 }
