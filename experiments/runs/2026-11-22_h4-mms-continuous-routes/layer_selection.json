@@ -1,0 +1,118 @@
+{
+  "layer": 0,
+  "config_sha256": "b73c45775affa75a85a51fa4292532ff9168f8bf78bdc1c18a81cd506d3a6bd8",
+  "calibration": [
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/vectors.npz",
+      "sha256": "3a34649d3d8c33448720c8d88052b1517d1108d21a4eb7022fab26510a3dc625"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l0/cal/encoding.json",
+      "sha256": "e3553cf168d2a0a0f3fa701649389dfc804db2a2af2f8f1c253976c32e16c7b9"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l8/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l8/cal/vectors.npz",
+      "sha256": "e2e58d0f274a1ccb5509f61ed86c17dc4c16a1d29e1e114892a137ce645edfbc"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l8/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l8/cal/encoding.json",
+      "sha256": "a3d9c2b90c6e1366ed3334ad2c078612a5f917dbaa7f1a7a121faaca939235dd"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l12/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l12/cal/vectors.npz",
+      "sha256": "c12fe7a424fa836a844cbe6fe1ab7dea0b7bd2fd51000832d11586d2d34428ea"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l12/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l12/cal/encoding.json",
+      "sha256": "ffb6a29425d210fae03259a022f5694a89ebc3cc0b747e0b112fd54637021079"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l16/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l16/cal/vectors.npz",
+      "sha256": "93abdf9e951aedebc0b90051b3a308ffb975c7ce11a5805dd86d1d97bc8c477d"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l16/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l16/cal/encoding.json",
+      "sha256": "fd9d47ecdd5b32c9c2068fbc6ed0ef1695df2967d09bc03469a7b6baa4c0e464"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l24/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l24/cal/vectors.npz",
+      "sha256": "08cbec98ea63481e88add12c4bebff006e8d6557fd8f4762a934bc0fc52e67d2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l24/cal/provenance.json",
+      "sha256": "e39c287d786763fdf8111928b3c49f9a8c338fd5f1747d9613c38983d1833be2"
+    },
+    {
+      "path": "local-data/h4-mms-routes/l24/cal/encoding.json",
+      "sha256": "a8e4823285918c63d57814770bef98fe619457c4edb6b1fd31d2f27d6fa6c906"
+    }
+  ],
+  "ranking": [
+    {
+      "layer": 0,
+      "qualified": 3,
+      "joint": 66,
+      "priority_qualified": 2
+    },
+    {
+      "layer": 8,
+      "qualified": 3,
+      "joint": 62,
+      "priority_qualified": 2
+    },
+    {
+      "layer": 12,
+      "qualified": 2,
+      "joint": 60,
+      "priority_qualified": 1
+    },
+    {
+      "layer": 16,
+      "qualified": 2,
+      "joint": 59,
+      "priority_qualified": 1
+    },
+    {
+      "layer": 24,
+      "qualified": 3,
+      "joint": 61,
+      "priority_qualified": 2
+    }
+  ]
+}
