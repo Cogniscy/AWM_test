@@ -1,0 +1,23 @@
+{
+  "encoder": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt",
+  "encoder_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "families": {"iu": {"metric": "f2_hz"}},
+  "splits": {
+    "train": {"bases": 36, "seed": 275101, "noise": [275107]},
+    "cal": {"bases": 22, "seed": 275201, "noise": [275207, 275209]},
+    "test": {"bases": 48, "seed": 275301, "noise": [275307, 275309]}
+  },
+  "sample_rate": 40000,
+  "starts_s": [0.0, 0.28, 0.58],
+  "centers_s": [0.145, 0.425, 0.75],
+  "window_s": 0.14,
+  "acoustic_window_s": 0.08,
+  "screen": {"order_f2_hz": 50, "controls_f2_hz": 100, "source_target_f2_hz": 500, "max_f1_hz": 550, "voiced_fraction": 0.8},
+  "threshold": 0.75,
+  "alpha": 0.05,
+  "widths": [32, 96, 192],
+  "train_seeds": [17, 42, 2026],
+  "updates": 1000,
+  "batch": 128,
+  "learning_rate": 0.001
+}
