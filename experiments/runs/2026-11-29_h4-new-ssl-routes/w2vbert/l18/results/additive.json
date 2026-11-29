@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-new-ssl-routes/w2vbert/l18/additive_shifts.npy",
+    "sha256": "053405dd75781fe452d4fbcee77d7dfbd743dcc8f6b558bc5aa13b41efc7d9e2"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "c0a604bcd2a84062008a1a7e4bc1cb88dd419805a4d0fc01b7cb4534ecdab921"
+}

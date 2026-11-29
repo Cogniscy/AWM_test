@@ -1,0 +1,37 @@
+{
+  "selection": {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/selection.json",
+    "sha256": "36547d843d8990e65a07e3ccce2a2ebfc728f6a812c09d2cc0bab1b276c199b6"
+  },
+  "layers": [
+    "conv",
+    "LSTM"
+  ],
+  "comparison_slots": 4,
+  "files": [
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/results/frozen.json",
+      "sha256": "24c0995daddc7a2c6bf99bb1acd9004d308e8b0f0d0445dac9acc4416e431e94"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/results/timing_calibration.json",
+      "sha256": "ec1fe4c9d6dd9433fce002ce3463862203aa6803fe4eda330edfdf1441c2a5b9"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/results/additive.json",
+      "sha256": "893d7916ad3881f54f7caf20bb9b11b3c9e4bb17ce9b4f46ae92cea93962a27d"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/results/frozen.json",
+      "sha256": "eccc4beb70c63323c6f8a650edf998dbadc4c53b64d16cda99e7fe4e5f761813"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/results/timing_calibration.json",
+      "sha256": "4ba0d5a37886888b809f98dc6f96218f7769fdf0dec7c41a1a32e45fda48e82f"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/results/additive.json",
+      "sha256": "05a56b4eb33f85a9b2c917f76b48da7e92022a9034f2078d8060a1e886f9d581"
+    }
+  ]
+}

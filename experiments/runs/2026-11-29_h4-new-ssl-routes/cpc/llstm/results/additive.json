@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-new-ssl-routes/cpc/llstm/additive_shifts.npy",
+    "sha256": "ae49a4cefe950476846cb87f3b690ebae658751218efda269177a64f9c31e44f"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "f4826e3a2c0c43f6a82a797ba0c05b63f6de69353aa6c756e60aaba363829788"
+}

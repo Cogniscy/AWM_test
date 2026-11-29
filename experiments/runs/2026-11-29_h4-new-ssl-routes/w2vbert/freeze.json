@@ -1,0 +1,24 @@
+{
+  "selection": {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/selection.json",
+    "sha256": "1bfcdd3b15ad5562c9bbaf99c82cb054f5ac1ee6eb16d4d788764f5e6bdb2b12"
+  },
+  "layers": [
+    "L18"
+  ],
+  "comparison_slots": 4,
+  "files": [
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/results/frozen.json",
+      "sha256": "2e9dc8cab6389c849191122a472092c5eb02d19319626f1171f353311680ca1b"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/results/timing_calibration.json",
+      "sha256": "99f479b5c921f5a4969a1a72823f98aa31c2b6de7386b939c3e644e107522e5e"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/results/additive.json",
+      "sha256": "810c0b5a83edb9aaa7736742fae73d7841ab33e5da7f2fade65ebf4e1ebe5c5b"
+    }
+  ]
+}
