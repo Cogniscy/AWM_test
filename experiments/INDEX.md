@@ -1,5 +1,9 @@
 # Индекс экспериментов
 
+## Подготовлен к запуску
+
+- [H4. Индивидуальная реакция на атомарное движение TCY](plans/H4_ATOMIC_INTERVENTION_RESPONSE.md) · [Изменение OpenSpec](../openspec/changes/h4-atomic-intervention-response/proposal.md)
+
 ## Измеримость H4, 29 ноября
 
 - [3а. Независимая квалификация считывания ContentVec L0](runs/2026-11-29_contentvec-l0-f2-qualification/README.md) · [Прогноз F2 и положительные контроли](runs/2026-11-29_contentvec-l0-f2-test/README.md)
