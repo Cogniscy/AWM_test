@@ -1,0 +1,126 @@
+[
+  {
+    "path": "experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv",
+    "sha256": "d10065b12d1fa7a0e238037d7bbf33b5ebacfe0ceda933e44e7a0186d857c109"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json",
+    "sha256": "99cbf5311c679e78f9f0528ac1b248ccaab598689f0a7361a38c8f32c1f9b978"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv",
+    "sha256": "1cebebe31594be1bc68553abf3983e73ac50f85fd6ffd11f5a3308dd11c1a686"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv",
+    "sha256": "e73be4823452d5e39e33fe6eef80c82aca5f50aaf3e5c9c5d528ef79eb98d6ec"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv",
+    "sha256": "d521dbff0b2a8f3e78a4fdce0627aa94728938bd3ced81f94e44b2b8ef52ba14"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv",
+    "sha256": "fcc8514077d79827582a966163f00c037b6a526f845f54879079cdb0eec12aa7"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv",
+    "sha256": "cf1e8a8b2888bdffd502d1bdf533cc435a022131dae67bf7df7438dec51b66b0"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv",
+    "sha256": "ec4539d0328e1490dcb7ab2e1ca33d94649d134e8ad7a83974a4a318c302817e"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv",
+    "sha256": "9b3ef1166c6656e0220874ddd19483ddd0f59bff7e9c2fc14c69a35b0f57137b"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv",
+    "sha256": "df09d0e7440854f44d0cbe8979f8d0bb35459ccfa078c9c0f1925c3a1547bc7b"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv",
+    "sha256": "0d4e82bd668334c98f9e1a4affc5773c48d4589de8490112f14a00d669c46080"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv",
+    "sha256": "25ea929f81e010a14133d58cb99f327370c1d1dbea9f7b236a3c7cbca0e7366e"
+  },
+  {
+    "path": "experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv",
+    "sha256": "53450fd78768a456b8dba1b38872028a44dcfb4d4acc1620585bf6f860b6002a"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-mms-continuous-routes/l0/tables/held_decisions.csv",
+    "sha256": "a254d79d2432e510bfb596329207c37825e8222c1434797bf35cc29ad62fa91d"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-mms-continuous-routes/tables/effect_decisions.csv",
+    "sha256": "c3bc7fc1e4391ee8ed4649080054fcd630b5c7b10e9d58a0a4d9edc914c5ee50"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l0/tables/held_decisions.csv",
+    "sha256": "924e3c2284927f3fd22a5d4737e75378f79ba6827da5f8fbae8f858f77e217e0"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l24/tables/held_decisions.csv",
+    "sha256": "fee460a7ad4f2fef7ae6af6fd0f73ce225d71990f846c1e4abebf61d609151e3"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/tables/effect_decisions.csv",
+    "sha256": "b4ec5bab113fb3c26147eb999a043b56ce3f374173c5e3f45270b789df822eea"
+  },
+  {
+    "path": "experiments/runs/2026-11-22_h4-wavlm-continuous-routes/tables/effect_decisions.csv",
+    "sha256": "b794d930799611b6b909f03083d6e0d0e4efff6ad1cd73ad33e99f3686bf38e0"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_contentvec-l0-f2-test/tables/f2_forecast.csv",
+    "sha256": "0324d54b20b8859918e49223b366f0d38dbe3440bdb51d29952eed66ea1f1c88"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_contentvec-l0-f2-test/tables/tolerance_sensitivity.csv",
+    "sha256": "b786538ff6bebf46194158d26286277a0880e6fc7b073fc971202fc97fd61f37"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/effect_decisions.csv",
+    "sha256": "9ec962a3eea137dc8e076d398b5f9363596612a19aec83ef8bff4a8bc3a106e6"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/held_decisions.csv",
+    "sha256": "1aafbd2e5c2449c5e984b316f4eee1078290985ad159b97a26c14b6cf2c89b4d"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/effect_decisions.csv",
+    "sha256": "836db93ca17458f542a47d3fe63808f71e9d00c0ddb8576b1b0678e99610186f"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/held_decisions.csv",
+    "sha256": "3468701c7482c613fee9a5aba24c86060b8ce7d90f542a2de8718e1b280d72c6"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/effect_decisions.csv",
+    "sha256": "a16e21f40812e8767e790649faec3349c55d1ca0af62b4195afc847360952db0"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/held_decisions.csv",
+    "sha256": "e348dad8cf994ab91b6594d82e77927ae06c7e71daec718d8c21393560bf875d"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/effect_decisions.csv",
+    "sha256": "702c344c5431c2eb01a5790d0a2e4c29270c968f44beb1524e136eb08fdd867f"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/held_decisions.csv",
+    "sha256": "4c38d679f151fadefd27eb6d402072f66d1b26213747292196326c3a519385ca"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/effect_decisions.csv",
+    "sha256": "5b9cc1c1eb524688d4c9110cbf3bfdd33a070d6c758be1773773fe76e64a4cc3"
+  },
+  {
+    "path": "experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/held_decisions.csv",
+    "sha256": "f4287ec778ae27a74a535d936d6e132f1311975bcb239da3fa8e2314b06e8b02"
+  }
+]

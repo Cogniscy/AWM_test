@@ -1,0 +1,3 @@
+Set PYTHONPATH=src;scripts and run from the project root.
+.venv-awm/Scripts/python.exe -X utf8 scripts/plot_h4_evidence_map.py
+The generated inputs.json contains exact paths and digests for all source tables.

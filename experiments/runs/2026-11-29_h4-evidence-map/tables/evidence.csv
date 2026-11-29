@@ -1,0 +1,144 @@
+encoder,metric,route,status,operator,hit_rate,raw_best,lower,upper,threshold,n,unit,operators_tested,sources
+HuBERT-Soft,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv
+HuBERT-Soft,reaction,iu,rated,command-32-42,0.9791666666666666,0.9791666666666666,0.7781762256155638,0.999998191474065,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+HuBERT-Soft,joint,vz,unusable_reference,,,0.1875,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv
+HuBERT-Soft,reaction,vz,rated,command-192-42,0.75,0.75,0.4728437877311642,0.9301665123672462,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+HuBERT-Soft,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv
+HuBERT-Soft,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+HuBERT-Soft,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/held_decisions.csv
+HuBERT-Soft,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-hubert-continuous-routes/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+HuBERT-Soft,f2,TCY,rated,variable-128-42-native,0.22916666666666666,0.22916666666666666,,0.3893551562074004,0.75,144,basis; average of two noise trials,18,experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv
+HuBERT-Soft,f2,LP-TCY,rated,variable-64-17-native,0.15972222222222224,0.15972222222222224,,0.319910711762956,0.75,144,basis; average of two noise trials,18,experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv
+HuBERT-Soft,f2,TCY-LP,rated,variable-128-42-native,0.24305555555555555,0.24305555555555555,,0.4032440450962893,0.75,144,basis; average of two noise trials,18,experiments/runs/2026-11-19_h4-f2-v2-test/tables/requirements.csv
+ContentVec L0,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv
+ContentVec L0,reaction,iu,rated,command-32-17,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L0,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv
+ContentVec L0,reaction,vz,rated,command-32-42,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L0,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv
+ContentVec L0,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L0,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/held_decisions.csv
+ContentVec L0,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l0/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L0,f2,TCY,rated,variable,0.12152777777777778,0.12152777777777778,0.0,0.27056321417742685,0.75,144,basis; average of two noise trials,1,experiments/runs/2026-11-29_contentvec-l0-f2-test/tables/f2_forecast.csv
+ContentVec L0,f2,LP-TCY,rated,variable,0.22916666666666666,0.22916666666666666,0.0801312302670176,0.37820210306631574,0.75,144,basis; average of two noise trials,1,experiments/runs/2026-11-29_contentvec-l0-f2-test/tables/f2_forecast.csv
+ContentVec L0,f2,TCY-LP,rated,variable,0.23263888888888892,0.23263888888888892,0.08360345248923987,0.38167432528853795,0.75,144,basis; average of two noise trials,1,experiments/runs/2026-11-29_contentvec-l0-f2-test/tables/f2_forecast.csv
+ContentVec L12,joint,iu,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv
+ContentVec L12,reaction,iu,rated,command-32-2026,0.9791666666666666,0.9791666666666666,0.7781762256155638,0.999998191474065,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L12,joint,vz,unusable_reference,,,0.7916666666666666,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv
+ContentVec L12,reaction,vz,rated,command-96-42,0.75,0.75,0.4728437877311642,0.9301665123672462,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L12,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv
+ContentVec L12,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L12,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/held_decisions.csv
+ContentVec L12,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-contentvec-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+ContentVec L12,f2,TCY,unusable_reference,,,,,,0.75,72,basis; average of two noise trials,0,experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json
+ContentVec L12,f2,LP-TCY,unusable_reference,,,,,,0.75,72,basis; average of two noise trials,0,experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json
+ContentVec L12,f2,TCY-LP,unusable_reference,,,,,,0.75,72,basis; average of two noise trials,0,experiments/runs/2026-11-21_contentvec-f2-qualification/results/qualification.json
+WavJEPA L12,joint,iu,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv
+WavJEPA L12,reaction,iu,rated,command-96-42,0.75,0.75,0.4728437877311642,0.9301665123672462,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+WavJEPA L12,joint,vz,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv
+WavJEPA L12,reaction,vz,rated,command-192-42,0.25,0.25,0.06983348763275377,0.5271562122688358,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+WavJEPA L12,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv
+WavJEPA L12,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+WavJEPA L12,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/held_decisions.csv
+WavJEPA L12,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+WavJEPA L12,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavJEPA L12,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavJEPA L12,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L12,joint,iu,unusable_reference,,,0.5208333333333334,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv
+Speech-JEPA L12,reaction,iu,rated,command-32-42,0.9166666666666666,0.9166666666666666,0.6762464761773902,0.9952064951868194,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+Speech-JEPA L12,joint,vz,unusable_reference,,,0.9791666666666666,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv
+Speech-JEPA L12,reaction,vz,rated,command-192-17,0.4583333333333333,0.4583333333333333,0.2076709123296232,0.7251214655259861,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+Speech-JEPA L12,joint,tn,unusable_reference,,,1.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv
+Speech-JEPA L12,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+Speech-JEPA L12,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/held_decisions.csv
+Speech-JEPA L12,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-21_h4-speech-jepa-continuous-routes/l12/tables/timing_matched_effects.csv | experiments/runs/2026-11-21_h4-route-observability-audit/tables/corrected_effect_decisions.csv
+Speech-JEPA L12,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L12,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L12,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L3,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/held_decisions.csv
+Speech-JEPA L3,reaction,iu,rated,command-32-17,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/effect_decisions.csv
+Speech-JEPA L3,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/held_decisions.csv
+Speech-JEPA L3,reaction,vz,rated,command-192-17,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/effect_decisions.csv
+Speech-JEPA L3,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/held_decisions.csv
+Speech-JEPA L3,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/effect_decisions.csv
+Speech-JEPA L3,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/held_decisions.csv
+Speech-JEPA L3,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/tables/effect_decisions.csv
+Speech-JEPA L3,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L3,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Speech-JEPA L3,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L0,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.18882426972422334,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l0/tables/held_decisions.csv
+WavLM L0,reaction,iu,rated,command-32-17,1.0,1.0,0.8111757302757767,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/tables/effect_decisions.csv
+WavLM L0,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.18882426972422334,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l0/tables/held_decisions.csv
+WavLM L0,reaction,vz,rated,command-32-17,1.0,1.0,0.8111757302757767,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/tables/effect_decisions.csv
+WavLM L0,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.18882426972422334,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l0/tables/held_decisions.csv
+WavLM L0,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/tables/effect_decisions.csv
+WavLM L0,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l0/tables/held_decisions.csv
+WavLM L0,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/tables/effect_decisions.csv
+WavLM L0,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L0,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L0,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L24,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.18882426972422334,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l24/tables/held_decisions.csv
+WavLM L24,reaction,iu,rated,command-32-17,0.7916666666666666,0.7916666666666666,0.5060228122946934,0.9553177364359928,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/tables/effect_decisions.csv
+WavLM L24,joint,vz,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l24/tables/held_decisions.csv
+WavLM L24,reaction,vz,rated,command-192-42,0.8958333333333334,0.8958333333333334,0.634271340534534,0.9919494704379388,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/tables/effect_decisions.csv
+WavLM L24,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.18882426972422334,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l24/tables/held_decisions.csv
+WavLM L24,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/tables/effect_decisions.csv
+WavLM L24,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/l24/tables/held_decisions.csv
+WavLM L24,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-wavlm-continuous-routes/literature/tables/effect_decisions.csv
+WavLM L24,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L24,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+WavLM L24,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+MMS-300M L0,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-mms-continuous-routes/l0/tables/held_decisions.csv
+MMS-300M L0,reaction,iu,rated,command-32-17,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-mms-continuous-routes/tables/effect_decisions.csv
+MMS-300M L0,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-mms-continuous-routes/l0/tables/held_decisions.csv
+MMS-300M L0,reaction,vz,rated,command-32-17,1.0,1.0,0.8229745529658281,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-22_h4-mms-continuous-routes/tables/effect_decisions.csv
+MMS-300M L0,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.17702544703417183,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-22_h4-mms-continuous-routes/l0/tables/held_decisions.csv
+MMS-300M L0,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-mms-continuous-routes/tables/effect_decisions.csv
+MMS-300M L0,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-22_h4-mms-continuous-routes/l0/tables/held_decisions.csv
+MMS-300M L0,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-22_h4-mms-continuous-routes/tables/effect_decisions.csv
+MMS-300M L0,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+MMS-300M L0,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+MMS-300M L0,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC conv,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/held_decisions.csv
+CPC conv,reaction,iu,rated,command-32-17,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/effect_decisions.csv
+CPC conv,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/held_decisions.csv
+CPC conv,reaction,vz,rated,command-32-17,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/effect_decisions.csv
+CPC conv,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/held_decisions.csv
+CPC conv,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/effect_decisions.csv
+CPC conv,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/held_decisions.csv
+CPC conv,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/lconv/tables/effect_decisions.csv
+CPC conv,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC conv,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC conv,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC LSTM,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/held_decisions.csv
+CPC LSTM,reaction,iu,rated,command-32-17,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/effect_decisions.csv
+CPC LSTM,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/held_decisions.csv
+CPC LSTM,reaction,vz,rated,command-32-17,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/effect_decisions.csv
+CPC LSTM,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/held_decisions.csv
+CPC LSTM,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/effect_decisions.csv
+CPC LSTM,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/held_decisions.csv
+CPC LSTM,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/cpc/llstm/tables/effect_decisions.csv
+CPC LSTM,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC LSTM,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+CPC LSTM,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Pantagruel L6,joint,iu,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/held_decisions.csv
+Pantagruel L6,reaction,iu,rated,command-32-42,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/effect_decisions.csv
+Pantagruel L6,joint,vz,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/held_decisions.csv
+Pantagruel L6,reaction,vz,rated,command-32-17,1.0,1.0,0.799546064962912,1.0,0.5,48,basis; correct pair at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/effect_decisions.csv
+Pantagruel L6,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/held_decisions.csv
+Pantagruel L6,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/effect_decisions.csv
+Pantagruel L6,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/held_decisions.csv
+Pantagruel L6,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/tables/effect_decisions.csv
+Pantagruel L6,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Pantagruel L6,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+Pantagruel L6,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
+w2v-BERT L18,joint,iu,unusable_reference,,,1.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/held_decisions.csv
+w2v-BERT L18,reaction,iu,unusable_reference,,,0.4375,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/effect_decisions.csv
+w2v-BERT L18,joint,vz,unusable_reference,,,0.9583333333333334,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/held_decisions.csv
+w2v-BERT L18,reaction,vz,unusable_reference,,,0.3958333333333333,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/effect_decisions.csv
+w2v-BERT L18,joint,tn,rated,command-32-17,0.0,0.0,0.0,0.20045393503708792,0.75,48,basis; success at both noises,9,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/held_decisions.csv
+w2v-BERT L18,reaction,tn,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/effect_decisions.csv
+w2v-BERT L18,joint,pk,unusable_reference,,,0.0,,,0.75,48,basis; success at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/held_decisions.csv
+w2v-BERT L18,reaction,pk,unusable_reference,,,0.0,,,0.5,48,basis; correct pair at both noises,0,experiments/runs/2026-11-29_h4-new-ssl-routes/w2vbert/l18/tables/effect_decisions.csv
+w2v-BERT L18,f2,TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+w2v-BERT L18,f2,LP-TCY,untested,,,,,,0.75,,basis; average of two noise trials,0,
+w2v-BERT L18,f2,TCY-LP,untested,,,,,,0.75,,basis; average of two noise trials,0,
