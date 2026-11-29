@@ -120,7 +120,7 @@ def plot(rows):
     variants = (
         ("joint", NAMES, IPA, "Точность композиции\nC1 и часть C4 · 75%"),
         ("reaction", NAMES, IPA, "Назначение реакции\nЧасть C2 · порог 50%"),
-        ("f2", F2, ("Язык", "Губы→язык", "Язык→губы"), "Физическая точность F2\nC1 · ±15 Гц · 75%"),
+        ("f2", F2, ("TCY", "LP → TCY", "TCY → LP"), "Физическая точность F2\nC1 · ±15 Гц · 75%"),
     )
     for idx,(ax,(metric,routes,labels,title)) in enumerate(zip(axes, variants, strict=True)):
         for y,name in enumerate(models):
@@ -159,9 +159,14 @@ def plot(rows):
     fig.text(.185,.044,"↑ верхняя одновременная граница   ·   Назначение реакций показано до сравнения с контролями.",
              fontsize=9,color="#435b62")
     (RUN / "figures").mkdir(parents=True,exist_ok=True)
-    for ext in ("svg","pdf"):
-        fig.savefig(RUN / "figures" / f"h4_evidence_map.{ext}")
+    save_vector(fig, "h4_evidence_map")
     plt.close(fig)
+
+
+def save_vector(fig, name):
+    with plt.rc_context({"svg.hashsalt": name}):
+        fig.savefig(RUN / "figures" / f"{name}.svg", metadata={"Date": None})
+    fig.savefig(RUN / "figures" / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})
 
 
 def sensitivity(path):
@@ -184,8 +189,7 @@ def sensitivity(path):
         ax.grid(alpha=.14)
     axes[0].set_ylabel("Доля попаданий, %")
     axes[-1].legend(frameon=False,fontsize=7,loc="lower right")
-    for ext in ("pdf","svg"):
-        fig.savefig(RUN/"figures"/f"contentvec_l0_tolerance.{ext}")
+    save_vector(fig, "contentvec_l0_tolerance")
     plt.close(fig)
 
 
