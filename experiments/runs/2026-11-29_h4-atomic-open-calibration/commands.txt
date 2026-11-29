@@ -1,0 +1,4 @@
+From the repository root, set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources pilot --workers 8
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets pilot --workers 8
+.venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --output experiments/runs/2026-11-29_h4-atomic-open-calibration

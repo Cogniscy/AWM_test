@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-atomic-open-calibration",
+  "kind": "physical_calibration",
+  "status": "completed",
+  "created_utc": "2026-11-29T14:52:12.110692+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "028094a9f1974e359e018a02fe8c22274846a6e8",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T14:52:18.346957+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/pilot/sources.npz",
+      "sha256": "2969ba4fa98f61ed8f7cfd487627af38ce244b5e6ed26027b2cb9a060e9dc9b1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/pilot/targets.npz",
+      "sha256": "ea1abc1ea4149fe735c061242fa7a856dc3decb0d77298e1f96e30d3c67d6cd8"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    }
+  ],
+  "models": [],
+  "randomness": {
+    "seeds": [
+      291961
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "From the repository root, set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources pilot --workers 8",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets pilot --workers 8",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --output experiments/runs/2026-11-29_h4-atomic-open-calibration"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "ebed8382065fbe0f59ce6d1a53eff3f81d129283f9451b6e5e92feaa9fd26b5d",
+      "bytes": 401,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "29b6f0f51da186c0a642e5d1a055f7c3f8f53a89694762bbe38b44bbf1aabc8f",
+      "bytes": 2558,
+      "kind": "md"
+    },
+    {
+      "path": "results/panel.json",
+      "sha256": "ded49118d26ca314d020e31abdf84da758123c6d18e42c50b5437721dc7ed980",
+      "bytes": 5625,
+      "kind": "json"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "9cb98dd5dd3b169bdbcbb0e0a8ce03ee2bb00277ffbf56f5e6f714c1279b6685",
+      "bytes": 1246,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/matches.csv",
+      "sha256": "1523671fd38ae10d8dff10bd6684a51f9e64709cd4b132e04d2c3056e5d431a8",
+      "bytes": 10682,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_failures.csv",
+      "sha256": "423639d6fa3a6bc6a9a6e53f11a3e1ce698a202efe9ac83b3b6639f869dab171",
+      "bytes": 9940,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_qa.csv",
+      "sha256": "9f30d737780862179bd4638d9803c8fb04fa469ef693ee1d4dd9b223dcd89b90",
+      "bytes": 177827,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Open development data; no predictor scores. Source and output arrays remain local."
+    ]
+  }
+}
