@@ -12,9 +12,10 @@ The atomic H4 benchmark SHALL distinguish physical effect accuracy, access to in
 
 #### Scenario: An explicit response positive control
 
-- **WHEN** an acoustic state is augmented with an explicit local response
+- **WHEN** an acoustic state or a frozen embedding is augmented with an explicit local response
 - **THEN** the response comes from separately registered probe doses with no access to the evaluated dose effects
 - **AND** the reports identify the privileged input and compare the response to its matched reassignment
+- **AND** the contribution of the augmented embedding is compared with a response-only head on common measurable inputs
 
 #### Scenario: A test of the contribution of the frozen representation
 

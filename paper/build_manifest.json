@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-29T15:45:10.161600+00:00",
+  "built_utc": "2026-11-29T20:02:56.484440+00:00",
   "sources": {
     "figures/alternate_route_f2.pdf": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
     "figures/alternate_route_f2.svg": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
@@ -97,7 +97,7 @@
     "sections/formal_transition_appendix.tex": "b162c08d629203dd34a7090552b9a64882c5ae352401d2549dae9a411b9e8188",
     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
-    "sections/h4_atomic_intervention.tex": "a6e0bf45f0e7eddfcfb74b7ffb8a3a7026e35e8b8e37a5da7522c5411c874648",
+    "sections/h4_atomic_intervention.tex": "17a55b9f00712a46f0c2bf5a97d427cc1b6d610cd28c6b9ce64fdc8f809539d1",
     "sections/h4_falsification.tex": "02abceb42994f87e3e320d1ec85db21c0c1832cb30f9bc74e8e7ea8658a86c62",
     "sections/h4_test_measurability.tex": "fa845695e3a4bd34d036836f6b72993567139f6ea367658d8638fa97a7806051",
     "sections/hubert_articulatory_routes.tex": "dea7ab4d9258c32e4f699a17477c3fc27057f57c5e2317d05fb31790ecd0000d",
@@ -124,7 +124,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "387a74063286aaf47eebeaf97dc8a157e1e3e1f08590cfc15f556d20f2044404",
+  "pdf_sha256": "48f37890e14b854955d5a283cdb1962db9b25b975e939ad7483ee4db30b62ac1",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
