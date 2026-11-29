@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json
+from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json, read_protocol
 from research_common import save_json, sha256
 
 ACOUSTIC = ("acoustic",)
@@ -105,11 +105,6 @@ def ridge(features, answers, alpha):
     regularizer[0, 0] = 0
     weight = np.linalg.solve(features.T@features+regularizer, features.T@answers)
     return weight
-
-
-def step(x, label, d, weight, labelled):
-    out = d*(action_design(x, label, d, labelled) @ weight)
-    return out[...,0], x+out[...,1:]
 
 
 def residual_parameters(features, answers, linear, width, seed, cfg):
@@ -333,7 +328,7 @@ if __name__ == "__main__":
     cli.add_argument("--cache", type=Path, default=CACHE)
     cli.add_argument("--models", choices=("controls","all"), default="controls")
     arg = cli.parse_args()
-    cfg = read_json(arg.config)
+    cfg = read_protocol(arg.config)
     weights = arg.cache/"weights"
     if arg.phase == "fit":
         fit(cfg,arg.cache,weights,arg.models=="all")

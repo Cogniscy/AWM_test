@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -167,10 +166,12 @@ def comparisons(units, split):
         if model.endswith("_swap"):
             continue
         yield model,key,"",units[model,key],(0,1)
-    rival = {"acoustic":"label","acoustic_local":"acoustic","acoustic_logic":"acoustic",
+    rival = {"acoustic":"label","acoustic_residual":"acoustic","acoustic_local":"acoustic","acoustic_logic":"acoustic",
              "local_full":"local_quadratic","local_quadratic":"local_linear",
              "acoustic_contentvec":"acoustic","acoustic_hubert":"acoustic",
              "contentvec":"label","hubert":"label"}
+    for name in ("contentvec","hubert","acoustic_logic","acoustic_contentvec","acoustic_hubert"):
+        rival[name+"_residual"] = "acoustic_residual" if name.startswith("acoustic_") else "label"
     for model,control in rival.items():
         for key in ("tcy","lp","composition","rank_tcy","rank_composition","interaction"):
             if (model,key) in units:
@@ -262,9 +263,16 @@ def score(cfg, folder, output):
         comparisons_out.extend((r,model,key,control,x,bounds) for model,key,control,x,bounds
                                in comparisons(units,folder.name))
     intervals = ClusterIntervals(src["blocks"],cfg,len(comparisons_out))
+    interaction = ClusterIntervals(src["blocks"],{**cfg,"categories":cfg["interaction_categories"]},
+                                   len(comparisons_out)) if "interaction_categories" in cfg else intervals
     stats = []
     for r,model,key,control,x,bounds in comparisons_out:
-        summary = intervals.summarize(x,bounds_floor(cfg,key,control),bounds)
+        estimator = interaction if key=="interaction" else intervals
+        summary = estimator.summarize(x,bounds_floor(cfg,key,control),bounds)
+        if key in ("tcy","lp","composition","both_steps","true_middle"):
+            n = np.fromstring(summary["by_category"],dtype=int,sep="/")
+            if np.min(n/[len(a) for a in intervals.subsets]) < cfg.get("min_reference_coverage",.9):
+                summary["decision"] = "insufficient_coverage"
         stats.append(dict(route=r["name"],scope=r["scope"],model=model,metric=key,control=control,**summary))
     table(output/"tables/intervals.csv",stats)
     table(output/"tables/errors_hz.csv",measures)

@@ -249,7 +249,7 @@ def make_targets(job):
             except ValueError:
                 pass
         row = dict(f2=f2, area=area, fft_error=repeat, reaction=rates)
-        if end_audio and doses != ORIGIN:
+        if end_audio and doses != ORIGIN and (not all(doses) or cfg.get("emit_joint_audio",True)):
             try:
                 audio = np.stack([sound(vtl, cfg, pose, s) for s in seeds])
                 measured = [acoustic(x, cfg) for x in audio]

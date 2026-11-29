@@ -1,0 +1,13 @@
+{
+  "base": "configs/h4_atomic_intervention_v1.json",
+  "routes": [
+    {"name": "seen_lower", "scope": "seen", "tcy": -4, "lp": 6},
+    {"name": "held_lower", "scope": "held", "tcy": -6, "lp": 9}
+  ],
+  "interaction_categories": ["i", "u"],
+  "min_reference_coverage": 0.9,
+  "emit_joint_audio": false,
+  "splits": {
+    "test": {"blocks": 96, "candidates": 6, "seed": 291965}
+  }
+}
