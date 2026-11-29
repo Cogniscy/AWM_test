@@ -1,0 +1,82 @@
+{
+  "inputs": [
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/cal/vectors.npz",
+      "sha256": "1f08d9bc02469b669943eb293e9cb2d4089920b4d858aa0a566347a776069d1f"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/cal/encoding.json",
+      "sha256": "78c4be210c73dd3d6f1d79ab28ba17db05693a03332723b14e172fbb67e7c40f"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/cal/provenance.json",
+      "sha256": "7bfd31320a95e4abf62a5817db67e2d4acbadb04affc83a81337c4e49d14ea4d"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/late-a/cal/vectors.npz",
+      "sha256": "f1c3827804891999ee3168bca2bbdb7415ca9478b3fae4f788f83fd3c7b40dea"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/late-a/cal/encoding.json",
+      "sha256": "cc598b95c9e96fe7fb37ec9d30421ab3c270a81387bd1e82dd7ac76564b7c506"
+    },
+    {
+      "path": "local-data/h4-new-ssl-routes/pantagruel/l6/late-a/cal/provenance.json",
+      "sha256": "678c39b0f1a8d17d091ceb2766d11c256b4505dfb80f7c4ebf7e7444affd6681"
+    }
+  ],
+  "families": [
+    {
+      "family": "iu",
+      "n": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "effect_tau": 0.15752039849758148,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "vz",
+      "n": 22,
+      "effect_a_p50": -11.054575895530867,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.679790050940291,
+      "noise_p90": 2.627736371520791,
+      "effect_tau": 0.3649594187736511,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "tn",
+      "n": 22,
+      "effect_a_p50": 61.85441426973756,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 39.96366035238244,
+      "noise_p90": 0.7386553998266142,
+      "effect_tau": 0.32332751154899597,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "pk",
+      "n": 22,
+      "effect_a_p50": 79.45861534156866,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.45861534156866,
+      "noise_p90": 1.8735370309878192,
+      "effect_tau": 0.27365589141845703,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    }
+  ]
+}

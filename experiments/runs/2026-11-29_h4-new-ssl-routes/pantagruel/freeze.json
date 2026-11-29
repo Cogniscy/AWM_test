@@ -1,0 +1,24 @@
+{
+  "selection": {
+    "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/selection.json",
+    "sha256": "a308d9d86f10df7605b411459975e87bbc6b6d67c0e4b58004cf1642d618a9aa"
+  },
+  "layers": [
+    "L6"
+  ],
+  "comparison_slots": 4,
+  "files": [
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/results/frozen.json",
+      "sha256": "e243bf4f4c6253e7994a70ade37d92f4f1ca78edc50745cff9243e15cf0f0be8"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/results/timing_calibration.json",
+      "sha256": "913e62d1e7b34387030832bdfe3757d19a70c68ed70f3c1b819a557fb2da880b"
+    },
+    {
+      "path": "experiments/runs/2026-11-29_h4-new-ssl-routes/pantagruel/l6/results/additive.json",
+      "sha256": "55d7f583b8d93ed2594ffd7436cf53acbb4c07cd9239ffc1fae188e630ea9217"
+    }
+  ]
+}

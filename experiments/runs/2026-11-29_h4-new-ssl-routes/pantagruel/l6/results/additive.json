@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-new-ssl-routes/pantagruel/l6/additive_shifts.npy",
+    "sha256": "2e58484bf48b0643ddf66aa6f9a747b7643bb3fe3246a3446ef4b97cfa4a8d76"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "91c000cdea9b09a7363023c16eb27592673cc85c90cd31375dc02db7310e70c5"
+}
