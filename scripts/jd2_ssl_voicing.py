@@ -129,12 +129,14 @@ def load_encoder(key, model, rate, device):
         first = 279.5 if key == "w2vbert" else 199.5
         residuals = {}
         if key == "pantagruel":
+            final_layer = f"L{len(net.blocks)}"
+
             def remember(name):
                 def store(_block, _args, output):
                     residuals[name] = output[0]
                 return store
 
-            for layer in layers[1:-1]:
+            for layer in (name for name in layers if name not in ("L0", final_layer)):
                 net.blocks[int(layer[1:]) - 1].register_forward_hook(remember(layer))
 
         def extract(batch):
@@ -142,7 +144,7 @@ def load_encoder(key, model, rate, device):
             if key == "pantagruel":
                 residuals.clear()
                 out = net(**inputs, output_hidden_states=False)
-                seq = {"L0": out.local_features, **residuals, layers[-1]: out.last_hidden_state}
+                seq = {"L0": out.local_features, **residuals, final_layer: out.last_hidden_state}
                 return {name: (seq[name], None) for name in layers}
             out = net(**inputs, output_hidden_states=True)
             mask = inputs.attention_mask.bool() if key == "w2vbert" else None

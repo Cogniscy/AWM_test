@@ -1,0 +1,15 @@
+{
+  "route_config": "configs/h4_hubert_routes_v1.json",
+  "releases": "configs/jd2_ssl_voicing_v1.json",
+  "cache": "local-data/h4-new-ssl-routes",
+  "source": "local-data/h4-hubert-routes",
+  "source_manifest": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/manifest.json",
+  "transformers": "4.57.0",
+  "batch": 12,
+  "comparison_slots": 4,
+  "screen": {
+    "cpc": {"layers": ["conv", "LSTM"], "keep_both": true},
+    "pantagruel": {"layers": ["L0", "L3", "L6", "L9", "L12"]},
+    "w2vbert": {"layers": ["L0", "L6", "L12", "L18", "L24"]}
+  }
+}

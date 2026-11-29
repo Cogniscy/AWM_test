@@ -133,9 +133,10 @@ def transfer_intermediate(scoring, data, run, folder, name):
     write_rows(run/"corpres/tables/true_intermediate.csv",rows)
 
 
-def audit(scoring, data, run, folder, layer_comparisons):
+def audit(scoring, data, run, folder, layer_comparisons, *, excluded_families=()):
     calibrated,test = (add_control(scoring,data,split) for split in ("cal","test"))
     visible, excluded = observable(calibrated,test)
+    excluded.update(excluded_families)
     write_rows(run / "tables/observability.csv",visible)
     tables = folder / "tables"
     original = table(tables / "timing_matched_effects.csv")
