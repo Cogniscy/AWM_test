@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Идентификация гласных</title>
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; margin: 0; color: #173137; background: #edf3f5; }
+  main { max-width: 620px; margin: 8vh auto; padding: 2rem; background: white; border-radius: 16px; }
+  h1 { line-height: 1.12; }
+  label { display: block; margin: 1rem 0; }
+  input, select, button { font: inherit; padding: .55rem .9rem; border-radius: 7px; border: 1px solid #879f9f; }
+  button { cursor: pointer; background: #146668; color: white; }
+  button:disabled { background: #e1ebeb; color: #456365; cursor: default; }
+  audio { width: 100%; margin: 1rem 0; }
+  #answers { display: flex; flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 680px) { main { margin: 1rem; padding: 1.2rem; } }
+</style>
+<main>
+  <h1>Идентификация гласных</h1>
+  <section id="setup">
+    <p>В наушниках прослушайте короткий фрагмент и выберите гласную, которую слышите в середине. Если определить её трудно, выберите «Не уверен».</p>
+    <label>Анонимный код <input id="person" maxlength="24" autocomplete="off" required></label>
+    <label>Назначенный блок <select id="block"></select></label>
+    <button id="start">Начать</button>
+    <p>Ответы сохраняются в CSV на вашем устройстве. После последнего задания передайте файл организатору.</p>
+  </section>
+  <section id="trials" hidden>
+    <p id="count" role="status"></p>
+    <audio id="audio" controls preload="metadata"></audio>
+    <div id="answers"></div>
+  </section>
+  <section id="finish" hidden>
+    <p>Задания завершены.</p>
+    <button id="download">Скачать ответы CSV</button>
+  </section>
+</main>
+<script>
+const blocks = @@BLOCKS@@;
+const $ = id => document.getElementById(id);
+const answers = [["а","a"],["э","e"],["и","i"],["о","o"],["у","u"],["ы","y"],["Не уверен","unsure"]];
+const result = [];
+let assigned, person, cursor = 0;
+blocks.forEach((_,index) => $("block").add(new Option(String(index+1), index)));
+for (const [label,value] of answers) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    result.push([person, Number($("block").value)+1, cursor+1, assigned[cursor], value]);
+    cursor += 1;
+    if (cursor === assigned.length) {
+      $("trials").hidden = true;
+      $("finish").hidden = false;
+    } else {
+      showTrial();
+    }
+  });
+  $("answers").append(button);
+}
+function showTrial() {
+  $("count").textContent = `Задание ${cursor+1} из ${assigned.length}`;
+  $("audio").src = `audio/${assigned[cursor]}.wav`;
+  for (const button of $("answers").children) button.disabled = true;
+}
+$("audio").addEventListener("ended", () => {
+  for (const button of $("answers").children) button.disabled = false;
+});
+$("start").addEventListener("click", () => {
+  person = $("person").value.trim();
+  if (!/^[A-Za-z0-9_-]{1,24}$/.test(person)) {
+    $("person").setCustomValidity("Используйте латинские буквы, цифры, дефис или нижнее подчёркивание.");
+    $("person").reportValidity();
+    return;
+  }
+  $("person").setCustomValidity("");
+  assigned = blocks[Number($("block").value)];
+  $("setup").hidden = true;
+  $("trials").hidden = false;
+  showTrial();
+});
+$("download").addEventListener("click", () => {
+  const csv = ["listener,block,trial,stimulus,response", ...result.map(row=>row.join(","))].join("\n")+"\n";
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  link.href = url;
+  link.download = `vowels-${person}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+</script>

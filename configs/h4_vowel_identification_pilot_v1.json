@@ -1,0 +1,21 @@
+{
+  "speakers": ["Alexander", "Galina", "Maria", "Petr"],
+  "labels": ["a0", "i0", "u0"],
+  "bases_per_speaker_vowel": 2,
+  "max_candidates_per_speaker_vowel": 80,
+  "min_vowel_ms": 100,
+  "clip_ms": 300,
+  "seed": 291901,
+  "formant_tolerance_hz": 8,
+  "pitch_tolerance_st": 0.35,
+  "conditions": [
+    ["raw", 0, 0, 0],
+    ["sham", 0, 0, 0],
+    ["f2_m15", 0, -15, 0], ["f2_p15", 0, 15, 0],
+    ["f2_m30", 0, -30, 0], ["f2_p30", 0, 30, 0],
+    ["f2_m60", 0, -60, 0], ["f2_p60", 0, 60, 0],
+    ["f1_m35", -35, 0, 0], ["f1_p35", 35, 0, 0],
+    ["pitch_m2", 0, 0, -2], ["pitch_p2", 0, 0, 2],
+    ["joint_m", -35, -15, -2], ["joint_p", 35, 15, 2]
+  ]
+}
