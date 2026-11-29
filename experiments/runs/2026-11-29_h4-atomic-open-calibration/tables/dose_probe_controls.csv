@@ -1,0 +1,13 @@
+route,probe,form,expected,valid,endpoint_hits,joint_hit_rate,endpoint_median_hz,all_steps_hits
+seen_lower,symmetric,local_linear,72,64,46,0.71875,6.402574658552709,42
+seen_lower,symmetric,local_quadratic,72,64,32,0.5,14.857126903564648,25
+seen_lower,symmetric,local_full,72,64,33,0.515625,14.032983831227966,25
+seen_lower,directional,local_linear,72,72,67,0.9305555555555556,4.219701175516391,63
+seen_lower,directional,local_quadratic,72,72,55,0.7638888888888888,7.844698400729591,48
+seen_lower,directional,local_full,72,72,57,0.7916666666666666,8.611235166041158,51
+held_lower,symmetric,local_linear,72,64,35,0.546875,11.98723932799274,28
+held_lower,symmetric,local_quadratic,72,64,12,0.1875,36.21723902583375,4
+held_lower,symmetric,local_full,72,64,13,0.203125,34.64014216683513,5
+held_lower,directional,local_linear,72,72,52,0.7222222222222222,8.266716261871032,44
+held_lower,directional,local_quadratic,72,72,26,0.3611111111111111,21.74125907637338,15
+held_lower,directional,local_full,72,72,25,0.3472222222222222,24.10022532393303,15

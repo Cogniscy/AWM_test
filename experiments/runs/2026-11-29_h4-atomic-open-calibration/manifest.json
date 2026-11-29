@@ -3,10 +3,10 @@
   "run_id": "2026-11-29_h4-atomic-open-calibration",
   "kind": "physical_calibration",
   "status": "completed",
-  "created_utc": "2026-11-29T14:52:12.110692+00:00",
+  "created_utc": "2026-11-29T15:10:38.801958+00:00",
   "code": {
     "repository": "https://github.com/Cogniscy/AWM_test",
-    "commit": "028094a9f1974e359e018a02fe8c22274846a6e8",
+    "commit": "f7d2ea30085e9b9af92ea18cef0476c70ebf941b",
     "dirty": false,
     "source_files": {}
   },
@@ -54,12 +54,16 @@
       "tzdata": "2026.6",
       "urllib3": "2.8.0"
     },
-    "captured_utc": "2026-11-29T14:52:18.346957+00:00"
+    "captured_utc": "2026-11-29T15:10:42.041669+00:00"
   },
   "data": [
     {
       "id": "configs/h4_atomic_intervention_v1.json",
       "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "configs/h4_atomic_intervention_confirmatory_v1.json",
+      "sha256": "9418df29a6ad1109378828a1a9758758a98fa6cf6d3666d277bf6bd2a3270bff"
     },
     {
       "id": "local-data/h4-atomic-intervention/pilot/sources.npz",
@@ -68,6 +72,10 @@
     {
       "id": "local-data/h4-atomic-intervention/pilot/targets.npz",
       "sha256": "ea1abc1ea4149fe735c061242fa7a856dc3decb0d77298e1f96e30d3c67d6cd8"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/pilot/directional.npz",
+      "sha256": "440e78b527adeea97bacfba4e6ae2d77b1ded344df581b35d4c84d9ebdd17e05"
     },
     {
       "id": "local-models/vtl/API/VocalTractLabApi.dll",
@@ -89,19 +97,21 @@
     "From the repository root, set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.",
     ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources pilot --workers 8",
     ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets pilot --workers 8",
-    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --output experiments/runs/2026-11-29_h4-atomic-open-calibration"
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --output experiments/runs/2026-11-29_h4-atomic-open-calibration",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/probe_h4_atomic_direction.py pilot --protocol configs/h4_atomic_intervention_confirmatory_v1.json",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py probes pilot --protocol configs/h4_atomic_intervention_confirmatory_v1.json --output experiments/runs/2026-11-29_h4-atomic-open-calibration"
   ],
   "artifacts": [
     {
       "path": "commands.txt",
-      "sha256": "ebed8382065fbe0f59ce6d1a53eff3f81d129283f9451b6e5e92feaa9fd26b5d",
-      "bytes": 401,
+      "sha256": "fb18312248aecf7e498d1929aa09222b0e8a1b5523158cd068b9c776d32078fb",
+      "bytes": 748,
       "kind": "txt"
     },
     {
       "path": "README.md",
-      "sha256": "29b6f0f51da186c0a642e5d1a055f7c3f8f53a89694762bbe38b44bbf1aabc8f",
-      "bytes": 2558,
+      "sha256": "a8c66e77eb6dcd4274595989216c2ca088fc2c33fa564bff83c7855b71d02ab2",
+      "bytes": 3514,
       "kind": "md"
     },
     {
@@ -114,6 +124,12 @@
       "path": "tables/coverage.csv",
       "sha256": "9cb98dd5dd3b169bdbcbb0e0a8ce03ee2bb00277ffbf56f5e6f714c1279b6685",
       "bytes": 1246,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/dose_probe_controls.csv",
+      "sha256": "7af52918b0e80471779d31ad737c2fd2133d503d9c032f39235a62fbb5c9c107",
+      "bytes": 1039,
       "kind": "csv"
     },
     {
@@ -138,7 +154,7 @@
   "reproducibility": {
     "level": "completed_stage_with_sources_and_exact_commands",
     "limitations": [
-      "Open development data; no predictor scores. Source and output arrays remain local."
+      "Open development data only. Source and output arrays remain local."
     ]
   }
 }
