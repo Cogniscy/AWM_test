@@ -34,6 +34,10 @@
   "max_panel_blocks_per_category": 128,
   "feature_dimensions": 32,
   "ridge_penalties": [0.001, 0.01, 0.1, 1.0],
+  "residual_widths": [16, 32],
+  "residual_seeds": [17, 42, 2026],
+  "residual_updates": 350,
+  "residual_batch": 128,
   "physical_floor_hz": 1.0,
   "splits": {
     "pilot": {"blocks": 24, "candidates": 10, "seed": 291961},

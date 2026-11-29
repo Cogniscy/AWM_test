@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from h4_atomic_forecast import checked, parse_doses
-from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json
+from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json, read_protocol
 from research_common import save_json, sha256
 
 
@@ -282,4 +282,4 @@ if __name__ == "__main__":
     cli.add_argument("--cache",type=Path,default=CACHE)
     cli.add_argument("--output",type=Path,required=True)
     a=cli.parse_args()
-    (panel_audit if a.phase=="audit" else score)(read_json(a.protocol),a.cache/a.split,a.output)
+    (panel_audit if a.phase=="audit" else score)(read_protocol(a.protocol),a.cache/a.split,a.output)

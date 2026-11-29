@@ -1,6 +1,7 @@
 """Generate source-only and interventional panels for the JD2 atomic benchmark."""
 
 import argparse
+import atexit
 import hashlib
 import itertools
 import json
@@ -16,9 +17,22 @@ from research_common import ROOT, save_json, sha256
 CONFIG = ROOT / "configs/h4_atomic_intervention_v1.json"
 CACHE = ROOT / "local-data/h4-atomic-intervention"
 ORIGIN = (0, 0)
+WORKER_VTL = None
+
+
+def open_worker(cfg):
+    global WORKER_VTL
+    WORKER_VTL = VocalTractLab(ROOT / cfg["api"], cfg["speaker"])
+    atexit.register(WORKER_VTL.close)
 
 def read_json(path):
     return json.loads(path.read_bytes())
+
+
+def read_protocol(path):
+    value = read_json(path)
+    base = value.pop("base", None)
+    return {**read_json(ROOT/base), **value} if base else value
 
 
 def physical_f2(vtl, q):
@@ -172,13 +186,15 @@ def pick_pair(rows, cfg, rng):
             reasons["repeat"] += 1
             continue
         score = gap/cfg["match_spectral_rms"] + np.mean(difference[:, 1:3])/cfg["match_formant_hz"]
-        choices.append((score, i, j, gap, float(np.max(difference[:,2]))))
+        diversity = float(np.linalg.norm(one["normalized_q"]-two["normalized_q"]))
+        priority = -diversity if cfg.get("match_priority") == "geometry" else score
+        choices.append((priority, score, i, j, gap, float(np.max(difference[:,2])), diversity))
     if not choices:
         return None, reasons
-    score, i, j, spectral, f2 = min(choices)
+    _, score, i, j, spectral, f2, diversity = min(choices)
     if rng.integers(2):
         i, j = j, i
-    return dict(i=i, j=j, score=score, spectral=spectral, source_f2_gap=f2), reasons
+    return dict(i=i, j=j, score=score, spectral=spectral, source_f2_gap=f2, geometry_gap=diversity), reasons
 
 
 def make_sources(job):
@@ -188,69 +204,66 @@ def make_sources(job):
     # Unique across registered phases and blocks, paired within each physical intervention.
     seed = (plan["seed"]-291900)*100000 + c*10000 + block*2
     seeds = (seed, seed+1)
-    vtl = VocalTractLab(ROOT / cfg["api"], cfg["speaker"])
+    vtl = WORKER_VTL
+    span = np.asarray(vtl.maximum)-np.asarray(vtl.minimum)
     rows, rejects = [], {}
-    try:
-        for pos, q in enumerate(candidates(vtl, cfg, plan["candidates"], c, rng)):
-            try:
-                aperture(vtl, q, cfg)
-                audio = np.stack([sound(vtl, cfg, q, s) for s in seeds])
-                measured = [acoustic(x, cfg) for x in audio]
-            except ValueError as error:
-                key = str(error)
-                rejects[key] = rejects.get(key, 0)+1
-                continue
-            rows.append(dict(pos=pos, q=q, audio=audio, x=np.stack([y[0] for y in measured]),
-                             medians=np.stack([y[1] for y in measured])))
-        match, search = pick_pair(rows, cfg, rng)
-        keep = {0} if rows else set()
-        if match:
-            keep.update((match["i"], match["j"]))
-        ordered = sorted(keep)
-        chosen = [rows[i] for i in ordered]
-        if match:
-            match.update(i=ordered.index(match["i"]), j=ordered.index(match["j"]))
-        return dict(category=cfg["categories"][c], block=block, seeds=seeds, rows=chosen, match=match,
-                    candidate_count=plan["candidates"], valid_count=len(rows), rejects=rejects, search=search)
-    finally:
-        vtl.close()
+    for pos, q in enumerate(candidates(vtl, cfg, plan["candidates"], c, rng)):
+        try:
+            aperture(vtl, q, cfg)
+            audio = np.stack([sound(vtl, cfg, q, s) for s in seeds])
+            measured = [acoustic(x, cfg) for x in audio]
+        except ValueError as error:
+            key = str(error)
+            rejects[key] = rejects.get(key, 0)+1
+            continue
+        rows.append(dict(pos=pos, q=q, normalized_q=q/span, audio=audio, x=np.stack([y[0] for y in measured]),
+                         medians=np.stack([y[1] for y in measured])))
+    match, search = pick_pair(rows, cfg, rng)
+    keep = {0} if rows else set()
+    if match:
+        keep.update((match["i"], match["j"]))
+    ordered = sorted(keep)
+    chosen = [rows[i] for i in ordered]
+    if match:
+        match.update(i=ordered.index(match["i"]), j=ordered.index(match["j"]))
+    return dict(category=cfg["categories"][c], block=block, seeds=seeds, rows=chosen, match=match,
+                candidate_count=plan["candidates"], valid_count=len(rows), rejects=rejects, search=search)
+
 
 
 def make_targets(job):
     cfg, coordinates, q, seeds, end_audio = job
-    vtl = VocalTractLab(ROOT / cfg["api"], cfg["speaker"])
+    vtl = WORKER_VTL
     out = []
-    try:
-        for doses in coordinates:
+    for doses in coordinates:
+        try:
+            pose = perturb(vtl, cfg, q, doses)
+            f2, area, repeat = tube_reference(vtl, cfg, pose)
+        except ValueError as error:
+            out.append(dict(error=str(error)))
+            continue
+        rates = None
+        if end_audio and not all(doses):
             try:
-                pose = perturb(vtl, cfg, q, doses)
-                f2, area, repeat = tube_reference(vtl, cfg, pose)
+                rates = response(vtl, cfg, pose)
+            except ValueError:
+                pass
+        row = dict(f2=f2, area=area, fft_error=repeat, reaction=rates)
+        if end_audio and doses != ORIGIN:
+            try:
+                audio = np.stack([sound(vtl, cfg, pose, s) for s in seeds])
+                measured = [acoustic(x, cfg) for x in audio]
+                row.update(audio=audio, x=np.stack([r[0] for r in measured]),
+                           acoustic_f2=[float(r[1][2]) for r in measured],
+                           acoustic_f2_alternate=[float(np.median(r[2][:, 1])) for r in measured])
             except ValueError as error:
-                out.append(dict(error=str(error)))
-                continue
-            rates = None
-            if end_audio and not all(doses):
-                try:
-                    rates = response(vtl, cfg, pose)
-                except ValueError:
-                    pass
-            row = dict(f2=f2, area=area, fft_error=repeat, reaction=rates)
-            if end_audio and doses != ORIGIN:
-                try:
-                    audio = np.stack([sound(vtl, cfg, pose, s) for s in seeds])
-                    measured = [acoustic(x, cfg) for x in audio]
-                    row.update(audio=audio, x=np.stack([r[0] for r in measured]),
-                               acoustic_f2=[float(r[1][2]) for r in measured],
-                               acoustic_f2_alternate=[float(np.median(r[2][:, 1])) for r in measured])
-                except ValueError as error:
-                    row["audio_error"] = str(error)
-            if doses == ORIGIN:
-                row["repeat_pcm_sha256"] = [hashlib.sha256(sound(vtl, cfg, pose, s).tobytes()).hexdigest()
-                                            for s in seeds]
-            out.append(row)
-        return out
-    finally:
-        vtl.close()
+                row["audio_error"] = str(error)
+        if doses == ORIGIN:
+            row["repeat_pcm_sha256"] = [hashlib.sha256(sound(vtl, cfg, pose, s).tobytes()).hexdigest()
+                                        for s in seeds]
+        out.append(row)
+    return out
+
 
 
 def source_panel(cfg, split, folder, workers):
@@ -261,7 +274,7 @@ def source_panel(cfg, split, folder, workers):
     records, blocks, audio, feature, medians, reaction = [], [], [], [], [], []
     vtl = VocalTractLab(ROOT / cfg["api"], cfg["speaker"])
     try:
-        with ProcessPoolExecutor(workers) as pool:
+        with ProcessPoolExecutor(workers, initializer=open_worker, initargs=(cfg,)) as pool:
             for block in pool.map(make_sources, jobs, chunksize=2):
                 rows = block.pop("rows")
                 block["first"] = len(records)
@@ -314,7 +327,7 @@ def target_panel(cfg, split, folder, workers):
     y = np.full(shape, np.nan)
     origin = coordinates.index(ORIGIN)
     failures, physics = [], []
-    with ProcessPoolExecutor(workers) as pool:
+    with ProcessPoolExecutor(workers, initializer=open_worker, initargs=(cfg,)) as pool:
         for i, states in enumerate(pool.map(make_targets, jobs, chunksize=2)):
             for j, row in enumerate(states):
                 info = dict(source=src["records"][i]["id"], tcy=coordinates[j][0], lp=coordinates[j][1])
@@ -350,7 +363,7 @@ def panels():
     parser.add_argument("--cache", type=Path, default=CACHE)
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
-    cfg = read_json(args.protocol)
+    cfg = read_protocol(args.protocol)
     function = source_panel if args.phase == "sources" else target_panel
     function(cfg, args.split, args.cache/args.split, args.workers)
 

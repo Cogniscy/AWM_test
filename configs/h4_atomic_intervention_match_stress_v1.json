@@ -1,0 +1,8 @@
+{
+  "base": "configs/h4_atomic_intervention_v1.json",
+  "match_priority": "geometry",
+  "local_variation_pct": {"TCX": 6.5, "TCY": 7.5, "TBX": 8.0, "TBY": 8.0, "TTY": 5.0, "JA": 6.0, "LP": 4.0, "LD": 4.0},
+  "splits": {
+    "pilot": {"blocks": 12, "candidates": 15, "seed": 291966}
+  }
+}

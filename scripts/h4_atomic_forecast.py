@@ -14,6 +14,7 @@ CONTROL = {"dose": (), "label": (), "formants": ("formants",), "acoustic": ACOUS
 SSL = {name: keys for model in ("contentvec", "hubert") for name, keys in
        [(model, (model,)), (f"acoustic_{model}", (*ACOUSTIC, model))]}
 TAYLOR = ("zero", "local_linear", "local_quadratic", "local_full")
+NONLINEAR = {"acoustic", "acoustic_logic", *SSL.keys()}
 
 
 def checked(folder, stage):
@@ -79,7 +80,7 @@ def stack(keys, features, shape):
     return np.concatenate([features[k] for k in keys], axis=-1) if keys else zero_features(shape)
 
 
-def train_action(x, truth, label, doses, action, alpha, labelled):
+def training_pairs(x, truth, label, doses, action, labelled):
     origin = doses.index(ORIGIN)
     design, target = [], []
     for j, combo in enumerate(doses):
@@ -94,18 +95,68 @@ def train_action(x, truth, label, doses, action, alpha, labelled):
         valid = np.isfinite(out).all(axis=-1) & np.isfinite(predictors).all(axis=-1)
         design.append(predictors[valid])
         target.append(out[valid])
-    features, answers = np.concatenate(design), np.concatenate(target)
+    return np.concatenate(design), np.concatenate(target)
+
+
+def ridge(features, answers, alpha):
     if not len(features):
         raise ValueError("No eligible atomic training examples")
     regularizer = np.eye(features.shape[-1]) * alpha * len(features)
     regularizer[0, 0] = 0
     weight = np.linalg.solve(features.T@features+regularizer, features.T@answers)
-    return weight, len(features)
+    return weight
 
 
 def step(x, label, d, weight, labelled):
     out = d*(action_design(x, label, d, labelled) @ weight)
     return out[...,0], x+out[...,1:]
+
+
+def residual_parameters(features, answers, linear, width, seed, cfg):
+    import torch
+    import torch.nn as nn
+    torch.set_num_threads(2)
+    torch.manual_seed(seed)
+    sampler = torch.Generator().manual_seed(seed)
+    x = torch.from_numpy(features.astype(np.float32))
+    y = torch.from_numpy((answers-features@linear).astype(np.float32))
+    scale = torch.from_numpy(np.maximum(np.sqrt(np.mean(answers**2,axis=0)),.01).astype(np.float32))
+    model = nn.Sequential(nn.Linear(x.shape[1],width),nn.Tanh(),nn.Linear(width,y.shape[1]))
+    nn.init.zeros_(model[-1].weight)
+    nn.init.zeros_(model[-1].bias)
+    optim = torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.02)
+    for _ in range(cfg["residual_updates"]):
+        ids = torch.randint(len(x),(cfg["residual_batch"],),generator=sampler)
+        error = (model(x[ids])-y[ids]/scale).square()
+        loss = error[:,0].mean()
+        if error.shape[1]>1:
+            loss = loss+.5*error[:,1:].mean()
+        optim.zero_grad()
+        loss.backward()
+        optim.step()
+    return tuple(a.detach().numpy().copy() for a in (model[0].weight.T, model[0].bias,
+                                                   model[2].weight.T * scale, model[2].bias * scale))
+
+
+def effect(design, d, weight, residual=None):
+    slope = design @ weight
+    if residual is not None:
+        w,b,v,c = residual
+        slope += np.tanh(design@w+b)@v+c
+    return d*slope
+
+
+def validation_mae(x, truth, label, doses, axis, labelled, weight, residual=None):
+    origin = doses.index(ORIGIN)
+    errors = []
+    for j, combo in enumerate(doses):
+        d = combo[axis]
+        if d:
+            design = action_design(x[:,origin],label,d,labelled)
+            prediction = effect(design,d,weight,residual)[...,0]
+            true = (truth[:,j]-truth[:,origin])[:,None]
+            errors.append(abs(prediction-true))
+    return float(np.nanmean(errors))
 
 
 def parse_doses(raw):
@@ -129,26 +180,37 @@ def fit(cfg, cache, weights, include_ssl):
         a = stack(keys, train_features, train_features["acoustic"].shape[:-1])
         b = stack(keys, dev_features, dev_features["acoustic"].shape[:-1])
         labelled = model != "dose"
-        details = []
+        details, nonlinear = [], []
         for axis in range(2):
+            x, y = training_pairs(a,train["f2"],train_label,doses,axis,labelled)
             candidates = []
             for alpha in cfg["ridge_penalties"]:
-                weight, n = train_action(a, train["f2"], train_label, doses, axis, alpha, labelled)
-                error = []
-                for j, combo in enumerate(dev_doses):
-                    d = combo[axis]
-                    if d == 0:
-                        continue
-                    origin = dev_doses.index(ORIGIN)
-                    prediction, _ = step(b[:,origin], dev_label, d, weight, labelled)
-                    error.append(abs(prediction - (dev["f2"][:,j]-dev["f2"][:,origin])[:,None]))
-                mae = float(np.nanmean(error))
-                candidates.append((mae, -alpha, weight, n))
-            mae, penalty, weight, n = min(candidates, key=lambda row: row[:2])
+                weight = ridge(x,y,alpha)
+                mae = validation_mae(b,dev["f2"],dev_label,dev_doses,axis,labelled,weight)
+                candidates.append((mae, -alpha, weight))
+            mae, penalty, weight = min(candidates, key=lambda row: row[:2])
             arrays[f"{model}.{axis}"] = weight
-            details.append(dict(dev_mae=mae, alpha=-penalty, exposures=n, coefficients=weight.size,
+            details.append(dict(dev_mae=mae, alpha=-penalty, exposures=len(x), coefficients=weight.size,
                                 grid=[dict(alpha=-x[1], dev_mae=x[0]) for x in candidates]))
+            if model not in NONLINEAR:
+                continue
+            grid = []
+            for width in cfg["residual_widths"]:
+                for seed in cfg["residual_seeds"]:
+                    params = residual_parameters(x,y,weight,width,seed,cfg)
+                    val = validation_mae(b,dev["f2"],dev_label,dev_doses,axis,labelled,weight,params)
+                    grid.append((val,width,seed,params))
+            val,width,seed,params = min(grid,key=lambda row:row[:3])
+            alt = f"{model}_residual"
+            arrays[f"{alt}.{axis}"] = weight
+            for number,item in enumerate(params):
+                arrays[f"{alt}.{axis}.{number}"] = item
+            nonlinear.append(dict(dev_mae=val,width=width,seed=seed,exposures=len(x),
+                                  coefficients=weight.size+sum(p.size for p in params),
+                                  grid=[dict(dev_mae=g[0],width=g[1],seed=g[2]) for g in grid]))
         selected[model] = details
+        if nonlinear:
+            selected[f"{model}_residual"] = nonlinear
     weights.mkdir(parents=True, exist_ok=True)
     np.savez(weights/f"{tag}.npz", **arrays)
     save_json(weights/f"{tag}.json", dict(models=selected, sha256=sha256(weights/f"{tag}.npz"),
@@ -183,7 +245,10 @@ def taylor_step(mode, state, _, axis, dose):
 
 
 def model_step(weights, model, x, label, axis, dose):
-    return step(x, label, dose, weights[f"{model}.{axis}"], model != "dose")
+    prefix = f"{model}.{axis}"
+    params = tuple(weights[f"{prefix}.{j}"] for j in range(4)) if model.endswith("_residual") else None
+    output = effect(action_design(x,label,dose,model!="dose"),dose,weights[prefix],params)
+    return output[...,0], x+output[...,1:]
 
 
 def substitution(blocks, n):
@@ -212,6 +277,7 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
     with np.load(weights_file) as archive:
         arrays = {name: archive[name] for name in archive}
     used = {**CONTROL,**SSL} if use_ssl else CONTROL
+    used = {**used,**{f"{m}_residual":k for m,k in used.items() if m in NONLINEAR}}
     if true_middle:
         target, later = feature_data(folder, "targets", use_ssl)
         doses = parse_doses(target)
