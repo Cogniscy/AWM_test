@@ -1,8 +1,9 @@
 # Индекс экспериментов
 
-## Подготовлен к запуску
+## Индивидуальная реакция и композиция H4
 
 - [H4. Индивидуальная реакция на атомарное движение TCY](plans/H4_ATOMIC_INTERVENTION_RESPONSE.md) · [Изменение OpenSpec](../openspec/changes/h4-atomic-intervention-response/proposal.md)
+- [Открытая калибровка доз TCY/LP](runs/2026-11-29_h4-atomic-open-calibration/README.md) · [Стресс-проверка близких пар](runs/2026-11-29_h4-atomic-match-stress/README.md)
 
 ## Измеримость H4, 29 ноября
 
