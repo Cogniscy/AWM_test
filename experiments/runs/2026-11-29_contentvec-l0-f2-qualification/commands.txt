@@ -1,0 +1,6 @@
+Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=4. Run from the project root.
+.venv-awm/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase fit
+Freeze the emitted OpenSpec record before using the following commands.
+.venv-awm/Scripts/python.exe -X utf8 scripts/build_vtl_calibration.py --protocol configs/contentvec_l0_f2_qualification_v1.json --run experiments/runs/2026-11-29_contentvec-l0-f2-qualification --output local-data/contentvec-l0-f2-qualification --workers 8
+.venv-contentvec/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase extract
+.venv-awm/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase qualify

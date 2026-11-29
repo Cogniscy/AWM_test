@@ -1,0 +1,3 @@
+metric,edge,stratum,n,p90,tau,min_effect,min_required,qualified
+resonance_hz,TCY,all,144,3.3680931797064435,15,73.5913350351052,60,True
+resonance_hz,LP+TCY,all,144,2.9343213587590755,15,69.99666136345263,60,True

@@ -33,7 +33,7 @@ def fit():
               source_extraction=extraction["panels"], baseline_fit_sha256=sha256(old_fit)))
 
 
-def extract(run, cache):
+def extract(run, cache, audio, states_file):
     from collections import defaultdict
 
     import torch
@@ -51,10 +51,10 @@ def extract(run, cache):
         raise ValueError("Wrong ContentVec release")
     torch.set_num_threads(cfg["extraction_threads"])
     encoder = ContentVecEncoder(checkpoint, 1, False)
-    states = read_json(run / "results/states.json")
+    states = read_json(states_file)
     groups = defaultdict(list)
     for i, row in enumerate(states):
-        path = cache / f'{row["id"]}.wav'
+        path = audio / f'{row["id"]}.wav'
         if sha256(path) != row["wav_sha256"]:
             raise ValueError(f"WAV changed: {path}")
         sound = waveform_16k(read_wav(path))
@@ -68,6 +68,7 @@ def extract(run, cache):
     if not np.isfinite(z).all() or not np.allclose(np.linalg.norm(z, axis=1), 1., atol=1e-5):
         raise ValueError("Invalid ContentVec L0 vectors")
     target = cache / "embeddings.npz"
+    cache.mkdir(parents=True, exist_ok=True)
     np.savez(target, ids=[r["id"] for r in states], z=z)
     save_json(run / "results/encoded.json", dict(sha256=sha256(target), layer=0,
               checkpoint_sha256=sha256(checkpoint), offset_comparison="Fairseq ret_conv parity", environment=environment()))
@@ -92,8 +93,10 @@ if __name__ == "__main__":
     cli.add_argument("--phase", choices=("fit", "extract", "qualify"), required=True)
     cli.add_argument("--run", type=Path, default=RUN)
     cli.add_argument("--cache", type=Path, default=CACHE)
+    cli.add_argument("--audio", type=Path)
+    cli.add_argument("--states", type=Path)
     args = cli.parse_args()
     if args.phase == "extract":
-        extract(args.run, args.cache)
+        extract(args.run, args.cache, args.audio or args.cache, args.states or args.run / "results/states.json")
     else:
         {"fit": fit, "qualify": qualify}[args.phase]()

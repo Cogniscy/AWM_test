@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "contrasts": [
+    {
+      "action": "TCY",
+      "n": 144,
+      "complete": true,
+      "p90_hz": 3.3680931797064435,
+      "qualified": true,
+      "within_tolerance": 144,
+      "median_hz_a": 73.5913350351052,
+      "median_hz_i": 196.45445904258736,
+      "median_hz_u": 138.19728575934084
+    },
+    {
+      "action": "LP+TCY",
+      "n": 144,
+      "complete": true,
+      "p90_hz": 2.9343213587590755,
+      "qualified": true,
+      "within_tolerance": 144,
+      "median_hz_a": 94.17519794150678,
+      "median_hz_i": 213.98174459748543,
+      "median_hz_u": 69.99666136345263
+    }
+  ],
+  "states": 432,
+  "weights_sha256": "2f061649bd182943f05fb007578d2852ed7960188c0cc724164ed0530c7425cd",
+  "embeddings_sha256": "19dc2a8bf4571e9edbd3a670d3e4dbf05d8f501557c10b5a93622562c1b1e6c9"
+}
