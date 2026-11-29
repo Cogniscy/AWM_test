@@ -1,0 +1,6 @@
+Run from the repository root with the CORPRES corpus and formant audit in their registered local paths.
+Set PYTHONPATH=src;scripts. The stimulus builder uses NumPy and praat-parselmouth 0.4.7.
+.venv-awm/Scripts/python.exe -X utf8 scripts/build_h4_identification_pilot.py
+Open local-data/h4-vowel-identification-pilot/index.html to play an assigned block and download the resulting response CSV.
+When at least two complete responses per block are available, place only real response CSV files in local-data/h4-vowel-identification-pilot/responses and run:
+.venv-awm/Scripts/python.exe -X utf8 scripts/analyze_h4_identification_pilot.py --responses local-data/h4-vowel-identification-pilot/responses --output local-data/h4-vowel-identification-pilot/analysis

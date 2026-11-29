@@ -1,0 +1,16 @@
+speaker,label,reason,n
+Alexander,u0,PCM acoustic tolerance: f2_p15,1
+Alexander,u0,sham acoustic drift,2
+Galina,i0,acoustic tolerance: f1_m35,1
+Maria,a0,acoustic tolerance: pitch_p2,1
+Maria,a0,sham acoustic drift,4
+Maria,i0,acoustic tolerance: joint_p,1
+Maria,i0,sham acoustic drift,13
+Maria,u0,acoustic tolerance: f2_p60,1
+Maria,u0,context bounds,1
+Maria,u0,sham acoustic drift,3
+Petr,a0,sham acoustic drift,2
+Petr,i0,acoustic tolerance: f2_p60,1
+Petr,i0,sham acoustic drift,9
+Petr,u0,acoustic tolerance: f1_m35,1
+Petr,u0,acoustic tolerance: f2_p60,1

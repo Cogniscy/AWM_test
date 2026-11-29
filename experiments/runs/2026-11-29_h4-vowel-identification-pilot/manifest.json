@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-vowel-identification-pilot",
+  "kind": "stimulus_preparation",
+  "status": "completed",
+  "created_utc": "2026-11-29T12:58:56.937167+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "1c08767ea2a05d058bb94173c623f49df8d06b79",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T12:58:57.322739+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/h4_vowel_identification_pilot_v1.json",
+      "sha256": "6c848ba62f0d1e18fc1ce9dc723eeb3e3b9224d2175fc01cd0c156e6e23e4a2f"
+    },
+    {
+      "id": "configs/h4_f2_corpus_audit.json",
+      "sha256": "f9193528f2a7e0c24ba3c0a41e220d900af7ae3dae79dccb08490fb083353c9a"
+    },
+    {
+      "id": "local-data/h4-corpres-formants/measurements.csv",
+      "sha256": "916dd6bb60a08b1815a7f994029155a0c871214001b98242b0f78f65a3b8ce81"
+    },
+    {
+      "id": "local-data/h4-corpres-formants/inputs.json",
+      "sha256": "db6d3616466ba2d7491f91140a98449b94a0e8452b3407b348a8627a4b77e20f"
+    },
+    {
+      "id": "local-data/h4-vowel-identification-pilot/index.html",
+      "sha256": "ff695ac5ac6825d571f6aba6af11634aa3b390f37e6b0caf7b30890bd1d4b7cd"
+    }
+  ],
+  "models": [],
+  "randomness": {
+    "seeds": [
+      291901
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "Run from the repository root with the CORPRES corpus and formant audit in their registered local paths.",
+    "Set PYTHONPATH=src;scripts. The stimulus builder uses NumPy and praat-parselmouth 0.4.7.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/build_h4_identification_pilot.py",
+    "Open local-data/h4-vowel-identification-pilot/index.html to play an assigned block and download the resulting response CSV.",
+    "When at least two complete responses per block are available, place only real response CSV files in local-data/h4-vowel-identification-pilot/responses and run:",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/analyze_h4_identification_pilot.py --responses local-data/h4-vowel-identification-pilot/responses --output local-data/h4-vowel-identification-pilot/analysis"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "f9069310fc7f4f4481592e853056a718432c491a6ee21989c43df7a22c04c25e",
+      "bytes": 757,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "dd8af9395b20f3f50757b14a5c63cc14e216072249d74096c7ac87bc4962d0bc",
+      "bytes": 4190,
+      "kind": "md"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "10e1b51be1ed1054b890029077eb7f1f059f485d814263af545e822bc18ece12",
+      "bytes": 315,
+      "kind": "json"
+    },
+    {
+      "path": "results/trial_lists.json",
+      "sha256": "54caf371342480d582f3682f48aa42335cf9fde3ef31232f3dc8dc183bd2a402",
+      "bytes": 7201,
+      "kind": "json"
+    },
+    {
+      "path": "tables/acoustic_qa.csv",
+      "sha256": "f200e3a305c33024643cd85787b216e66dcf9959c605e2a31cd3093138f86a54",
+      "bytes": 68106,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "37fea93da444399d6fac5bc5fdb8147318c73336cc3332347b392e0d6c2f527e",
+      "bytes": 204,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/rejections.csv",
+      "sha256": "ecdbc618bcc3f4aff604eb818306e438152064694c58cc4c72228f83f42888f3",
+      "bytes": 551,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/source_bases.csv",
+      "sha256": "1115ac9265e7109a6b93c39a8442793babc4318b7141e934c6f9e688fe565842",
+      "bytes": 6931,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Acoustic preparation only. No listener responses.",
+      "Source and derived CORPRES waveforms stay in local storage; per-waveform hashes are recorded."
+    ]
+  }
+}

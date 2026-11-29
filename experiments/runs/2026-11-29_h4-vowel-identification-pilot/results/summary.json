@@ -1,0 +1,10 @@
+{
+  "bases": 24,
+  "waveforms": 336,
+  "blocks": 14,
+  "trials_per_block": 24,
+  "participant_responses": 0,
+  "seed": 291901,
+  "package_sha256": "ff695ac5ac6825d571f6aba6af11634aa3b390f37e6b0caf7b30890bd1d4b7cd",
+  "protocol_sha256": "6c848ba62f0d1e18fc1ce9dc723eeb3e3b9224d2175fc01cd0c156e6e23e4a2f"
+}
