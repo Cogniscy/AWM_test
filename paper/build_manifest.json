@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-22T22:07:25.312608+00:00",
+  "built_utc": "2026-11-29T11:19:36.368236+00:00",
   "sources": {
     "figures/alternate_route_f2.pdf": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
     "figures/alternate_route_f2.svg": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
@@ -30,6 +30,8 @@
     "figures/h4_hubert_routes_results.svg": "84d730e075eb0be7cd2c01e1b299c54667be8448848fe90b6e399b31561c79c8",
     "figures/h4_mms_l0_results.pdf": "eb58cc6402b4e7ca5f87315fc5d4e26ceac725a2ec9de0b5b58c2014bd6832c8",
     "figures/h4_mms_l0_results.svg": "1de3f941e6221279683089b36394a34be8eed425419a50b4f24c8edf334ceb94",
+    "figures/h4_new_ssl_routes.pdf": "7bbc54b357258147cea1f4c4d02719eef05ef1b63b7f1f1b8cb5a09a2c25e1f5",
+    "figures/h4_new_ssl_routes.svg": "328b1a856c735c78dd4fe443177b6e5f0fbe75f74ecb20ae794b06d7ec715fb3",
     "figures/h4_resonance_errors.pdf": "bf481a4a845c099af1388d221ca05b53b7a535f25813a6001533bac827988ee1",
     "figures/h4_resonance_errors.svg": "2126056f98a24977e7dc7a0caf952557d5187dc690fc7b4d27fe26e3eb9f7e61",
     "figures/h4_resonance_family_bounds.pdf": "2e1ee384a0b12250b11647bccbdaf34ae514dcdd6d5bbf8a83779c92c37fa4dd",
@@ -70,7 +72,7 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "f7eee7e4067601191cf01c3753753f3fac4486b52bf36dbe168bf0040a1909ef",
+    "main.tex": "d8e71fe8c5eee46517d400084f8d7771de4bdf65140e9d81d457d033cf33a4f5",
     "references.bib": "55fb94ec1480a837190ab9aa6fa7f4ed30996a22c4c1a113b1dfec2d76dc5ac7",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/alternate_articulatory_synthesis.tex": "e056042ab1b1fb6e1bf29237d84806315c7966755e04ee61f40ea445277a6377",
@@ -92,6 +94,7 @@
     "sections/jd2_ssl_voicing.tex": "296cec76e1ace446b91ded9782a3f391da0ed760e70f5d36f20cb6ba9305f2e7",
     "sections/method.tex": "f0be12b2957afc5674815894f675149fc0d459c4d861d7579e338bdef66510cf",
     "sections/mms_articulatory_routes.tex": "e2994f20c3d1d4c4f6de4798575b926b8a064e3de7f23693697d27134293da48",
+    "sections/new_ssl_articulatory_routes.tex": "0cb47dda0dce488f6aee8245ad34b4248445258d0e5c1fcfe8c63ff72cef40ae",
     "sections/research_protocol.tex": "28fea04b1f333738be6f9454a8418f550eae021befcb0f4c6276db5120cb9135",
     "sections/route_observability_audit.tex": "f525304c72b85ea8a46560eda3be4754c0cf4637d05a8098469945fe9c72ab3e",
     "sections/source_spectrum.tex": "810e43037bf8a696487d091a4f12519badcd90a5d95e64550f9f6321396219e0",
@@ -108,7 +111,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "48d62234ebbdca79971fba3233ef108b9233bed347e1aed6e547d0fe1abc6652",
+  "pdf_sha256": "d4f8d07e0f1b5d1be1223b722c8c121528da1795e5b0533256bb108b14199440",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
