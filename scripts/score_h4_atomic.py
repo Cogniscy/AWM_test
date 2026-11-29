@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from h4_atomic_forecast import checked, parse_doses
+from h4_atomic_forecast import checked, parse_doses, per_route, taylor_step
 from h4_atomic_panel import CACHE, CONFIG, ORIGIN, grid, read_json, read_protocol
 from phoneme_embeddings.vtl import VocalTractLab
 from research_common import ROOT, save_json, sha256
@@ -320,12 +320,42 @@ def score(cfg, folder, output):
               disjoint_splits=audit_splits(cfg,folder)))
 
 
+def probe_sensitivity(cfg, folder, output):
+    src = read_json(folder/"sources.json")
+    arrays = checked(folder,"sources")
+    targets = checked(folder,"targets")
+    with np.load(folder/"directional.npz") as extra:
+        directed = extra["reaction"]
+    ids = [b["first"] for b in src["blocks"] if b["n"]]
+    base = arrays["reaction"][ids]
+    comparison = []
+    for route in cfg["routes"]:
+        true = truth_matrix(targets,route)[ids]
+        for name, kinds in (("symmetric",[base]*3),
+                            ("directional",[directed[ids,0],directed[ids,1],directed[ids,1]])):
+            for acc,q in zip(("local_linear","local_quadratic","local_full"),kinds,strict=True):
+                forecast = per_route(q,None,route,lambda *args:taylor_step(acc,*args))
+                mask = np.isfinite(forecast).all(1)&np.isfinite(true).all(1)
+                forward = forecast[:,0]+forecast[:,2]
+                reverse = forecast[:,1]+forecast[:,3]
+                end = true[:,0]+true[:,2]
+                error = np.maximum(abs(forward-end),abs(reverse-end))
+                success = (error<=cfg["tolerance_hz"])&(abs(forward-reverse)<=cfg["convergence_hz"])
+                comparison.append(dict(route=route["name"],probe=name,form=acc,expected=len(ids),
+                                       valid=int(mask.sum()),endpoint_hits=int(success[mask].sum()),
+                                       joint_hit_rate=float(success[mask].mean()),
+                                       endpoint_median_hz=float(np.median(error[mask])),
+                                       all_steps_hits=int(np.sum((abs(forecast[mask]-true[mask])<=cfg["tolerance_hz"]).all(1)))))
+    table(output/"tables/dose_probe_controls.csv",comparison)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase",choices=("audit","score"))
+    cli.add_argument("phase",choices=("audit","score","probes"))
     cli.add_argument("split")
     cli.add_argument("--protocol",type=Path,default=CONFIG)
     cli.add_argument("--cache",type=Path,default=CACHE)
     cli.add_argument("--output",type=Path,required=True)
     a=cli.parse_args()
-    (panel_audit if a.phase=="audit" else score)(read_protocol(a.protocol),a.cache/a.split,a.output)
+    jobs = {"audit":panel_audit,"score":score,"probes":probe_sensitivity}
+    jobs[a.phase](read_protocol(a.protocol),a.cache/a.split,a.output)
