@@ -28,8 +28,21 @@ class RouteEncoder:
     def __init__(self, key, release, layers):
         self.layers = layers
         self.device = "cuda"
-        self.extract, self.hop, self.first = load_encoder(
-            key, dict(release, layers=layers), 16000, self.device)
+        if key == "speechjepa":
+            from encode_h4_speech_jepa_routes import SpeechJEPA
+
+            model = SpeechJEPA(release["speech_config"])
+            self.hop, self.first = model.hop, (model.field-1)/2
+
+            def extract(waves):
+                out = model.frames(torch.from_numpy(waves), all_layers=True)
+                return {name: (out.hidden_states[index(name)] if index(name) < 12 else out.last_hidden_state, None)
+                        for name in layers}
+
+            self.extract = extract
+        else:
+            self.extract, self.hop, self.first = load_encoder(
+                key, dict(release, layers=layers), 16000, self.device)
 
     def frames(self, waves, verify=False):
         states = self.extract(waves.numpy())
@@ -55,10 +68,22 @@ def encode(encoder, batch, cfg, verify=False):
                             frame_features=RouteEncoder.frames, frame_center=encoder.first)
 
 
+def model_release(cfg, key):
+    root = Path(cfg["releases"])
+    if key == "speechjepa":
+        original = read_json(root)
+        checkpoint = Path(original["checkpoint"])
+        return dict(name="Speech-JEPA Base", revision=original["revision"],
+                    directory=checkpoint.parent.as_posix(), weights=checkpoint.name,
+                    files={**original["release_files"], checkpoint.name: original["checkpoint_sha256"]},
+                    speech_config=original)
+    return read_json(root)["models"][key]
+
+
 def checkpoint_config(protocol, key):
     cfg = read_json(protocol)
     release_file = Path(cfg["releases"])
-    release = read_json(release_file)["models"][key]
+    release = model_release(cfg, key)
     settings = read_json(Path(cfg["route_config"]))
     path = f'{release["directory"]}/{release["weights"]}'
     scoring = dict(settings, encoder=path, encoder_sha256=release["files"][release["weights"]],

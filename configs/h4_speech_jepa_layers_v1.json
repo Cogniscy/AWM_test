@@ -1,0 +1,13 @@
+{
+  "route_config": "configs/h4_hubert_routes_v1.json",
+  "releases": "configs/h4_speech_jepa_routes_v1.json",
+  "cache": "local-data/h4-speech-jepa-layers",
+  "source": "local-data/h4-hubert-routes",
+  "source_manifest": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/manifest.json",
+  "transformers": "5.2.0",
+  "batch": 12,
+  "comparison_slots": 1,
+  "screen": {
+    "speechjepa": {"layers": ["L0", "L3", "L6", "L9", "L12"]}
+  }
+}

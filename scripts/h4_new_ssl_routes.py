@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from analyze_h4_wavlm_routes import audit, freeze_additive, stamp, table
-from encode_h4_new_ssl_routes import PROTOCOL, RECORDS, RUN, checkpoint_config, encode_splits, layer_path
+from encode_h4_new_ssl_routes import PROTOCOL, RECORDS, RUN, checkpoint_config, encode_splits, layer_path, model_release
 from freeze_contentvec_route_effects import freeze as freeze_timing
 from research_common import artifact_inventory, environment, save_json, sha256, utc_now
 from score_h4_hubert_routes import evaluate, fit, l2, observe, open_split, quantile, read_json, write_rows
@@ -180,12 +180,11 @@ def held_evaluation(protocol, key, run):
 
 def record(protocol, run, commit):
     cfg = read_json(protocol)
-    releases = read_json(Path(cfg["releases"]))["models"]
     paths = [protocol, Path(cfg["releases"]), Path(cfg["route_config"]), Path(cfg["source_manifest"]),
              Path("experiments/runs/2026-11-21_h4-route-observability-audit/manifest.json")]
     models = []
     for key in cfg["screen"]:
-        release = releases[key]
+        release = model_release(cfg, key)
         directory = Path(release["directory"])
         checkpoint = directory / release["weights"]
         models.append(dict(id=release["name"], revision=release["revision"], path=checkpoint.as_posix(),
@@ -210,13 +209,16 @@ def record(protocol, run, commit):
     base = read_json(Path(cfg["route_config"]))
     seeds = [*base["train_seeds"], *(x["seed"] for x in base["splits"].values()),
              *(v for x in base["splits"].values() for v in x["noise"])]
+    commands_file = run / "commands.txt"
+    command_rows = commands_file.read_text(encoding="utf-8").splitlines() if commands_file.is_file() else [
+        "commands.ps1 -Phase development", "commands.ps1 -Phase train", "commands.ps1 -Phase held",
+        "commands.ps1 -Phase figures", f"commands.ps1 -Phase record -Commit {commit}"]
     save_json(run / "manifest.json", dict(
         schema_version=1, run_id=run.name, kind="model_evaluation", status="completed", created_utc=utc_now(),
         code=dict(repository="https://github.com/Cogniscy/AWM_test", commit=commit, dirty=False, source_files={}),
         environment=environment(), randomness=dict(seeds=seeds, note="Same synthetic bases and noises; shared operator grid."),
         data=[dict(id=path.as_posix(), sha256=sha256(path)) for path in dict.fromkeys(paths)], models=models,
-        commands=["commands.ps1 -Phase development", "commands.ps1 -Phase train", "commands.ps1 -Phase held",
-                  "commands.ps1 -Phase figures", f"commands.ps1 -Phase record -Commit {commit}"],
+        commands=command_rows,
         artifacts=artifact_inventory(run), reproducibility=dict(level="completed_stage_with_sources_and_exact_commands",
           limitations=["A common JD2 panel studied previously with other encoders.", "One synthetic speaker; fixed command doses.",
                        "External operators trained on source-state one-step transitions."])))

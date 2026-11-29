@@ -1,0 +1,5 @@
+commands.ps1 -Phase development
+commands.ps1 -Phase freeze
+Commit the selection and operators before held extraction.
+commands.ps1 -Phase held
+commands.ps1 -Phase record -Commit <full source SHA>
