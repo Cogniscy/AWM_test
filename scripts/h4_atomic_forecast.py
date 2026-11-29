@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json, read_protocol
+from h4_atomic_panel import CACHE, CONFIG, ORIGIN, protocol_digest, read_json, read_protocol
 from phoneme_embeddings.vtl import VocalTractLab
 from research_common import ROOT, save_json, sha256
 
@@ -284,8 +284,11 @@ def substitution(blocks, n):
 
 def forecast(cfg, folder, weights, tag, true_middle=False):
     use_ssl = tag == "all"
+    lock = None
     if true_middle and folder.name == "test":
         lock = read_json(folder/"prediction_lock.json")
+        if lock["protocol_sha256"] != protocol_digest(cfg):
+            raise ValueError("The measured-intermediate diagnostic changed protocol")
         if not all(sha256(folder/f) == digest for f,digest in lock["files"].items()):
             raise ValueError("Frozen predictions missing before diagnostic")
     src, features = feature_data(folder, "sources", use_ssl)
@@ -295,6 +298,8 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
     weights_file = weights/f"{tag}.npz"
     if sha256(weights_file) != read_json(weights/f"{tag}.json")["sha256"]:
         raise ValueError("Fitted head SHA256 mismatch")
+    if lock and sha256(weights_file) != lock["weights_sha256"]:
+        raise ValueError("Frozen heads changed before the measured-intermediate diagnostic")
     with np.load(weights_file) as archive:
         arrays = {name: archive[name] for name in archive}
     used = {**CONTROL,**SSL} if use_ssl else CONTROL
@@ -362,6 +367,7 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
             inputs += ["directional.json","directional.npz"]
         save_json(folder/"prediction_lock.json", dict(files={name:sha256(folder/name) for name in inputs}, tag=tag,
                   weights_sha256=sha256(weights_file), routes=cfg["routes"],
+                  protocol_sha256=protocol_digest(cfg),
                   content="No target arrays opened", models=list(output)))
     print(folder.name, path.name, len(output), "systems", flush=True)
 

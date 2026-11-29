@@ -34,6 +34,10 @@ def read_protocol(path):
     return {**read_json(ROOT/base), **value} if base else value
 
 
+def protocol_digest(cfg):
+    return hashlib.sha256(json.dumps(cfg,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+
 def physical_f2(vtl, q):
     return vtl.resonance(q, order=2, fft_size=4096)
 
@@ -250,7 +254,7 @@ def make_targets(job):
             out.append(dict(error=str(error)))
             continue
         rates = None
-        if end_audio and not all(doses):
+        if end_audio and doses != ORIGIN and not all(doses):
             try:
                 rates = response(vtl, cfg, pose)
             except ValueError:
@@ -318,6 +322,8 @@ def target_panel(cfg, split, folder, workers):
         raise FileExistsError("Target panel already generated")
     if split == "test":
         lock = read_json(folder/"prediction_lock.json")
+        if lock["protocol_sha256"] != protocol_digest(cfg):
+            raise ValueError("Held-target generator received a different protocol")
         if not all(sha256(folder/name) == digest for name, digest in lock["files"].items()):
             raise ValueError("Closed-test predictions have changed")
     src = read_json(folder/"sources.json")
@@ -326,11 +332,11 @@ def target_panel(cfg, split, folder, workers):
     coordinates = grid(cfg, split)
     focal = {b["first"] for b in src["blocks"] if b["n"]}
     jobs = ((cfg, coordinates, np.asarray(r["q"]), r["seeds"],
-             split in ("train","dev") or (split=="test" and i in focal))
+             split=="train" or (split=="test" and i in focal))
             for i,r in enumerate(src["records"]))
     shape = (len(src["records"]), len(coordinates))
     with np.load(folder/"sources.npz") as raw:
-        source_audio, source_x = raw["audio"], raw["acoustic"]
+        source_audio, source_x, source_reaction = raw["audio"], raw["acoustic"], raw["reaction"]
     waves = np.zeros(shape + source_audio.shape[1:], np.int16)
     x = np.full(shape + source_x.shape[1:], np.nan)
     r = np.full(shape + (5,), np.nan)
@@ -351,6 +357,7 @@ def target_panel(cfg, split, folder, workers):
                     if row["repeat_pcm_sha256"] != src["records"][i]["pcm_sha256"]:
                         raise ValueError("Same-seed PCM reproducibility failed")
                     waves[i,j], x[i,j] = source_audio[i], source_x[i]
+                    r[i,j] = source_reaction[i]
                 if "audio" in row:
                     waves[i,j], x[i,j] = row["audio"], row["x"]
                 elif "audio_error" in row:

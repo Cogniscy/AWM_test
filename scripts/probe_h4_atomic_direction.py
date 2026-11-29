@@ -45,6 +45,12 @@ def run(cfg, folder, workers):
         raise ValueError("Directional inputs must be fixed before evaluation targets exist")
     index = folder/"sources.json"
     sources = read_json(index)
+    output = folder/"directional.json"
+    if output.exists():
+        existing = read_json(output)
+        if existing["source"] != sha256(index) or existing["sha256"] != sha256(folder/"directional.npz"):
+            raise ValueError("Cached directional signatures come from other inputs")
+        return
     planned = {(r["tcy"],r["lp"]) for r in cfg["routes"]}
     planned |= {(t,0) for t,_ in planned} | {(0,l) for _,l in planned}
     if planned.intersection(POINTS):
@@ -60,7 +66,7 @@ def run(cfg, folder, workers):
                 print(folder.name,"directional source signatures",i+1,flush=True)
     path = folder/"directional.npz"
     np.savez_compressed(path,reaction=np.asarray(models))
-    save_json(folder/"directional.json",dict(source=sha256(index), probes=POINTS, failures=errors,
+    save_json(output,dict(source=sha256(index), probes=POINTS, failures=errors,
               sha256=sha256(path)))
 
 

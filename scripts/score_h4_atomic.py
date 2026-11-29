@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from h4_atomic_forecast import checked, parse_doses, per_route, taylor_step
-from h4_atomic_panel import CACHE, CONFIG, ORIGIN, grid, read_json, read_protocol
+from h4_atomic_panel import CACHE, CONFIG, ORIGIN, grid, protocol_digest, read_json, read_protocol
 from phoneme_embeddings.vtl import VocalTractLab
 from research_common import ROOT, save_json, sha256
 
@@ -274,6 +274,8 @@ def score(cfg, folder, output):
     lock = read_json(folder/"prediction_lock.json")
     if lock.get("routes") != cfg["routes"]:
         raise ValueError("Locked predictions come from a different route order")
+    if lock["protocol_sha256"] != protocol_digest(cfg):
+        raise ValueError("Scoring configuration differs from the one frozen with predictions")
     for name,digest in lock["files"].items():
         if sha256(folder/name)!=digest:
             raise ValueError("Prediction lock changed")
