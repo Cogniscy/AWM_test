@@ -29,3 +29,10 @@ The atomic H4 benchmark SHALL distinguish physical effect accuracy, access to in
 - **THEN** matching uses source-only information and is fixed before effects are revealed
 - **AND** identical observable source inputs, ambiguous effects and measurement failures have separately recorded coverage
 - **AND** model-specific collisions do not change the shared evaluation population
+
+#### Scenario: Composition with and without an explicit transition rule
+
+- **WHEN** two orders of registered atomic interventions share a verified physical target
+- **THEN** the report includes true and predicted intermediate effects, joint endpoint accuracy and discrepancy between orders
+- **AND** a free rollout uses only predicted state at the second step, while access to a measured intermediate is separately labelled
+- **AND** effects beyond isolated-action addition are checked on a preregistered measurable subset

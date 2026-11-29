@@ -3,21 +3,26 @@
 import argparse
 import hashlib
 import itertools
+import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import parselmouth
 
-from h4_resonance import physical_f2
 from phoneme_embeddings.vtl import VocalTractLab
 from research_common import ROOT, save_json, sha256
-from score_h4_hubert_routes import read_json
 
 CONFIG = ROOT / "configs/h4_atomic_intervention_v1.json"
 CACHE = ROOT / "local-data/h4-atomic-intervention"
 ORIGIN = (0, 0)
-STATE_LABELS = ("f0", "f1", "f2", "f3")
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def physical_f2(vtl, q):
+    return vtl.resonance(q, order=2, fft_size=4096)
 
 
 def grid(cfg, split):
