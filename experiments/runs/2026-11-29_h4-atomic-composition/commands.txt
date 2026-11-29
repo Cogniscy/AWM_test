@@ -14,4 +14,5 @@ Freeze the prediction lock, protocol, train/dev fingerprints and selected weight
 .venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets test
 .venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py intermediate --split test --models all --config configs/h4_atomic_intervention_confirmatory_v1.json
 .venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py score test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --output experiments/runs/2026-11-29_h4-atomic-composition
+.venv-awm/Scripts/python.exe -X utf8 scripts/summarize_h4_atomic.py experiments/runs/2026-11-29_h4-atomic-composition --qualification experiments/runs/2026-11-29_h4-atomic-control-qualification
 .venv-awm/Scripts/python.exe -X utf8 scripts/plot_h4_atomic.py experiments/runs/2026-11-29_h4-atomic-composition
