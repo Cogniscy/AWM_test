@@ -1,0 +1,36 @@
+{
+  "split": "test",
+  "comparisons": 762,
+  "alpha": 3.280839895013123e-05,
+  "bootstrap_reps": 40000,
+  "predictions_sha256": "91c8bdf17e3d4ed654c5f9e2be4a9ab20c5c83930b20b07871d630f462333218",
+  "weights_sha256": "bb97dbd8531539dab41b4054b0b4ed68bbcbb1c6bea26fd33d0bb97e14d8945b",
+  "intermediate_included": true,
+  "disjoint_splits": {
+    "pilot": {
+      "derived_geometries": 2457,
+      "blocks": 72,
+      "noise_seeds": 144
+    },
+    "train": {
+      "derived_geometries": 2160,
+      "blocks": 216,
+      "noise_seeds": 432
+    },
+    "dev": {
+      "derived_geometries": 1089,
+      "blocks": 90,
+      "noise_seeds": 180
+    },
+    "qualification": {
+      "derived_geometries": 5226,
+      "blocks": 144,
+      "noise_seeds": 288
+    },
+    "test": {
+      "derived_geometries": 4641,
+      "blocks": 288,
+      "noise_seeds": 576
+    }
+  }
+}
