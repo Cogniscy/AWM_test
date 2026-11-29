@@ -1,0 +1,5 @@
+Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.
+Reproduce the atomic composition experiment and keep its verified train, dev and test caches.
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py fit
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py predict
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py score

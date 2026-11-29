@@ -1,0 +1,103 @@
+{
+  "phase": "retrospective",
+  "comparisons": 532,
+  "bootstrap_family_floor": 762,
+  "predictions": {
+    "sha256": "d6034520bffcd72994f293fee40b56ce39cd4c137db3f7c30a1c479c630f37ba",
+    "sources": "306294b3ddd0d2a11a5f7cc9de2a2a5c01d10b06165ae79032d56ab07b646980",
+    "source_ssl": "753e777d52fb84903f61f1477af383e864ffa9dad5b973bdae156ef5f917184f",
+    "weights": "21b69b5fd6e6dad91067b91e45764bd6efb08a162d07eedc9a826370abd2bf51",
+    "original_panel": "previously_opened_diagnostic"
+  },
+  "train_weights": {
+    "models": {
+      "response": {
+        "ridge": [
+          {
+            "mae_hz": 7.296100253252618,
+            "alpha": 0.001,
+            "n": 1424,
+            "size": 132
+          },
+          {
+            "mae_hz": 8.619482894733348,
+            "alpha": 0.1,
+            "n": 1840,
+            "size": 132
+          }
+        ],
+        "residual": []
+      },
+      "contentvec_logic": {
+        "ridge": [
+          {
+            "mae_hz": 6.339181682806563,
+            "alpha": 0.001,
+            "n": 1424,
+            "size": 3268
+          },
+          {
+            "mae_hz": 8.295172133999692,
+            "alpha": 0.1,
+            "n": 1840,
+            "size": 3268
+          }
+        ],
+        "residual": [
+          {
+            "mae_hz": 6.111486100377282,
+            "width": 32,
+            "seed": 17,
+            "n": 1424,
+            "size": 7306
+          },
+          {
+            "mae_hz": 8.814817580433424,
+            "width": 32,
+            "seed": 2026,
+            "n": 1840,
+            "size": 7306
+          }
+        ]
+      },
+      "hubert_logic": {
+        "ridge": [
+          {
+            "mae_hz": 6.74685851746509,
+            "alpha": 0.001,
+            "n": 1424,
+            "size": 3268
+          },
+          {
+            "mae_hz": 9.066660177240907,
+            "alpha": 0.1,
+            "n": 1840,
+            "size": 3268
+          }
+        ],
+        "residual": [
+          {
+            "mae_hz": 6.523760270366447,
+            "width": 16,
+            "seed": 17,
+            "n": 1424,
+            "size": 5306
+          },
+          {
+            "mae_hz": 9.26530686167393,
+            "width": 32,
+            "seed": 17,
+            "n": 1840,
+            "size": 7306
+          }
+        ]
+      }
+    },
+    "sha256": "21b69b5fd6e6dad91067b91e45764bd6efb08a162d07eedc9a826370abd2bf51",
+    "original": "bb97dbd8531539dab41b4054b0b4ed68bbcbb1c6bea26fd33d0bb97e14d8945b",
+    "fit_panels": {
+      "train": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1",
+      "dev": "b68aed375fded285f0636823a845e1ef74bc7a94a635d95ba472839cccbf1d98"
+    }
+  }
+}

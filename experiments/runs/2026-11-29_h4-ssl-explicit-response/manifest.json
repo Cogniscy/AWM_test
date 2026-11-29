@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-ssl-explicit-response",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "created_utc": "2026-11-29T20:02:01.542490+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "6b02819d5bd497352478b5c1bf89bca1ec9db7f9",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T20:02:02.162342+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "configs/h4_atomic_intervention_confirmatory_v1.json",
+      "sha256": "9418df29a6ad1109378828a1a9758758a98fa6cf6d3666d277bf6bd2a3270bff"
+    },
+    {
+      "id": "experiments/runs/2026-11-29_h4-atomic-composition/results/frozen_predictions.json",
+      "sha256": "5a0487caa112924afaf3546f7ec5063117a6af84f1316e2fcbf057cb0ad5c255"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.npz",
+      "sha256": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets_ssl.npz",
+      "sha256": "e61432d4c18e3ea1c908608b11460d3fc610048ea2224c2baf4dca65006a0376"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/dev/targets.npz",
+      "sha256": "b68aed375fded285f0636823a845e1ef74bc7a94a635d95ba472839cccbf1d98"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/dev/targets_ssl.npz",
+      "sha256": "6b83fa357f4f777e4752ffc4bc05715e1ecfe04bc57f56d6d10e71b6f444e2b4"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/test/sources.npz",
+      "sha256": "306294b3ddd0d2a11a5f7cc9de2a2a5c01d10b06165ae79032d56ab07b646980"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/test/sources_ssl.npz",
+      "sha256": "753e777d52fb84903f61f1477af383e864ffa9dad5b973bdae156ef5f917184f"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/test/targets.npz",
+      "sha256": "ea2a27b3c653bc9d2d3521a4c06296f0de5ecbbc6e5348b852c911ed0f5ad68c"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/ssl-explicit-response/predictions.npz",
+      "sha256": "d6034520bffcd72994f293fee40b56ce39cd4c137db3f7c30a1c479c630f37ba"
+    }
+  ],
+  "models": [
+    {
+      "id": "ContentVec L0",
+      "revision": "innnky/contentvec@0e23fcd",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt"
+    },
+    {
+      "id": "HuBERT-Soft",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "SSL with explicit response heads",
+      "revision": "6b02819",
+      "weights_sha256": "21b69b5fd6e6dad91067b91e45764bd6efb08a162d07eedc9a826370abd2bf51",
+      "path": "local-data/h4-atomic-intervention/ssl-explicit-response/weights.npz"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026,
+      291989
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.",
+    "Reproduce the atomic composition experiment and keep its verified train, dev and test caches.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py fit",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py predict",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_ssl_explicit_response.py score"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "3a8903882504e55fe53b763ca00b0c7402a27475bb49cabd8d3558bedb78c0d2",
+      "bytes": 386,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9b759643f7bf995d889c566ae1ea40ea72cc45e885404c77c462c4e49e428cd7",
+      "bytes": 5023,
+      "kind": "md"
+    },
+    {
+      "path": "results/diagnostic.json",
+      "sha256": "fbfc03f8215113fdc9a5f77c4015480f22b54b4478bf6e8fc57337e502f77fba",
+      "bytes": 2770,
+      "kind": "json"
+    },
+    {
+      "path": "tables/errors_hz.csv",
+      "sha256": "39ca948d7f387eac0b9e8b168df336c4d321a9438e257197cabb4ddcd0c98269",
+      "bytes": 4622145,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/intervals.csv",
+      "sha256": "66a7da0bee169cabf9c19131b7dd01b39b46a5961e5c94ae2b64f5e5ced46928",
+      "bytes": 62309,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/matched_coverage.csv",
+      "sha256": "cb2fef0052fedead19a5c84ebdfb6f6d9a2f6f574ec7bcab84860770bb32cf1d",
+      "bytes": 124,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Retrospective diagnostic on the previously scored JD2 panel. Explicit response probes are privileged and the measured pair coverage is insufficient."
+    ]
+  }
+}
