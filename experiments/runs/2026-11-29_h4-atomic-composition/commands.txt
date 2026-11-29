@@ -4,6 +4,7 @@ Complete the preceding qualification commands and retain the decision, train and
 .venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets train
 .venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets dev
 .venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py fit --models all
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_learning_curve.py experiments/runs/2026-11-29_h4-atomic-composition/tables/dev_learning_curve.csv
 .venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --workers 6
 .venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py sources test
 .venv-awm/Scripts/python.exe -X utf8 scripts/probe_h4_atomic_direction.py test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --workers 6
