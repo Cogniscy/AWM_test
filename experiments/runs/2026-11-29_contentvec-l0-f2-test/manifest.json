@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_contentvec-l0-f2-test",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "created_utc": "2026-11-29T12:45:30.017909+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "16b885239de939778d927efbe9353da95b747b39",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T12:45:30.246764+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/contentvec_l0_f2_test_v1.json",
+      "sha256": "b540d3dd6a0e2e262cb11e288129f57516b45cca9dcfb7b2b93010bd2232340e"
+    },
+    {
+      "id": "openspec/changes/h4-test-measurability/operators.json",
+      "sha256": "9154ba7f1358c18ca31a8b953ad73392de5b8533a9dd4252ad883e949dca86ea"
+    },
+    {
+      "id": "experiments/runs/2026-11-29_contentvec-l0-f2-qualification/manifest.json",
+      "sha256": "47257e288a38a355e9fea54fc54388cf321f73740cd40a762c22c675688ca87f"
+    },
+    {
+      "id": "local-data/contentvec-l0-f2-test/embeddings.npz",
+      "sha256": "0ab20aa9bf0d981608a0d5f40e160a3b117ddf8dce230d871866273839f13471"
+    },
+    {
+      "id": "local-data/contentvec-l0-f2-test-train/embeddings.npz",
+      "sha256": "26308a4e66cf63680da62d0cb2f72042cba09c2a066cbf385f36eb5ec104817d"
+    }
+  ],
+  "models": [
+    {
+      "id": "ContentVec-L0",
+      "revision": "legacy-500",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt"
+    },
+    {
+      "id": "KRR-L0",
+      "revision": "contrast-krr",
+      "weights_sha256": "2f061649bd182943f05fb007578d2852ed7960188c0cc724164ed0530c7425cd",
+      "path": "local-data/contentvec-l0-f2-qualification-krr.npz"
+    },
+    {
+      "id": "command",
+      "revision": "residual-l0",
+      "weights_sha256": "1b29594541098b355e7e2eb5113beec36d8699cc53de65cf95d0c3ecf81a1f48",
+      "path": "local-data/contentvec-l0-f2-test-variable.pt"
+    },
+    {
+      "id": "no-action",
+      "revision": "residual-l0",
+      "weights_sha256": "4cfaba54531c290809a531a865e96138df155ec10229b6e6acce667eedcfef2b",
+      "path": "local-data/contentvec-l0-f2-test-no_action.pt"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      291701,
+      291709,
+      291731
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "Run from the root with PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=4.",
+    ".venv-contentvec/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase extract --run local-data/contentvec-l0-f2-test-train-run --cache local-data/contentvec-l0-f2-test-train --audio local-data/vtl-signed-tcy-validation --states experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/test_contentvec_l0_f2.py --phase freeze",
+    "Commit the operator manifest before synthesizing the test.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/build_vtl_calibration.py --protocol configs/contentvec_l0_f2_test_v1.json --run experiments/runs/2026-11-29_contentvec-l0-f2-test --output local-data/contentvec-l0-f2-test --workers 8",
+    ".venv-contentvec/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase extract --run experiments/runs/2026-11-29_contentvec-l0-f2-test --cache local-data/contentvec-l0-f2-test",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/test_contentvec_l0_f2.py --phase evaluate",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/check_h4_f2_reference.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "cbb93e0aa9695cd4566178aa3c73815666987570e238fddf234f61a03143f289",
+      "bytes": 1101,
+      "kind": "txt"
+    },
+    {
+      "path": "config.json",
+      "sha256": "e4b3f07b9b219f5f8c8edd8c0be36bbfaeb8b6f37bd05f09ab0dbb1b5df1f6da",
+      "bytes": 1406,
+      "kind": "json"
+    },
+    {
+      "path": "environment.json",
+      "sha256": "e547ccc48caff43a9065da734eb8edc74fe54f820d1de33bf05ee4627187cc1c",
+      "bytes": 1313,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "697c8244ef248db209aa84caf59bd6ae20c7db28ca89c8eaabceb7ea73185a0d",
+      "bytes": 3238,
+      "kind": "md"
+    },
+    {
+      "path": "results/bases.json",
+      "sha256": "0b50a9dc0f39107d5205b57ffb2badc7d82855341164209365f4dcb606157fb2",
+      "bytes": 107778,
+      "kind": "json"
+    },
+    {
+      "path": "results/decision.json",
+      "sha256": "7c6ec6be63fcd342c966bf1831389214fd0c580bedf1b2312c540a8f1e5c5154",
+      "bytes": 154,
+      "kind": "json"
+    },
+    {
+      "path": "results/encoded.json",
+      "sha256": "4f233b5cd565f034739d0d244e1dac2e87b979f2e5fadde489a2a1337acb6145",
+      "bytes": 1264,
+      "kind": "json"
+    },
+    {
+      "path": "results/exclusions.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "bytes": 4,
+      "kind": "json"
+    },
+    {
+      "path": "results/geometry_oracle.json",
+      "sha256": "391497071bcb4f81a05ded987272a2593a7cce647ce8cad89c7174986fb52a90",
+      "bytes": 191,
+      "kind": "json"
+    },
+    {
+      "path": "results/states.json",
+      "sha256": "a513618f6d39de14cb37e247181c24f076420f3eaebe158c8f9ebfc06df65c76",
+      "bytes": 933668,
+      "kind": "json"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "9bc4cc188a7440a494cda47de365db783ad837151810bd8c2dbdedad0152f96a",
+      "bytes": 478,
+      "kind": "json"
+    },
+    {
+      "path": "tables/f2_forecast.csv",
+      "sha256": "0324d54b20b8859918e49223b366f0d38dbe3440bdb51d29952eed66ea1f1c88",
+      "bytes": 2006,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/f2_per_pair.csv",
+      "sha256": "a7f413cb1a1290bf8b498a1563194b85a256721c039341998a6e9d84e7d6a60a",
+      "bytes": 399685,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/geometry_oracle.csv",
+      "sha256": "4bb5ff0d5526a927bf92ba789acef10d4409f3770c69c965234f8988e669e034",
+      "bytes": 19946,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paired_effects.csv",
+      "sha256": "81455b46e48cceb40c01ca0d4b13d82481c385f4e0df644ebed03721e2650a0b",
+      "bytes": 115766,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/tolerance_sensitivity.csv",
+      "sha256": "b786538ff6bebf46194158d26286277a0880e6fc7b073fc971202fc97fd61f37",
+      "bytes": 3373,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "One synthetic speaker; two pretrained-layer operators trained with seed 17"
+    ]
+  }
+}

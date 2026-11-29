@@ -1,0 +1,7 @@
+{
+  "bases": 144,
+  "comparisons": 432,
+  "max_geometry_error": 0.0,
+  "max_f2_error": 0.0,
+  "interpretation": "privileged geometry-based positive control; not an acoustic encoder"
+}

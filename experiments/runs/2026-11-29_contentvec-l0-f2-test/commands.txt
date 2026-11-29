@@ -1,0 +1,8 @@
+Run from the root with PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=4.
+.venv-contentvec/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase extract --run local-data/contentvec-l0-f2-test-train-run --cache local-data/contentvec-l0-f2-test-train --audio local-data/vtl-signed-tcy-validation --states experiments/runs/2026-11-19_vtl-signed-tcy-validation/results/states.json
+.venv-awm/Scripts/python.exe -X utf8 scripts/test_contentvec_l0_f2.py --phase freeze
+Commit the operator manifest before synthesizing the test.
+.venv-awm/Scripts/python.exe -X utf8 scripts/build_vtl_calibration.py --protocol configs/contentvec_l0_f2_test_v1.json --run experiments/runs/2026-11-29_contentvec-l0-f2-test --output local-data/contentvec-l0-f2-test --workers 8
+.venv-contentvec/Scripts/python.exe -X utf8 scripts/contentvec_l0_f2.py --phase extract --run experiments/runs/2026-11-29_contentvec-l0-f2-test --cache local-data/contentvec-l0-f2-test
+.venv-awm/Scripts/python.exe -X utf8 scripts/test_contentvec_l0_f2.py --phase evaluate
+.venv-awm/Scripts/python.exe -X utf8 scripts/check_h4_f2_reference.py

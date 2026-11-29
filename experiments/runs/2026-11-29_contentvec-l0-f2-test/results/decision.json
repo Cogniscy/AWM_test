@@ -1,0 +1,11 @@
+{
+  "qualified_by_route": {
+    "TCY": true,
+    "LP-TCY": true,
+    "TCY-LP": true
+  },
+  "rejected": [
+    "variable",
+    "no_action"
+  ]
+}
