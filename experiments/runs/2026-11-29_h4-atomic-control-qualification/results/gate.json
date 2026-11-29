@@ -1,0 +1,383 @@
+{
+  "qualified_closed_composition": false,
+  "closed_scope": "diagnostic_until_independent_positive_control",
+  "rule": "A fixed control must pass absolute free composition at both downward doses.",
+  "comparison_input_sha256": "234c5307c48a003b207fe3c116a5c74ca6b629c004f9295b04043b78ae0a2381",
+  "controls": {
+    "acoustic": {
+      "controls": {
+        "acoustic": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "acoustic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.84375",
+            "lower": "0.7309025591084113",
+            "upper": "0.9340277910232544",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "acoustic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.6527777777777777",
+            "lower": "0.5182290581601361",
+            "upper": "0.7916671056616752",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          }
+        },
+        "acoustic_residual": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "acoustic_residual",
+            "metric": "composition",
+            "control": "",
+            "value": "0.8854166666666666",
+            "lower": "0.805555542310079",
+            "upper": "0.9678820512959038",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "passes",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "acoustic_residual",
+            "metric": "composition",
+            "control": "",
+            "value": "0.6805555555555555",
+            "lower": "0.559027781089147",
+            "upper": "0.7951388905451944",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          }
+        }
+      },
+      "both_doses": []
+    },
+    "articulatory_state": {
+      "controls": {
+        "articulation": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "articulation",
+            "metric": "composition",
+            "control": "",
+            "value": "0.7152777777777778",
+            "lower": "0.5781247929210463",
+            "upper": "0.8524307742249071",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "articulation",
+            "metric": "composition",
+            "control": "",
+            "value": "0.3888888888888889",
+            "lower": "0.2326384540333723",
+            "upper": "0.5468752095633969",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "fails",
+            "minimum": "0.75"
+          }
+        }
+      },
+      "both_doses": []
+    },
+    "explicit": {
+      "controls": {
+        "local_linear": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "local_linear",
+            "metric": "composition",
+            "control": "",
+            "value": "0.7247008763060331",
+            "lower": "0.5894993500681593",
+            "upper": "0.8612838938987325",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "local_linear",
+            "metric": "composition",
+            "control": "",
+            "value": "0.5408029996629592",
+            "lower": "0.3820059522106312",
+            "upper": "0.7019074576217492",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        },
+        "local_quadratic": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "local_quadratic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.3133355802718795",
+            "lower": "0.15806849468421813",
+            "upper": "0.47846580055728316",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "local_quadratic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.12420654982586227",
+            "lower": "0.03599799288392145",
+            "upper": "0.2530447131509949",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        },
+        "local_full": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "local_full",
+            "metric": "composition",
+            "control": "",
+            "value": "0.3122261543646781",
+            "lower": "0.16917706367947782",
+            "upper": "0.46955357724705793",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "local_full",
+            "metric": "composition",
+            "control": "",
+            "value": "0.1545051117851927",
+            "lower": "0.050636641301253504",
+            "upper": "0.28214497864741567",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        },
+        "directed_linear": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "directed_linear",
+            "metric": "composition",
+            "control": "",
+            "value": "0.8541666666666666",
+            "lower": "0.7447914521368221",
+            "upper": "0.9513888955116272",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "directed_linear",
+            "metric": "composition",
+            "control": "",
+            "value": "0.7152777777777778",
+            "lower": "0.5763888756434122",
+            "upper": "0.8472222288449606",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          }
+        },
+        "directed_quadratic": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "directed_quadratic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.7430555555555555",
+            "lower": "0.5920136685632169",
+            "upper": "0.8958341964215684",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "directed_quadratic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.3541666666666667",
+            "lower": "0.21006922701668615",
+            "upper": "0.5190974458592484",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "fails",
+            "minimum": "0.75"
+          }
+        },
+        "directed_full": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "directed_full",
+            "metric": "composition",
+            "control": "",
+            "value": "0.7361111111111112",
+            "lower": "0.5781247805024808",
+            "upper": "0.8680555621782938",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "inconclusive",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "directed_full",
+            "metric": "composition",
+            "control": "",
+            "value": "0.3263888888888889",
+            "lower": "0.18749999813727725",
+            "upper": "0.4791666666666667",
+            "n": "144",
+            "by_category": "48/48/48",
+            "decision": "fails",
+            "minimum": "0.75"
+          }
+        },
+        "acoustic_local": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "acoustic_local",
+            "metric": "composition",
+            "control": "",
+            "value": "0.938202168295697",
+            "lower": "0.8612709641822924",
+            "upper": "0.9927536249160767",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "acoustic_local",
+            "metric": "composition",
+            "control": "",
+            "value": "0.8707589034939893",
+            "lower": "0.7648170153144748",
+            "upper": "0.9633151897775595",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        },
+        "acoustic_logic": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "acoustic_logic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.9421799516908212",
+            "lower": "0.863390775617212",
+            "upper": "0.9964346313724913",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "acoustic_logic",
+            "metric": "composition",
+            "control": "",
+            "value": "0.8925506965509493",
+            "lower": "0.7935015987859418",
+            "upper": "0.9749662543932579",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        },
+        "acoustic_logic_residual": {
+          "seen_lower": {
+            "route": "seen_lower",
+            "scope": "seen",
+            "model": "acoustic_logic_residual",
+            "metric": "composition",
+            "control": "",
+            "value": "0.9304502303112009",
+            "lower": "0.8378423389947663",
+            "upper": "0.9890901844358689",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          },
+          "held_lower": {
+            "route": "held_lower",
+            "scope": "held",
+            "model": "acoustic_logic_residual",
+            "metric": "composition",
+            "control": "",
+            "value": "0.8068861644759014",
+            "lower": "0.7000589710008353",
+            "upper": "0.9095421982351629",
+            "n": "137",
+            "by_category": "48/46/43",
+            "decision": "insufficient_coverage",
+            "minimum": "0.75"
+          }
+        }
+      },
+      "both_doses": []
+    }
+  }
+}

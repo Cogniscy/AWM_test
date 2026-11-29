@@ -1,0 +1,12 @@
+Run from the repository root. Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources train --workers 4
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets train --workers 5
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources dev --workers 4
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets dev --workers 5
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources qualification --workers 5
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets qualification --workers 6
+.venv-awm/Scripts/python.exe -X utf8 scripts/probe_h4_atomic_direction.py qualification --workers 5
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py fit
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py predict --split qualification
+.venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py score qualification --output experiments/runs/2026-11-29_h4-atomic-control-qualification
+.venv-awm/Scripts/python.exe -X utf8 scripts/decide_h4_atomic_qualification.py experiments/runs/2026-11-29_h4-atomic-control-qualification --protocol configs/h4_atomic_intervention_confirmatory_v1.json

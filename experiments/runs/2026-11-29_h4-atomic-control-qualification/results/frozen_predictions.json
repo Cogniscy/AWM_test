@@ -1,0 +1,66 @@
+{
+  "files": {
+    "sources.json": "0394817692f061401c86522d953ab96ba84e4b7b5a675a8280a8b1569bd291c0",
+    "sources.npz": "170d6925093ae6cad73fed8e4d3087e341e156f741e4ced8d767858b5ec2232a",
+    "predictions.npz": "2f6badbeb65e5f843be7be0db1a6765dbe8fffb043659c12661d5b57e9ea2ec8",
+    "directional.json": "95d3040d24cd9169f759ed23d47802d7414ae0395afcc2fb153f6e0594d435c4",
+    "directional.npz": "e187b6d4b0124ba08a782b20f4de55631bd4da69080593ec8fd102d928a7d339"
+  },
+  "tag": "controls",
+  "weights_sha256": "936ba14871e4cc46064b0c51d40b049dc900e9f80cf85f90d6446758bb0ac8fb",
+  "routes": [
+    {
+      "name": "seen_lower",
+      "scope": "seen",
+      "tcy": -4,
+      "lp": 6
+    },
+    {
+      "name": "seen_raise",
+      "scope": "seen",
+      "tcy": 4,
+      "lp": -6
+    },
+    {
+      "name": "held_lower",
+      "scope": "held",
+      "tcy": -6,
+      "lp": 9
+    },
+    {
+      "name": "held_raise",
+      "scope": "held",
+      "tcy": 6,
+      "lp": -9
+    }
+  ],
+  "protocol_sha256": "2a1bd5ef892a99f27cd09cc9f8ea23a5f30948faa3ab98f3eb26bac3a18ef6e5",
+  "content": "No target arrays opened",
+  "models": [
+    "zero",
+    "local_linear",
+    "local_linear_swap",
+    "local_quadratic",
+    "local_quadratic_swap",
+    "local_full",
+    "local_full_swap",
+    "directed_linear",
+    "directed_linear_swap",
+    "directed_quadratic",
+    "directed_quadratic_swap",
+    "directed_full",
+    "directed_full_swap",
+    "dose",
+    "label",
+    "formants",
+    "acoustic",
+    "articulation",
+    "acoustic_local",
+    "acoustic_local_swap",
+    "acoustic_logic",
+    "acoustic_logic_swap",
+    "acoustic_residual",
+    "acoustic_logic_residual",
+    "acoustic_logic_residual_swap"
+  ]
+}

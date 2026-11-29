@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-atomic-control-qualification",
+  "kind": "calibration",
+  "status": "completed",
+  "created_utc": "2026-11-29T15:27:30.749153+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "b5c28344d5bbcb2006982daa781ac0c1235f32af",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T15:27:31.183805+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "configs/h4_atomic_intervention_confirmatory_v1.json",
+      "sha256": "9418df29a6ad1109378828a1a9758758a98fa6cf6d3666d277bf6bd2a3270bff"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.npz",
+      "sha256": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/dev/targets.npz",
+      "sha256": "b68aed375fded285f0636823a845e1ef74bc7a94a635d95ba472839cccbf1d98"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources.npz",
+      "sha256": "170d6925093ae6cad73fed8e4d3087e341e156f741e4ced8d767858b5ec2232a"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/targets.npz",
+      "sha256": "570b7203cb1d8800bb1e1c17ca6339bb1a99094b070e0d9b9834279eabf70c73"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/directional.npz",
+      "sha256": "e187b6d4b0124ba08a782b20f4de55631bd4da69080593ec8fd102d928a7d339"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/weights/controls.npz",
+      "sha256": "936ba14871e4cc46064b0c51d40b049dc900e9f80cf85f90d6446758bb0ac8fb"
+    }
+  ],
+  "models": [],
+  "randomness": {
+    "seeds": [
+      291962,
+      291963,
+      291964,
+      17,
+      42,
+      2026,
+      291989
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "Run from the repository root. Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources train --workers 4",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets train --workers 5",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources dev --workers 4",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets dev --workers 5",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources qualification --workers 5",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets qualification --workers 6",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/probe_h4_atomic_direction.py qualification --workers 5",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py fit",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py predict --split qualification",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py score qualification --output experiments/runs/2026-11-29_h4-atomic-control-qualification",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/decide_h4_atomic_qualification.py experiments/runs/2026-11-29_h4-atomic-control-qualification --protocol configs/h4_atomic_intervention_confirmatory_v1.json"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "7fccb8e95b8a3753ec51b67fdc792c05346ed2a067250cf4581c3d3c3dae3954",
+      "bytes": 1260,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "078a58b48f2416cc28c84019eebbc19ec2dc697987c11e570b0f439fd075489d",
+      "bytes": 3389,
+      "kind": "md"
+    },
+    {
+      "path": "results/frozen_predictions.json",
+      "sha256": "ec969930eaf7158a3e14603ea02122c7568e2eb7e4fb1a1022c4356596a4caf0",
+      "bytes": 1760,
+      "kind": "json"
+    },
+    {
+      "path": "results/gate.json",
+      "sha256": "d2b3eafdc818f10cef13cf6649f944eccd01e9812fc1abf15a53a1f4dec080e8",
+      "bytes": 12712,
+      "kind": "json"
+    },
+    {
+      "path": "results/panel.json",
+      "sha256": "93247d1b3c98fcd3f17ec8bf208dc67a8aa3189c93733e2a97ce02fce9b56d30",
+      "bytes": 5629,
+      "kind": "json"
+    },
+    {
+      "path": "results/scoring.json",
+      "sha256": "a8743d615c3f4254d8785522d19a1328d31bd80b2adbad62916eee4e9dfa9ba3",
+      "bytes": 892,
+      "kind": "json"
+    },
+    {
+      "path": "results/selected_heads.json",
+      "sha256": "e0c4d4d05b788597c52936d585c77823bb4b47baf0a57496cb64abb9fc860aff",
+      "bytes": 12020,
+      "kind": "json"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "102b7d326f309d850e0acba20c97ecc2667a974ebb4b346699c846fd19e6295c",
+      "bytes": 1249,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/errors_hz.csv",
+      "sha256": "bd26f6481efed50b610284fef3727c3cfffc6531ea8db32758289a0702f07f8e",
+      "bytes": 2362254,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/intervals.csv",
+      "sha256": "234c5307c48a003b207fe3c116a5c74ca6b629c004f9295b04043b78ae0a2381",
+      "bytes": 88899,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/matches.csv",
+      "sha256": "49b7befe7d0fa89e0aa1ebf15b64039b31478df641026d33e159bfc38a49eb2b",
+      "bytes": 21323,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/pair_scores.csv",
+      "sha256": "6e3227b3eaee8fd6e3660b74eb63aae1c67a8729e221dc0559626b1d2c31b9f9",
+      "bytes": 73119,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_failures.csv",
+      "sha256": "a4d118c6f632d41913c60c0651e5abcd43caa3aad638da2c58d4fb49a8b8bc68",
+      "bytes": 21163,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_qa.csv",
+      "sha256": "1610fd8ac86d5d0d6ad774c51ce4df01ebb8a286c258f2940d291b86a4230f4d",
+      "bytes": 422050,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Independent qualification of fixed controls, not the held study. No SSL used."
+    ]
+  }
+}
