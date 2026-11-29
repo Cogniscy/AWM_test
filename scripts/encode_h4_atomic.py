@@ -39,6 +39,14 @@ def extract(folder, stage):
     if sha256(infer)!=reference["sha256"] or csha!=reference["checkpoint"]:
         raise ValueError("ContentVec L0 subgraph changed")
     content = torch.jit.load(str(infer),map_location=device).eval()
+    parity_path = EXPORT/"parity.npz"
+    if sha256(parity_path) != reference["parity"]:
+        raise ValueError("ContentVec parity references changed")
+    with np.load(parity_path) as dev:
+        expected = torch.as_tensor(dev["frames"],device=device)
+        actual = content(torch.as_tensor(dev["source"],device=device))
+        torch.testing.assert_close(actual,expected,atol=1e-4,rtol=2e-5)
+        parity_error = float((actual-expected).abs().max())
     with np.load(folder/f"{stage}.npz") as archive:
         audio = archive["audio"]
     flat = audio.reshape(-1, audio.shape[-1])
@@ -51,9 +59,11 @@ def extract(folder, stage):
         sample = flat[ids].astype(np.float32) / 32768
         tensor = torch.from_numpy(sample).to(device)
         h = model.model.units(tensor[:, None]).mean(dim=1)
-        conv = content(tensor)
+        conv = content(tensor).mean(dim=1)
+        h = torch.nn.functional.normalize(h,dim=1)
+        conv = torch.nn.functional.normalize(conv,dim=1)
         collected["hubert"].append(h.cpu().numpy())
-        collected["contentvec"].append(conv.mean(dim=1).cpu().numpy())
+        collected["contentvec"].append(conv.cpu().numpy())
     out = {}
     for name, seq in collected.items():
         matrix = np.concatenate(seq)
@@ -64,8 +74,8 @@ def extract(folder, stage):
     np.savez_compressed(path, **out)
     save_json(folder/f"{stage}_ssl.json", dict(sha256=sha256(path), source=index["arrays"],
               contentvec=csha, export_sha256=sha256(infer), hubert=sha256(HUBERT),
-              contentvec_parity=reference["parity_max_abs"], window_samples=audio.shape[-1],
-              pooling="mean, no L2 normalization, all frames from the supplied crop",
+              contentvec_parity=parity_error, window_samples=audio.shape[-1], device=device,
+              pooling="mean followed by L2 normalization, all frames from the supplied crop",
               valid_waveforms=len(valid)))
     print(folder.name, stage, len(valid), "frozen SSL crops", flush=True)
 

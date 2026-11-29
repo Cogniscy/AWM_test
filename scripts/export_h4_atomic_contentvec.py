@@ -16,9 +16,10 @@ class ConvLayerZero(torch.nn.Module):
         super().__init__()
         self.convolutions = model.feature_extractor
         self.norm = model.layer_norm
+        self.projection = model.post_extract_proj
 
     def forward(self, audio):
-        return self.norm(self.convolutions(audio).transpose(1,2))
+        return self.projection(self.norm(self.convolutions(audio).transpose(1,2)))
 
 
 def main():
@@ -34,8 +35,10 @@ def main():
         trace = torch.jit.trace(l0,probe)
         trace.save(str(path))
         error = float((trace(probe)-expected).abs().max())
+        np.savez(DEST/"parity.npz",source=probe.numpy(),frames=expected.numpy())
     save_json(DEST/"export.json",dict(sha256=sha256(path),checkpoint=sha256(CHECKPOINT),
-              reference=sha256(REFERENCE),parity_max_abs=error,window=probe.shape[-1]))
+              reference=sha256(REFERENCE),parity=sha256(DEST/"parity.npz"),
+              parity_max_abs=error,window=probe.shape[-1]))
     print("ContentVec L0 exact subgraph parity",error,flush=True)
 
 
