@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-29T15:10:17.932070+00:00",
+  "built_utc": "2026-11-29T15:45:10.161600+00:00",
   "sources": {
     "figures/alternate_route_f2.pdf": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
     "figures/alternate_route_f2.svg": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
@@ -22,6 +22,10 @@
     "figures/full_capacity.svg": "ed93d97f0f9bf655c8adab514a4b0f4d8c7da5a1e4f729e0d83005fc6b517316",
     "figures/full_intermediate.pdf": "685f3ab426242b5a890df1dfc6129da442bd3516b23040c1b6d4f4ccb5a4cede",
     "figures/full_intermediate.svg": "cb33c8c2e714daeb85fb04507220d0c0afdfae18afcf0eb8e5c5ae6dd44fb13f",
+    "figures/h4_atomic_composition.pdf": "b4b61fd3487ff7dbe5f7b12c0842d67c2c43928de93070fc927ead80f42fdf02",
+    "figures/h4_atomic_composition.svg": "98fa25052b82134ea19cb97b3646f7b15ae57a1b8895bffb085612b17bec379f",
+    "figures/h4_atomic_rollout_errors.pdf": "2cf3861446347e8d94cf1426ed3ee5eb64010b04e6eeacbd06fd2ffd1c972529",
+    "figures/h4_atomic_rollout_errors.svg": "d31046be2d8d3df9ae3ea9916988dc44c4b8cfd093cbb4d356c8f4af6d28435d",
     "figures/h4_contentvec_route_comparison.pdf": "c7474e561ff96627f3b823f140b4307138d548c05161d54be7185b10bce923bb",
     "figures/h4_contentvec_route_comparison.svg": "0be1c394d3f1c401bef19191d27f68ceab45c825305581830e9d3a01450d3f2c",
     "figures/h4_corpus_variation.pdf": "8aa98c2d3a095281bcb7427e4682727aa775637d43685ad0fb0962819a8e76a2",
@@ -93,7 +97,7 @@
     "sections/formal_transition_appendix.tex": "b162c08d629203dd34a7090552b9a64882c5ae352401d2549dae9a411b9e8188",
     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
-    "sections/h4_atomic_intervention.tex": "c9b1afdc6c9aea66b36a533fe52c3f7a7687f90d298bcb05d5c80b31f88387a9",
+    "sections/h4_atomic_intervention.tex": "a6e0bf45f0e7eddfcfb74b7ffb8a3a7026e35e8b8e37a5da7522c5411c874648",
     "sections/h4_falsification.tex": "02abceb42994f87e3e320d1ec85db21c0c1832cb30f9bc74e8e7ea8658a86c62",
     "sections/h4_test_measurability.tex": "fa845695e3a4bd34d036836f6b72993567139f6ea367658d8638fa97a7806051",
     "sections/hubert_articulatory_routes.tex": "dea7ab4d9258c32e4f699a17477c3fc27057f57c5e2317d05fb31790ecd0000d",
@@ -120,7 +124,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "9c5a48fc10886c62ef025360e4720d370ec96a8de5a01e82ed1496afd4ccd797",
+  "pdf_sha256": "387a74063286aaf47eebeaf97dc8a157e1e3e1f08590cfc15f556d20f2044404",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
