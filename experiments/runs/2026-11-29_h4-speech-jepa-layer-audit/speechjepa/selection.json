@@ -1,0 +1,700 @@
+{
+  "model": "speechjepa",
+  "protocol_sha256": "d9479864228c6e99703ac32e9ca37e1ca5fcca785c9f37e92f377a1f1ece0a07",
+  "scoring_sha256": "e5a55862d1372fd896b63809ce81dcbdd0336c9ceb8e05499a49bc79e50ab42f",
+  "inputs": [
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/vectors.npz",
+      "sha256": "5f3fbace2b5148077206e1da74c87450fda84c7231be4de927beb8fd69a0b1fd"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/encoding.json",
+      "sha256": "28ac8f105a4f007921404ba26f05f3e159779fb42b8db8b475847e28e6674549"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/vectors.npz",
+      "sha256": "c1f1275512db4bdfd3ba29a0a0969ef83ba2209ba44a5dd1b2298420654d4ee9"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/encoding.json",
+      "sha256": "206c8bacd78b4f059ada8d1ca03b0ae1b20eeea1a657ae42cbb8fafbd7499351"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/vectors.npz",
+      "sha256": "18a8141ca900f8ac96ce16522bb0c2c58ed09ef5dd1d29d9063ba58e66fab243"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/encoding.json",
+      "sha256": "ce10599c5924501cbf5f62f7d026457cd2cc0b7684450787d22ea0e0a5912aff"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/vectors.npz",
+      "sha256": "4e33c6bd35f3c440a1976fd3fa45835cbe944a59231d2d185f5857fe6aebda4d"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/encoding.json",
+      "sha256": "535a0153bd7b98bdadfd7f403bc86515432e7af22f7d6231adbc1b5027589d74"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/vectors.npz",
+      "sha256": "45f94009ce7d21cb3581e557b4a422c8df7e1589781f005db46864e87bb8a833"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/encoding.json",
+      "sha256": "86227256212362f8be81280c9c27f659c01e94580a44e9879dd6cf410ed73403"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/vectors.npz",
+      "sha256": "66d9302b6cf1d31588a577d1ad44c52b303c33ac10f287010feb454caf32c1e0"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/encoding.json",
+      "sha256": "62fe9d1d9a61a8a640f89f84a9b21d5741643510e691a8a260e3ff6fc65c3575"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/vectors.npz",
+      "sha256": "be714dd0c1ea38b6ff3f501cc571812b8f5f44a6c47d6eff7d9f9d2e1fce4c8a"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/encoding.json",
+      "sha256": "1936f5e15d3630f9e33dac9b0a11b4bbf2c394c7d7cd242e25faa7b36f3111fa"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/vectors.npz",
+      "sha256": "dc3e0aef4bbdb74e5e5ae8ef58f0553727f81056bd9898364756b14c40f40be6"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/encoding.json",
+      "sha256": "eb6561a2dfc4d82bb0dea157402ef3171e01ab7fca701310ef49766cfd1a4f4f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/vectors.npz",
+      "sha256": "beab5a142e6cc87a62d5b1ac17aa62fb3defe4eb6591a0f5e1a2f6892e6fedb9"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/encoding.json",
+      "sha256": "cf2d0bd7d9bef25c2d6bd30f15f72b07b35e2878a5bc9c80328cde7d437ae9aa"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/vectors.npz",
+      "sha256": "fb0554953916974aa106685a1a5b66903a05fa56cc9c58314aa1ed555039eea5"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/encoding.json",
+      "sha256": "d5aac8ec9b1fe66b2aaf716fff6e0b76f28eca5bb9350bf2ded4dc7728cb76a4"
+    }
+  ],
+  "ranking": [
+    {
+      "layer": "L0",
+      "endpoints": 3,
+      "responses": 2,
+      "joint": 65,
+      "depth": 0,
+      "reference": {
+        "iu": {
+          "n": 22,
+          "pre_tau": 0.04086894914507866,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.038724444806575775,
+            "BA": 0.039755746722221375
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "iu",
+            "n": 22,
+            "effect_a_p50": -246.8731238961384,
+            "effect_a_after_b_p50": -524.0226743087035,
+            "interaction_p50": 273.58302208619193,
+            "noise_p90": 0.0,
+            "effect_tau": 0.04727686196565628,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "vz": {
+          "n": 22,
+          "pre_tau": 0.10923831909894943,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.08088357746601105,
+            "BA": 0.11570705473423004
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "vz",
+            "n": 22,
+            "effect_a_p50": -11.054575895530867,
+            "effect_a_after_b_p50": -6.112155321301856,
+            "interaction_p50": 4.679790050940291,
+            "noise_p90": 2.627736371520791,
+            "effect_tau": 0.13858452439308167,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "tn": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.14427325129508972,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "tn",
+            "n": 22,
+            "effect_a_p50": 61.85441426973756,
+            "effect_a_after_b_p50": 101.90060453703173,
+            "interaction_p50": 39.96366035238244,
+            "noise_p90": 0.7386553998266142,
+            "effect_tau": 0.1518079787492752,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "pk": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.0974641889333725,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "pk",
+            "n": 22,
+            "effect_a_p50": 79.45861534156866,
+            "effect_a_after_b_p50": 0.0,
+            "interaction_p50": 79.45861534156866,
+            "noise_p90": 1.8735370309878192,
+            "effect_tau": 0.1049744188785553,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        }
+      }
+    },
+    {
+      "layer": "L3",
+      "endpoints": 3,
+      "responses": 2,
+      "joint": 66,
+      "depth": 1,
+      "reference": {
+        "iu": {
+          "n": 22,
+          "pre_tau": 0.11884365230798721,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.10212945193052292,
+            "BA": 0.09795964509248734
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "iu",
+            "n": 22,
+            "effect_a_p50": -246.8731238961384,
+            "effect_a_after_b_p50": -524.0226743087035,
+            "interaction_p50": 273.58302208619193,
+            "noise_p90": 0.0,
+            "effect_tau": 0.23389558494091034,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "vz": {
+          "n": 22,
+          "pre_tau": 0.40321117639541626,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.26474878191947937,
+            "BA": 0.4285612106323242
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "vz",
+            "n": 22,
+            "effect_a_p50": -11.054575895530867,
+            "effect_a_after_b_p50": -6.112155321301856,
+            "interaction_p50": 4.679790050940291,
+            "noise_p90": 2.627736371520791,
+            "effect_tau": 0.501878023147583,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "tn": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.44672152400016785,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "tn",
+            "n": 22,
+            "effect_a_p50": 61.85441426973756,
+            "effect_a_after_b_p50": 101.90060453703173,
+            "interaction_p50": 39.96366035238244,
+            "noise_p90": 0.7386553998266142,
+            "effect_tau": 0.4547152519226074,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "pk": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.3203754127025604,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "pk",
+            "n": 22,
+            "effect_a_p50": 79.45861534156866,
+            "effect_a_after_b_p50": 0.0,
+            "interaction_p50": 79.45861534156866,
+            "noise_p90": 1.8735370309878192,
+            "effect_tau": 0.34426361322402954,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        }
+      }
+    },
+    {
+      "layer": "L6",
+      "endpoints": 2,
+      "responses": 2,
+      "joint": 51,
+      "depth": 2,
+      "reference": {
+        "iu": {
+          "n": 22,
+          "pre_tau": 0.3301585614681244,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.3690873086452484,
+            "BA": 0.2469136267900467
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "iu",
+            "n": 22,
+            "effect_a_p50": -246.8731238961384,
+            "effect_a_after_b_p50": -524.0226743087035,
+            "interaction_p50": 273.58302208619193,
+            "noise_p90": 0.0,
+            "effect_tau": 0.6479634046554565,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "vz": {
+          "n": 22,
+          "pre_tau": 0.8025059700012207,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.6426861882209778,
+            "BA": 0.841103196144104
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "vz",
+            "n": 22,
+            "effect_a_p50": -11.054575895530867,
+            "effect_a_after_b_p50": -6.112155321301856,
+            "interaction_p50": 4.679790050940291,
+            "noise_p90": 2.627736371520791,
+            "effect_tau": 0.914804995059967,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "tn": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.9245768785476685,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "tn",
+            "n": 22,
+            "effect_a_p50": 61.85441426973756,
+            "effect_a_after_b_p50": 101.90060453703173,
+            "interaction_p50": 39.96366035238244,
+            "noise_p90": 0.7386553998266142,
+            "effect_tau": 0.7893822193145752,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "pk": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.8209788799285889,
+            "BA": 0.0
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "pk",
+            "n": 22,
+            "effect_a_p50": 79.45861534156866,
+            "effect_a_after_b_p50": 0.0,
+            "interaction_p50": 79.45861534156866,
+            "noise_p90": 1.8735370309878192,
+            "effect_tau": 0.8684951066970825,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": false
+        }
+      }
+    },
+    {
+      "layer": "L9",
+      "endpoints": 1,
+      "responses": 1,
+      "joint": 26,
+      "depth": 3,
+      "reference": {
+        "iu": {
+          "n": 22,
+          "pre_tau": 0.8961083889007568,
+          "pre_distinct": 22,
+          "pre_qualified": true,
+          "middle_tau": {
+            "AB": 0.857511579990387,
+            "BA": 0.7167388796806335
+          },
+          "middle_distinct": 22,
+          "middle_qualified": true,
+          "effect": {
+            "family": "iu",
+            "n": 22,
+            "effect_a_p50": -246.8731238961384,
+            "effect_a_after_b_p50": -524.0226743087035,
+            "interaction_p50": 273.58302208619193,
+            "noise_p90": 0.0,
+            "effect_tau": 1.3845070600509644,
+            "latent_effect_distinct": 22,
+            "qualified": true
+          },
+          "response_qualified": true
+        },
+        "vz": {
+          "n": 22,
+          "pre_tau": 1.1549288034439087,
+          "pre_distinct": 5,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 1.0350967645645142,
+            "BA": 1.1617801189422607
+          },
+          "middle_distinct": 3,
+          "middle_qualified": false,
+          "effect": {
+            "family": "vz",
+            "n": 22,
+            "effect_a_p50": -11.054575895530867,
+            "effect_a_after_b_p50": -6.112155321301856,
+            "interaction_p50": 4.679790050940291,
+            "noise_p90": 2.627736371520791,
+            "effect_tau": 1.4695930480957031,
+            "latent_effect_distinct": 12,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "tn": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 1.200779914855957,
+            "BA": 0.0
+          },
+          "middle_distinct": 19,
+          "middle_qualified": true,
+          "effect": {
+            "family": "tn",
+            "n": 22,
+            "effect_a_p50": 61.85441426973756,
+            "effect_a_after_b_p50": 101.90060453703173,
+            "interaction_p50": 39.96366035238244,
+            "noise_p90": 0.7386553998266142,
+            "effect_tau": 1.0964605808258057,
+            "latent_effect_distinct": 16,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "pk": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 1.2184197902679443,
+            "BA": 0.0
+          },
+          "middle_distinct": 9,
+          "middle_qualified": false,
+          "effect": {
+            "family": "pk",
+            "n": 22,
+            "effect_a_p50": 79.45861534156866,
+            "effect_a_after_b_p50": 0.0,
+            "interaction_p50": 79.45861534156866,
+            "noise_p90": 1.8735370309878192,
+            "effect_tau": 1.2067673206329346,
+            "latent_effect_distinct": 15,
+            "qualified": true
+          },
+          "response_qualified": false
+        }
+      }
+    },
+    {
+      "layer": "L12",
+      "endpoints": 0,
+      "responses": 0,
+      "joint": 0,
+      "depth": 4,
+      "reference": {
+        "iu": {
+          "n": 22,
+          "pre_tau": 0.23543062806129456,
+          "pre_distinct": 15,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.4269082844257355,
+            "BA": 0.2222469002008438
+          },
+          "middle_distinct": 3,
+          "middle_qualified": false,
+          "effect": {
+            "family": "iu",
+            "n": 22,
+            "effect_a_p50": -246.8731238961384,
+            "effect_a_after_b_p50": -524.0226743087035,
+            "interaction_p50": 273.58302208619193,
+            "noise_p90": 0.0,
+            "effect_tau": 0.5947638154029846,
+            "latent_effect_distinct": 2,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "vz": {
+          "n": 22,
+          "pre_tau": 0.7887855172157288,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.5220800638198853,
+            "BA": 0.8284761905670166
+          },
+          "middle_distinct": 0,
+          "middle_qualified": false,
+          "effect": {
+            "family": "vz",
+            "n": 22,
+            "effect_a_p50": -11.054575895530867,
+            "effect_a_after_b_p50": -6.112155321301856,
+            "interaction_p50": 4.679790050940291,
+            "noise_p90": 2.627736371520791,
+            "effect_tau": 0.7091870903968811,
+            "latent_effect_distinct": 0,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "tn": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.4702342748641968,
+            "BA": 0.0
+          },
+          "middle_distinct": 5,
+          "middle_qualified": false,
+          "effect": {
+            "family": "tn",
+            "n": 22,
+            "effect_a_p50": 61.85441426973756,
+            "effect_a_after_b_p50": 101.90060453703173,
+            "interaction_p50": 39.96366035238244,
+            "noise_p90": 0.7386553998266142,
+            "effect_tau": 0.8366425633430481,
+            "latent_effect_distinct": 0,
+            "qualified": true
+          },
+          "response_qualified": false
+        },
+        "pk": {
+          "n": 22,
+          "pre_tau": 0.0,
+          "pre_distinct": 0,
+          "pre_qualified": false,
+          "middle_tau": {
+            "AB": 0.5921091437339783,
+            "BA": 0.0
+          },
+          "middle_distinct": 3,
+          "middle_qualified": false,
+          "effect": {
+            "family": "pk",
+            "n": 22,
+            "effect_a_p50": 79.45861534156866,
+            "effect_a_after_b_p50": 0.0,
+            "interaction_p50": 79.45861534156866,
+            "noise_p90": 1.8735370309878192,
+            "effect_tau": 0.5150524377822876,
+            "latent_effect_distinct": 8,
+            "qualified": true
+          },
+          "response_qualified": false
+        }
+      }
+    }
+  ],
+  "selected": [
+    "L3"
+  ],
+  "eligible": [
+    "L3"
+  ]
+}
