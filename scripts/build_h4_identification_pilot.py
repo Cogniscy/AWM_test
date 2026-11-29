@@ -67,7 +67,7 @@ def resonator_edit(source, fs, base, width, delta, envelope):
 def calibrate(source, fs, center, ceiling, envelope, reference, desired, pitch_desired, cfg):
     base, _, bw = acoustic(source,fs,center,ceiling)
     target = reference[0]+desired
-    shift = target-base[0]
+    shift = target[0]-base[0]
     best = None
     for _ in range(5):
         edit = resonator_edit(source,fs,base[0],bw,shift,envelope)
@@ -192,13 +192,13 @@ def packet():
             accepted = sum(s["speaker"]==speaker and s["label"]==label for s in selected)
             attempts.append(dict(speaker=speaker,label=label,candidates=candidates,accepted=accepted))
             print(f"{speaker} {label}: {accepted} / {candidates} bases",flush=True)
-    if not stimuli:
-        raise ValueError("No common acoustically qualified stimuli")
-    write_rows(RUN/"tables/source_bases.csv",selected)
-    write_rows(RUN/"tables/acoustic_qa.csv",stimuli)
     write_rows(RUN/"tables/coverage.csv",attempts)
     if rejects:
         write_rows(RUN/"tables/rejections.csv",[dict(speaker=s,label=l,reason=e,n=n) for (s,l,e),n in sorted(rejects.items())])
+    if not stimuli:
+        raise ValueError("No common acoustically qualified stimuli; see the coverage and rejection tables")
+    write_rows(RUN/"tables/source_bases.csv",selected)
+    write_rows(RUN/"tables/acoustic_qa.csv",stimuli)
     n_cond = len(cfg["conditions"])
     rng = np.random.default_rng(cfg["seed"])
     lists = []
