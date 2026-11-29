@@ -17,6 +17,7 @@ METHODS = {
     "acoustic_residual": ("Акустика + MLP","#06575d"),
     "articulation": ("Истинная исходная поза","#477154"),
     "acoustic_logic": ("Акустика + отклики","#bb794d"),
+    "acoustic_logic_fallback": ("Отклик, если доступен","#824633"),
     "local_linear": ("Локальные наклоны","#c0a63b"),
     "local_quadratic": ("Наклоны и кривизна","#946b30"),
     "local_full": ("Со смешанной производной","#85361e"),

@@ -355,6 +355,12 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
                 x = stack(keys,design,codes.shape[:2])
                 chunks.append(per_route(x,codes,route,lambda *args:model_step(arrays,model,*args),mids))
             output[name] = np.stack(chunks,axis=2)
+    if folder.name=="test" and not true_middle:
+        for name in ("acoustic_local","acoustic_logic"):
+            for suffix in ("","_swap"):
+                preferred = output[name+suffix]
+                usable = np.isfinite(preferred).all(axis=(2,3),keepdims=True)
+                output[name+"_fallback"+suffix] = np.where(usable,preferred,output["acoustic"])
     path = folder/("intermediate.npz" if true_middle else "predictions.npz")
     if path.exists():
         raise FileExistsError(f"Forecast already exists: {path}")

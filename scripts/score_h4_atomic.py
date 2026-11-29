@@ -168,6 +168,7 @@ def comparisons(units, split):
             continue
         yield model,key,"",units[model,key],(0,1)
     rival = {"acoustic":"label","acoustic_residual":"acoustic","acoustic_local":"acoustic","acoustic_logic":"acoustic",
+             "acoustic_local_fallback":"acoustic","acoustic_logic_fallback":"acoustic",
              "local_full":"local_quadratic","local_quadratic":"local_linear",
              "directed_full":"directed_quadratic","directed_quadratic":"directed_linear",
              "acoustic_contentvec":"acoustic","acoustic_hubert":"acoustic",
