@@ -1,15 +1,18 @@
 """Fit small atomic operators and freeze source-only forecasts for both orders."""
 
 import argparse
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
 from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json, read_protocol
-from research_common import save_json, sha256
+from phoneme_embeddings.vtl import VocalTractLab
+from research_common import ROOT, save_json, sha256
 
 ACOUSTIC = ("acoustic",)
 CONTROL = {"dose": (), "label": (), "formants": ("formants",), "acoustic": ACOUSTIC,
+           "articulation": ("articulation",),
            "acoustic_local": (*ACOUSTIC, "local"), "acoustic_logic": (*ACOUSTIC, "reaction")}
 SSL = {name: keys for model in ("contentvec", "hubert") for name, keys in
        [(model, (model,)), (f"acoustic_{model}", (*ACOUSTIC, model))]}
@@ -26,12 +29,30 @@ def checked(folder, stage):
         return {key: values[key] for key in values if key != "audio"}
 
 
+@lru_cache(maxsize=1)
+def actuator_steps():
+    cfg = read_json(CONFIG)
+    vtl = VocalTractLab(ROOT/cfg["api"],cfg["speaker"])
+    try:
+        axes = [vtl.names.index(name) for name in cfg["actions"]]
+        step = np.zeros((2,len(vtl.names)))
+        span = np.asarray(vtl.maximum)-np.asarray(vtl.minimum)
+        step[np.arange(2),axes] = span[axes]/100
+        return step
+    finally:
+        vtl.close()
+
+
 def feature_data(folder, stage, include_ssl):
     raw = checked(folder, stage)
     acoustic = raw["acoustic"]
     reaction = np.broadcast_to(raw["reaction"][..., None, :], acoustic.shape[:-1]+(5,))
     features = dict(acoustic=acoustic, formants=acoustic[..., :20],
                     local=reaction[..., :2], reaction=reaction)
+    q = np.array([r["q"] for r in read_json(folder/"sources.json")["records"]])
+    if stage == "targets":
+        q = q[:,None,:] + (raw["dose"] @ actuator_steps())[None,:,:]
+    features["articulation"] = np.broadcast_to(q[...,None,:], acoustic.shape[:-1]+q.shape[-1:])
     if include_ssl:
         path = folder/f"{stage}_ssl.npz"
         meta = read_json(folder/f"{stage}_ssl.json")

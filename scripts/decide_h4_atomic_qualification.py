@@ -9,6 +9,7 @@ from research_common import save_json, sha256
 
 CONTROL_FAMILIES = {
     "acoustic": ("acoustic","acoustic_residual"),
+    "articulatory_state": ("articulation",),
     "explicit": ("local_linear","local_quadratic","local_full","directed_linear","directed_quadratic",
                  "directed_full","acoustic_local","acoustic_logic","acoustic_logic_residual"),
 }
@@ -31,7 +32,7 @@ def qualification(config, run):
         result[family] = dict(controls=considered, both_doses=[
             ctrl for ctrl,outcomes in considered.items() if len(outcomes)==len(config["routes"])
             and all(r["decision"]=="passes" for r in outcomes.values())])
-    covered = bool(result["explicit"]["both_doses"] or result["acoustic"]["both_doses"])
+    covered = any(outcome["both_doses"] for outcome in result.values())
     save_json(run/"results/gate.json",dict(qualified_closed_composition=covered,
               closed_scope="qualified_control" if covered else "diagnostic_until_independent_positive_control",
               rule="A fixed control must pass absolute free composition at both downward doses.",
