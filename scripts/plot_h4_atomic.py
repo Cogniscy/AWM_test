@@ -21,7 +21,8 @@ METHODS = {
     "local_linear": ("Локальные наклоны","#c0a63b"),
     "local_quadratic": ("Наклоны и кривизна","#946b30"),
     "local_full": ("Со смешанной производной","#85361e"),
-    "directed_full": ("Малые пробы по направлению","#784323"),
+    "directed_linear": ("Направленные наклоны","#9d7555"),
+    "directed_full": ("Направленные пробы с кривизной","#784323"),
     "contentvec": ("ContentVec L0","#7862ac"),
     "hubert": ("HuBERT-Soft","#4d68a3"),
     "acoustic_contentvec": ("Акустика + ContentVec","#523779"),
@@ -45,9 +46,10 @@ def save(fig, folder, name):
 
 
 def interval_plot(run, intervals):
-    fig, axes = plt.subplots(1,2,figsize=(9.4,5),sharey=True)
+    fig, axes = plt.subplots(1,2,figsize=(10.2,5.35),sharey=True)
     for ax,(route,title) in zip(axes,ROUTES.items(),strict=True):
         rows = {r["model"]:r for r in intervals if r["route"]==route and r["metric"]=="composition" and not r["control"]}
+        available = max(int(r["n"]) for r in rows.values())
         for y,(model,(_,color)) in enumerate(METHODS.items()):
             r = rows.get(model)
             if not r or not r["value"]:
@@ -56,24 +58,24 @@ def interval_plot(run, intervals):
             p,lo,hi = (100*float(r[k]) for k in ("value","lower","upper"))
             ax.hlines(y,lo,hi,color=color,lw=2)
             ax.plot(p,y,marker="o",color=color,ms=5)
-            suffix = "*" if r["decision"]=="insufficient_coverage" else ""
-            ax.text(103,y,f"{p:.0f}%{suffix}",va="center",ha="right",fontsize=8,color=color)
+            suffix = "*" if int(r["n"])<available else ""
+            ax.text(111,y,f"{p:.0f}%{suffix}",va="center",ha="right",fontsize=8,color=color)
         ax.axvline(75,color="#bd8c53",ls="--",lw=1)
-        ax.set(xlim=(-3,106),xticks=[0,25,50,75,100],xlabel="Доля совместных попаданий, %",
+        ax.set(xlim=(-3,114),xticks=[0,25,50,75,100],xlabel="Доля совместных попаданий, %",
                title=title,yticks=range(len(METHODS)),yticklabels=[m[0] for m in METHODS.values()])
         ax.spines[["top","right","left"]].set_visible(False)
         ax.grid(axis="y",color="#e7eeed")
         ax.tick_params(axis="y",length=0)
     axes[0].set_ylim(len(METHODS)-.5,-.5)
-    fig.suptitle("Композиция в двух порядках на новых артикуляциях",fontsize=15,fontweight="bold",color="#173737",x=.26,ha="left")
-    fig.text(.26,.05,"Оба конца в допуске и сходятся · интервалы одновременные · * неполное покрытие",
+    fig.suptitle("Композиция в двух порядках на новых артикуляциях",fontsize=15,fontweight="bold",color="#173737",x=.29,ha="left")
+    fig.text(.29,.05,"Оба конца в допуске и сходятся · интервалы одновременные · * подмножество доступных проб",
              fontsize=8.8,color="#536565")
-    fig.subplots_adjust(left=.26,right=.99,top=.83,bottom=.18,wspace=.10)
+    fig.subplots_adjust(left=.29,right=.99,top=.83,bottom=.18,wspace=.10)
     save(fig,run/"figures","h4_atomic_composition")
 
 
 def error_plot(run, errors):
-    chosen = ("acoustic","contentvec","hubert","local_linear","local_full")
+    chosen = ("acoustic","acoustic_logic","contentvec","hubert","directed_linear","local_full")
     fig, axes = plt.subplots(1,2,figsize=(8.9,3.6),sharey=True,layout="constrained")
     for ax,metric,title in zip(axes,("endpoint_mae","step2_mae"),
                               ("Средняя ошибка двух концов","Ошибка второго шага"),strict=True):
@@ -83,7 +85,7 @@ def error_plot(run, errors):
             if not rows:
                 continue
             keys = [metric]
-            if metric=="step2_mae" and name in ("acoustic","contentvec","hubert"):
+            if metric=="step2_mae" and name in ("acoustic","acoustic_logic","contentvec","hubert"):
                 keys.append("true_mid_step2_mae")
             for k in keys:
                 ary = np.sort([float(r[k]) for r in rows if r[k]])
