@@ -1,0 +1,33 @@
+{
+  "L6": {
+    "status": "evaluated",
+    "operators": 9,
+    "effect_unidentifiable": [
+      "pk",
+      "tn"
+    ],
+    "c1_families": [
+      "iu",
+      "vz",
+      "tn"
+    ],
+    "c2_families": [
+      "iu",
+      "vz"
+    ],
+    "rejected_c1": [
+      "command-192-17",
+      "command-192-2026",
+      "command-192-42",
+      "command-32-17",
+      "command-32-2026",
+      "command-32-42",
+      "command-96-17",
+      "command-96-2026",
+      "command-96-42"
+    ],
+    "rejected_c2": [],
+    "unresolved": [],
+    "replication_candidates": []
+  }
+}

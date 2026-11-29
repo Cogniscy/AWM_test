@@ -1,0 +1,5 @@
+model,layer,split,family,n,pre_tau,pre_distinct,pre_qualified,middle_ab_tau,middle_ba_tau,middle_distinct,middle_qualified,physical_interaction,physical_noise,latent_effect_distinct,response_qualified
+cpc,LSTM,test,iu,48,0.07465425133705139,48,True,0.05922003462910652,0.048175495117902756,48,True,301.984634740405,0.0,48,True
+cpc,LSTM,test,vz,48,0.2957928776741028,48,True,0.1689504235982895,0.34267011284828186,48,True,4.169065494541098,2.288150243016435,48,True
+cpc,LSTM,test,tn,48,0.0,0,False,0.13459700345993042,0.0,48,True,39.833796420233035,0.8833444361716489,48,False
+cpc,LSTM,test,pk,48,0.0,0,False,0.14431793987751007,0.0,48,True,79.54493172347624,1.842681605586057,48,False

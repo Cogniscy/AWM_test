@@ -1,0 +1,5 @@
+model,layer,split,family,n,pre_tau,pre_distinct,pre_qualified,middle_ab_tau,middle_ba_tau,middle_distinct,middle_qualified,physical_interaction,physical_noise,latent_effect_distinct,response_qualified
+pantagruel,L6,test,iu,48,0.10248488187789917,48,True,0.09513270109891891,0.06644821166992188,48,True,301.984634740405,0.0,48,True
+pantagruel,L6,test,vz,48,0.2548052966594696,48,True,0.1907206028699875,0.25488388538360596,48,True,4.169065494541098,2.288150243016435,48,True
+pantagruel,L6,test,tn,48,0.0,0,False,0.25973817706108093,0.0,48,True,39.833796420233035,0.8833444361716489,48,False
+pantagruel,L6,test,pk,48,0.0,0,False,0.3050316274166107,0.0,48,True,79.54493172347624,1.842681605586057,48,False

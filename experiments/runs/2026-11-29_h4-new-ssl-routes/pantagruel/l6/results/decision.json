@@ -1,0 +1,16 @@
+{
+  "conditional_models": 9,
+  "rejected_models": [
+    "command-192-17",
+    "command-192-2026",
+    "command-192-42",
+    "command-32-17",
+    "command-32-2026",
+    "command-32-42",
+    "command-96-17",
+    "command-96-2026",
+    "command-96-42"
+  ],
+  "all_rejected": true,
+  "alpha_per_bound": 2.170138888888889e-05
+}
