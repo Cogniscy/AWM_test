@@ -1,0 +1,302 @@
+{
+  "weights": {
+    "order-fixed_path-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-64-17.pt",
+      "sha256": "339314d4bc0d692fa3c877dc442f5d92a119f9509c816439ffb61c207339081c",
+      "draw_sha256": "afda8a31389f7bc478536ca9a7f95f304ea53dfefc38bb8ec27510e18257713d",
+      "parameters": 44096
+    },
+    "order-variable_paths-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-64-17.pt",
+      "sha256": "5a9761caec9ab7e7dd3707aac9f74ecf0f31641520743d783dbff6a21bb56caf",
+      "draw_sha256": "afda8a31389f7bc478536ca9a7f95f304ea53dfefc38bb8ec27510e18257713d",
+      "parameters": 44096
+    },
+    "order-fixed_path-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-64-42.pt",
+      "sha256": "2a8d441e186c8852d330a022d4ed15c0471f66280b93fd2325134ff4171d6d24",
+      "draw_sha256": "e25d498fb1da5350a5447bf1761c250d4477666699ba8498b5832efe599cf838",
+      "parameters": 44096
+    },
+    "order-variable_paths-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-64-42.pt",
+      "sha256": "8b8e6b3a897758ed9fd43ec9d922c09d08a19cccb577fab5b35c7c6e73c3c619",
+      "draw_sha256": "e25d498fb1da5350a5447bf1761c250d4477666699ba8498b5832efe599cf838",
+      "parameters": 44096
+    },
+    "order-fixed_path-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-64-2026.pt",
+      "sha256": "819c4fef0a5d10f1e00782185f7759e3557bf4bf1b3a5bdb3f3a7db10c94ce83",
+      "draw_sha256": "1198931e7d7ad372082e0da5b4046b146582acdf73063833f92c8879ed40a6a8",
+      "parameters": 44096
+    },
+    "order-variable_paths-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-64-2026.pt",
+      "sha256": "cbe4bc009562e232447dbb300fdb900eddcacd1fd33296ba6d4b6a4ad456f1d8",
+      "draw_sha256": "1198931e7d7ad372082e0da5b4046b146582acdf73063833f92c8879ed40a6a8",
+      "parameters": 44096
+    },
+    "order-fixed_path-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-256-17.pt",
+      "sha256": "dd157f2358326452262f1b53eea9bd815b13542ec0f8db35e5b5b80500efaf6b",
+      "draw_sha256": "afda8a31389f7bc478536ca9a7f95f304ea53dfefc38bb8ec27510e18257713d",
+      "parameters": 273920
+    },
+    "order-variable_paths-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-256-17.pt",
+      "sha256": "f4f06e72419c822d5eb9142c0c7cdd14d02d8567321309548e7af8c06acb001d",
+      "draw_sha256": "afda8a31389f7bc478536ca9a7f95f304ea53dfefc38bb8ec27510e18257713d",
+      "parameters": 273920
+    },
+    "order-fixed_path-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-256-42.pt",
+      "sha256": "d2481eabd7fec2b5c29ec9af4018b4d3b5af3b47a0119fff214320abcb64aabe",
+      "draw_sha256": "e25d498fb1da5350a5447bf1761c250d4477666699ba8498b5832efe599cf838",
+      "parameters": 273920
+    },
+    "order-variable_paths-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-256-42.pt",
+      "sha256": "588615dfb44676639e3ab21bd829cc5807ba15decdd90bcf0cd3426e58a9dbca",
+      "draw_sha256": "e25d498fb1da5350a5447bf1761c250d4477666699ba8498b5832efe599cf838",
+      "parameters": 273920
+    },
+    "order-fixed_path-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/order-fixed_path-256-2026.pt",
+      "sha256": "d2acb432148b4976937a0e8b9818eb84cd41d17d8bd147d0b2128914bf6820b3",
+      "draw_sha256": "1198931e7d7ad372082e0da5b4046b146582acdf73063833f92c8879ed40a6a8",
+      "parameters": 273920
+    },
+    "order-variable_paths-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/order-variable_paths-256-2026.pt",
+      "sha256": "db61e69ac77dc3b1ed0f0509cc6c863da0418d8a4a4409169316d4521d0ae12a",
+      "draw_sha256": "1198931e7d7ad372082e0da5b4046b146582acdf73063833f92c8879ed40a6a8",
+      "parameters": 273920
+    },
+    "composition-fixed_path-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-64-17.pt",
+      "sha256": "c4403e2f673492c475813b6d92b44a199231cf4af0ff0f286b7e91e54e861b5e",
+      "draw_sha256": "108e06cc1d9327d0cb3bad6da55989ed07392e1e92998ab60d56890ab2f15237",
+      "parameters": 44096
+    },
+    "composition-variable_paths-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-64-17.pt",
+      "sha256": "03c4fbb7e0ff65ce25dfbe1ae7bf8b5aa25cf8c0ffebce2595bff1ae78853245",
+      "draw_sha256": "108e06cc1d9327d0cb3bad6da55989ed07392e1e92998ab60d56890ab2f15237",
+      "parameters": 44096
+    },
+    "composition-fixed_path-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-64-42.pt",
+      "sha256": "0f34ba98db16e8ddb9bcddd3159b52089f569edd5170fb2d0b1621da3101bdad",
+      "draw_sha256": "535b4615a608962744bbe11251ff77fc357f92fb35004c3573b31d4affee7a67",
+      "parameters": 44096
+    },
+    "composition-variable_paths-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-64-42.pt",
+      "sha256": "fbf237e806c2df0ef8cd8220fd9bb9169560c8458fe990c14ae7fd2513280613",
+      "draw_sha256": "535b4615a608962744bbe11251ff77fc357f92fb35004c3573b31d4affee7a67",
+      "parameters": 44096
+    },
+    "composition-fixed_path-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-64-2026.pt",
+      "sha256": "fb1452639e5bf3fc865d64d16d7caeb1df734f164701c536e7734c6f55fb30c4",
+      "draw_sha256": "d54a5fe618034ff2b9d1641bb1b7b2dff5e33fe8fb8e718e3481e0095731921e",
+      "parameters": 44096
+    },
+    "composition-variable_paths-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-64-2026.pt",
+      "sha256": "3aacf4aff066d744a8b526e3e893abf31d5202082f182f240b2e979584407cbe",
+      "draw_sha256": "d54a5fe618034ff2b9d1641bb1b7b2dff5e33fe8fb8e718e3481e0095731921e",
+      "parameters": 44096
+    },
+    "composition-fixed_path-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-256-17.pt",
+      "sha256": "7e4a84b8f5c10f07e68480067edfc302bb31c1814128855301fb257e51a7b6d7",
+      "draw_sha256": "108e06cc1d9327d0cb3bad6da55989ed07392e1e92998ab60d56890ab2f15237",
+      "parameters": 273920
+    },
+    "composition-variable_paths-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-256-17.pt",
+      "sha256": "475313de2dcf391e22f8b5c2c7a98c5ee32d5b25a0dbc9714a4e3f47cf586b19",
+      "draw_sha256": "108e06cc1d9327d0cb3bad6da55989ed07392e1e92998ab60d56890ab2f15237",
+      "parameters": 273920
+    },
+    "composition-fixed_path-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-256-42.pt",
+      "sha256": "1e59ed2cb13ef9ec64e97d0d3be532bcc4ac3870750787f568ddf2877252e51c",
+      "draw_sha256": "535b4615a608962744bbe11251ff77fc357f92fb35004c3573b31d4affee7a67",
+      "parameters": 273920
+    },
+    "composition-variable_paths-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-256-42.pt",
+      "sha256": "accdc67fa217c21ee70c00ca15980acbca16fc000b5d9e8bb84af52a533ab334",
+      "draw_sha256": "535b4615a608962744bbe11251ff77fc357f92fb35004c3573b31d4affee7a67",
+      "parameters": 273920
+    },
+    "composition-fixed_path-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-fixed_path-256-2026.pt",
+      "sha256": "77c4233930b0a14925a003a48a89177783e04dd6f56bb39d264a58eba9103fb3",
+      "draw_sha256": "d54a5fe618034ff2b9d1641bb1b7b2dff5e33fe8fb8e718e3481e0095731921e",
+      "parameters": 273920
+    },
+    "composition-variable_paths-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/composition-variable_paths-256-2026.pt",
+      "sha256": "cb1befafa0bc078a257a45eccb629352c7ebce6da9f7ec91347bb678abb1a332",
+      "draw_sha256": "d54a5fe618034ff2b9d1641bb1b7b2dff5e33fe8fb8e718e3481e0095731921e",
+      "parameters": 273920
+    },
+    "length2-fixed_path-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-64-17.pt",
+      "sha256": "c8d9e44f133d1af7808137cefa5fb76dba4517ecf70d394545edfd9df45066d6",
+      "draw_sha256": "245f541f41b365ee5af264d39d33fd1428d18e8d2cc2849563beb012921155d4",
+      "parameters": 44096
+    },
+    "length2-variable_paths-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-64-17.pt",
+      "sha256": "cb08018ef512399ce46cff7200ee50296424246071dcfb24de505f383465eeda",
+      "draw_sha256": "245f541f41b365ee5af264d39d33fd1428d18e8d2cc2849563beb012921155d4",
+      "parameters": 44096
+    },
+    "length2-fixed_path-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-64-42.pt",
+      "sha256": "40e8c1b5d06969791f6c40769daaad687a7bd8e73096cd21d0c63226a90220e6",
+      "draw_sha256": "376a4c6a2a79a66b04153e1c06587ed231f51d9bac865472a53419aa32c61784",
+      "parameters": 44096
+    },
+    "length2-variable_paths-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-64-42.pt",
+      "sha256": "9f7bc93171b32c2ca6ab5a225fecc6f6d7fdb1131676282a94f85f37cf6f0c40",
+      "draw_sha256": "376a4c6a2a79a66b04153e1c06587ed231f51d9bac865472a53419aa32c61784",
+      "parameters": 44096
+    },
+    "length2-fixed_path-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-64-2026.pt",
+      "sha256": "c82258a9a63399cae8cfd103b1054a0fdff2bb500392f13a6934b5ec4ff5c891",
+      "draw_sha256": "d5572877693eccc584d9f4a635501b050d15e148217be416ae948cc966862c02",
+      "parameters": 44096
+    },
+    "length2-variable_paths-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-64-2026.pt",
+      "sha256": "de0a9c0a2019f6065ada9694ec7483821ffceb6553a229a4388424de1eb1d64f",
+      "draw_sha256": "d5572877693eccc584d9f4a635501b050d15e148217be416ae948cc966862c02",
+      "parameters": 44096
+    },
+    "length2-fixed_path-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-256-17.pt",
+      "sha256": "a193c7e23e9f42505d2bac92e1c972e6dfb049b3544f42b8d8eeb0337a707af7",
+      "draw_sha256": "245f541f41b365ee5af264d39d33fd1428d18e8d2cc2849563beb012921155d4",
+      "parameters": 273920
+    },
+    "length2-variable_paths-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-256-17.pt",
+      "sha256": "b0aceda4cddffb6c8c30d786191e812782505ab289c4be290266b0eeb36c0a47",
+      "draw_sha256": "245f541f41b365ee5af264d39d33fd1428d18e8d2cc2849563beb012921155d4",
+      "parameters": 273920
+    },
+    "length2-fixed_path-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-256-42.pt",
+      "sha256": "1d3a48dcc07ed3009ca2bb76be3db12379c27e8a377cb032aee6ca4af9a4b578",
+      "draw_sha256": "376a4c6a2a79a66b04153e1c06587ed231f51d9bac865472a53419aa32c61784",
+      "parameters": 273920
+    },
+    "length2-variable_paths-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-256-42.pt",
+      "sha256": "5d23a980855a915ac7af1647e50004d6980718b21a4fa71c9086ad145ac833ed",
+      "draw_sha256": "376a4c6a2a79a66b04153e1c06587ed231f51d9bac865472a53419aa32c61784",
+      "parameters": 273920
+    },
+    "length2-fixed_path-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-fixed_path-256-2026.pt",
+      "sha256": "3dfda6c612b280e540e3f6ebd5bead4be4a3002869a665f6f42dba79f29d24e7",
+      "draw_sha256": "d5572877693eccc584d9f4a635501b050d15e148217be416ae948cc966862c02",
+      "parameters": 273920
+    },
+    "length2-variable_paths-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length2-variable_paths-256-2026.pt",
+      "sha256": "9549421e5220be46ed2d9ae247967df22dbb980b2790dc3138a67136d97f431b",
+      "draw_sha256": "d5572877693eccc584d9f4a635501b050d15e148217be416ae948cc966862c02",
+      "parameters": 273920
+    },
+    "length3-fixed_path-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-64-17.pt",
+      "sha256": "db649888d1d42fa4003ee39daee5ed635d0ca48f2aaf30ef06a58bca12723798",
+      "draw_sha256": "4eaf8889d1f0e1a645849b4d06e2a46c2fb9ba47fc6bebcc6ccd26759f92e9ea",
+      "parameters": 44096
+    },
+    "length3-variable_paths-64-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-64-17.pt",
+      "sha256": "717a7dfa44c172af4963ffead28205bdd6b4e69306aee506a45e18bb805485eb",
+      "draw_sha256": "4eaf8889d1f0e1a645849b4d06e2a46c2fb9ba47fc6bebcc6ccd26759f92e9ea",
+      "parameters": 44096
+    },
+    "length3-fixed_path-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-64-42.pt",
+      "sha256": "c210acbfebba35c10a095a07a0bb681bbdf3b60304f7169d21de4cd5e7d87eb5",
+      "draw_sha256": "644322cd0d2b37d5e2a39e85f7f425a9318d16f4b57f3924e7061d0fb8df6b13",
+      "parameters": 44096
+    },
+    "length3-variable_paths-64-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-64-42.pt",
+      "sha256": "49c4bc1d13fc25061d2f84808554ccd77121829bcff6fca6591062a380b25bbe",
+      "draw_sha256": "644322cd0d2b37d5e2a39e85f7f425a9318d16f4b57f3924e7061d0fb8df6b13",
+      "parameters": 44096
+    },
+    "length3-fixed_path-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-64-2026.pt",
+      "sha256": "1830b5cc5fdd45431e8e6bd94aacfbadcc43b38a97a81b18d0f9b7a6c07ee78e",
+      "draw_sha256": "b1d17bd343d38cfa6e8a21b762e102a4729bbdbcccddd80123e17b520a1e663f",
+      "parameters": 44096
+    },
+    "length3-variable_paths-64-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-64-2026.pt",
+      "sha256": "bc3fd35b6d8ccd6f20e06126a8ae0fd87c61335c65128831c9e09dad599668fa",
+      "draw_sha256": "b1d17bd343d38cfa6e8a21b762e102a4729bbdbcccddd80123e17b520a1e663f",
+      "parameters": 44096
+    },
+    "length3-fixed_path-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-256-17.pt",
+      "sha256": "90f02bff4d5e39f7ae2a7796eacf44b4d07d472eaa3f22f1d28016e0f72dcbc0",
+      "draw_sha256": "4eaf8889d1f0e1a645849b4d06e2a46c2fb9ba47fc6bebcc6ccd26759f92e9ea",
+      "parameters": 273920
+    },
+    "length3-variable_paths-256-17": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-256-17.pt",
+      "sha256": "d91151e57f122c4eb3c753ccf7ebfb671041ca165cdc43ce568259ec89b12291",
+      "draw_sha256": "4eaf8889d1f0e1a645849b4d06e2a46c2fb9ba47fc6bebcc6ccd26759f92e9ea",
+      "parameters": 273920
+    },
+    "length3-fixed_path-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-256-42.pt",
+      "sha256": "fb1fa1b412440aaced85f743593f0bb87757606f49cde79e0b7432e4b490d456",
+      "draw_sha256": "644322cd0d2b37d5e2a39e85f7f425a9318d16f4b57f3924e7061d0fb8df6b13",
+      "parameters": 273920
+    },
+    "length3-variable_paths-256-42": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-256-42.pt",
+      "sha256": "bd1747197ae094d1d53e89e0dcbc1d2a895a302ca33153e00c194c7a5a019f3b",
+      "draw_sha256": "644322cd0d2b37d5e2a39e85f7f425a9318d16f4b57f3924e7061d0fb8df6b13",
+      "parameters": 273920
+    },
+    "length3-fixed_path-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-fixed_path-256-2026.pt",
+      "sha256": "2f45f3ae6f46b1adcf23094e67d165ebe76d8c5a139b66fca6a69f4c752c9815",
+      "draw_sha256": "b1d17bd343d38cfa6e8a21b762e102a4729bbdbcccddd80123e17b520a1e663f",
+      "parameters": 273920
+    },
+    "length3-variable_paths-256-2026": {
+      "path": "local-data/corpres-b1-prototype-residual/length3-variable_paths-256-2026.pt",
+      "sha256": "0d1263de024c07cf98f1387d971f671c0d615560e91f164c675bda5aa480daf5",
+      "draw_sha256": "b1d17bd343d38cfa6e8a21b762e102a4729bbdbcccddd80123e17b520a1e663f",
+      "parameters": 273920
+    }
+  },
+  "protocol": {
+    "path": "configs/corpres_b1_prototype_residual_v1.json",
+    "sha256": "25e28050bfb787afedb6c7ae2718fa923894482debf5304d77cd71b18b93e164"
+  },
+  "audit": {
+    "path": "experiments/runs/2026-11-29_corpres-confirmatory-selection/results/audit.json",
+    "sha256": "76b5a07771d3574abce7b0c7b6acaf9d64247bd8e01f71009e2eb673240c6578"
+  },
+  "fits": 48,
+  "final_test_loaded": false
+}
