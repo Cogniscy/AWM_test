@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-11-29T12:17:59.812918+00:00",
+  "built_utc": "2026-11-29T13:03:44.661234+00:00",
   "sources": {
     "figures/alternate_route_f2.pdf": "fc545e324e37259e7b729d1caff4224eb7241640c1fd3a1099336d7835741511",
     "figures/alternate_route_f2.svg": "da76aa07f53f7cefadc41cf7055582bea8007e30bad9a1b2ce434fe01f94d72e",
     "figures/contentvec_f2_layers.pdf": "f0d8c2dd51efb70fac8fab9d66768d6354c1f812197771466302f10b09cfd6d7",
     "figures/contentvec_f2_layers.svg": "9b41799e538e38a99274d7f654e126f329243ea5bdb8a74daffb4561a2dbdf18",
+    "figures/contentvec_l0_tolerance.pdf": "f40235b26da92f441786065949f0126c6f8f056c6c87d4fc1729eebbae56ee7a",
+    "figures/contentvec_l0_tolerance.svg": "2128bbc58d3162b4362275d6aea44e3de3d5c846e68f266e04a5e074257eef4b",
     "figures/controlled_vtl_transfer.pdf": "7638084dd5fd4d57abae807ec2418507b0a0f1aa1b020988e658ae996555f3cd",
     "figures/controlled_vtl_transfer.svg": "718d7ee9f1166fa21e8c1e3f6a4c8b284b27fe6d3ff461613f6fb23767a68c81",
     "figures/corpres_phoneme_transfer.pdf": "3cee3860de659cb8b5ec77c48e0b51643eef3f801cacee2f9628967f73b7123f",
@@ -24,6 +26,8 @@
     "figures/h4_contentvec_route_comparison.svg": "0be1c394d3f1c401bef19191d27f68ceab45c825305581830e9d3a01450d3f2c",
     "figures/h4_corpus_variation.pdf": "8aa98c2d3a095281bcb7427e4682727aa775637d43685ad0fb0962819a8e76a2",
     "figures/h4_corpus_variation.svg": "a5b8a103a8a35a6718d6818eebe27b51647c93f8d720cf19e3b9a97a06ea1cd8",
+    "figures/h4_evidence_map.pdf": "45aa446a0ff762bf27deb4d7db9fb66cb88314a60ffdd6cffca4572b21177919",
+    "figures/h4_evidence_map.svg": "44f29df41720a11e6f70962bcd2b25dcd44eebc33edd9ab6cd93345e69574d10",
     "figures/h4_hubert_routes_acoustic_paths.pdf": "7cbf5dc530b9d4ebb79009b91e2a940ae27bfdfe5027f1c702890f42c44bc9bd",
     "figures/h4_hubert_routes_acoustic_paths.svg": "c86cafed83ecdaf4bb5ab9528b24f11770bf7b6d8f7c2ae44f3f47db8279ef19",
     "figures/h4_hubert_routes_results.pdf": "baa239690c29e085f3585095fd0f04725fed331d1e9efdb749acb5a89586631f",
@@ -74,7 +78,7 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "326b23b28d2cb501035a0eb324e259cdcbb8020a4c72298ed3f8c0bcc590e1a9",
+    "main.tex": "19faa82979bc5735e4e9ce6713b62b2d4cedcb7d2e76719127a82874cbe814de",
     "references.bib": "55fb94ec1480a837190ab9aa6fa7f4ed30996a22c4c1a113b1dfec2d76dc5ac7",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/alternate_articulatory_synthesis.tex": "e056042ab1b1fb6e1bf29237d84806315c7966755e04ee61f40ea445277a6377",
@@ -90,6 +94,7 @@
     "sections/full_extraction.tex": "a569f5a63c2ecc3cbef2ec17e751fdab9a3241f2d3e3136df434113acea909cb",
     "sections/full_training.tex": "4c5e4a7b59b2642cbced9b1805ee20125ca0040569df2728657e4efbcd20825f",
     "sections/h4_falsification.tex": "02abceb42994f87e3e320d1ec85db21c0c1832cb30f9bc74e8e7ea8658a86c62",
+    "sections/h4_test_measurability.tex": "fa845695e3a4bd34d036836f6b72993567139f6ea367658d8638fa97a7806051",
     "sections/hubert_articulatory_routes.tex": "dea7ab4d9258c32e4f699a17477c3fc27057f57c5e2317d05fb31790ecd0000d",
     "sections/hubert_hidden.tex": "2ce135db02980d472d8443cd00a4164324bea82931e3fdfad3926dd9172a01eb",
     "sections/introduction.tex": "64b9b3b25bd2ca4c479dc3a13eef281c4305243aee5202b4254743baaf3faa29",
@@ -114,7 +119,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "9af1977a17054b805560ec431ef5fd629bca772d84529ae7dc9c99d54e398345",
+  "pdf_sha256": "9643255237604021aa43f14fb795b3879bfc7c34410fda26996aa837803842d7",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"

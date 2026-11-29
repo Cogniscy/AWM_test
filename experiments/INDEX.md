@@ -1,5 +1,12 @@
 # Индекс экспериментов
 
+## Измеримость H4, 29 ноября
+
+- [3а. Независимая квалификация считывания ContentVec L0](runs/2026-11-29_contentvec-l0-f2-qualification/README.md) · [Прогноз F2 и положительные контроли](runs/2026-11-29_contentvec-l0-f2-test/README.md)
+- [3б. Аудит пяти слоёв Speech-JEPA и закрытая проверка L3](runs/2026-11-29_h4-speech-jepa-layer-audit/README.md)
+- [3в. Акустическая проверка стимулов и пилот идентификации гласных](runs/2026-11-29_h4-vowel-identification-pilot/README.md)
+- [Диаграмма для 13 представлений и интерпретация C1–C4](runs/2026-11-29_h4-evidence-map/README.md)
+
 ## Этапы, завершённые 21 ноября
 
 - [MMS-300M L0 на JD2 и CORPRES](runs/2026-11-22_h4-mms-continuous-routes/README.md).
