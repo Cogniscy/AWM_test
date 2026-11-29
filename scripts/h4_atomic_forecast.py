@@ -293,6 +293,20 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
                             for d in ((route["tcy"],0),(0,route["lp"]))]
                 chunks.append(per_route(incoming,codes,route,lambda *args:taylor_step(mode,*args),mids))
             output[name] = np.stack(chunks,axis=2)
+    probe_path = folder/"directional.npz"
+    if probe_path.exists() and not true_middle:
+        pmeta = read_json(folder/"directional.json")
+        if pmeta["sha256"] != sha256(probe_path) or pmeta["source"] != sha256(folder/"sources.json"):
+            raise ValueError("Directional signatures changed")
+        with np.load(probe_path) as values:
+            directional = values["reaction"]
+        for mode, kind, j in [("directed_linear","local_linear",0),
+                              ("directed_quadratic","local_quadratic",1),
+                              ("directed_full","local_full",1)]:
+            base = np.broadcast_to(directional[:,j,None,:],codes.shape[:2]+(5,))
+            for name, incoming in ((mode,base),(mode+"_swap",base[swap])):
+                output[name] = np.stack([per_route(incoming,codes,r,lambda *a:taylor_step(kind,*a))
+                                         for r in cfg["routes"]],axis=2)
     for model, keys in used.items():
         alternatives = [(model,features)]
         if keys and keys[-1] in ("local","reaction","hubert","contentvec"):
@@ -315,6 +329,8 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
         inputs = ["sources.json","sources.npz","predictions.npz"]
         if use_ssl:
             inputs += ["sources_ssl.json","sources_ssl.npz"]
+        if probe_path.exists():
+            inputs += ["directional.json","directional.npz"]
         save_json(folder/"prediction_lock.json", dict(files={name:sha256(folder/name) for name in inputs}, tag=tag,
                   weights_sha256=sha256(weights_file), content="No target arrays opened", models=list(output)))
     print(folder.name, path.name, len(output), "systems", flush=True)

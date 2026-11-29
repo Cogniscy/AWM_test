@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 
 from h4_atomic_forecast import checked, parse_doses
-from h4_atomic_panel import CACHE, CONFIG, ORIGIN, read_json, read_protocol
-from research_common import save_json, sha256
+from h4_atomic_panel import CACHE, CONFIG, ORIGIN, grid, read_json, read_protocol
+from phoneme_embeddings.vtl import VocalTractLab
+from research_common import ROOT, save_json, sha256
 
 
 def table(path, rows):
@@ -168,6 +169,7 @@ def comparisons(units, split):
         yield model,key,"",units[model,key],(0,1)
     rival = {"acoustic":"label","acoustic_residual":"acoustic","acoustic_local":"acoustic","acoustic_logic":"acoustic",
              "local_full":"local_quadratic","local_quadratic":"local_linear",
+             "directed_full":"directed_quadratic","directed_quadratic":"directed_linear",
              "acoustic_contentvec":"acoustic","acoustic_hubert":"acoustic",
              "contentvec":"label","hubert":"label"}
     for name in ("contentvec","hubert","acoustic_logic","acoustic_contentvec","acoustic_hubert"):
@@ -190,6 +192,39 @@ def bounds_floor(cfg, key, control):
     if key.startswith("rank"):
         return cfg["minimum_pair_score"]
     return cfg["minimum_hit_rate"]
+
+
+def audit_splits(cfg, folder):
+    composition = read_json(ROOT/"configs/h4_atomic_intervention_v1.json")
+    vtl = VocalTractLab(ROOT/cfg["api"],cfg["speaker"])
+    try:
+        axes = [vtl.names.index(a) for a in cfg["actions"]]
+        steps = (np.asarray(vtl.maximum)-np.asarray(vtl.minimum))[axes]/100
+    finally:
+        vtl.close()
+    geometry, noise, summary = {}, {}, {}
+    previous = ROOT/"experiments/runs/2026-11-29_contentvec-l0-f2-test/results/states.json"
+    geometry.update({tuple(np.round(r["q"],8)):"prior_contentvec" for r in read_json(previous)})
+    for phase in ("pilot","train","dev","qualification","test"):
+        index = folder.parent/phase/"sources.json"
+        if not index.is_file():
+            continue
+        rows = read_json(index)
+        doses = grid(cfg if phase==folder.name else composition, phase)
+        keyset = set()
+        for r in rows["records"]:
+            src = np.asarray(r["q"])
+            for pair in doses:
+                pose = src.copy()
+                pose[axes] += steps*pair
+                keyset.add(tuple(np.round(pose,8)))
+        seeds = {int(n) for b in rows["blocks"] for n in b["seeds"]}
+        if not keyset.isdisjoint(geometry) or not seeds.isdisjoint(noise) or len(seeds)!=2*len(rows["blocks"]):
+            raise ValueError(f"Source or derived pose/noise overlap in {phase}")
+        geometry.update(dict.fromkeys(keyset,phase))
+        noise.update(dict.fromkeys(seeds,phase))
+        summary[phase] = dict(derived_geometries=len(keyset), blocks=len(rows["blocks"]), noise_seeds=len(seeds))
+    return summary
 
 
 def panel_audit(cfg, folder, output):
@@ -279,7 +314,8 @@ def score(cfg, folder, output):
     table(output/"tables/pair_scores.csv",pair_scores)
     save_json(output/"results/scoring.json",dict(split=folder.name, comparisons=len(stats), alpha=intervals.alpha,
               bootstrap_reps=cfg["bootstrap_reps"], predictions_sha256=lock["files"]["predictions.npz"],
-              weights_sha256=lock["weights_sha256"], intermediate_included=bool(later)))
+              weights_sha256=lock["weights_sha256"], intermediate_included=bool(later),
+              disjoint_splits=audit_splits(cfg,folder)))
 
 
 if __name__ == "__main__":

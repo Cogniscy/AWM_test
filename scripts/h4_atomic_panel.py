@@ -9,7 +9,6 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import parselmouth
 
 from phoneme_embeddings.vtl import VocalTractLab
 from research_common import ROOT, save_json, sha256
@@ -109,6 +108,8 @@ def sound(vtl, cfg, q, seed):
 
 
 def acoustic(samples, cfg):
+    import parselmouth
+
     sr = cfg["source_sample_rate"]
     signal = samples.astype(float) / 32767
     src = parselmouth.Sound(signal, sampling_frequency=sr)
@@ -238,6 +239,12 @@ def make_targets(job):
     for doses in coordinates:
         try:
             pose = perturb(vtl, cfg, q, doses)
+            if all(doses):
+                t, l = doses
+                forward = perturb(vtl,cfg,perturb(vtl,cfg,q,(t,0)),(0,l))
+                reverse = perturb(vtl,cfg,perturb(vtl,cfg,q,(0,l)),(t,0))
+                np.testing.assert_array_equal(forward, reverse)
+                np.testing.assert_array_equal(pose, forward)
             f2, area, repeat = tube_reference(vtl, cfg, pose)
         except ValueError as error:
             out.append(dict(error=str(error)))
@@ -317,7 +324,8 @@ def target_panel(cfg, split, folder, workers):
     if sha256(folder/"sources.npz") != src["arrays"]:
         raise ValueError("Source panel changed")
     coordinates = grid(cfg, split)
-    jobs = ((cfg, coordinates, np.asarray(r["q"]), r["seeds"], split != "pilot") for r in src["records"])
+    jobs = ((cfg, coordinates, np.asarray(r["q"]), r["seeds"], split not in ("pilot","qualification"))
+            for r in src["records"])
     shape = (len(src["records"]), len(coordinates))
     with np.load(folder/"sources.npz") as raw:
         source_audio, source_x = raw["audio"], raw["acoustic"]
