@@ -1,0 +1,82 @@
+{
+  "inputs": [
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/vectors.npz",
+      "sha256": "18a8141ca900f8ac96ce16522bb0c2c58ed09ef5dd1d29d9063ba58e66fab243"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/encoding.json",
+      "sha256": "ce10599c5924501cbf5f62f7d026457cd2cc0b7684450787d22ea0e0a5912aff"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/vectors.npz",
+      "sha256": "4e33c6bd35f3c440a1976fd3fa45835cbe944a59231d2d185f5857fe6aebda4d"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/encoding.json",
+      "sha256": "535a0153bd7b98bdadfd7f403bc86515432e7af22f7d6231adbc1b5027589d74"
+    },
+    {
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    }
+  ],
+  "families": [
+    {
+      "family": "iu",
+      "n": 22,
+      "effect_a_p50": -246.8731238961384,
+      "effect_a_after_b_p50": -524.0226743087035,
+      "interaction_p50": 273.58302208619193,
+      "noise_p90": 0.0,
+      "effect_tau": 0.23389558494091034,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "vz",
+      "n": 22,
+      "effect_a_p50": -11.054575895530867,
+      "effect_a_after_b_p50": -6.112155321301856,
+      "interaction_p50": 4.679790050940291,
+      "noise_p90": 2.627736371520791,
+      "effect_tau": 0.501878023147583,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "tn",
+      "n": 22,
+      "effect_a_p50": 61.85441426973756,
+      "effect_a_after_b_p50": 101.90060453703173,
+      "interaction_p50": 39.96366035238244,
+      "noise_p90": 0.7386553998266142,
+      "effect_tau": 0.4547152519226074,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    },
+    {
+      "family": "pk",
+      "n": 22,
+      "effect_a_p50": 79.45861534156866,
+      "effect_a_after_b_p50": 0.0,
+      "interaction_p50": 79.45861534156866,
+      "noise_p90": 1.8735370309878192,
+      "effect_tau": 0.34426361322402954,
+      "latent_effect_distinct": 22,
+      "qualified": true
+    }
+  ]
+}

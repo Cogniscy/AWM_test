@@ -1,0 +1,24 @@
+{
+  "selection": {
+    "path": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/selection.json",
+    "sha256": "74ff950b786c44877fa01b22c2a533b2c960a08efbf29a3d133fb679fa177292"
+  },
+  "layers": [
+    "L3"
+  ],
+  "comparison_slots": 1,
+  "files": [
+    {
+      "path": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/results/frozen.json",
+      "sha256": "bc45334dcd21cec2aa1cc536b0aa1a9c6e35d953ba92cc41cd867b457f67f2b6"
+    },
+    {
+      "path": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/results/timing_calibration.json",
+      "sha256": "41a3374b918d559768efabe0f1b8bf638d26dfb64926bf7f3ff8c7efe6d0124c"
+    },
+    {
+      "path": "C:/Users/tomil/Projects/jepa_test/AWM_test/experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/speechjepa/l3/results/additive.json",
+      "sha256": "9ee8280c7e3d4a2c93364e1146b886d38ef9c384087a4846e446bab3b09f3960"
+    }
+  ]
+}

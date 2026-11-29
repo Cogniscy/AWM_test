@@ -1,0 +1,19 @@
+{
+  "shifts": {
+    "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/additive_shifts.npy",
+    "sha256": "0b55d063325973afc1c74779a1dee1ecafce27ea13ade508755449bf733ec959"
+  },
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "train_pairs": 432,
+  "scoring_sha256": "e5a55862d1372fd896b63809ce81dcbdd0336c9ceb8e05499a49bc79e50ab42f"
+}
