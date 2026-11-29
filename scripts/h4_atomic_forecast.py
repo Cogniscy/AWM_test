@@ -207,6 +207,11 @@ def fit(cfg, cache, weights, include_ssl):
         if nonlinear:
             selected[f"{model}_residual"] = nonlinear
     weights.mkdir(parents=True, exist_ok=True)
+    if include_ssl:
+        with np.load(weights/"controls.npz") as frozen:
+            mismatches = [key for key in frozen if not np.array_equal(frozen[key],arrays[key])]
+        if mismatches:
+            raise ValueError(f"Previously qualified controls changed: {mismatches}")
     np.savez(weights/f"{tag}.npz", **arrays)
     save_json(weights/f"{tag}.json", dict(models=selected, sha256=sha256(weights/f"{tag}.npz"),
               train=sha256(cache/"train"/"targets.npz"), dev=sha256(cache/"dev"/"targets.npz"),
@@ -294,6 +299,9 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
                 chunks.append(per_route(incoming,codes,route,lambda *args:taylor_step(mode,*args),mids))
             output[name] = np.stack(chunks,axis=2)
     probe_path = folder/"directional.npz"
+    if folder.name=="qualification" and not true_middle and not (folder/"directional.json").exists():
+        from probe_h4_atomic_direction import run as prepare_probes
+        prepare_probes(cfg,folder,4)
     if probe_path.exists() and not true_middle:
         pmeta = read_json(folder/"directional.json")
         if pmeta["sha256"] != sha256(probe_path) or pmeta["source"] != sha256(folder/"sources.json"):
@@ -332,7 +340,8 @@ def forecast(cfg, folder, weights, tag, true_middle=False):
         if probe_path.exists():
             inputs += ["directional.json","directional.npz"]
         save_json(folder/"prediction_lock.json", dict(files={name:sha256(folder/name) for name in inputs}, tag=tag,
-                  weights_sha256=sha256(weights_file), content="No target arrays opened", models=list(output)))
+                  weights_sha256=sha256(weights_file), routes=cfg["routes"],
+                  content="No target arrays opened", models=list(output)))
     print(folder.name, path.name, len(output), "systems", flush=True)
 
 

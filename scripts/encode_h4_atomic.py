@@ -1,12 +1,12 @@
 """Extract frozen local representations from source-only JD2 crops or training states."""
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from encode_h4_contentvec_routes import CUDAFrames
 from h4_atomic_panel import CACHE, read_json
 from phoneme_embeddings.encoders.hubert_soft import HubertSoftEncoder
 from research_common import ROOT, save_json, sha256
@@ -14,10 +14,14 @@ from research_common import ROOT, save_json, sha256
 CONTENTVEC = ROOT/"weights/contentvec_768_l12/checkpoint_best_legacy_500.pt"
 EXPORT = ROOT/"local-data/h4-contentvec-route-export-v2"
 HUBERT = ROOT/"local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+ROUTE_RUNTIME = ROOT/"experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce"
 
 
 @torch.inference_mode()
 def extract(folder, stage):
+    sys.path.insert(0,str(ROUTE_RUNTIME))
+    from encode_h4_contentvec_routes import CUDAFrames
+
     if stage == "targets" and folder.name == "test":
         lock = read_json(folder/"prediction_lock.json")
         if sha256(folder/"predictions.npz") != lock["files"]["predictions.npz"]:

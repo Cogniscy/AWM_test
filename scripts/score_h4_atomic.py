@@ -272,6 +272,8 @@ def panel_audit(cfg, folder, output):
 def score(cfg, folder, output):
     src, targets = panel_audit(cfg,folder,output)
     lock = read_json(folder/"prediction_lock.json")
+    if lock.get("routes") != cfg["routes"]:
+        raise ValueError("Locked predictions come from a different route order")
     for name,digest in lock["files"].items():
         if sha256(folder/name)!=digest:
             raise ValueError("Prediction lock changed")
