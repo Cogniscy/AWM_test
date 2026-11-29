@@ -1,0 +1,75 @@
+{
+  "inputs": [
+    {
+      "path": "experiments/runs/2026-11-18_formal-b1-transfer/manifest.json",
+      "sha256": "e79fc3f34d208086fc999cde80ee3138801a23498979abb299c669ed3e22c616"
+    },
+    {
+      "path": "experiments/runs/2026-11-18_formal-b1-design/results/design.json",
+      "sha256": "14a7aaf1d5df29c8a2df0dd93e1299ff4f0a153482830b70e3275b2cfebb9752"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/index.json",
+      "sha256": "6c89ac028c5fa55de476a99ad33075adb81d9f6cb8538bb0042f0c578548794c"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/train/x.npy",
+      "sha256": "d744c65df9e447d95bb3b0b5dba98d7ca54a7ffa64c7c2703a02990c50556144"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/train/label.npy",
+      "sha256": "f223dc760ccaa0c67299654aca9c3aaaf33a5d62610a8e7695baa5ac39a6d70b"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/train/speaker.npy",
+      "sha256": "b391ba4b01982f5a6171c479398d1a1fa514d4aa6eb53fe04be507ee72ecc1e1"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/train/utterance.npy",
+      "sha256": "b719261b365f3244bfea947e069b8e4d1c55de10485fc934e9f02426c7a2c752"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/validation/x.npy",
+      "sha256": "a5bc5d5841863b8d1602fe4565b20bc6f0c99d34547645cb9f56438d635575a9"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/validation/label.npy",
+      "sha256": "e478a17cf407c984b02a4ddc9a0b3ff56ff43dcf9d80e21a47bb68cda3f237c8"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/validation/speaker.npy",
+      "sha256": "ce427162d42562c32bfe476932a72b58dbad4e9dda4fcb1bd3566d2294a548ee"
+    },
+    {
+      "path": "local-data/corpres-b1-individual-arrays/validation/utterance.npy",
+      "sha256": "770f417af195211bf15a3d9e5636ccca6564f4af2e202473fd6096c7b0df133e"
+    },
+    {
+      "path": "paper/tables/formal_transition_catalog.csv",
+      "sha256": "5ed5037cd3d3f93fc89b3c67c1f6c06ff2b9bf0ee56256a324e44e343b8a32fc"
+    },
+    {
+      "path": "configs/corpres_b1_features_v1.json",
+      "sha256": "98083f5a51d37b99cc09edfff8444eedafd07ddc37c0fa7638dca4c49452fe62"
+    },
+    {
+      "path": "configs/corpres_b1_graph_v1.json",
+      "sha256": "9151f3a50e533c0d54d36ecb8d5857548070440d6e7868018694ae49919d23dc"
+    },
+    {
+      "path": "configs/corpres_b1_benchmark_paths_v1.json",
+      "sha256": "c039e3a5d94ec4c457adc837e6be6c3e44dee8aea9fcc764ca0845840f813bdd"
+    },
+    {
+      "path": "local-data/formal-b1-transfer-models/paired_metrics.csv",
+      "sha256": "57614410c3d30a189b8f160b03666c2930af5b4cc478c8a4968b663008de07be"
+    }
+  ],
+  "checkpoints": 111,
+  "metrics_replayed": 144,
+  "development_arrays": {
+    "train": 638851,
+    "validation": 22604
+  },
+  "final_test_loaded": false
+}
