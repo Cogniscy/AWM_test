@@ -11,6 +11,8 @@ configs/articulatory_routes_jd2_v1.json text eol=lf
 configs/jd2_mfcc_voicing_v1.json text eol=lf
 configs/jd2_ssl_voicing_v1.json text eol=lf
 configs/corpres_b1_prototype_residual_v1.json text eol=lf
+configs/contentvec_l0_f2_qualification_v1.json text eol=lf
+openspec/changes/h4-test-measurability/frozen.json -text whitespace=cr-at-eol
 paper/** -text whitespace=cr-at-eol
 # Matplotlib emits intentional whitespace inside generated SVG path data.
 paper/figures/*.svg -whitespace
