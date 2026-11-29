@@ -1,0 +1,8 @@
+{
+  "axes": ["order", "composition", "length2", "length3"],
+  "widths": [64, 256],
+  "seeds": [17, 42, 2026],
+  "updates": 600,
+  "batch_size": 256,
+  "learning_rate": 0.001
+}

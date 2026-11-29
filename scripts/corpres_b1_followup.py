@@ -12,12 +12,14 @@ import torch
 from analyze_b1_saved_predictions import stats, write_rows
 from phoneme_embeddings.compositional import PhonemeReadout, SharedPredictor
 from research_common import ROOT, artifact_inventory, environment, save_json, sha256, utc_now
-from train_formal_b1 import evaluate, load_json, route_groups, substitutions, validation_batches
+from train_formal_b1 import (captured_step, evaluate, load_json, optimizer_step, route_groups, substitutions,
+                             training_batches, validation_batches)
 
 EARLIER = Path("experiments/runs/2026-11-18_formal-b1-transfer")
 RUN = Path("experiments/runs/2026-11-29_corpres-confirmatory-selection")
 ARRAYS = Path("local-data/corpres-b1-individual-arrays")
 OLD_WEIGHTS = Path("local-data/formal-b1-transfer-models")
+PROTOCOL = Path("configs/corpres_b1_prototype_residual_v1.json")
 
 
 def check(path, expected):
@@ -245,16 +247,226 @@ def diagnostics(run, cfg, design, data, device, inputs, models):
               development_arrays={k: len(v["x"]) for k,v in folds.items()}, final_test_loaded=False))
 
 
+class PrototypeCorrection(torch.nn.Module):
+    def __init__(self, dimension, n_actions, width):
+        super().__init__()
+        self.shared = SharedPredictor(dimension, n_actions, width, depth=1)
+        torch.nn.init.zeros_(self.shared.output.weight)
+        torch.nn.init.zeros_(self.shared.output.bias)
+
+    def forward(self, centered, actions):
+        return self.shared(centered, actions) - centered
+
+
+def symbolic_endpoints(groups, routes, symbol):
+    """Verify all available training orders have an identical symbolic endpoint map."""
+    tables = defaultdict(list)
+    for route_ids in groups.values():
+        reference = symbol[route_ids[0]]
+        if not torch.all(symbol[route_ids] == reference):
+            raise ValueError("Symbolic endpoint depends on the order of independent edits")
+        tables[len(routes[route_ids[0]]["steps"])].append(reference)
+    return {size: torch.stack(rows) for size, rows in tables.items()}
+
+
+def train_revision(spec, train, prototypes, tables, batches, mode, width, seed, n_actions):
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    route_rng = np.random.default_rng(seed + 10000)
+    model = PrototypeCorrection(train["x"].shape[1], n_actions, width).cuda()
+    opt = torch.optim.Adam(model.parameters(), lr=spec["learning_rate"], capturable=True)
+    lengths = sorted(batches)
+    count = np.asarray([len(batches[n][0]) for n in lengths])
+    graphs, learning = {}, []
+    pair_hash = hashlib.sha256()
+    batch_size = spec["batch_size"]
+    for i in range(spec["updates"]):
+        length = rng.choice(lengths, p=count/count.sum())
+        orders, n_pairs, options, recordings = batches[length]
+        endpoint = rng.integers(len(orders), size=batch_size)
+        pair = np.floor(rng.random(batch_size) * n_pairs[endpoint]).astype(int)
+        order = np.floor(route_rng.random(batch_size) * orders[endpoint]).astype(int)
+        if mode == "fixed_path":
+            order.fill(0)
+        pair_hash.update(np.asarray([length], dtype="<i8").tobytes())
+        pair_hash.update(np.asarray([endpoint, pair], dtype="<i8").tobytes())
+        s, t = recordings[endpoint, pair].T
+        actions = options[endpoint, order]
+        base = prototypes[tables[length][endpoint, train["predicted"][s]]]
+        x = train["centered"][s]
+        y = train["vectors"][t] - base
+        if i == 0:
+            with torch.no_grad():
+                if torch.count_nonzero(model(x[:8], actions[:8])):
+                    raise ValueError("Untrained correction must be zero")
+        if i < 3:
+            loss = optimizer_step(model, opt, x, actions, y)
+        else:
+            loss = captured_step(graphs, model, opt, x, actions, y)
+        if i % 100 == 0 or i + 1 == spec["updates"]:
+            learning.append(dict(update=i+1, loss=float(loss.detach())))
+    if not all(int(state["step"].item()) == spec["updates"] for state in opt.state.values()):
+        raise ValueError("Optimizer ran with an unexpected update budget")
+    return model.eval(), pair_hash.hexdigest(), learning
+
+
+@torch.inference_mode()
+def evaluate_revision(model, mode, blocks, val, prototypes, sym, donor, readout, metadata):
+    summary, details = [], []
+    goal_errors = val["predicted"].cpu().numpy() != val["label"]
+    for length, records, actions in blocks:
+        acoustic, route, virtual = records
+        s, t = acoustic.T
+        cls = val["predicted"][s]
+        base = prototypes[sym[route, cls]]
+        x = val["centered"][s]
+        predictions = base + model(x, actions)
+        variants = [(mode, predictions, np.ones(len(s), dtype=bool))]
+        if mode == "variable_paths":
+            other = donor(s, t)
+            available = other >= 0
+            displaced = val["vectors"][other[available]] - prototypes[cls[available]]
+            variants.extend([
+                ("prototype_input", base + model(torch.zeros_like(x), actions), np.ones(len(s), dtype=bool)),
+                ("native_matched", predictions[available], available),
+                ("substituted_matched", base[available] + model(displaced, actions[available]), available)])
+        for method, vectors, good in variants:
+            rows, compact = evaluate(vectors.cpu().numpy(), goal_errors[t[good]], readout, val["x"], val["label"],
+                                     (acoustic[good], route[good], virtual[good]), val["family"], val["vectors"].device)
+            summary.extend(dict(model=method, length=length, **row) for row in rows)
+            if length == 3 and metadata["axis"] in ("order", "composition"):
+                pair_ids, mse, err, _ = compact
+                details.extend(dict(**metadata, model=method, length=length, source=int(a), target=int(b),
+                                    source_family=int(val["family"][a]), target_family=int(val["family"][b]),
+                                    mse=float(m), phoneme_error=float(e))
+                               for (a, b), m, e in zip(pair_ids, mse, err, strict=True))
+    return summary, details
+
+
+def select_width(run, rows, spec, audit):
+    def full(table, axis, model):
+        return [r for r in table if r["axis"] == axis and r["model"] == model and int(r["length"]) == 3
+                and (r.get("stratum") == "all" or "stratum" not in r)]
+
+    def values(items):
+        return tuple(float(np.mean([float(r[name]) for r in items])) for name in ("mean", "phoneme_error"))
+
+    symbol = {a: values(full(audit, a, "symbolic_prototype")) for a in ("order", "composition")}
+    real = values(full(audit, "order", "real_target"))
+    decisions = []
+    for width in spec["widths"]:
+        sub = [r for r in rows if r["width"] == width]
+        order_var = values(full(sub, "order", "variable_paths"))
+        order_fixed = values(full(sub, "order", "fixed_path"))
+        comp = values(full(sub, "composition", "variable_paths"))
+        checks = dict(order_mse=order_var[0] <= .99 * min(order_fixed[0], symbol["order"][0]),
+                      order_phoneme=order_var[1] <= min(order_fixed[1], symbol["order"][1], real[1]+.05),
+                      composition_mse=comp[0] <= symbol["composition"][0],
+                      composition_phoneme=comp[1] <= symbol["composition"][1])
+        decisions.append(dict(width=width, passed=all(checks.values()), checks=checks,
+                              order_variable=order_var, order_fixed=order_fixed, order_symbolic=symbol["order"],
+                              order_true=real, composition_variable=comp, composition_symbolic=symbol["composition"]))
+    chosen = next((r["width"] for r in decisions if r["passed"]), None)
+    save_json(run / "results/selection.json", dict(tested=decisions, selected_width=chosen, final_test_loaded=False))
+    print("Selection", chosen, [r["checks"] for r in decisions], flush=True)
+
+
+def revision(run, cfg, design, data, spec, cache):
+    folds, readout, prototypes, codes, sym, pairs = data
+    train, val = (folds[k] for k in ("train", "validation"))
+    donor = clean_substitutions(val)
+    routes = design["routes"]
+    cache.mkdir(parents=True, exist_ok=True)
+    weights = {}
+    original = csv_rows(EARLIER / "tables/metrics.csv")
+    history = {(r["axis"], int(r["width"]), int(r["seed"])): r["draw_sha256"]
+               for r in original if r["model"] == "variable_paths" and r["scope"] == "all" and r["depth"] == "1"}
+    rows, details, learning = [], [], []
+    for axis in spec["axes"]:
+        split = design["splits"][axis]
+        groups = route_groups(split["train"], routes)
+        symbol = symbolic_endpoints(groups, routes, sym)
+        batches = training_batches(groups, routes, pairs["train"], codes, "cuda")
+        blocks = list(validation_batches(route_groups(split["validation"], routes), routes,
+                                         pairs["validation"], codes, "cuda"))
+        for width in spec["widths"]:
+            for seed in spec["seeds"]:
+                for mode in ("fixed_path", "variable_paths"):
+                    key = f"{axis}-{mode}-{width}-{seed}"
+                    model, draw, trace = train_revision(spec, train, prototypes, symbol, batches,
+                                                       mode, width, seed, len(cfg["actions"]))
+                    if draw != history[axis, width, seed]:
+                        raise ValueError(f"Different acoustic draw stream from registered experiment: {key}")
+                    path = cache / f"{key}.pt"
+                    torch.save(model.state_dict(), path)
+                    parameters = sum(p.numel() for p in model.parameters())
+                    weights[key] = dict(**file_ref(path), draw_sha256=draw, parameters=parameters)
+                    meta = dict(axis=axis, width=width, seed=seed)
+                    scores, paired = evaluate_revision(model, mode, blocks, val, prototypes, sym, donor, readout, meta)
+                    rows.extend(dict(**meta, parameters=parameters, **r) for r in scores)
+                    details.extend(paired)
+                    learning.extend(dict(**meta, model=mode, **r) for r in trace)
+                    print("Fit", key, flush=True)
+    write_rows(run / "tables/revision_metrics.csv", rows)
+    write_rows(run / "tables/revision_learning.csv", learning)
+    write_rows(run / "tables/revision_per_pair.csv", details)
+    save_json(run / "results/revision.json", dict(weights=weights, protocol=file_ref(PROTOCOL),
+              audit=file_ref(run / "results/audit.json"), fits=len(weights), final_test_loaded=False))
+    select_width(run, rows, spec, csv_rows(run / "tables/audit_metrics.csv"))
+
+
+def record(run, commit):
+    _, _, inputs, earlier = verify_inputs()
+    audit = load_json(run / "results/audit.json")
+    outcome = load_json(run / "results/revision.json")
+    if audit["inputs"] != inputs:
+        raise ValueError("Previous audit inputs changed")
+    for source in (outcome["protocol"], outcome["audit"]):
+        check(Path(source["path"]), source["sha256"])
+    old_commit = load_json(EARLIER / "manifest.json")["code"]["commit"]
+    models = [dict(id="earlier-" + m["id"], revision=old_commit,
+                   path=m["relative_path"], weights_sha256=m["weights_sha256"]) for m in earlier]
+    for name, m in outcome["weights"].items():
+        check(Path(m["path"]), m["sha256"])
+        models.append(dict(id=name, revision=commit, path=m["path"], weights_sha256=m["sha256"]))
+    inputs.append(file_ref(PROTOCOL))
+    save_json(run / "manifest.json", dict(
+        schema_version=1, run_id=run.name, kind="model_evaluation", status="completed", created_utc=utc_now(),
+        code=dict(repository="https://github.com/Cogniscy/AWM_test", commit=commit, dirty=False, source_files={}),
+        environment=environment(), data=[dict(id=r["path"], sha256=r["sha256"]) for r in inputs], models=models,
+        randomness=dict(seeds=[17, 42, 2026, 291126], note="Shared acoustic draw stream; grouped bootstrap by text family."),
+        commands=["commands.ps1 -Phase audit", "commands.ps1 -Phase revision", "commands.ps1 -Phase figures",
+                  f"commands.ps1 -Phase record -Commit {commit}"],
+        artifacts=artifact_inventory(run), reproducibility=dict(level="completed_stage_with_sources_and_exact_commands",
+            limitations=["Single validation speaker; observational recordings.", "Final acoustic fold remained sealed.",
+                         "CUDA repeatability depends on the recorded environment."])))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--phase", required=True, choices=("audit",))
+    cli.add_argument("--phase", required=True, choices=("audit", "revision", "record"))
     cli.add_argument("--run", type=Path, default=RUN)
+    cli.add_argument("--cache", type=Path, default=Path("local-data/corpres-b1-prototype-residual"))
+    cli.add_argument("--commit")
     args = cli.parse_args()
+    if args.phase == "record":
+        if args.commit is None or len(args.commit) != 40:
+            cli.error("record requires the full source commit")
+        record(args.run, args.commit)
+        return
     torch.set_num_threads(4)
     device = torch.device("cuda")
+    if args.phase == "revision":
+        torch.cuda.set_stream(torch.cuda.Stream(device=device))
     cfg, design, inputs, models = verify_inputs()
     data = load_development(cfg, design, device)
-    diagnostics(args.run, cfg, design, data, device, inputs, models)
+    if args.phase == "audit":
+        diagnostics(args.run, cfg, design, data, device, inputs, models)
+    else:
+        audit = load_json(args.run / "results/audit.json")
+        if audit["inputs"] != inputs or audit["final_test_loaded"]:
+            raise ValueError("Baseline audit inputs differ")
+        revision(args.run, cfg, design, data, load_json(PROTOCOL), args.cache)
 
 
 if __name__ == "__main__":
