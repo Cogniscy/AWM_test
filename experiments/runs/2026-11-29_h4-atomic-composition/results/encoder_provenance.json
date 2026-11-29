@@ -1,0 +1,15 @@
+{
+  "sha256": "753e777d52fb84903f61f1477af383e864ffa9dad5b973bdae156ef5f917184f",
+  "source": "306294b3ddd0d2a11a5f7cc9de2a2a5c01d10b06165ae79032d56ab07b646980",
+  "contentvec": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+  "export_sha256": "2f8058c576f3e553f51b5eb1efc255175fc1e87578e25704d2f0bfcfe23b8eff",
+  "hubert": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+  "contentvec_parity": 1.9073486328125e-06,
+  "window_samples": 2240,
+  "devices": {
+    "hubert": "cuda",
+    "contentvec": "cpu"
+  },
+  "pooling": "mean followed by L2 normalization, all frames from the supplied crop",
+  "valid_waveforms": 1326
+}

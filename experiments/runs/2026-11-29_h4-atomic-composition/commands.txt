@@ -1,0 +1,16 @@
+Run from the repository root. Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.
+Complete the preceding qualification commands and retain the decision, train and dev archives.
+.venv-contentvec/Scripts/python.exe -X utf8 scripts/export_h4_atomic_contentvec.py
+.venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets train
+.venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets dev
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py fit --models all
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --workers 6
+.venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py sources test
+.venv-awm/Scripts/python.exe -X utf8 scripts/probe_h4_atomic_direction.py test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --workers 6
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py predict --split test --models all --config configs/h4_atomic_intervention_confirmatory_v1.json
+Freeze the prediction lock, protocol, train/dev fingerprints and selected weights before generating held targets.
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --workers 9
+.venv-awm/Scripts/python.exe -X utf8 scripts/encode_h4_atomic.py targets test
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_forecast.py intermediate --split test --models all --config configs/h4_atomic_intervention_confirmatory_v1.json
+.venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py score test --protocol configs/h4_atomic_intervention_confirmatory_v1.json --output experiments/runs/2026-11-29_h4-atomic-composition
+.venv-awm/Scripts/python.exe -X utf8 scripts/plot_h4_atomic.py experiments/runs/2026-11-29_h4-atomic-composition
