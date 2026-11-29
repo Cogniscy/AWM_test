@@ -324,8 +324,10 @@ def target_panel(cfg, split, folder, workers):
     if sha256(folder/"sources.npz") != src["arrays"]:
         raise ValueError("Source panel changed")
     coordinates = grid(cfg, split)
-    jobs = ((cfg, coordinates, np.asarray(r["q"]), r["seeds"], split not in ("pilot","qualification"))
-            for r in src["records"])
+    focal = {b["first"] for b in src["blocks"] if b["n"]}
+    jobs = ((cfg, coordinates, np.asarray(r["q"]), r["seeds"],
+             split in ("train","dev") or (split=="test" and i in focal))
+            for i,r in enumerate(src["records"]))
     shape = (len(src["records"]), len(coordinates))
     with np.load(folder/"sources.npz") as raw:
         source_audio, source_x = raw["audio"], raw["acoustic"]

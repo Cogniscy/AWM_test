@@ -1,0 +1,4 @@
+Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --workers 4
+.venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --workers 4
+.venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --output experiments/runs/2026-11-29_h4-atomic-match-stress

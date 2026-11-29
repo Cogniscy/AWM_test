@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-atomic-match-stress",
+  "kind": "physical_calibration",
+  "status": "completed",
+  "created_utc": "2026-11-29T15:00:40.888860+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "d7efd5375d63b85df515aef95b77ec18ccdf647a",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T15:00:43.801513+00:00"
+  },
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_match_stress_v1.json",
+      "sha256": "ec082a5a61005f99fa54ef2289091867e7982d16f447cfb0e70d86c5bfdf8a1c"
+    },
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention-stress/pilot/sources.npz",
+      "sha256": "fbc4d8bd09770ad74db9a836f14865a63277496782b841df7788ae766523d2d0"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention-stress/pilot/targets.npz",
+      "sha256": "87c8f97727f3a2b504afa42fc4e10bc94c601caee30e9d9c059e9f679d227e38"
+    }
+  ],
+  "models": [],
+  "randomness": {
+    "seeds": [
+      291966
+    ],
+    "note": "Seeds are listed in the registered stage protocol."
+  },
+  "commands": [
+    "Set PYTHONPATH=src;scripts and OPENBLAS_NUM_THREADS=1.",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py sources pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --workers 4",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/h4_atomic_panel.py targets pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --workers 4",
+    ".venv-awm/Scripts/python.exe -X utf8 scripts/score_h4_atomic.py audit pilot --protocol configs/h4_atomic_intervention_match_stress_v1.json --cache local-data/h4-atomic-intervention-stress --output experiments/runs/2026-11-29_h4-atomic-match-stress"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "c60ca72721ce25de03b31a9de17792d8371639150a7c69cee106c1d31667a5f4",
+      "bytes": 707,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "75a22b84eafe983196fa00c356c74e1e40fb3292da150062c9d221abc4b34404",
+      "bytes": 1782,
+      "kind": "md"
+    },
+    {
+      "path": "results/panel.json",
+      "sha256": "d3f6f6159c16db372308f683e9fb3e72e9d7b35672e98c6576df71b2c031de34",
+      "bytes": 5616,
+      "kind": "json"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "ffa4b8e4128b1100c76de905ee593b1a1e586c09d4e9274bc2caac71438c143a",
+      "bytes": 1239,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/matches.csv",
+      "sha256": "7a31493476dc24c837a59f9ac6038d461f0a59fe722f4fbcd40042b230b25ba6",
+      "bytes": 5772,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_failures.csv",
+      "sha256": "c3606156ad04890efb4dedb1ec6e2e9ee6c315a742bc04bd9280e201902b79a6",
+      "bytes": 1932,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/target_qa.csv",
+      "sha256": "dd7f45b53e8c80640169a00b77fc2f51bed25ac745bfa22c75fdac99cba61900",
+      "bytes": 89542,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "Open exploratory matching stress test; not the held benchmark distribution."
+    ]
+  }
+}

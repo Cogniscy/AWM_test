@@ -1,13 +1,14 @@
 """Measure directional small-dose signatures without opening evaluation targets."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
+import h4_atomic_panel as panel
 from h4_atomic_panel import CACHE, CONFIG, aperture, perturb, read_json, read_protocol
-from phoneme_embeddings.vtl import VocalTractLab
-from research_common import ROOT, save_json, sha256
+from research_common import save_json, sha256
 
 # Every point is strictly within the downward domain. No evaluated endpoint or
 # actual intermediate dose is present, even on the familiar-dose route.
@@ -31,7 +32,15 @@ def signature(vtl, cfg, q):
     return linear,quadratic
 
 
-def run(cfg, folder):
+def job(value):
+    cfg, row = value
+    try:
+        return signature(panel.WORKER_VTL,cfg,np.asarray(row["q"])), None
+    except ValueError as e:
+        return np.full((2,5),np.nan), dict(id=row["id"],reason=str(e))
+
+
+def run(cfg, folder, workers):
     if folder.name=="test" and (folder/"targets.npz").exists():
         raise ValueError("Directional inputs must be fixed before evaluation targets exist")
     index = folder/"sources.json"
@@ -41,18 +50,14 @@ def run(cfg, folder):
     if planned.intersection(POINTS):
         raise ValueError("Explicit probes overlap a target dose")
     models, errors = [], []
-    vtl = VocalTractLab(ROOT/cfg["api"],cfg["speaker"])
-    try:
-        for i,row in enumerate(sources["records"]):
-            try:
-                models.append(signature(vtl,cfg,np.asarray(row["q"])))
-            except ValueError as e:
-                errors.append(dict(id=row["id"],reason=str(e)))
-                models.append(np.full((2,5),np.nan))
+    queue = ((cfg,row) for row in sources["records"])
+    with ProcessPoolExecutor(workers,initializer=panel.open_worker,initargs=(cfg,)) as pool:
+        for i,(value,failure) in enumerate(pool.map(job,queue,chunksize=3)):
+            models.append(value)
+            if failure:
+                errors.append(failure)
             if (i+1)%100==0:
                 print(folder.name,"directional source signatures",i+1,flush=True)
-    finally:
-        vtl.close()
     path = folder/"directional.npz"
     np.savez_compressed(path,reaction=np.asarray(models))
     save_json(folder/"directional.json",dict(source=sha256(index), probes=POINTS, failures=errors,
@@ -64,5 +69,6 @@ if __name__=="__main__":
     cli.add_argument("split")
     cli.add_argument("--protocol",type=Path,default=CONFIG)
     cli.add_argument("--cache",type=Path,default=CACHE)
+    cli.add_argument("--workers",type=int,default=6)
     a=cli.parse_args()
-    run(read_protocol(a.protocol),a.cache/a.split)
+    run(read_protocol(a.protocol),a.cache/a.split,a.workers)

@@ -1,0 +1,26 @@
+{
+  "about": "Binomial sensitivity check at p0=.75, p1=.90, independent unit. Exact binomial sample planning proxy; not a claim of bootstrap joint power or paired-gain power.",
+  "rows": [
+    {
+      "comparisons": 280,
+      "alpha": 8.928571428571429e-05,
+      "n": 288,
+      "hits": 243,
+      "power_for_point90": 0.9989513401466154
+    },
+    {
+      "comparisons": 560,
+      "alpha": 4.464285714285714e-05,
+      "n": 288,
+      "hits": 244,
+      "power_for_point90": 0.9981580207492864
+    },
+    {
+      "comparisons": 1000,
+      "alpha": 2.5e-05,
+      "n": 288,
+      "hits": 245,
+      "power_for_point90": 0.9968412406020805
+    }
+  ]
+}
