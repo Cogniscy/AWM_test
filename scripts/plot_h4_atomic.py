@@ -56,7 +56,8 @@ def interval_plot(run, intervals):
             p,lo,hi = (100*float(r[k]) for k in ("value","lower","upper"))
             ax.hlines(y,lo,hi,color=color,lw=2)
             ax.plot(p,y,marker="o",color=color,ms=5)
-            ax.text(103,y,f"{p:.0f}%",va="center",ha="right",fontsize=8,color=color)
+            suffix = "*" if r["decision"]=="insufficient_coverage" else ""
+            ax.text(103,y,f"{p:.0f}%{suffix}",va="center",ha="right",fontsize=8,color=color)
         ax.axvline(75,color="#bd8c53",ls="--",lw=1)
         ax.set(xlim=(-3,106),xticks=[0,25,50,75,100],xlabel="Доля совместных попаданий, %",
                title=title,yticks=range(len(METHODS)),yticklabels=[m[0] for m in METHODS.values()])
@@ -65,7 +66,7 @@ def interval_plot(run, intervals):
         ax.tick_params(axis="y",length=0)
     axes[0].set_ylim(len(METHODS)-.5,-.5)
     fig.suptitle("Композиция в двух порядках на новых артикуляциях",fontsize=15,fontweight="bold",color="#173737",x=.26,ha="left")
-    fig.text(.26,.06,"Попадание требует обоих точных концов и их сходимости · интервалы одновременные",
+    fig.text(.26,.05,"Оба конца в допуске и сходятся · интервалы одновременные · * неполное покрытие",
              fontsize=8.8,color="#536565")
     fig.subplots_adjust(left=.26,right=.99,top=.83,bottom=.18,wspace=.10)
     save(fig,run/"figures","h4_atomic_composition")
