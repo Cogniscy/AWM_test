@@ -1,0 +1,20 @@
+{
+  "models": {
+    "variable": {
+      "relative_path": "local-data/contentvec-l0-f2-test-variable.pt",
+      "weights_sha256": "1b29594541098b355e7e2eb5113beec36d8699cc53de65cf95d0c3ecf81a1f48",
+      "parameters": 98708
+    },
+    "no_action": {
+      "relative_path": "local-data/contentvec-l0-f2-test-no_action.pt",
+      "weights_sha256": "4cfaba54531c290809a531a865e96138df155ec10229b6e6acce667eedcfef2b",
+      "parameters": 98708
+    }
+  },
+  "qualification_sha256": "e1683174c602aad4ecc4029d3214b4b8b61c684849634737475d9f596bb5d519",
+  "readout_sha256": "2f061649bd182943f05fb007578d2852ed7960188c0cc724164ed0530c7425cd",
+  "protocol_sha256": "b540d3dd6a0e2e262cb11e288129f57516b45cca9dcfb7b2b93010bd2232340e",
+  "training_states_sha256": "597364b82241eb7aaccede0446642fcf5b215afc02a4e2cb2021d747ee0ed885",
+  "training_embeddings_sha256": "26308a4e66cf63680da62d0cb2f72042cba09c2a066cbf385f36eb5ec104817d",
+  "training_pairs": 360
+}
