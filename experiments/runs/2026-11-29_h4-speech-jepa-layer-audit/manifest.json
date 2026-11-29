@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-11-29_h4-speech-jepa-layer-audit",
+  "kind": "model_evaluation",
+  "status": "completed",
+  "created_utc": "2026-11-29T12:53:07.063348+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "e750bd16bf6bf7ba174cf18e340c5b092d66af74",
+    "dirty": false,
+    "source_files": {}
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.3.0",
+      "matplotlib": "3.10.7",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typer": "0.29.2",
+      "typer-slim": "0.24.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-11-29T12:53:07.322508+00:00"
+  },
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026,
+      272101,
+      272201,
+      272301,
+      272107,
+      272207,
+      272209,
+      272307,
+      272309
+    ],
+    "note": "Same synthetic bases and noises; shared operator grid."
+  },
+  "data": [
+    {
+      "id": "configs/h4_speech_jepa_layers_v1.json",
+      "sha256": "d9479864228c6e99703ac32e9ca37e1ca5fcca785c9f37e92f377a1f1ece0a07"
+    },
+    {
+      "id": "configs/h4_speech_jepa_routes_v1.json",
+      "sha256": "24e82d65be389f550612e9c86a2eaa01026e7eff1174750b7c15258d6dce61f0"
+    },
+    {
+      "id": "configs/h4_hubert_routes_v1.json",
+      "sha256": "0d471922aaf928a102e0590583abf9f2261805d9c46d332b39c508a1382e1f36"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-hubert-continuous-routes/manifest.json",
+      "sha256": "7d34737e3701e1dcba75e9a603919270d975b380a8886bfd77208b51a4e39dae"
+    },
+    {
+      "id": "experiments/runs/2026-11-21_h4-route-observability-audit/manifest.json",
+      "sha256": "485770189eaacaa8d8afac61585f8fab39aee07b88520b844f3d2774509481d3"
+    },
+    {
+      "id": "local-models/speech-jepa-base/config.json",
+      "sha256": "4a007db422bfc0947a30e2d6e8d4053bc06b548e51f0e51646be07c878449088"
+    },
+    {
+      "id": "local-models/speech-jepa-base/preprocessor_config.json",
+      "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf"
+    },
+    {
+      "id": "local-models/speech-jepa-base/configuration_speech_jepa.py",
+      "sha256": "898b12f9d8af6b5ef810455285c75e0314d220d5d488d1afad1c58dddc8dfa47"
+    },
+    {
+      "id": "local-models/speech-jepa-base/modeling_speech_jepa.py",
+      "sha256": "d22107ced7770cd46131fea56fa7e2be6ea7cc782493e2886ac6739f368b626b"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/scoring_config.json",
+      "sha256": "e5a55862d1372fd896b63809ce81dcbdd0336c9ceb8e05499a49bc79e50ab42f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/vectors.npz",
+      "sha256": "5f3fbace2b5148077206e1da74c87450fda84c7231be4de927beb8fd69a0b1fd"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/cal/encoding.json",
+      "sha256": "28ac8f105a4f007921404ba26f05f3e159779fb42b8db8b475847e28e6674549"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/vectors.npz",
+      "sha256": "c1f1275512db4bdfd3ba29a0a0969ef83ba2209ba44a5dd1b2298420654d4ee9"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l0/late-a/cal/encoding.json",
+      "sha256": "206c8bacd78b4f059ada8d1ca03b0ae1b20eeea1a657ae42cbb8fafbd7499351"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/vectors.npz",
+      "sha256": "18a8141ca900f8ac96ce16522bb0c2c58ed09ef5dd1d29d9063ba58e66fab243"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/cal/encoding.json",
+      "sha256": "ce10599c5924501cbf5f62f7d026457cd2cc0b7684450787d22ea0e0a5912aff"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/vectors.npz",
+      "sha256": "4e33c6bd35f3c440a1976fd3fa45835cbe944a59231d2d185f5857fe6aebda4d"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/cal/encoding.json",
+      "sha256": "535a0153bd7b98bdadfd7f403bc86515432e7af22f7d6231adbc1b5027589d74"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/vectors.npz",
+      "sha256": "45f94009ce7d21cb3581e557b4a422c8df7e1589781f005db46864e87bb8a833"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/cal/encoding.json",
+      "sha256": "86227256212362f8be81280c9c27f659c01e94580a44e9879dd6cf410ed73403"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/vectors.npz",
+      "sha256": "66d9302b6cf1d31588a577d1ad44c52b303c33ac10f287010feb454caf32c1e0"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l6/late-a/cal/encoding.json",
+      "sha256": "62fe9d1d9a61a8a640f89f84a9b21d5741643510e691a8a260e3ff6fc65c3575"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/vectors.npz",
+      "sha256": "be714dd0c1ea38b6ff3f501cc571812b8f5f44a6c47d6eff7d9f9d2e1fce4c8a"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/cal/encoding.json",
+      "sha256": "1936f5e15d3630f9e33dac9b0a11b4bbf2c394c7d7cd242e25faa7b36f3111fa"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/vectors.npz",
+      "sha256": "dc3e0aef4bbdb74e5e5ae8ef58f0553727f81056bd9898364756b14c40f40be6"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l9/late-a/cal/encoding.json",
+      "sha256": "eb6561a2dfc4d82bb0dea157402ef3171e01ab7fca701310ef49766cfd1a4f4f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/states.json",
+      "sha256": "c0cbd82e9960cb4e2ce1711d5fa65c49961c8956ded4e43b2eb1bff7e1b1db56"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/vectors.npz",
+      "sha256": "beab5a142e6cc87a62d5b1ac17aa62fb3defe4eb6591a0f5e1a2f6892e6fedb9"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/provenance.json",
+      "sha256": "7a8ee52fa71e00cec213ce5dcb491575ba567bcd3f30891a599b4397d3f3d250"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/cal/encoding.json",
+      "sha256": "cf2d0bd7d9bef25c2d6bd30f15f72b07b35e2878a5bc9c80328cde7d437ae9aa"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/states.json",
+      "sha256": "e1b6c81247a57d8ba702556e19b3cb71ca92d02ae6ad818e3cc0f8e6a9161d0f"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/vectors.npz",
+      "sha256": "fb0554953916974aa106685a1a5b66903a05fa56cc9c58314aa1ed555039eea5"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/provenance.json",
+      "sha256": "a063c13fe0b3f8f0452f6009acf5b594fbb78920a833daa66ba78ede5efbb309"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l12/late-a/cal/encoding.json",
+      "sha256": "d5aac8ec9b1fe66b2aaf716fff6e0b76f28eca5bb9350bf2ded4dc7728cb76a4"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/train/states.json",
+      "sha256": "0fc6a46a9fd8730d2b0323ab3b27e680f60ec1d20a3f4155c95a2f983b3c8783"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/train/vectors.npz",
+      "sha256": "42fe26e0d6f98791ec98afea7510afd2ce62aff2169063dbe845824955b9332e"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/train/encoding.json",
+      "sha256": "cadc2ba629ab82f251cc15e890ab842803b2b61a3baa752fce8ef100a14a8ce9"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/train/provenance.json",
+      "sha256": "7dad2e77b61ba71398bb3d1938244f4be07275d70eaac28c21cc99a62e6dc5a2"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/means.npy",
+      "sha256": "e693b786bf5bff3e8ee6aa5ccd6ff544d14e418207457331773e61ecf753fe05"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/additive_shifts.npy",
+      "sha256": "0b55d063325973afc1c74779a1dee1ecafce27ea13ade508755449bf733ec959"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/test/states.json",
+      "sha256": "ef85fd3ab7ea4333da763ec222ed672f4bfc51505b60fd9283f0743f05781600"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/test/vectors.npz",
+      "sha256": "fb6906f3f4038c0dc14eb6dcf42ab77f03d8fa17fba8bd786330ba1b88247c42"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/test/provenance.json",
+      "sha256": "8d9a16a0ef6a31377709f95c248099890bcd99e1276c26f2754fa024760db777"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/test/encoding.json",
+      "sha256": "45b18b68af11a23c9c4f5f48228ae062f3f1141f2d8933d3038cf42bb4269f47"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/test/states.json",
+      "sha256": "3194999cc88f84ffa257238837d81458417ef42337290a7b5eaf1524d26f296a"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/test/vectors.npz",
+      "sha256": "48f50d67706ab07aff5b86c33af8ecd19a7f8aaa2c5b9584d2c47abab9135cfd"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/test/provenance.json",
+      "sha256": "4daf2bf8453de3a55d2e95042c6f65c259d569e5b1b11449ab16961b31cc16f8"
+    },
+    {
+      "id": "local-data/h4-speech-jepa-layers/speechjepa/l3/late-a/test/encoding.json",
+      "sha256": "470161a19cab32da046e6a6f09800bcc8e4ae2013ce98f21613a2819b17154d7"
+    }
+  ],
+  "models": [
+    {
+      "id": "Speech-JEPA Base",
+      "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+      "path": "local-models/speech-jepa-base/model.safetensors",
+      "weights_sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "speechjepa-L3-command-32-17",
+      "mode": "command",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-32-17.pt",
+      "weights_sha256": "c41de7fa295957248e18a4ab8bdcd9a8b00bde3e988b82a286702214c9cfa35d",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-32-42",
+      "mode": "command",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-32-42.pt",
+      "weights_sha256": "1304489d23136f95098f0774f3f644b14b28431dfa4f964dc649a72fd496113a",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-32-2026",
+      "mode": "command",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-32-2026.pt",
+      "weights_sha256": "3eed6263fe9072fa8672c00054605336177da65b8d9dc3cbe6c6b2a548da40c6",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-96-17",
+      "mode": "command",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-96-17.pt",
+      "weights_sha256": "f8916b3af1495d831d3355270d421c331c72ba10e3478427a84bd8660c83c31f",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-96-42",
+      "mode": "command",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-96-42.pt",
+      "weights_sha256": "198631d3b5f4fcb3c70e5317f8caa71311535aad46c0b402012f3f78acc5a2e8",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-96-2026",
+      "mode": "command",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-96-2026.pt",
+      "weights_sha256": "51dc4e0dd97cf0777c9aa936ef0382b06ad87dd4a6333bb1679e459726ac7342",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-192-17",
+      "mode": "command",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-192-17.pt",
+      "weights_sha256": "8d7eb3a77c2eca76d71e3939e71522bfe37b0bad1266ba5fe9015f9fe32133ec",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-192-42",
+      "mode": "command",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-192-42.pt",
+      "weights_sha256": "fd70232b5a7e966c43ec6a45ac6037970e53fce160d0a026358184c3dad89357",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-command-192-2026",
+      "mode": "command",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/command-192-2026.pt",
+      "weights_sha256": "2b9dc3203fcb588853cb224e05c603006ababc6318659b227056e0f053faf94f",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-32-17",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-32-17.pt",
+      "weights_sha256": "b21ad0c63ce63fa0fdcb7d49960e816549c3a66b308adef6e78dc3b8c4e2f38d",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-32-42",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-32-42.pt",
+      "weights_sha256": "d6d4f8e52624d807e17092bb63bd091d95541afaa20a855d3a7356cfdafde6e4",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-32-2026",
+      "mode": "no_action",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-32-2026.pt",
+      "weights_sha256": "73a63a2ed8439175df47926aae9461723fc85d89361015416941da8bd3dd55fb",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-96-17",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-96-17.pt",
+      "weights_sha256": "9e7b893cb0480f15fb5be1c9038fa7d3db2aa0f5c1a665af89a135a5c72148b1",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-96-42",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-96-42.pt",
+      "weights_sha256": "fa53611dab8ad2c244fd723fde7733053547584cd659043ea63af43492300532",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-96-2026",
+      "mode": "no_action",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-96-2026.pt",
+      "weights_sha256": "6a52c288f79f5142ea5c0d421e11ce77f272d1b7156d3d89bce5116c70cf7642",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-192-17",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-192-17.pt",
+      "weights_sha256": "20342cc59f815f241d0d6818e6e188caf78060db29f5bee5151d3be252f0e496",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-192-42",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-192-42.pt",
+      "weights_sha256": "3034d746d2149a4de923cad6f7b63d4fbfe2818e62466de9f4ffbba08480321e",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-no_action-192-2026",
+      "mode": "no_action",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/no_action-192-2026.pt",
+      "weights_sha256": "4221a3243f7606cefc77a7101352f00c41466aa332bc4325f899bcb38db80771",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-32-17",
+      "mode": "family",
+      "width": 32,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-32-17.pt",
+      "weights_sha256": "84ae019a91628a74ab96bbdf266d87f42effafd73e74e187a5fe5218898ef5b7",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-32-42",
+      "mode": "family",
+      "width": 32,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-32-42.pt",
+      "weights_sha256": "42a4fa162183b6df4d6c9594bd7abcc4c4537267a9aa38e397244525ca0cd262",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-32-2026",
+      "mode": "family",
+      "width": 32,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-32-2026.pt",
+      "weights_sha256": "d5fd5185d588dee6e0bbecbf20163fb8ca2a5cfe02676764897dcfcc95c8b29a",
+      "parameters": 52352,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-96-17",
+      "mode": "family",
+      "width": 96,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-96-17.pt",
+      "weights_sha256": "54177cf7a33d828a83b9a2b0917b4826e7d22e0938adbf54c08b2bfdff0158a6",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-96-42",
+      "mode": "family",
+      "width": 96,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-96-42.pt",
+      "weights_sha256": "7fbcbe7561b77be0e5f53a8606d731cc4434a9520b5ab0426f34dcd2ea8e6b88",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-96-2026",
+      "mode": "family",
+      "width": 96,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-96-2026.pt",
+      "weights_sha256": "3e23a17ba49175acefb417b9915553e0140be4925934455f640f781be307777e",
+      "parameters": 167808,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-192-17",
+      "mode": "family",
+      "width": 192,
+      "seed": 17,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-192-17.pt",
+      "weights_sha256": "a94d4826f117758fd4e27c3c4a94349e40a2951713185bc1b03a5d420f0fe026",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-192-42",
+      "mode": "family",
+      "width": 192,
+      "seed": 42,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-192-42.pt",
+      "weights_sha256": "21aa7fcd3c561939e548125f557abc1e2682968d0941df5fac3f3a4d0e1247d8",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    },
+    {
+      "id": "speechjepa-L3-family-192-2026",
+      "mode": "family",
+      "width": 192,
+      "seed": 2026,
+      "path": "local-data/h4-speech-jepa-layers/speechjepa/l3/weights/family-192-2026.pt",
+      "weights_sha256": "2f122b433b1d0a151c0d41cc77196d9e58f35f5369b9167e1213f6a8a8762895",
+      "parameters": 371712,
+      "revision": "e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+    }
+  ],
+  "commands": [
+    "commands.ps1 -Phase development",
+    "commands.ps1 -Phase freeze",
+    "Commit the selection and operators before held extraction.",
+    "commands.ps1 -Phase held",
+    "commands.ps1 -Phase record -Commit e750bd16bf6bf7ba174cf18e340c5b092d66af74"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.ps1",
+      "sha256": "14c648f190e468fc2a2637cbcad7b9815ed26a33c7ce31ccf9c3998e2573da41",
+      "bytes": 1687,
+      "kind": "ps1"
+    },
+    {
+      "path": "commands.txt",
+      "sha256": "4aabb14ca5040b9cd8b8c25d61fc6823fdd8abadff7d80c6f63cf526925347a1",
+      "bytes": 219,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "aaf1a0187a9ce7c7a792c17686f6f479ce1657fc2af6ab58642157b4c4aa59a9",
+      "bytes": 3693,
+      "kind": "md"
+    },
+    {
+      "path": "speechjepa/decision.json",
+      "sha256": "3b46d18289ef9bb23d4e7fde82e3e2b1eac52d926d01b79a155f5ff980106e77",
+      "bytes": 721,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/freeze.json",
+      "sha256": "44d5a5a8a0bd8a25e56bb0767c0257e147000806c4954ed217651ee50d319126",
+      "bytes": 1088,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/decision.json",
+      "sha256": "81aa07eb9852d05335a7c08cf8542fd3288636a87620bf342fd633b4a6473d41",
+      "bytes": 576,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/environment.json",
+      "sha256": "7616757a85aacc624bb081f9ec97f04fdb4a14b41f4c6475475a224ae4b88328",
+      "bytes": 1801,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/additive.json",
+      "sha256": "9ee8280c7e3d4a2c93364e1146b886d38ef9c384087a4846e446bab3b09f3960",
+      "bytes": 399,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/audit.json",
+      "sha256": "9f5eea385d8a069fe5e7786f60e831da4463c422a4643a4e14257b4c9b90b49c",
+      "bytes": 131,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/decision.json",
+      "sha256": "4910e2208617160528b6f03e6bdc13bb1addb90ed34a48b9297fb15ecc6d7792",
+      "bytes": 339,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/frozen.json",
+      "sha256": "bc45334dcd21cec2aa1cc536b0aa1a9c6e35d953ba92cc41cd867b457f67f2b6",
+      "bytes": 15296,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/timing_calibration.json",
+      "sha256": "41a3374b918d559768efabe0f1b8bf638d26dfb64926bf7f3ff8c7efe6d0124c",
+      "bytes": 2841,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/results/timing_matched_decision.json",
+      "sha256": "0dcf628b0f994ad7bc38ac1e677c2da6848af023d2dc0db96ff78dea8b76d86d",
+      "bytes": 571,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/l3/tables/additive.csv",
+      "sha256": "481c5e25308201304086e12526a60f10843b76ebd8703fb721fc820798019413",
+      "bytes": 700,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/calibration.csv",
+      "sha256": "f7e04f830a66411fd00d7f662852ec39ed52a66743fbc99b91145af56a44edfc",
+      "bytes": 1624,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/effect_decisions.csv",
+      "sha256": "5b9cc1c1eb524688d4c9110cbf3bfdd33a070d6c758be1773773fe76e64a4cc3",
+      "bytes": 12324,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/endpoint_breakdown.csv",
+      "sha256": "1a419f249c1216164f0d60f0f742b29747cd13a1031e90f3686c9338332cda8a",
+      "bytes": 5534,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/held_decisions.csv",
+      "sha256": "f4287ec778ae27a74a535d936d6e132f1311975bcb239da3fa8e2314b06e8b02",
+      "bytes": 24683,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/held_input.csv",
+      "sha256": "1151179a77de941164ea944da4cf908545b6c718fc94b66867ef4bdee1c7a9aa",
+      "bytes": 704,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/held_predictions.csv",
+      "sha256": "c3073af186062fcd5cd614f2052958ba5b2448999db67f24712ccecc8649c2c4",
+      "bytes": 2578096,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/held_reference.csv",
+      "sha256": "a50df14133cba6ca9ee98494e3300dd47dc2ab8a5eb0ce9bac044722e05b45f9",
+      "bytes": 1619,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/intermediate_calibrated.csv",
+      "sha256": "518d59bbec7f60f4d904f6e3d9d0cd13dcf15533a9d70e5fff24b2bfe83607a6",
+      "bytes": 5283,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/observability.csv",
+      "sha256": "5dc333d49b2787dd2a3fb61e35ea4589dcac2a2e83b918663504803dd8d68cd8",
+      "bytes": 283,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/paired_controls.csv",
+      "sha256": "6d1530fe6697a668030d4b02c787b39e9a3a65fd740da3fb8bc75c17c5031f13",
+      "bytes": 8312,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/timing_matched_effects.csv",
+      "sha256": "2cbc034aaa74b2e9b9bf611144aaa8d4d44e28d06aad135c876349ada3a3fb61",
+      "bytes": 11244,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/timing_matched_margins.csv",
+      "sha256": "60bea1f4834095fadd9af275c3c959b9f5f6408eb2749695761e8a2fd2089063",
+      "bytes": 735619,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/timing_matched_reference.csv",
+      "sha256": "c4dcbdf47889b8ab73c5f643c92722e7336ca9b7e64e5ec22a4baae8b79811bb",
+      "bytes": 959,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/true_intermediate.csv",
+      "sha256": "167b54c7f0bc61e4f4d464b9f3aa80726d9cc246f91153d858cf07b8a0474e56",
+      "bytes": 1732,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/l3/tables/waveform_profiles.csv",
+      "sha256": "99e7b9f9de1ca73827015e69cc9a5afdfc0a44076e946f1304ec66767bd85cfe",
+      "bytes": 7055,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/selection.json",
+      "sha256": "74ff950b786c44877fa01b22c2a533b2c960a08efbf29a3d133fb679fa177292",
+      "bytes": 23955,
+      "kind": "json"
+    },
+    {
+      "path": "speechjepa/tables/calibration_input.csv",
+      "sha256": "6c016a38b8f1655af354049680cdef6a02492ee3316b014dd8ed439e1d182af9",
+      "bytes": 2693,
+      "kind": "csv"
+    },
+    {
+      "path": "speechjepa/tables/layer_screen.csv",
+      "sha256": "1572551ef6423f82f4c128eb51682325fce99a6f5bf8e985c0c039fc2332fafc",
+      "bytes": 7874,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "completed_stage_with_sources_and_exact_commands",
+    "limitations": [
+      "A common JD2 panel studied previously with other encoders.",
+      "One synthetic speaker; fixed command doses.",
+      "External operators trained on source-state one-step transitions."
+    ]
+  }
+}

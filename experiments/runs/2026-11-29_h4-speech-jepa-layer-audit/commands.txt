@@ -2,4 +2,4 @@ commands.ps1 -Phase development
 commands.ps1 -Phase freeze
 Commit the selection and operators before held extraction.
 commands.ps1 -Phase held
-commands.ps1 -Phase record -Commit <full source SHA>
+commands.ps1 -Phase record -Commit e750bd16bf6bf7ba174cf18e340c5b092d66af74

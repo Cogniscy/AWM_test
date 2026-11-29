@@ -1,0 +1,5 @@
+model,layer,split,family,n,pre_tau,pre_distinct,pre_qualified,middle_ab_tau,middle_ba_tau,middle_distinct,middle_qualified,physical_interaction,physical_noise,latent_effect_distinct,response_qualified
+speechjepa,L3,test,iu,48,0.11884365230798721,48,True,0.10212945193052292,0.09795964509248734,48,True,301.984634740405,0.0,48,True
+speechjepa,L3,test,vz,48,0.40321117639541626,48,True,0.26474878191947937,0.4285612106323242,48,True,4.169065494541098,2.288150243016435,48,True
+speechjepa,L3,test,tn,48,0.0,0,False,0.44672152400016785,0.0,48,True,39.833796420233035,0.8833444361716489,48,False
+speechjepa,L3,test,pk,48,0.0,0,False,0.3203754127025604,0.0,48,True,79.54493172347624,1.842681605586057,48,False
