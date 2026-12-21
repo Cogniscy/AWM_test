@@ -2,6 +2,8 @@
 
 ## Правила перехода
 
+[1б. Ретроспективные интервалы по девяти входам](runs/2026-12-21_rules-by-input/README.md)
+
 [3б. LoRA и парная перестановка](runs/2026-12-21_geometry-lora/README.md) · [3а. Геометрия и объём обучения](runs/2026-12-21_geometry/README.md) · [Протокол](../openspec/changes/awm-geometry/design.md)
 
 [2. Дообучение и замена оператора](runs/2026-12-21_peft-transfer/README.md) · [Протокол](../openspec/changes/awm-peft-transfer/design.md)

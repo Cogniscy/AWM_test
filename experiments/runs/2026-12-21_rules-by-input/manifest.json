@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-21_rules-by-input",
+  "kind": "audit",
+  "status": "completed",
+  "created_utc": "2026-12-21T13:57:39.857554+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "91095cd1c23d92b39ae738ca40db1a9fa5fafc82",
+    "dirty": false,
+    "source_files": {},
+    "script_sha256": "ce4c635ded46f20046c983511577e5220bfb8835e5b6701c81790bb1de9eae46"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-21T13:57:40.025370+00:00"
+  },
+  "models": [],
+  "data": [
+    {
+      "id": "2026-12-21_rules-transfer/freeze.json",
+      "sha256": "d9c5173f30658857763d38dcef516d14b3f72c53949a21351c16307daa95bc9d"
+    },
+    {
+      "id": "2026-12-21_rules-transfer/forecasts.npz",
+      "sha256": "10c144e7ecfa4b880e494b4ec6f758bddbaf95d2028c90beae1c5069f2ef7d36"
+    },
+    {
+      "id": "2026-12-21_rules-transfer/truth.npz",
+      "sha256": "09635bb2a4eec9ef15ade06f4b1cc5eb1701ffe7effee1c2222ce9f57184856b"
+    },
+    {
+      "id": "2026-12-21_rules-transfer/tables/summary.csv",
+      "sha256": "7491a00fbc438a634c6233c1cb4915873ed77a78a2e59be57c917f6f9b864c75"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      592123
+    ],
+    "note": "Resampling only. All archived predictions are fixed."
+  },
+  "commands": [
+    ".venv-awm/Scripts/python.exe scripts/audit_rules_inputs.py"
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "e63b34c15638c6ac745137effd74e2fc301c379971a77b91c5b59b0adcdd44fd",
+      "bytes": 3733,
+      "kind": "md"
+    },
+    {
+      "path": "tables/intervals.csv",
+      "sha256": "aa46e548c43a9ead9456f9f6cdbace52b3cdcca060bdea99761e24591ac02845",
+      "bytes": 3002,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "archived predictions",
+    "limitations": [
+      "Retrospective, one JD2 speaker, conditional on fitted weights. See original 1b manifest for models."
+    ]
+  }
+}
