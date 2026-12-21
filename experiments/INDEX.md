@@ -2,6 +2,8 @@
 
 ## Состояние и механизм перехода
 
+[5. Различимость путей и пересчёт опытов 4 и 1б](runs/2026-12-21_path-ambiguity/README.md) · [Протокол](../openspec/changes/awm-path-ambiguity/design.md) · [Граф](runs/2026-12-21_path-ambiguity/figures/graph.pdf) · [Результаты](runs/2026-12-21_path-ambiguity/figures/speech_jepa.pdf)
+
 [4. Достаточность информации о состоянии и механизме перехода](runs/2026-12-21_state-dynamics/README.md) · [Протокол](../openspec/changes/awm-state-dynamics/design.md) · [Подмена исходной позы](runs/2026-12-21_state-dynamics/figures/identity.pdf)
 
 ## Правила перехода

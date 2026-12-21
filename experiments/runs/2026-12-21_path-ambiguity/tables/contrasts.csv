@@ -1,0 +1,10 @@
+encoder,contrast,n,gain_pp,wins,losses,ties,p,adjusted_p
+speech_jepa,V-D1,48,0.0,0,0,48,1.0,1.0
+speech_jepa,VR-V,48,0.0,0,0,48,1.0,1.0
+speech_jepa,D2-D1,48,0.0,0,0,48,1.0,1.0
+speech_jepa,J-V,48,0.0,0,0,48,1.0,1.0
+speech_jepa,JR-J,48,0.0,0,0,48,1.0,1.0
+speech_jepa,D6-D1,48,14.322916666666666,27,0,21,1.4901161193847656e-08,4.023313522338867e-07
+speech_jepa,VR-swap_start,48,0.0,0,0,48,1.0,1.0
+speech_jepa,VR-swap_first,48,0.0,0,0,48,1.0,1.0
+speech_jepa,VR-swap_second,48,0.0,0,0,48,1.0,1.0

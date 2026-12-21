@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-21_path-ambiguity",
+  "status": "completed",
+  "kind": "training",
+  "created_utc": "2026-12-21T16:19:34.160609+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "a02c36a614cc48e0b842525db5d3ff75337648ca",
+    "dirty": false,
+    "source_files": {},
+    "training_commit": "6f6bf9bcbc8ec29daf421ce0ac800f36b535862f",
+    "freeze_commit": "c58f5a0735296d520174c2727f14bf9b0a01b8e2"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "einops": "0.8.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.3.0",
+      "matplotlib": "3.10.7",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typer": "0.29.2",
+      "typer-slim": "0.24.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-21T16:11:22.385516+00:00"
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "models": [
+    {
+      "id": "contentvec",
+      "revision": "innnky/contentvec@0e23fcd",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "id": "contentvec path operators",
+      "revision": "6f6bf9bcbc8ec29daf421ce0ac800f36b535862f",
+      "path": "local-data/jd2-path-ambiguity-context/weights-contentvec.npz",
+      "weights_sha256": "5b9d4e1f6cefb28cdda66e041844165d7155684b333762229f0e3fe8bbca3b8a"
+    },
+    {
+      "id": "speech_jepa",
+      "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+      "path": "local-models/speech-jepa-base/model.safetensors",
+      "weights_sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "speech_jepa path operators",
+      "revision": "6f6bf9bcbc8ec29daf421ce0ac800f36b535862f",
+      "path": "local-data/jd2-path-ambiguity-context/weights-speech_jepa.npz",
+      "weights_sha256": "903d8308b77bc8a24719382a1fc54481a72415af1739228d7aa7f5d28abec7b3"
+    },
+    {
+      "id": "wavjepa",
+      "revision": "6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "path": "local-models/wavjepa-base/model.safetensors",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    },
+    {
+      "id": "wavjepa path operators",
+      "revision": "6f6bf9bcbc8ec29daf421ce0ac800f36b535862f",
+      "path": "local-data/jd2-path-ambiguity-context/weights-wavjepa.npz",
+      "weights_sha256": "22e6503d8da5159e874307add7d3099dde8f6688d9b691f2fbab9267af9d6217"
+    }
+  ],
+  "data": [
+    {
+      "id": "configs/articulatory_routes_jd2_v1.json",
+      "sha256": "29b7756b8ae833116570cada33583c3b495277ba3ec6ce5db2cd90aaa61c9d39"
+    },
+    {
+      "id": "configs/h4_contentvec_routes_v1.json",
+      "sha256": "c9890a299ee9357306c0b15223d8b92adc1cb56cf338a89e04e4f2fd4181f69e"
+    },
+    {
+      "id": "configs/h4_speech_jepa_routes_v1.json",
+      "sha256": "24e82d65be389f550612e9c86a2eaa01026e7eff1174750b7c15258d6dce61f0"
+    },
+    {
+      "id": "configs/h4_wavjepa_routes_v1.json",
+      "sha256": "97def612e6f978a108ea4f9fe9a1aa269b4540d4678b00f054057c0baa2373ca"
+    },
+    {
+      "id": "configs/jd2_mfcc_voicing_v1.json",
+      "sha256": "e39832ee4f6ba2285de1fc9b0ff12be85cba3a9d5f7976eca7fd12f919ef7723"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_path-ambiguity/tables/calibration.csv",
+      "sha256": "e9bed9ec734f65766075775aab70af1650a14bf7f8b515b0c498c3ce8495b0c0"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_path-ambiguity/thresholds.json",
+      "sha256": "2c95592ce34f9e5f59a220ba1ba02f0104390a90565e9d7637c3224d01459d75"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_rules-transfer/forecasts.npz",
+      "sha256": "10c144e7ecfa4b880e494b4ec6f758bddbaf95d2028c90beae1c5069f2ef7d36"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_rules-transfer/freeze.json",
+      "sha256": "d9c5173f30658857763d38dcef516d14b3f72c53949a21351c16307daa95bc9d"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_rules-transfer/manifest.json",
+      "sha256": "38abfb7b31158a9bf21790be6e875cbfb3b6a996198478a6c7219d730971381d"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_rules-transfer/truth.npz",
+      "sha256": "09635bb2a4eec9ef15ade06f4b1cc5eb1701ffe7effee1c2222ce9f57184856b"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/contentvec-iu.npz",
+      "sha256": "357993cf80a8b6ddd8dc6b381fec72e73c3095660fb319bce0eb97b3ed1a890e"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/contentvec-tn.npz",
+      "sha256": "a8ff062de114e9903b327f3c004d694d28e065a49919f01e001503f8323374aa"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/contentvec-vz.npz",
+      "sha256": "8aa1417e910a2ac5b0a3da5c945d4a46003a1441ab4b9d249f0632e218892904"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/speech_jepa-iu.npz",
+      "sha256": "7484830663f446a6d950a3de20579d6090aa1624d11a19bf4c1c3937623740a1"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/speech_jepa-tn.npz",
+      "sha256": "dbc8607d8865564d6f373c6e8bc72baf7a5d4c14b75c55215ffa7b87f8e7c4a0"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/speech_jepa-vz.npz",
+      "sha256": "60e99ed777dc2754514eeb23407d989e77e362b6ae3fae343a4a738148c2b839"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/distances/wavjepa-tn.npz",
+      "sha256": "b731449d7b3c7515badd1e93176faa609df880822f0a6b2b5402b6f4cf75fb0f"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/freeze.json",
+      "sha256": "7b2e9a6ebc643a1f1c7ea8dc701d70c190825d649b0c160b663cc4b736dabe29"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_state-dynamics/manifest.json",
+      "sha256": "a378847c35ab649287852d9ed1bfa5669c2368e361f7038712bbdc79a427a447"
+    },
+    {
+      "id": "local-data/h4-contentvec-route-export-v2/crop.pt",
+      "sha256": "3b7816838e59625be6cdd889b89c42592c04e2c7ae1f5ce9d190233adaafbe24"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-contentvec-iu.npz",
+      "sha256": "4b067c6d1d5f9688d8255fbd3477e91f73296ba001e382c07ae3ab5ec27bf088"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-contentvec-tn.npz",
+      "sha256": "6af7e9b0b4a81f80e43624da08ec2f433242bda282e409029e626ac1dc8d133f"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-contentvec-vz.npz",
+      "sha256": "088ccfbfb805210d473c1aeddf6277ca12a7074b4c62da50ebb27a3c6e8fe36a"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-speech_jepa-iu.npz",
+      "sha256": "6419f38daecd82d398ac6be18ee98c6b6b80922cf4e71cdf8c22fbd81b8a9159"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-speech_jepa-tn.npz",
+      "sha256": "7b4ecd14576189ea9a1e0a82165c29aff9028ae274423581db6e36238efc997f"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-speech_jepa-vz.npz",
+      "sha256": "ae9ea5ef0bb95cd1826f8f767b88d0d8c5cc675262d04e79f8a18a02a31b837c"
+    },
+    {
+      "id": "local-data/h4-state-dynamics/vectors/target-wavjepa-tn.npz",
+      "sha256": "75b400641a95d79a979d9db2dca3cdebf189c9342462f1813a45e68882e2d94b"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-contentvec.json",
+      "sha256": "9e14c7e5bb5bed6a1c2acdb05ccb4ee985b2a5199b123d80b7d2b45b33d5719a"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-contentvec.npy",
+      "sha256": "acc816c491a3ce23d1bf3b6ec044e738f581da16a3ace6eb2775969b69b44735"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-speech_jepa.json",
+      "sha256": "c7430ad72e9f37fc4a2506094ba2ab3bbb71334844d0b29ccffc30aaa9c47f80"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-speech_jepa.npy",
+      "sha256": "2589bba5e678789b3eb92dbf2ac7db012a4f09663f157900da92d7abf09aecfe"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-wavjepa.json",
+      "sha256": "f3a06f6e6af91c12252faaec524a0e9d1c9d23bc4d2f79c38d5a696469944e29"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal-wavjepa.npy",
+      "sha256": "127d8f60faa519fd47cd4e9db1f63186a9b4af76d8075c2d558db146a338966a"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal.json",
+      "sha256": "ff1d9c47f9251135ff54f9b1220d2f6ad45f2346e6756cc5418f8979b7c916c7"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/cal.npy",
+      "sha256": "40883c90b1416330c45783f6ced5187fc7871f132b49f847a833811463e65626"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-contentvec.json",
+      "sha256": "c923e2bfca000ff85f0496dc5f1afeb8c9cc221aec54cdd3b1d8641dde56a5e1"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-contentvec.npy",
+      "sha256": "6e258fc33a689db47ab4fd9a1e44ac0e0cb17fa3b4aa19e504c52f8c5eb8b5fb"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-speech_jepa.json",
+      "sha256": "aa44ed8e30212af1f18f1f28a28f7c5163f40fcc6f480ad2d8548fd23bce15d1"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-speech_jepa.npy",
+      "sha256": "a349528405c3a2d5d5942cb3eb8eff5d36abe4b2484435929b1a2b888e89ecf5"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-wavjepa.json",
+      "sha256": "86d4e26f5177afe7369e071f5ca8dc79821e4e07a5eda803b47d453abe98d675"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev-wavjepa.npy",
+      "sha256": "31fdc016e72dd1ec9b0043ba7b35770ad24ff39b79d7a53c5fb68c35c3649b7f"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev.json",
+      "sha256": "0af2ab6052fc24c5ec8c77d3879fdf4f08d608e4720472ad0b9cb8c1213506f7"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/dev.npy",
+      "sha256": "ffc68103eb7719b2e3ba6c670c95f5e5b5b0cba46f6968d6c29360811dba04da"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/environment.json",
+      "sha256": "98ee886ccbc1e2c9929422363cc2a595317912b0a6254b922cfaf7f8c649b3c1"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/forecast-contentvec.npy",
+      "sha256": "b2879b4a46db6455c684944fb19e243e58ad282568a781a03a1b99734939c25a"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/forecast-speech_jepa.npy",
+      "sha256": "bce130a38b9eb80ec1c913adaa693d7820b134eb95da409ca7bc2dc29b7b6bcf"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/forecast-wavjepa.npy",
+      "sha256": "add027209e9e4cdd988dcc9b612c172d532faae4a7f58d56a210baecf3600753"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-contentvec.json",
+      "sha256": "32d2b00d0189c57aed859f83f10cb3007681d649d5daac16cdea43eecf4f6187"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-contentvec.npy",
+      "sha256": "6e6e2ba720c3f57daef96e732aa1fc02256d63150f7e0ff66ddafab70e0bdd95"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-speech_jepa.json",
+      "sha256": "d578db8665dfc3798395bf19850bb4c84c9f10149fbf5d4e55b285071fae50bd"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-speech_jepa.npy",
+      "sha256": "2642f6fb1b3988cf04d94722bbf5917f7a46aaa1c5b9a9d46be91adfeb8c2350"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-wavjepa.json",
+      "sha256": "1f6dff2d51c201313f896a099583c6b1e94dde120e44c417238473b0d82e560e"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source-wavjepa.npy",
+      "sha256": "cbf26c3156ae9639c2a136c400264b7fd8777e593bf91a8e2f5362aaf78fde46"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source.json",
+      "sha256": "f82805d3c5a585bfafafda9294bb73e01cf62f5ac695ad43bd374d13686b9d0e"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/source.npy",
+      "sha256": "0d006f4510f1241fc185259b38a69cf335965268c8e059cb7aafb34f8d3477ac"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-contentvec.json",
+      "sha256": "3e93708e38e0114db0ce48045d3e5180c035ca433de67abb16d77fd6a2eb5ca0"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-contentvec.npy",
+      "sha256": "3ccd25cddf711aa023bdfcf9c255e06781aff45e791388328482ab583204be3a"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-speech_jepa.json",
+      "sha256": "2abe7275aea0cffb6e5f990878d9146b30cedf8701a863f134d50d494aa100d4"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-speech_jepa.npy",
+      "sha256": "77c4fd53fc055431d73443951e550ebf9aa82a913ee723c0e44e6ef9847ea2a4"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-wavjepa.json",
+      "sha256": "cedc99b2cfb87a825f7b0eaea03f243df59d214da51417e9693fad383cc779de"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-wavjepa.npy",
+      "sha256": "c3f4e1b50ad2e8e57a430a620ebad412f2d74c3624af4e3ccf796b846ef6b508"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test.json",
+      "sha256": "a877e4376c2b3943dec25d5d1462097f6453664cf864de47263afa6b906de54c"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test.npy",
+      "sha256": "0be295a613fbc6693f314952dbfa154c504297f2a94b260e40ea60730e14fc48"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-contentvec.json",
+      "sha256": "d902541e4508415bf139452c8d3221c076ca19b3165973f570bcbe65ba6788f6"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-contentvec.npy",
+      "sha256": "b25018d3d4dc1c240ed57595deebe7df421b1081d95019e826e125d33bb50dca"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-speech_jepa.json",
+      "sha256": "15d070e331bf5c4f9bc696da5da9a4214d98eed0b1a97ab7ca1f8fda469a8385"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-speech_jepa.npy",
+      "sha256": "eacccf146432928708fe3efc75944d189c3de251051dfbd157d80caf1fdff2ae"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-wavjepa.json",
+      "sha256": "d9c258db5172f3db7fe5ce2f9a1babe7cc4940e9b94e07cffe045729baa911da"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train-wavjepa.npy",
+      "sha256": "22ae7aeb257f0e4e292215ebbe2095c4e700fbbe97b5a9279c2d6ad16e116701"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train.json",
+      "sha256": "6b38c456abda1dae5bdc5890c21964eb8f3a48363cba6c2edaca6ac9bd185954"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/train.npy",
+      "sha256": "2c73f9fd0bc64dc8c034d11fff7301222949512f4cde159388bea0c15c5520fb"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/weights-contentvec.npz",
+      "sha256": "5b9d4e1f6cefb28cdda66e041844165d7155684b333762229f0e3fe8bbca3b8a"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/weights-speech_jepa.npz",
+      "sha256": "903d8308b77bc8a24719382a1fc54481a72415af1739228d7aa7f5d28abec7b3"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/weights-wavjepa.npz",
+      "sha256": "22e6503d8da5159e874307add7d3099dde8f6688d9b691f2fbab9267af9d6217"
+    },
+    {
+      "id": "local-models/speech-jepa-base/model.safetensors",
+      "sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "local-models/wavjepa-base/model.safetensors",
+      "sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    },
+    {
+      "id": "scripts/build_articulatory_routes.py",
+      "sha256": "8fcf40ca17d96873d610217c5ef4da0e4cb18c63aa5a89d4415535df847ba31b"
+    },
+    {
+      "id": "scripts/encode_h4_speech_jepa_routes.py",
+      "sha256": "14486208e48249285f188b66c279a622a152b9b7b97e419050b4486d6a9ab1b0"
+    },
+    {
+      "id": "scripts/encode_h4_wavjepa_routes.py",
+      "sha256": "cc82b080dfe5b30b38c83558b7c808e0d1297e3732eacf75e6d850e13646e180"
+    },
+    {
+      "id": "scripts/jd2_mfcc_voicing.py",
+      "sha256": "b0591e132f6f0fb295fe3def214561f71ccde59249c51864be575bd9927a1253"
+    },
+    {
+      "id": "scripts/path5_audit.py",
+      "sha256": "1fe9119890e457f908bd426794d1ffc1fef00cb48af85dc1f90f35416aa4abb7"
+    },
+    {
+      "id": "scripts/path5_cal.py",
+      "sha256": "f9bfae19fa2abe4dee78c529be65cece58c4f2684278c8af38970c1ebbb402f4"
+    },
+    {
+      "id": "scripts/path5_checks.py",
+      "sha256": "c34b2b204d949671a25729df6d1a024c97f9969b5e065c2e32e97372eb2af501"
+    },
+    {
+      "id": "scripts/path5_detail.py",
+      "sha256": "b31eb547a23fb885ac25c2470d24de35c3c591cd23c6a89914447a5141e62ba0"
+    },
+    {
+      "id": "scripts/path5_encode.py",
+      "sha256": "e2d730ebaf71ce211087af33c9e7b3852cd13f06eef9bf9edf72476e6ded7b9d"
+    },
+    {
+      "id": "scripts/path5_fit.py",
+      "sha256": "b300cd403f3a43c069f90750995feb58aafd1b3b58eee20b912fc3f8fa1ab338"
+    },
+    {
+      "id": "scripts/path5_freeze.py",
+      "sha256": "878b8d4abb67626bea162439068ec8e6be84d47905d6a9a7798b366af8f52b58"
+    },
+    {
+      "id": "scripts/path5_panel.py",
+      "sha256": "87cfd327f7a54bf96c3f4a5311500151db9a35b7f1762b8a95a2b675804264ec"
+    },
+    {
+      "id": "scripts/path5_plot.py",
+      "sha256": "a42d65f4d232de34c19dd00b013d91b58aac60582e23ab9392fc162afde3d399"
+    },
+    {
+      "id": "scripts/path5_previous.py",
+      "sha256": "597db5bcbdbe64731764ed15daf7c6c29660b67c824fca6c952758974b587969"
+    },
+    {
+      "id": "scripts/path5_register.py",
+      "sha256": "d3b1c7c390cccf0b80be3a8a583547739ed3dd98faa083e8eab5e8939cf0dd12"
+    },
+    {
+      "id": "scripts/path5_score.py",
+      "sha256": "84a43762de9cc7efb60276bd049c2125ea1a95f13787175a6c419ea1e88b35b0"
+    },
+    {
+      "id": "scripts/peft_extract.py",
+      "sha256": "bda7052a2b8557cb48d3b6fb0b7e736e5e164b3e1589e784e9939ed1c47b7202"
+    },
+    {
+      "id": "scripts/research_common.py",
+      "sha256": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768"
+    },
+    {
+      "id": "scripts/state4_panel.py",
+      "sha256": "021ef1a2369575a22a96bc28e164d42053ec6affe50b235cc7f457bcf1940145"
+    },
+    {
+      "id": "scripts/synthesize_h4_hubert_routes.py",
+      "sha256": "0b08c61a2ea9d1037c63dbadac4b50e0c2af1b93c6b239561baf46375da009b9"
+    },
+    {
+      "id": "src/phoneme_embeddings/vtl.py",
+      "sha256": "dbafa00eac7fa63b1bb1570ab13ab6e6ae8bfd7662fea16e41647f6b3bd4e4b8"
+    },
+    {
+      "id": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026,
+      732401,
+      732402,
+      732403,
+      732404,
+      732405
+    ],
+    "note": "Split-specific block generators in path5_panel.py, paired noises and training seeds."
+  },
+  "commands": [
+    "# AWM_test, Windows. Use .venv-awm with the package versions in manifest.json.",
+    "# External assets and SHA256: configs/jd2_mfcc_voicing_v1.json, configs/h4_{contentvec,speech_jepa,wavjepa}_routes_v1.json",
+    "# and experiments/runs/2026-12-21_state-dynamics/commands.txt for the ContentVec export and JEPA runtimes.",
+    "# For a full rebuild use a separate checkout with scripts, no generated path5 outputs and an empty",
+    "# local-data/jd2-path-ambiguity-context. Keep README.md and commands.txt for registration.",
+    "# Stop on any nonzero exit. Do not overwrite the published forecast lock or use its test targets.",
+    "$env:OPENBLAS_NUM_THREADS='1'",
+    "$env:OMP_NUM_THREADS='1'",
+    "$env:PYTHONUTF8='1'",
+    "$env:HF_HUB_OFFLINE='1'",
+    "$env:TRANSFORMERS_OFFLINE='1'",
+    "$env:PYTHONPATH='src;scripts'",
+    "$env:HF_HUB_DISABLE_PROGRESS_BARS='1'",
+    "$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'",
+    ".venv-awm/Scripts/python.exe scripts/path5_panel.py dev",
+    ".venv-awm/Scripts/python.exe scripts/path5_encode.py dev",
+    ".venv-awm/Scripts/python.exe scripts/path5_panel.py cal source; if($LASTEXITCODE){exit 1}",
+    ".venv-awm/Scripts/python.exe scripts/path5_encode.py cal source; if($LASTEXITCODE){exit 1}",
+    ".venv-awm/Scripts/python.exe scripts/path5_panel.py train; if($LASTEXITCODE){exit 1}",
+    ".venv-awm/Scripts/python.exe scripts/path5_encode.py train; if($LASTEXITCODE){exit 1}",
+    ".venv-awm/Scripts/python.exe scripts/path5_cal.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_fit.py --check",
+    ".venv-awm/Scripts/python.exe scripts/path5_fit.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_freeze.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_audit.py",
+    "git add experiments/runs/2026-12-21_path-ambiguity/thresholds.json experiments/runs/2026-12-21_path-ambiguity/tables/calibration.csv experiments/runs/2026-12-21_path-ambiguity/audit.json experiments/runs/2026-12-21_path-ambiguity/freeze.json",
+    "git diff --cached --check",
+    "git commit -m \"Fix thresholds and seal the independent replication before rendering held branches\"",
+    ".venv-awm/Scripts/python.exe scripts/path5_panel.py test",
+    ".venv-awm/Scripts/python.exe scripts/path5_encode.py test",
+    ".venv-awm/Scripts/python.exe scripts/path5_checks.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_score.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_detail.py",
+    "# Archived results 1b plus 4. Needs the original held target vectors from state4.",
+    ".venv-awm/Scripts/python.exe scripts/path5_previous.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_plot.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_register.py",
+    "# Independent replay of graph scores, additional diagnostics and plots from archived distances.",
+    "# Run this section alone in the final checkout. The tests use no GPU, VTL or external arrays.",
+    "$env:PYTHONPATH='scripts;src'",
+    ".venv-awm/Scripts/python.exe scripts/path5_checks.py",
+    ".venv-awm/Scripts/python.exe scripts/path5_score.py --replay",
+    ".venv-awm/Scripts/python.exe scripts/path5_detail.py --replay",
+    ".venv-awm/Scripts/python.exe scripts/path5_plot.py"
+  ],
+  "artifacts": [
+    {
+      "path": "audit.json",
+      "sha256": "e8f3085f8a0a5d69d73911ab68fdd760e8faa97ab5f04e4cd7ef1aee407e2550",
+      "bytes": 258,
+      "kind": "json"
+    },
+    {
+      "path": "commands.txt",
+      "sha256": "051bfed80333b932c7104496e14e28a4dfc81f5f30b38dac0221576a78a685b7",
+      "bytes": 3011,
+      "kind": "txt"
+    },
+    {
+      "path": "distances/contentvec.npz",
+      "sha256": "76018429ba9b61c52acd8317c9a3e5a21a0e0d964eea95e52d2060cd63ff834e",
+      "bytes": 1009820,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/detail-contentvec.npz",
+      "sha256": "c64f09fa0b5c93a476edb42dc689d2b8de470bbe94a7ff2c9b82d9f42feb2f95",
+      "bytes": 2877794,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/detail-speech_jepa.npz",
+      "sha256": "2c47857d46f58c44769725eb2086527b85a1ac48953be9d3acff1682470a995b",
+      "bytes": 7045148,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/speech_jepa.npz",
+      "sha256": "37cfddd8317c7ffbd2871e9819fd562691608c2e3985267fecb9dd151a5d9863",
+      "bytes": 1012149,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/wavjepa.npz",
+      "sha256": "b07b974de24b972564576c38ee140a4787e9aae4b37843c6b504c1c66ff67b82",
+      "bytes": 1015272,
+      "kind": "npz"
+    },
+    {
+      "path": "encoding.json",
+      "sha256": "5ba918439c212caafe8ef6d24ce6cec6851226eb7ab076596eefd54264075270",
+      "bytes": 5643,
+      "kind": "json"
+    },
+    {
+      "path": "figures/graph.pdf",
+      "sha256": "536facb29951944b830f2bc8945021d732d5df32d69e569f47182393c2e042ae",
+      "bytes": 37551,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/graph.svg",
+      "sha256": "8adfddb8084a6a8aca0466abfdb05db95becc6ca60ec8210c07d79f352e04900",
+      "bytes": 86170,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/speech_jepa.pdf",
+      "sha256": "a1ea4747c6546b8d337ec8fffc65541384f4b8fbbd04fdda71781e8109acfa8b",
+      "bytes": 48657,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/speech_jepa.svg",
+      "sha256": "07d1df018de08724f827f417990599a4da06a50f32df6a950c2f5c3096e778aa",
+      "bytes": 165649,
+      "kind": "svg"
+    },
+    {
+      "path": "freeze.json",
+      "sha256": "f1a707e2734a2513a1357b5fb63bfc2a6d55a89d971cf05c20c285173c50209b",
+      "bytes": 8585,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9f19bf2936a26699b9873af8219ae3514af5667edfefc674df20b89104858678",
+      "bytes": 23710,
+      "kind": "md"
+    },
+    {
+      "path": "tables/by_seed.csv",
+      "sha256": "64ddf00eb20a8765da932e30dca29f05293319210636d0331fc2317ca2d842c3",
+      "bytes": 3471,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/calibration.csv",
+      "sha256": "e9bed9ec734f65766075775aab70af1650a14bf7f8b515b0c498c3ce8495b0c0",
+      "bytes": 726,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/contrasts.csv",
+      "sha256": "6dcffb251d2a7ddcf465383973c43f741beeea1ae693d916bb0be1df8109bb80",
+      "bytes": 500,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/detail.csv",
+      "sha256": "e053c2efe7e02e77aba36ba9115cca105e5e63e57a53d156ea5df145b3eb4c1a",
+      "bytes": 5378,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/paths.csv",
+      "sha256": "a05a2e756dda44397f9374df07009f31e2b2d5417f1c098fb97bfa06dfb3e69b",
+      "bytes": 15216,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/previous_orders.csv",
+      "sha256": "04463075ade6e78261d78183a43aa09ed2c563fbaee8e20a00ea352b252444ae",
+      "bytes": 130,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/previous_physical.csv",
+      "sha256": "935b14cff04d5c6b11884b2715d91047e8eb9d1aa28fe26f1d5e081de4af71b4",
+      "bytes": 14627,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/previous_state.csv",
+      "sha256": "31958e6bae2642b66e6d96aa004886ab6e83249e26c2e41d18f6084846550402",
+      "bytes": 3894,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/qualification.csv",
+      "sha256": "49765df589807d0668241d12207e89877f21318493ee20faf3b5776411c8d98f",
+      "bytes": 469,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/summary.csv",
+      "sha256": "acfa90d86c0edd4499b720124660b291785f6bdc86f6eae08c1640da8d75c1df",
+      "bytes": 5840,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/voicing.csv",
+      "sha256": "041f0390c7ba8a3d6e470c9fba77363594731cfcc933328bc4176bddc2502737",
+      "bytes": 452,
+      "kind": "csv"
+    },
+    {
+      "path": "thresholds.json",
+      "sha256": "2c95592ce34f9e5f59a220ba1ba02f0104390a90565e9d7637c3224d01459d75",
+      "bytes": 244,
+      "kind": "json"
+    }
+  ],
+  "reproducibility": {
+    "level": "path distances and staged provenance",
+    "limitations": [
+      "Single JD2 anatomy, frozen encoder checkpoints and matched synthetic speech.",
+      "Retraining and the retrospective analysis of run 4 require external data."
+    ]
+  }
+}
