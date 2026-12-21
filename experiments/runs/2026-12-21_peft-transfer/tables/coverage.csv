@@ -1,0 +1,7 @@
+route,valid_raw,scored,a,i,u,adequate
+seen,288,288,96,96,96,True
+held,288,288,96,96,96,True
+outside,288,288,96,96,96,True
+two_common,288,288,96,96,96,True
+three,288,288,96,96,96,True
+four,288,288,96,96,96,True

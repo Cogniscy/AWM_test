@@ -1,0 +1,22 @@
+{
+  "contentvec": {
+    "max_delta_hz": 6.929913854492042e-05,
+    "values": 80640
+  },
+  "hubert": {
+    "max_delta_hz": 8.203812332396865e-05,
+    "values": 80640
+  },
+  "wavlm": {
+    "max_delta_hz": 5.213619236599243e-05,
+    "values": 80640
+  },
+  "speech_jepa": {
+    "max_delta_hz": 4.4318148624711284e-05,
+    "values": 80640
+  },
+  "wavjepa": {
+    "max_delta_hz": 4.763212639602443e-05,
+    "values": 80640
+  }
+}
