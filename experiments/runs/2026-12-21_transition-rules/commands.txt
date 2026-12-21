@@ -1,0 +1,13 @@
+# Run in AWM_test. Use clean local caches for regeneration.
+$env:PYTHONPATH='src;scripts'
+$env:PYTHONUTF8='1'
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+# Reuse train and qualification from 2026-11-29_h4-atomic-control-qualification/commands.txt
+# and train/targets_ssl plus l0-export from 2026-11-29_h4-atomic-composition/commands.txt.
+# No test or dev data required.
+.venv-awm/Scripts/python.exe scripts/encode_h4_atomic.py sources qualification
+.venv-awm/Scripts/python.exe scripts/transition_rules.py
+.venv-awm/Scripts/python.exe scripts/score_transition_rules.py
+.venv-awm/Scripts/python.exe scripts/check_transition_rules.py
+.venv-awm/Scripts/python.exe scripts/plot_transition_rules.py

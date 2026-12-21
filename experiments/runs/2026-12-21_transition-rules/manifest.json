@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-21_transition-rules",
+  "kind": "training",
+  "status": "completed",
+  "created_utc": "2026-12-21T11:12:58.373758+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "ad3e1ecc6129d06155f02491f62799c4bc84eeb1",
+    "dirty": false,
+    "source_files": {},
+    "training_commit": "2630c6da73a53361089cc23e907ad70866f8b4de"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-21T11:09:29.794613+00:00"
+  },
+  "models": [
+    {
+      "id": "ContentVec L0",
+      "revision": "innnky/contentvec@0e23fcd",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt"
+    },
+    {
+      "id": "HuBERT-Soft",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "weights_18.npz",
+      "revision": "2630c6da73a53361089cc23e907ad70866f8b4de",
+      "weights_sha256": "898a6947d412e9b7b8e9aac3afb0e496982672cae3b1d02a364624809f710b3d",
+      "path": "local-data/h4-atomic-intervention/rule-pilot/weights_18.npz"
+    },
+    {
+      "id": "weights_36.npz",
+      "revision": "2630c6da73a53361089cc23e907ad70866f8b4de",
+      "weights_sha256": "67e820964e3310e55ebbff109095eed5c15bcfd58ede2cb428c45013a34c46b2",
+      "path": "local-data/h4-atomic-intervention/rule-pilot/weights_36.npz"
+    },
+    {
+      "id": "weights_7.npz",
+      "revision": "2630c6da73a53361089cc23e907ad70866f8b4de",
+      "weights_sha256": "6b8b9add04b5ba3e80900a52aecbf021cc89a5d3d3a2fdb2e6c1af4acfcc1520",
+      "path": "local-data/h4-atomic-intervention/rule-pilot/weights_7.npz"
+    },
+    {
+      "id": "weights_72.npz",
+      "revision": "2630c6da73a53361089cc23e907ad70866f8b4de",
+      "weights_sha256": "46cece04fba838e97999c3a21a15a79fb474c50b0bf32cfdd9092bc92162c741",
+      "path": "local-data/h4-atomic-intervention/rule-pilot/weights_72.npz"
+    }
+  ],
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources.json",
+      "sha256": "0394817692f061401c86522d953ab96ba84e4b7b5a675a8280a8b1569bd291c0"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources.npz",
+      "sha256": "170d6925093ae6cad73fed8e4d3087e341e156f741e4ced8d767858b5ec2232a"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources_ssl.json",
+      "sha256": "e693f083a24c3d003817b691695cdc10082e5aa6e31a778ddf350ce62d1eca30"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources_ssl.npz",
+      "sha256": "1088c7b78a114e2255903f167b1b91db1b912d8ee5b1c8025e75aa822d8a6aba"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/targets.json",
+      "sha256": "aefb5932fa1f661ba5048a6bc690068a81bd3daf0daf031f0f3a45f254b9fab4"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/targets.npz",
+      "sha256": "570b7203cb1d8800bb1e1c17ca6339bb1a99094b070e0d9b9834279eabf70c73"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/sources.json",
+      "sha256": "b604ef5c19ac7e10759a7e9ab2b4b27b8659b7fd9196502bfb56dc12e1db5ff1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.json",
+      "sha256": "19078e00b411a773673636e954c066091d987cc3144a24beac3cc3d54219ae99"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.npz",
+      "sha256": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets_ssl.json",
+      "sha256": "ae397060f29fbf81b8307856c192b02755f1454a9771276cf2e4fee8d65998c1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets_ssl.npz",
+      "sha256": "e61432d4c18e3ea1c908608b11460d3fc610048ea2224c2baf4dca65006a0376"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      123,
+      2026,
+      31415,
+      20261221
+    ],
+    "note": "Fit seeds plus bootstrap seed. Minibatch RNG uses fit seed + 100000."
+  },
+  "commands": [
+    "# Run in AWM_test. Use clean local caches for regeneration.",
+    "$env:PYTHONPATH='src;scripts'",
+    "$env:PYTHONUTF8='1'",
+    "$env:OPENBLAS_NUM_THREADS='1'",
+    "$env:OMP_NUM_THREADS='1'",
+    "# Reuse train and qualification from 2026-11-29_h4-atomic-control-qualification/commands.txt",
+    "# and train/targets_ssl plus l0-export from 2026-11-29_h4-atomic-composition/commands.txt.",
+    "# No test or dev data required.",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_atomic.py sources qualification",
+    ".venv-awm/Scripts/python.exe scripts/transition_rules.py",
+    ".venv-awm/Scripts/python.exe scripts/score_transition_rules.py",
+    ".venv-awm/Scripts/python.exe scripts/check_transition_rules.py",
+    ".venv-awm/Scripts/python.exe scripts/plot_transition_rules.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "cfa5f3916f27eaa150d14e29e8469638060b27a42960d5f756da83d76e2862a2",
+      "bytes": 706,
+      "kind": "txt"
+    },
+    {
+      "path": "execution.json",
+      "sha256": "0e8ca2eef2f0741ed1803bd2949c63b3c42e2ff6da4d76ade51ebb2354c6e7af",
+      "bytes": 2342,
+      "kind": "json"
+    },
+    {
+      "path": "figures/transition_rules.pdf",
+      "sha256": "145e5a80a988141a772ec35c8f5ddeb5e98c18cb3a1a14f0b9d63a69a8e74bbc",
+      "bytes": 34386,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/transition_rules.svg",
+      "sha256": "b45147109eaadee5982f32d70d44ad9e98e0769d25b8dbeee3c3b54dcbe13772",
+      "bytes": 81829,
+      "kind": "svg"
+    },
+    {
+      "path": "forecasts.npz",
+      "sha256": "0a192d2311c4c7d76fddf7eea05d4f4b867e57441c6e72320707630c47cda238",
+      "bytes": 3564406,
+      "kind": "npz"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7e4aea0e98ab0d85f647c4aaa1985bfdd9a2eef27c4c0077d4ad7a2c510d8c98",
+      "bytes": 6656,
+      "kind": "md"
+    },
+    {
+      "path": "tables/by_seed.csv",
+      "sha256": "143ae5cdc0fe97f84a072ccfae6160823a482908e528a8942dbd811ca612d6ba",
+      "bytes": 165203,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/comparisons.csv",
+      "sha256": "af7eeafab346bc032c90a2c661f6de17a7a71073754d8895700bea914a49377e",
+      "bytes": 11260,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/diagnostics.csv",
+      "sha256": "d7087a6b57a536f883f19721c1693ec34e2c53a1a43bd42ef7a4d6f1faedef6e",
+      "bytes": 8887,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/summary.csv",
+      "sha256": "50119ec35283ba99ddde14f4277012c10ad70bc29e264c016687fe5bf6b9e19e",
+      "bytes": 28085,
+      "kind": "csv"
+    }
+  ],
+  "reproducibility": {
+    "level": "archived_predictions_and_code",
+    "limitations": [
+      "GPU arithmetic and external caches, single anatomy, open panel."
+    ]
+  }
+}
