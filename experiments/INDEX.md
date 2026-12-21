@@ -2,6 +2,8 @@
 
 ## Правила перехода
 
+[1б. Девять входов, 495 обучений, независимая проверка](runs/2026-12-21_rules-transfer/README.md) · [Протокол](../openspec/changes/awm-rules-transfer/design.md)
+
 [Открытый пилот, 420 обучений](runs/2026-12-21_transition-rules/README.md) · [Протокол](../openspec/changes/awm-transition-rules/design.md)
 
 ## Индивидуальная реакция и композиция H4

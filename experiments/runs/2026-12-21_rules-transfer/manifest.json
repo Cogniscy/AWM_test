@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-21_rules-transfer",
+  "kind": "training",
+  "status": "completed",
+  "created_utc": "2026-12-21T11:36:46.270929+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "9ba28e1c3636ca9c73df07e37d017f9235a281af",
+    "dirty": false,
+    "source_files": {},
+    "training_commit": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+    "forecast_commit": "d375134c79cc881c92bed0b9f3105e0e5c20a018"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-21T11:29:01.428564+00:00"
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "data": [
+    {
+      "id": "configs/h4_atomic_intervention_v1.json",
+      "sha256": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_rules-transfer/forecasts.npz",
+      "sha256": "10c144e7ecfa4b880e494b4ec6f758bddbaf95d2028c90beae1c5069f2ef7d36"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources.json",
+      "sha256": "0394817692f061401c86522d953ab96ba84e4b7b5a675a8280a8b1569bd291c0"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources.npz",
+      "sha256": "170d6925093ae6cad73fed8e4d3087e341e156f741e4ced8d767858b5ec2232a"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources_ssl.json",
+      "sha256": "e693f083a24c3d003817b691695cdc10082e5aa6e31a778ddf350ce62d1eca30"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/sources_ssl.npz",
+      "sha256": "1088c7b78a114e2255903f167b1b91db1b912d8ee5b1c8025e75aa822d8a6aba"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/qualification/targets.npz",
+      "sha256": "570b7203cb1d8800bb1e1c17ca6339bb1a99094b070e0d9b9834279eabf70c73"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/acoustic_params.npz",
+      "sha256": "27bae44082088143824b38239daf1c90f3bdb07d2d47c56934298328ae48d625"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/cpc.npy",
+      "sha256": "6a4faff1422bc36304dcaab423f4454d13e470d1bb41f711d1279bdd523ceaf4"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/mfcc.npy",
+      "sha256": "d9a02d1dca23eba3e65c92ad10aa558e95048fe60f75bf9067bdd478b89f7aea"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/mms.npy",
+      "sha256": "12db3fd06c9a307166c76bfa717e20a4e33b86d0cb0e3254794b0383ffbf35d0"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/sources.json",
+      "sha256": "0359cd5a6eb3f432561a41b9b1e11b344a29a4996d59c8270f350ca43fc27b6b"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/sources.npz",
+      "sha256": "7add73d72e104700b259ff04ba02b4d8077bbb3ff1a0d98a6e1aec7a1db77e2d"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/sources_ssl.json",
+      "sha256": "d462e020a8dc28dacfbafc6285d4e0b9beffd1eff0159aec20515a66d9c8be4d"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/sources_ssl.npz",
+      "sha256": "d71bf433a3fe7705691dc8c10faf0afb37248a8786284310a14ce37198220211"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/speech_jepa.npy",
+      "sha256": "abab6d953add2e0ca1990af2d669b879a53234c0ce5393885a7d11ad56ef4f02"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/wavjepa.npy",
+      "sha256": "a570dfa97f00958840f3f598c16022efdbd9fb4239899747021facc630efc333"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/blind/wavlm.npy",
+      "sha256": "34061c3baa66eb70df8a25f608675e38cd669b43f45b925bf3ff5f05ada0439b"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/contentvec_params.npz",
+      "sha256": "a9339efb949bc53167216ad1b5d15584d13c87463014017c08d246dacad59509"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/cpc_params.npz",
+      "sha256": "2a4b508ff2c3e619c813f62858764c77d4774825c6a5364f5ba4c0b541522efc"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/fit.json",
+      "sha256": "116c81985f496e282f718949d3ab130778b80f31adc7c8e199594f1ac570d9c8"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/hubert_params.npz",
+      "sha256": "5b15fb37030e9b0adb2b9a4e4d12bd023e5ff4e3eac9ec89e73234a8ff5739d8"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/mfcc_params.npz",
+      "sha256": "eb3a3aeb53e0c6ab9ae2a049da36929d7163c9a8c995d31770c9f67ce121995d"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/mms_params.npz",
+      "sha256": "31c99a2cd595c9c3311fa5d3081678f169f756b6da1a38df5a7b9185a2d02ab0"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/cpc.npy",
+      "sha256": "48b1a51885f27fbf89b7dd635db578058318bec52b84945c6b6edca7e62e2786"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/mfcc.npy",
+      "sha256": "a63d9fe02dac085bc0b020340b1e951a0d5293c86531d718d48e7054c56b55bd"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/mms.npy",
+      "sha256": "daa82482ee37a5792c7848ccf32bbcdb5f8bffd616e4aa1a7f59793ce90a4229"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/speech_jepa.npy",
+      "sha256": "c5bc8ae634eb0e477b4d0505b99e1671cdc45d27a5aa4608dcec97c5d0c02c19"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/wavjepa.npy",
+      "sha256": "a205591efcf096981335e934346bfa898ea0bbeb2b8db57731ab0b3a66ba9b16"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/qualification/wavlm.npy",
+      "sha256": "f335c8e0af8b03492a002535ebece8304ccca7209da16f0ee82c05b099a36302"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/speech_jepa_params.npz",
+      "sha256": "e55cdb24de67ab7acd74f9dea8bb31928ce7739e96f21ff89a690af95ca6f3aa"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/cpc.npy",
+      "sha256": "509bd0010a30952de8f52ff1152b07c6ee0c1b12e8a4b06cca0cf812c8bf872e"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/mfcc.npy",
+      "sha256": "ec23b72081f095acbddb876e4e2366c099091757b40f7c5808fdccad5f210f0d"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/mms.npy",
+      "sha256": "82ceb10fc62e36860477b4c3a51d1a8d57958d1b15c9c7231ecfb3f6e6beb62a"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/speech_jepa.npy",
+      "sha256": "183b316eac8fb058f56dceba0c5ae547dd252fbbe885e3e86ec0c38b61537e73"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/wavjepa.npy",
+      "sha256": "cb9adc36cbd55b44e3bb0a5c69bcc0739feedaa6ffb0e2d87274a8be17cf04d3"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/train/wavlm.npy",
+      "sha256": "af6e9f587ba16cd0008ae536511b9245acccb362f7b1b88908db152537492273"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/wavjepa_params.npz",
+      "sha256": "6cfde5c86847db9d642a21f196519b6f67d17a81d6d73a838b06958a04cb8dd2"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/rules-b/wavlm_params.npz",
+      "sha256": "63d4bfb0f7ddb68e69966f705d2174d7e660ed9e8e3db99255541d183e64ecd8"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/sources.json",
+      "sha256": "b604ef5c19ac7e10759a7e9ab2b4b27b8659b7fd9196502bfb56dc12e1db5ff1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.json",
+      "sha256": "19078e00b411a773673636e954c066091d987cc3144a24beac3cc3d54219ae99"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets.npz",
+      "sha256": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets_ssl.json",
+      "sha256": "ae397060f29fbf81b8307856c192b02755f1454a9771276cf2e4fee8d65998c1"
+    },
+    {
+      "id": "local-data/h4-atomic-intervention/train/targets_ssl.npz",
+      "sha256": "e61432d4c18e3ea1c908608b11460d3fc610048ea2224c2baf4dca65006a0376"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "scripts/rules_b_check.py",
+      "sha256": "c95933c993fb03f07840be1cdb2c3e83bc93e9aeb8bb98f2dd9727cbca17f659"
+    },
+    {
+      "id": "scripts/rules_b_encode.py",
+      "sha256": "7853b22810aafd3b86a51e62379151e8ac7a42b4e7f1d8289b47922adc19b9be"
+    },
+    {
+      "id": "scripts/rules_b_fit.py",
+      "sha256": "349a2f9bc42cafc2b451f7d581becbc134f790caaf5ae6baf79967be32889cd8"
+    },
+    {
+      "id": "scripts/rules_b_freeze.py",
+      "sha256": "0f6a2b8f4b401c6ad2e32c5b0866670cfef19f99c6454f2772dd43f38fdba217"
+    },
+    {
+      "id": "scripts/rules_b_panel.py",
+      "sha256": "8ac1c7d5fe4e275b7d9df5ab01c74f493ebc8956b9defb1804429f79f5ce462c"
+    },
+    {
+      "id": "scripts/rules_b_plot.py",
+      "sha256": "eea49b0a1023e939f217d95ef17b9a9b6df03de120afbfba3458f3527a20c50f"
+    },
+    {
+      "id": "scripts/rules_b_score.py",
+      "sha256": "5ae3c96e88097aaad6af102fa4e6e3a61633fb16866a52ad7a91c5e036409285"
+    }
+  ],
+  "models": [
+    {
+      "id": "ContentVec L0",
+      "revision": "innnky/contentvec@0e23fcd",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt"
+    },
+    {
+      "id": "HuBERT-Soft",
+      "revision": "hubert-soft-0d54a1f4",
+      "weights_sha256": "e82e7d079df05fe3aa535f6f7d42d309bdae1d2a53324e2b2386c56721f4f649",
+      "path": "local-models/hubert-soft/hubert-soft-0d54a1f4.pt"
+    },
+    {
+      "id": "microsoft/wavlm-large",
+      "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+      "path": "local-models/wavlm-large/pytorch_model.bin",
+      "weights_sha256": "fdee460e529396ddb2f8c8e8ce0ad74cfb747b726bc6f612e666c7c1e1963c9d"
+    },
+    {
+      "id": "facebook/mms-300m",
+      "revision": "4ee317ce793c53dbc041fc4376c7558292dd38dc",
+      "path": "local-models/mms-300m/pytorch_model.bin",
+      "weights_sha256": "b20cf117906cdbe67b4bc364b4e620a0a7bd7dbe8ccf01214c1dd14e2c46f39e"
+    },
+    {
+      "id": "labhamlet/speech-jepa-base",
+      "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+      "path": "local-models/speech-jepa-base/model.safetensors",
+      "weights_sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "labhamlet/wavjepa-base",
+      "revision": "6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "path": "local-models/wavjepa-base/model.safetensors",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    },
+    {
+      "id": "CPC Libri-Light 60K",
+      "revision": "b98a1bdf1fe9ea219816db7a6c28115d404a3510",
+      "weights_sha256": "d0f474de968c7243c20f43dee1626681618f2f150d3e638e82b79e22563b17f1",
+      "path": "local-models/cpc-librilight-60k/60k_epoch4-d0f474de.pt"
+    },
+    {
+      "id": "acoustic transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "27bae44082088143824b38239daf1c90f3bdb07d2d47c56934298328ae48d625",
+      "path": "local-data/h4-atomic-intervention/rules-b/acoustic_params.npz"
+    },
+    {
+      "id": "contentvec transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "a9339efb949bc53167216ad1b5d15584d13c87463014017c08d246dacad59509",
+      "path": "local-data/h4-atomic-intervention/rules-b/contentvec_params.npz"
+    },
+    {
+      "id": "hubert transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "5b15fb37030e9b0adb2b9a4e4d12bd023e5ff4e3eac9ec89e73234a8ff5739d8",
+      "path": "local-data/h4-atomic-intervention/rules-b/hubert_params.npz"
+    },
+    {
+      "id": "mfcc transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "eb3a3aeb53e0c6ab9ae2a049da36929d7163c9a8c995d31770c9f67ce121995d",
+      "path": "local-data/h4-atomic-intervention/rules-b/mfcc_params.npz"
+    },
+    {
+      "id": "cpc transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "2a4b508ff2c3e619c813f62858764c77d4774825c6a5364f5ba4c0b541522efc",
+      "path": "local-data/h4-atomic-intervention/rules-b/cpc_params.npz"
+    },
+    {
+      "id": "wavlm transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "63d4bfb0f7ddb68e69966f705d2174d7e660ed9e8e3db99255541d183e64ecd8",
+      "path": "local-data/h4-atomic-intervention/rules-b/wavlm_params.npz"
+    },
+    {
+      "id": "mms transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "31c99a2cd595c9c3311fa5d3081678f169f756b6da1a38df5a7b9185a2d02ab0",
+      "path": "local-data/h4-atomic-intervention/rules-b/mms_params.npz"
+    },
+    {
+      "id": "speech_jepa transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "e55cdb24de67ab7acd74f9dea8bb31928ce7739e96f21ff89a690af95ca6f3aa",
+      "path": "local-data/h4-atomic-intervention/rules-b/speech_jepa_params.npz"
+    },
+    {
+      "id": "wavjepa transition operators",
+      "revision": "1b7a1f2d281416851711b3fc63890ac5c9ed8939",
+      "weights_sha256": "6cfde5c86847db9d642a21f196519b6f67d17a81d6d73a838b06958a04cb8dd2",
+      "path": "local-data/h4-atomic-intervention/rules-b/wavjepa_params.npz"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      123,
+      2026,
+      31415,
+      292087,
+      292088
+    ],
+    "note": "Five operator initializations, fresh panel and bootstrap. Batch seeds add 100000."
+  },
+  "commands": [
+    "# Windows, fresh external cache, start at AWM_test. Existing local releases and JD2 API required.",
+    "# Prepare train and qualification as in ../2026-12-21_transition-rules/commands.txt through encode_h4_atomic.py.",
+    "# Use the reviewed runtimes from the 2026-11-22 WavLM and WavJEPA route runs.",
+    "$env:OPENBLAS_NUM_THREADS='1'",
+    "$env:OMP_NUM_THREADS='1'",
+    "$env:PYTHONUTF8='1'",
+    "$env:HF_HUB_OFFLINE='1'",
+    "$env:TRANSFORMERS_OFFLINE='1'",
+    "$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_encode.py mfcc,cpc,wavlm,mms,speech_jepa,wavjepa train qualification",
+    "$env:PYTHONPATH='src;scripts'",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_panel.py sources",
+    ".venv-awm/Scripts/python.exe scripts/encode_h4_atomic.py sources blind --cache local-data/h4-atomic-intervention/rules-b",
+    "$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_encode.py mfcc,cpc,wavlm,mms,speech_jepa,wavjepa blind",
+    "$env:PYTHONPATH='src;scripts'",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_fit.py",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_check.py pilot",
+    "# Full regeneration in a fresh checkout before forecast commit. Freeze is intentionally write-once.",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_freeze.py",
+    "git add -f experiments/runs/2026-12-21_rules-transfer/freeze.json experiments/runs/2026-12-21_rules-transfer/forecasts.npz",
+    "git commit -m \"Freeze new forecasts before generating evaluation targets\"",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_panel.py outcomes",
+    "# Start here with the archived forecasts and truth for scoring only.",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_score.py",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_check.py audit",
+    ".venv-awm/Scripts/python.exe scripts/rules_b_plot.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "181f285fbdf1e3f4ad6d9ec7dd5ea7c48be71ab03f67dff93b02f68e184466ef",
+      "bytes": 1957,
+      "kind": "txt"
+    },
+    {
+      "path": "figures/rules_b_inputs.pdf",
+      "sha256": "59f408f32831ac5fc38427c0227ebd0ff04335ec9f47e9cf9923eb7e0f91adc9",
+      "bytes": 34626,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/rules_b_inputs.svg",
+      "sha256": "ecf46fd0f39beac3075d6aa2d0e690e2e03efefc60f97a3fab22f9bfc70fb9cd",
+      "bytes": 70418,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/rules_b_transfer.pdf",
+      "sha256": "699e6ca153ed21be938ea0bfa74a86dafc489f7df234590fb3e2b0f24e54a7f1",
+      "bytes": 29935,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/rules_b_transfer.svg",
+      "sha256": "a19b292842fb4def9c16202c2b808b0138c4dfe696fc3e7e07895e0f26621392",
+      "bytes": 68587,
+      "kind": "svg"
+    },
+    {
+      "path": "forecasts.npz",
+      "sha256": "10c144e7ecfa4b880e494b4ec6f758bddbaf95d2028c90beae1c5069f2ef7d36",
+      "bytes": 53265471,
+      "kind": "npz"
+    },
+    {
+      "path": "freeze.json",
+      "sha256": "d9c5173f30658857763d38dcef516d14b3f72c53949a21351c16307daa95bc9d",
+      "bytes": 14801,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "24e8cf8ea56d7fdb8ac69037c579cc6bf635d3a7c34674c632f88a5f3f22e040",
+      "bytes": 9168,
+      "kind": "md"
+    },
+    {
+      "path": "tables/by_seed.csv",
+      "sha256": "2462bc081c2e300ba94ae298940c11855347151c17bbdf412955658fa6011f2f",
+      "bytes": 321167,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/coverage.csv",
+      "sha256": "e1d1c02299e5650a2995aeaf6d34bd21de967c60d229994b41ace23d6a52f8f0",
+      "bytes": 217,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/primary.csv",
+      "sha256": "cd548657fca7786e5cd394e879e9018e76a8a699a7631ae95be0d5a5cddba9e2",
+      "bytes": 313,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/summary.csv",
+      "sha256": "7491a00fbc438a634c6233c1cb4915873ed77a78a2e59be57c917f6f9b864c75",
+      "bytes": 62846,
+      "kind": "csv"
+    },
+    {
+      "path": "truth.npz",
+      "sha256": "09635bb2a4eec9ef15ade06f4b1cc5eb1701ffe7effee1c2222ce9f57184856b",
+      "bytes": 32560,
+      "kind": "npz"
+    }
+  ],
+  "reproducibility": {
+    "level": "frozen forecasts and physical references",
+    "limitations": [
+      "Single JD2. External audio, checkpoints, embeddings and CUDA runtime. Fixed fitted models.",
+      "Transformers 5.2.0 for JEPA, MMS and WavLM via local runtime, see commands."
+    ]
+  }
+}
