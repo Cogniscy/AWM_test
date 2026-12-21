@@ -1,0 +1,43 @@
+# Windows from AWM_test. Use .venv-awm with the package versions in manifest.json.
+# Required external files and revisions: configs/jd2_mfcc_voicing_v1.json, configs/h4_{contentvec,speech_jepa,wavjepa}_routes_v1.json,
+# plus experiments/runs/2026-12-21_state-dynamics/commands.txt for the ContentVec export and JEPA runtimes.
+# Run a full reconstruction in a separate checkout with an empty local-data/jd2-mechanical-signed
+# and no prior generated move6 artifacts. Keep README.md and commands.txt for registration.
+# Stop on any nonzero exit. Never overwrite the original forecast lock or reuse its test data.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+$env:HF_HUB_DISABLE_PROGRESS_BARS='1'
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/move6_panel.py dev
+.venv-awm/Scripts/python.exe scripts/move6_encode.py dev
+.venv-awm/Scripts/python.exe scripts/move6_panel.py cal source
+.venv-awm/Scripts/python.exe scripts/move6_encode.py cal source
+.venv-awm/Scripts/python.exe scripts/move6_cal.py
+.venv-awm/Scripts/python.exe scripts/move6_panel.py train
+.venv-awm/Scripts/python.exe scripts/move6_encode.py train
+.venv-awm/Scripts/python.exe scripts/move6_fit.py --check
+.venv-awm/Scripts/python.exe scripts/move6_fit.py
+.venv-awm/Scripts/python.exe scripts/move6_freeze.py
+.venv-awm/Scripts/python.exe scripts/move6_audit.py
+git add experiments/runs/2026-12-21_mechanical-moves/thresholds.json experiments/runs/2026-12-21_mechanical-moves/tables/calibration.csv experiments/runs/2026-12-21_mechanical-moves/audit.json experiments/runs/2026-12-21_mechanical-moves/freeze.json
+git diff --cached --check
+git commit -m "Fix the numeric movement forecasts before test synthesis"
+.venv-awm/Scripts/python.exe scripts/move6_panel.py test
+.venv-awm/Scripts/python.exe scripts/move6_encode.py test
+.venv-awm/Scripts/python.exe scripts/move6_physical.py
+.venv-awm/Scripts/python.exe scripts/move6_checks.py
+.venv-awm/Scripts/python.exe scripts/move6_score.py
+.venv-awm/Scripts/python.exe scripts/move6_centroid.py
+.venv-awm/Scripts/python.exe scripts/move6_plot.py
+.venv-awm/Scripts/python.exe scripts/move6_register.py
+# Archive-only replay in the final checkout. No GPU, VTL or external arrays needed here.
+$env:PYTHONPATH='scripts;src'
+.venv-awm/Scripts/python.exe scripts/move6_checks.py
+.venv-awm/Scripts/python.exe scripts/move6_physical.py --replay
+.venv-awm/Scripts/python.exe scripts/move6_score.py --replay
+.venv-awm/Scripts/python.exe scripts/move6_centroid.py --replay
+.venv-awm/Scripts/python.exe scripts/move6_plot.py
