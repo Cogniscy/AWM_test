@@ -1,0 +1,44 @@
+# AWM_test, Windows. Use .venv-awm with the package versions in manifest.json.
+# External assets and SHA256: configs/jd2_mfcc_voicing_v1.json, configs/h4_{contentvec,speech_jepa,wavjepa}_routes_v1.json
+# and experiments/runs/2026-12-21_state-dynamics/commands.txt for the ContentVec export and JEPA runtimes.
+# For a full rebuild use a separate checkout with scripts, no generated path5 outputs and an empty
+# local-data/jd2-path-ambiguity-context. Keep README.md and commands.txt for registration.
+# Stop on any nonzero exit. Do not overwrite the published forecast lock or use its test targets.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+$env:HF_HUB_DISABLE_PROGRESS_BARS='1'
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/path5_panel.py dev
+.venv-awm/Scripts/python.exe scripts/path5_encode.py dev
+.venv-awm/Scripts/python.exe scripts/path5_panel.py cal source; if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/path5_encode.py cal source; if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/path5_panel.py train; if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/path5_encode.py train; if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/path5_cal.py
+.venv-awm/Scripts/python.exe scripts/path5_fit.py --check
+.venv-awm/Scripts/python.exe scripts/path5_fit.py
+.venv-awm/Scripts/python.exe scripts/path5_freeze.py
+.venv-awm/Scripts/python.exe scripts/path5_audit.py
+git add experiments/runs/2026-12-21_path-ambiguity/thresholds.json experiments/runs/2026-12-21_path-ambiguity/tables/calibration.csv experiments/runs/2026-12-21_path-ambiguity/audit.json experiments/runs/2026-12-21_path-ambiguity/freeze.json
+git diff --cached --check
+git commit -m "Fix thresholds and seal the independent replication before rendering held branches"
+.venv-awm/Scripts/python.exe scripts/path5_panel.py test
+.venv-awm/Scripts/python.exe scripts/path5_encode.py test
+.venv-awm/Scripts/python.exe scripts/path5_checks.py
+.venv-awm/Scripts/python.exe scripts/path5_score.py
+.venv-awm/Scripts/python.exe scripts/path5_detail.py
+# Archived results 1b plus 4. Needs the original held target vectors from state4.
+.venv-awm/Scripts/python.exe scripts/path5_previous.py
+.venv-awm/Scripts/python.exe scripts/path5_plot.py
+.venv-awm/Scripts/python.exe scripts/path5_register.py
+# Independent replay of graph scores, additional diagnostics and plots from archived distances.
+# Run this section alone in the final checkout. The tests use no GPU, VTL or external arrays.
+$env:PYTHONPATH='scripts;src'
+.venv-awm/Scripts/python.exe scripts/path5_checks.py
+.venv-awm/Scripts/python.exe scripts/path5_score.py --replay
+.venv-awm/Scripts/python.exe scripts/path5_detail.py --replay
+.venv-awm/Scripts/python.exe scripts/path5_plot.py
