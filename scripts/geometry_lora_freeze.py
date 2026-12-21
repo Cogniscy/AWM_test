@@ -33,7 +33,7 @@ def main():
             files.extend(base.CACHE/split/f for f in ["sources.json","targets.npz","targets.json"])
             files.extend(f for f in folder.iterdir() if f.is_file())
     files.extend(p for p in WORK.rglob("*") if p.is_file())
-    for name in ("selection",*[f"{key}_diagnostics" for key in NAMES]):
+    for name in [f"{key}_diagnostics" for key in NAMES]:
         (RUN/f"{name}.json").write_bytes((WORK/f"{name}.json").read_bytes())
         files.append(RUN/f"{name}.json")
     forecasts = {n:{k:[] for k in PATHS} for n in SIZES}
