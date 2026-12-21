@@ -1,0 +1,52 @@
+# Windows from AWM_test. Read the upstream run manifests first.
+# Original train WAVs and train/cal/test states.json:
+# experiments/runs/2026-11-21_h4-hubert-continuous-routes/commands.txt
+# Archived train vectors, crop export v2, model releases and calibration:
+# experiments/runs/2026-11-21_h4-contentvec-continuous-routes/commands.ps1
+# experiments/runs/2026-11-21_h4-wavjepa-continuous-routes/commands.ps1
+# experiments/runs/2026-11-29_h4-speech-jepa-layer-audit/commands.ps1
+# Rebuild with an empty state4 cache and output path in a separate checkout
+# containing the scripts before the run's forecast commit. Stop on any nonzero exit.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+$env:HF_HUB_DISABLE_PROGRESS_BARS='1'
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/state4_panel.py train source
+.venv-awm/Scripts/python.exe scripts/state4_encode.py train source
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/state4_fit.py
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+$env:HF_HUB_DISABLE_PROGRESS_BARS='1'
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/state4_freeze.py
+if($LASTEXITCODE){exit 1}
+git add experiments/runs/2026-12-21_state-dynamics/freeze.json
+git diff --cached --check
+if($LASTEXITCODE){exit 1}
+git commit -m "Seal forecasts, training provenance and inherited thresholds before held synthesis"
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/state4_panel.py target
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/state4_encode.py target
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/state4_audit.py
+.venv-awm/Scripts/python.exe scripts/state4_checks.py
+.venv-awm/Scripts/python.exe scripts/state4_score.py
+.venv-awm/Scripts/python.exe scripts/state4_diagnostics.py
+.venv-awm/Scripts/python.exe scripts/state4_plot.py
+# Archive-only reproducibility. No VTL, GPU or model inference needed.
+# In the final checkout using the study Python environment, run these instead.
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/state4_score.py --replay
+.venv-awm/Scripts/python.exe scripts/state4_diagnostics.py --replay
+.venv-awm/Scripts/python.exe scripts/state4_plot.py
+# proximity_train.csv additionally requires train vectors and --train-only.
