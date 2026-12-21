@@ -1,0 +1,28 @@
+# Windows. Reuse train/dev caches from ../2026-12-21_peft-transfer/commands.txt
+# through peft_extract.py and the two earlier panels' sources.json for overlap checks.
+# Run on a fresh output directory prior to the forecast commit.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/geometry_lora_panel.py sources
+if($LASTEXITCODE){exit 1}
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/geometry_lora_panel.py extract
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/geometry_lora_fit.py
+.venv-awm/Scripts/python.exe scripts/geometry_lora_freeze.py
+if($LASTEXITCODE){exit 1}
+git add -f experiments/runs/2026-12-21_geometry-lora/freeze.json experiments/runs/2026-12-21_geometry-lora/*_diagnostics.json experiments/runs/2026-12-21_geometry-lora/fresh*.npz
+git diff --cached --check
+if($LASTEXITCODE){exit 1}
+git commit -m "Seal experiment 3b LoRA forecasts before measuring JD2 targets"
+.venv-awm/Scripts/python.exe scripts/geometry_lora_panel.py outcomes
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/geometry_score.py lora
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/geometry_lora_plot.py
+.venv-awm/Scripts/python.exe scripts/geometry_audit.py lora
+# To reproduce from archived truth and forecasts run just geometry_score.py lora and geometry_lora_plot.py.

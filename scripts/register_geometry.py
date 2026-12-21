@@ -1,8 +1,14 @@
 """Store the fitted parameter fingerprints and verification diagnostics."""
 import subprocess
+import sys
 from geometry_panel import ROOT, WORK, RUN, base, sha256, save_json
 from peft_panel import WORK as OLD
 from research_common import utc_now, artifact_inventory
+
+
+LORA = sys.argv[1:]==["lora"]
+if LORA:
+    from geometry_lora_panel import WORK, RUN
 
 
 def rev(path):
@@ -15,14 +21,14 @@ def main():
     prior = base.read_json(ROOT/"experiments/runs/2026-12-21_rules-transfer/manifest.json")
     models = []
     diagnostics = {}
-    trainer = rev("scripts/geometry_fit.py")
+    trainer = rev("scripts/geometry_lora_fit.py" if LORA else "scripts/geometry_fit.py")
     for name in frozen["inputs"]:
         suffix = {split:base.read_json((WORK if split=="blind" else OLD)/split/f"{name}.json") for split in ("train","dev","blind")}
         diagnostics[name] = suffix
         digests = {s["checkpoint"] for s in suffix.values()}
         assert len(digests)==1
         models.append(next(m for m in prior["models"] if m["weights_sha256"] in digests))
-        for phase in ["adapt",9,23,45,90]:
+        for phase in (["adapt",90] if LORA else ["adapt",9,23,45,90]):
             file = WORK/f"{name}_{phase}.npz"
             models.append(dict(id=f"{name} {phase}",revision=trainer,weights_sha256=sha256(file),
                                path=file.relative_to(ROOT).as_posix()))
@@ -35,7 +41,7 @@ def main():
             forecast_commit=rev((RUN/"freeze.json").relative_to(ROOT))),
         environment=environment["environment"],gpu=environment["gpu"],models=models,
         data=[dict(id=k,sha256=v) for k,v in frozen["hashes"].items()],
-        randomness=dict(seeds=frozen["seeds"]+[392123,392124,392125,392126,392127],
+        randomness=dict(seeds=frozen["seeds"]+[392126,392127]+([492123,492124,492125] if LORA else [392123,392124,392125]),
             note="Head initialization offsets and minibatch seeds in geometry_fit.py and peft_fit.py. Replacement seed offset 50000."),
         commands=(RUN/"commands.txt").read_text(encoding="utf-8").splitlines(),
         artifacts=artifact_inventory(RUN),reproducibility=dict(level="frozen replacement predictions",

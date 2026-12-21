@@ -1,9 +1,18 @@
-"""Prespecified eight comparisons on the same initial physical configurations."""
+"""Paired bootstrap tests for the two prespecified geometry panels."""
+import sys
 import csv
 import numpy as np
 from geometry_panel import ROOT, RUN, sha256, base
 from rules_b_panel import PATHS, points
 from rules_b_score import group, scores
+
+
+LORA = __name__=="__main__" and sys.argv[1:]==["lora"]
+if LORA:
+    from geometry_lora_panel import RUN
+    CONTRASTS, PREFIX, COUNT, SIZES = [(2,0),(2,1),(2,3)],"L",4,[90]
+else:
+    CONTRASTS, PREFIX, COUNT, SIZES = [(3,1),(3,4),(3,0),(6,1)],"G",7,[9,23,45,90]
 
 
 def write(name,rows):
@@ -16,18 +25,18 @@ def write(name,rows):
 
 
 def intervals(data,c):
-    rng = np.random.default_rng(392124)
+    rng = np.random.default_rng(492124 if LORA else 392124)
     w = np.zeros((40000,len(c)))
     for i in range(3):
         ix = np.flatnonzero(c==i)
         w[:,ix] = rng.multinomial(len(ix),np.full(len(ix),1/len(ix)),size=len(w))/(3*len(ix))
     rows = []
-    for left,right in [(3,1),(3,4),(3,0),(6,1)]:
+    for left,right in CONTRASTS:
         for metric in ("joint","mae"):
             v = data[metric].mean((0,1))
             delta = (v[left]-v[right])*(1 if metric=="joint" else -1)
-            lo,hi = np.quantile(w@delta,[.05/16,1-.05/16])
-            rows.append(dict(contrast=f"G{left}-G{right}",metric=metric,gain=group(delta,c),
+            lo,hi = np.quantile(w@delta,[.05/(4*len(CONTRASTS)),1-.05/(4*len(CONTRASTS))])
+            rows.append(dict(contrast=f"{PREFIX}{left}-{PREFIX}{right}",metric=metric,gain=group(delta,c),
                              lower=lo,upper=hi,passed=bool(lo>0 and np.bincount(c).min()>=.8*96)))
     return rows
 
@@ -43,7 +52,7 @@ def main():
         valid[key] = np.isfinite(targets[key]).all((1,2))
     common = valid["held"] & valid["three"] & valid["four"]
     summary,individual,aggregate,coverage = [],[],[],[]
-    for phase in [9,23,45,90]:
+    for phase in SIZES:
         path = RUN/f"fresh{phase}.npz"
         assert sha256(path)==lock["hashes"][path.relative_to(ROOT).as_posix()]
         archive = dict(np.load(path))
@@ -67,8 +76,8 @@ def main():
             np.testing.assert_allclose(data["joint"],100*(span<=15).mean(-1))
             np.testing.assert_allclose(data["mae"],abs(endpoint-truth[...,None]).mean((-1,-2)))
             means = {k:group(v,c) for k,v in data.items()}
-            for m in range(7):
-                fields = dict(blocks=phase,route=name,mode=f"G{m}",n=len(c))
+            for m in range(COUNT):
+                fields = dict(blocks=phase,route=name,mode=f"{PREFIX}{m}",n=len(c))
                 aggregate.append(dict(**fields,**{k:v[:,:,m].mean() for k,v in means.items()}))
                 for i,model in enumerate(lock["inputs"]):
                     summary.append(dict(**fields,input=model,**{k:v[i,:,m].mean() for k,v in means.items()}))
@@ -85,15 +94,19 @@ def main():
     results = {(r["contrast"],r["metric"]):r["passed"] for r in primary}
     go = False
     for metric in ("joint","mae"):
+        if LORA:
+            print("Specific gain",metric,all(results[f"L{a}-L{b}",metric] for a,b in CONTRASTS))
+            continue
         values = {row["mode"]:row[metric] for row in aggregate if row["route"]=="held" and row["blocks"]==90}
         beats_base = (values["G6"]-values["G0"])*(1 if metric=="joint" else -1)>0
         go |= (results["G3-G1",metric] and results["G3-G4",metric]) or (results["G6-G1",metric] and beats_base)
-    print("Proceed to LoRA:",bool(go))
+    if not LORA:
+        print("Proceed to LoRA:",bool(go))
     diag = []
     for model in lock["inputs"]:
         fields = base.read_json(RUN/f"{model}_diagnostics.json")
-        for m in range(7):
-            diag.append(dict(model=model,mode=f"G{m}",**{k:v[m] for k,v in fields.items()}))
+        for m in range(COUNT):
+            diag.append(dict(model=model,mode=f"{PREFIX}{m}",**{k:v[m] for k,v in fields.items()}))
     write("geometry",diag)
 
 

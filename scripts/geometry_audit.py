@@ -1,9 +1,36 @@
 """Check all archived prefixes using CPU Torch, starting from cached SSL embeddings."""
+import sys
 import numpy as np
 import torch
 from geometry_panel import RUN, WORK, BLIND, base, save_json
 from transition_rules import step
 from geometry_fit import SIZES, NAMES, M, S, order
+
+
+LORA = sys.argv[1:]==["lora"]
+if LORA:
+    from geometry_lora_panel import WORK, RUN, BLIND
+    M,SIZES = 4,[90]
+
+
+def merged(key,a):
+    import torch.nn.functional as F
+    meta = base.read_json(BLIND/f"{key}.json")
+    with np.load(BLIND/f"{key}.npz") as pack:
+        u,h = [torch.tensor(pack[k],dtype=torch.float64) for k in ("u","h")]
+        result = []
+        for i in range(S):
+            modes = []
+            for j in range(3):
+                # Apply the two factors to one example batch at a time in double precision.
+                change = (u@torch.tensor(a["a0"][i,j]).double())@torch.tensor(a["a1"][i,j]).double()
+                y = h+change
+                for m in range(meta["suffix_norms"]):
+                    y = F.layer_norm(y,(y.shape[-1],),torch.tensor(pack[f"weight{m}"]).double(),
+                                     torch.tensor(pack[f"bias{m}"]).double(),float(pack[f"eps{m}"]))
+                modes.append(F.normalize(y.mean(1),dim=-1))
+            result.append(torch.stack(modes))
+        return torch.stack(result)
 
 
 def main():
@@ -24,8 +51,11 @@ def main():
                 raw = get(pack,"z")
             with np.load(WORK/f"{key}_adapt.npz") as a:
                 x = (raw-get(a,"mu"))@get(a,"w")
-                delta = torch.tanh(x@get(a,"a0"))@get(a,"a1")
-                z = torch.cat([x.expand(S,1,-1,-1),x+delta],1).flatten(0,1)
+                if LORA:
+                    features = (merged(key,a)-get(a,"mu"))@get(a,"w")
+                else:
+                    features = x+torch.tanh(x@get(a,"a0"))@get(a,"a1")
+                z = torch.cat([x.expand(S,1,-1,-1),features],1).flatten(0,1)
             with np.load(WORK/f"{key}_{n}.npz") as f:
                 p = [get(f,f"p{i}") for i in range(4)]
             c = torch.tensor(np.eye(3)[cats].repeat(2,axis=0)).expand(S*M,-1,-1)
