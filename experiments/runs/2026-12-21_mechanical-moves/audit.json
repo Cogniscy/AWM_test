@@ -1,0 +1,15 @@
+{
+  "contentvec": {
+    "max_l2": 1.1194820471124343e-06,
+    "vectors": 46080
+  },
+  "speech_jepa": {
+    "max_l2": 6.422430096435047e-07,
+    "vectors": 46080
+  },
+  "wavjepa": {
+    "max_l2": 3.035512179446685e-07,
+    "vectors": 46080
+  },
+  "distinct_control_settings": 4080
+}
