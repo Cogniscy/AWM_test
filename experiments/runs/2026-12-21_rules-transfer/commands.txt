@@ -1,0 +1,27 @@
+# Windows, fresh external cache, start at AWM_test. Existing local releases and JD2 API required.
+# Prepare train and qualification as in ../2026-12-21_transition-rules/commands.txt through encode_h4_atomic.py.
+# Use the reviewed runtimes from the 2026-11-22 WavLM and WavJEPA route runs.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/rules_b_encode.py mfcc,cpc,wavlm,mms,speech_jepa,wavjepa train qualification
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/rules_b_panel.py sources
+.venv-awm/Scripts/python.exe scripts/encode_h4_atomic.py sources blind --cache local-data/h4-atomic-intervention/rules-b
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/rules_b_encode.py mfcc,cpc,wavlm,mms,speech_jepa,wavjepa blind
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/rules_b_fit.py
+.venv-awm/Scripts/python.exe scripts/rules_b_check.py pilot
+# Full regeneration in a fresh checkout before forecast commit. Freeze is intentionally write-once.
+.venv-awm/Scripts/python.exe scripts/rules_b_freeze.py
+git add -f experiments/runs/2026-12-21_rules-transfer/freeze.json experiments/runs/2026-12-21_rules-transfer/forecasts.npz
+git commit -m "Freeze new forecasts before generating evaluation targets"
+.venv-awm/Scripts/python.exe scripts/rules_b_panel.py outcomes
+# Start here with the archived forecasts and truth for scoring only.
+.venv-awm/Scripts/python.exe scripts/rules_b_score.py
+.venv-awm/Scripts/python.exe scripts/rules_b_check.py audit
+.venv-awm/Scripts/python.exe scripts/rules_b_plot.py

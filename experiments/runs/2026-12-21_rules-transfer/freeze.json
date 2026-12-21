@@ -1,0 +1,434 @@
+{
+  "utc": "2026-12-21T11:32:16.210882+00:00",
+  "inputs": [
+    "acoustic",
+    "contentvec",
+    "hubert",
+    "mfcc",
+    "cpc",
+    "wavlm",
+    "mms",
+    "speech_jepa",
+    "wavjepa"
+  ],
+  "seeds": [
+    17,
+    42,
+    123,
+    2026,
+    31415
+  ],
+  "paths": {
+    "seen": [
+      [
+        -4,
+        6
+      ],
+      [
+        6,
+        -4
+      ]
+    ],
+    "held": [
+      [
+        -6,
+        9
+      ],
+      [
+        9,
+        -6
+      ]
+    ],
+    "outside": [
+      [
+        -10,
+        14
+      ],
+      [
+        14,
+        -10
+      ]
+    ],
+    "three": [
+      [
+        -3,
+        -3,
+        9
+      ],
+      [
+        -3,
+        9,
+        -3
+      ],
+      [
+        9,
+        -3,
+        -3
+      ]
+    ],
+    "four": [
+      [
+        -3,
+        -3,
+        4.5,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        -3,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        -3,
+        -3,
+        4.5
+      ],
+      [
+        4.5,
+        -3,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        4.5,
+        -3,
+        -3
+      ]
+    ]
+  },
+  "modes": "ABCDEFG",
+  "regularization": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "validation": {
+    "acoustic": {
+      "chosen": 10.0,
+      "joint": [
+        0.46111111111111114,
+        0.4638888888888889,
+        0.46597222222222223,
+        0.6048611111111111,
+        0.6166666666666667,
+        0.004166666666666667,
+        0.4618055555555556,
+        0.4638888888888889,
+        0.49444444444444446,
+        0.6,
+        0.4673611111111111
+      ],
+      "mae": [
+        12.540333301276274,
+        12.315567561378913,
+        12.350637779801357,
+        11.812381141966723,
+        11.665702768895455,
+        65.1375240095175,
+        12.534034092373751,
+        12.481457654035491,
+        12.119417378377209,
+        12.342311582527403,
+        17.909478462076397
+      ]
+    },
+    "contentvec": {
+      "chosen": 10.0,
+      "joint": [
+        0.49722222222222223,
+        0.44930555555555557,
+        0.46597222222222223,
+        0.58125,
+        0.5972222222222222,
+        0.013194444444444444,
+        0.49930555555555556,
+        0.5055555555555555,
+        0.5173611111111112,
+        0.54375,
+        0.4625
+      ],
+      "mae": [
+        12.692917376879223,
+        13.360915501785932,
+        13.027992530064203,
+        12.027465074379608,
+        12.156426077301886,
+        63.20187207202089,
+        12.68694837976932,
+        12.636544500022069,
+        12.348134735211184,
+        12.791039867977087,
+        18.956016195227768
+      ]
+    },
+    "hubert": {
+      "chosen": 10.0,
+      "joint": [
+        0.3819444444444444,
+        0.38472222222222224,
+        0.38263888888888886,
+        0.4486111111111111,
+        0.44375,
+        0.044444444444444446,
+        0.38125,
+        0.38472222222222224,
+        0.37777777777777777,
+        0.4027777777777778,
+        0.35208333333333336
+      ],
+      "mae": [
+        16.776478055167082,
+        16.692773834837517,
+        16.854273070503965,
+        16.506646707441,
+        16.47212843314857,
+        54.64439939264622,
+        16.778415310646942,
+        16.797088596303137,
+        17.10394329933167,
+        19.025840695016097,
+        25.220775406908555
+      ]
+    },
+    "mfcc": {
+      "chosen": 1.0,
+      "joint": [
+        0.6555555555555556,
+        0.6826388888888889,
+        0.6708333333333333,
+        0.7034722222222223,
+        0.7180555555555556,
+        0.027777777777777776,
+        0.6555555555555556,
+        0.6548611111111111,
+        0.675,
+        0.6611111111111111,
+        0.4798611111111111
+      ],
+      "mae": [
+        9.968792342025582,
+        9.997904219262724,
+        9.940599810193588,
+        9.695182463616257,
+        9.666225704363951,
+        53.90014811888247,
+        9.965140285547514,
+        9.933360499255095,
+        9.701611477304823,
+        11.270911865733972,
+        17.736923141963814
+      ]
+    },
+    "cpc": {
+      "chosen": 10.0,
+      "joint": [
+        0.43680555555555556,
+        0.45555555555555555,
+        0.45902777777777776,
+        0.5444444444444444,
+        0.5784722222222223,
+        0.011111111111111112,
+        0.43680555555555556,
+        0.44930555555555557,
+        0.4666666666666667,
+        0.5013888888888889,
+        0.4583333333333333
+      ],
+      "mae": [
+        12.995034940327322,
+        13.002816971859565,
+        12.974082078223919,
+        12.216665317165832,
+        11.82406762457999,
+        65.77369147622971,
+        12.988905495776754,
+        12.939134744364278,
+        12.62880640112517,
+        12.930878011913121,
+        18.908318236134143
+      ]
+    },
+    "wavlm": {
+      "chosen": 100.0,
+      "joint": [
+        0.4263888888888889,
+        0.40902777777777777,
+        0.41388888888888886,
+        0.5340277777777778,
+        0.5423611111111111,
+        0.014583333333333334,
+        0.42916666666666664,
+        0.43125,
+        0.4395833333333333,
+        0.46805555555555556,
+        0.48541666666666666
+      ],
+      "mae": [
+        15.067318605204113,
+        14.425966622869032,
+        14.214580256390132,
+        13.5937468239898,
+        13.254899023264178,
+        65.25876671861504,
+        15.06145077133733,
+        15.014121360889607,
+        14.662627047595834,
+        14.173261157281104,
+        18.33456462339275
+      ]
+    },
+    "mms": {
+      "chosen": 10.0,
+      "joint": [
+        0.36875,
+        0.39305555555555555,
+        0.38958333333333334,
+        0.5354166666666667,
+        0.5604166666666667,
+        0.007638888888888889,
+        0.36875,
+        0.36527777777777776,
+        0.3951388888888889,
+        0.4986111111111111,
+        0.47152777777777777
+      ],
+      "mae": [
+        13.700764864327413,
+        13.526047307078988,
+        13.364580442605776,
+        12.10675842773284,
+        11.680576694803214,
+        65.30014625231095,
+        13.695516787219265,
+        13.65114970494018,
+        13.261970929192264,
+        13.068624159008623,
+        19.001564784460925
+      ]
+    },
+    "speech_jepa": {
+      "chosen": 10.0,
+      "joint": [
+        0.45069444444444445,
+        0.45,
+        0.44583333333333336,
+        0.5486111111111112,
+        0.5625,
+        0.015277777777777777,
+        0.45069444444444445,
+        0.45208333333333334,
+        0.48194444444444445,
+        0.6048611111111111,
+        0.46805555555555556
+      ],
+      "mae": [
+        13.652378332910319,
+        13.487675253201061,
+        13.44080100118213,
+        12.985926043678642,
+        12.699528473520338,
+        62.34387811362495,
+        13.646886140567672,
+        13.594743820771514,
+        13.218383771314889,
+        13.264943165093623,
+        19.467130847162686
+      ]
+    },
+    "wavjepa": {
+      "chosen": 10.0,
+      "joint": [
+        0.4673611111111111,
+        0.46875,
+        0.4638888888888889,
+        0.5083333333333333,
+        0.5368055555555555,
+        0.025,
+        0.46805555555555556,
+        0.4666666666666667,
+        0.4895833333333333,
+        0.5243055555555556,
+        0.4305555555555556
+      ],
+      "mae": [
+        15.081288960456737,
+        14.969233481597849,
+        15.041427042594883,
+        14.88690777524298,
+        14.588087339423,
+        57.070237927269446,
+        15.07780532512996,
+        15.048499041429164,
+        14.91086893745722,
+        15.725122138550503,
+        21.25267941978078
+      ]
+    }
+  },
+  "hashes": {
+    "configs/h4_atomic_intervention_v1.json": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013",
+    "experiments/runs/2026-12-21_rules-transfer/forecasts.npz": "10c144e7ecfa4b880e494b4ec6f758bddbaf95d2028c90beae1c5069f2ef7d36",
+    "local-data/h4-atomic-intervention/qualification/sources.json": "0394817692f061401c86522d953ab96ba84e4b7b5a675a8280a8b1569bd291c0",
+    "local-data/h4-atomic-intervention/qualification/sources.npz": "170d6925093ae6cad73fed8e4d3087e341e156f741e4ced8d767858b5ec2232a",
+    "local-data/h4-atomic-intervention/qualification/sources_ssl.json": "e693f083a24c3d003817b691695cdc10082e5aa6e31a778ddf350ce62d1eca30",
+    "local-data/h4-atomic-intervention/qualification/sources_ssl.npz": "1088c7b78a114e2255903f167b1b91db1b912d8ee5b1c8025e75aa822d8a6aba",
+    "local-data/h4-atomic-intervention/qualification/targets.npz": "570b7203cb1d8800bb1e1c17ca6339bb1a99094b070e0d9b9834279eabf70c73",
+    "local-data/h4-atomic-intervention/rules-b/acoustic_params.npz": "27bae44082088143824b38239daf1c90f3bdb07d2d47c56934298328ae48d625",
+    "local-data/h4-atomic-intervention/rules-b/blind/cpc.npy": "6a4faff1422bc36304dcaab423f4454d13e470d1bb41f711d1279bdd523ceaf4",
+    "local-data/h4-atomic-intervention/rules-b/blind/mfcc.npy": "d9a02d1dca23eba3e65c92ad10aa558e95048fe60f75bf9067bdd478b89f7aea",
+    "local-data/h4-atomic-intervention/rules-b/blind/mms.npy": "12db3fd06c9a307166c76bfa717e20a4e33b86d0cb0e3254794b0383ffbf35d0",
+    "local-data/h4-atomic-intervention/rules-b/blind/sources.json": "0359cd5a6eb3f432561a41b9b1e11b344a29a4996d59c8270f350ca43fc27b6b",
+    "local-data/h4-atomic-intervention/rules-b/blind/sources.npz": "7add73d72e104700b259ff04ba02b4d8077bbb3ff1a0d98a6e1aec7a1db77e2d",
+    "local-data/h4-atomic-intervention/rules-b/blind/sources_ssl.json": "d462e020a8dc28dacfbafc6285d4e0b9beffd1eff0159aec20515a66d9c8be4d",
+    "local-data/h4-atomic-intervention/rules-b/blind/sources_ssl.npz": "d71bf433a3fe7705691dc8c10faf0afb37248a8786284310a14ce37198220211",
+    "local-data/h4-atomic-intervention/rules-b/blind/speech_jepa.npy": "abab6d953add2e0ca1990af2d669b879a53234c0ce5393885a7d11ad56ef4f02",
+    "local-data/h4-atomic-intervention/rules-b/blind/wavjepa.npy": "a570dfa97f00958840f3f598c16022efdbd9fb4239899747021facc630efc333",
+    "local-data/h4-atomic-intervention/rules-b/blind/wavlm.npy": "34061c3baa66eb70df8a25f608675e38cd669b43f45b925bf3ff5f05ada0439b",
+    "local-data/h4-atomic-intervention/rules-b/contentvec_params.npz": "a9339efb949bc53167216ad1b5d15584d13c87463014017c08d246dacad59509",
+    "local-data/h4-atomic-intervention/rules-b/cpc_params.npz": "2a4b508ff2c3e619c813f62858764c77d4774825c6a5364f5ba4c0b541522efc",
+    "local-data/h4-atomic-intervention/rules-b/fit.json": "116c81985f496e282f718949d3ab130778b80f31adc7c8e199594f1ac570d9c8",
+    "local-data/h4-atomic-intervention/rules-b/hubert_params.npz": "5b15fb37030e9b0adb2b9a4e4d12bd023e5ff4e3eac9ec89e73234a8ff5739d8",
+    "local-data/h4-atomic-intervention/rules-b/mfcc_params.npz": "eb3a3aeb53e0c6ab9ae2a049da36929d7163c9a8c995d31770c9f67ce121995d",
+    "local-data/h4-atomic-intervention/rules-b/mms_params.npz": "31c99a2cd595c9c3311fa5d3081678f169f756b6da1a38df5a7b9185a2d02ab0",
+    "local-data/h4-atomic-intervention/rules-b/qualification/cpc.npy": "48b1a51885f27fbf89b7dd635db578058318bec52b84945c6b6edca7e62e2786",
+    "local-data/h4-atomic-intervention/rules-b/qualification/mfcc.npy": "a63d9fe02dac085bc0b020340b1e951a0d5293c86531d718d48e7054c56b55bd",
+    "local-data/h4-atomic-intervention/rules-b/qualification/mms.npy": "daa82482ee37a5792c7848ccf32bbcdb5f8bffd616e4aa1a7f59793ce90a4229",
+    "local-data/h4-atomic-intervention/rules-b/qualification/speech_jepa.npy": "c5bc8ae634eb0e477b4d0505b99e1671cdc45d27a5aa4608dcec97c5d0c02c19",
+    "local-data/h4-atomic-intervention/rules-b/qualification/wavjepa.npy": "a205591efcf096981335e934346bfa898ea0bbeb2b8db57731ab0b3a66ba9b16",
+    "local-data/h4-atomic-intervention/rules-b/qualification/wavlm.npy": "f335c8e0af8b03492a002535ebece8304ccca7209da16f0ee82c05b099a36302",
+    "local-data/h4-atomic-intervention/rules-b/speech_jepa_params.npz": "e55cdb24de67ab7acd74f9dea8bb31928ce7739e96f21ff89a690af95ca6f3aa",
+    "local-data/h4-atomic-intervention/rules-b/train/cpc.npy": "509bd0010a30952de8f52ff1152b07c6ee0c1b12e8a4b06cca0cf812c8bf872e",
+    "local-data/h4-atomic-intervention/rules-b/train/mfcc.npy": "ec23b72081f095acbddb876e4e2366c099091757b40f7c5808fdccad5f210f0d",
+    "local-data/h4-atomic-intervention/rules-b/train/mms.npy": "82ceb10fc62e36860477b4c3a51d1a8d57958d1b15c9c7231ecfb3f6e6beb62a",
+    "local-data/h4-atomic-intervention/rules-b/train/speech_jepa.npy": "183b316eac8fb058f56dceba0c5ae547dd252fbbe885e3e86ec0c38b61537e73",
+    "local-data/h4-atomic-intervention/rules-b/train/wavjepa.npy": "cb9adc36cbd55b44e3bb0a5c69bcc0739feedaa6ffb0e2d87274a8be17cf04d3",
+    "local-data/h4-atomic-intervention/rules-b/train/wavlm.npy": "af6e9f587ba16cd0008ae536511b9245acccb362f7b1b88908db152537492273",
+    "local-data/h4-atomic-intervention/rules-b/wavjepa_params.npz": "6cfde5c86847db9d642a21f196519b6f67d17a81d6d73a838b06958a04cb8dd2",
+    "local-data/h4-atomic-intervention/rules-b/wavlm_params.npz": "63d4bfb0f7ddb68e69966f705d2174d7e660ed9e8e3db99255541d183e64ecd8",
+    "local-data/h4-atomic-intervention/train/sources.json": "b604ef5c19ac7e10759a7e9ab2b4b27b8659b7fd9196502bfb56dc12e1db5ff1",
+    "local-data/h4-atomic-intervention/train/targets.json": "19078e00b411a773673636e954c066091d987cc3144a24beac3cc3d54219ae99",
+    "local-data/h4-atomic-intervention/train/targets.npz": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1",
+    "local-data/h4-atomic-intervention/train/targets_ssl.json": "ae397060f29fbf81b8307856c192b02755f1454a9771276cf2e4fee8d65998c1",
+    "local-data/h4-atomic-intervention/train/targets_ssl.npz": "e61432d4c18e3ea1c908608b11460d3fc610048ea2224c2baf4dca65006a0376",
+    "local-models/vtl/API/JD2.speaker": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+    "local-models/vtl/API/VocalTractLabApi.dll": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+    "scripts/rules_b_check.py": "c95933c993fb03f07840be1cdb2c3e83bc93e9aeb8bb98f2dd9727cbca17f659",
+    "scripts/rules_b_encode.py": "7853b22810aafd3b86a51e62379151e8ac7a42b4e7f1d8289b47922adc19b9be",
+    "scripts/rules_b_fit.py": "349a2f9bc42cafc2b451f7d581becbc134f790caaf5ae6baf79967be32889cd8",
+    "scripts/rules_b_freeze.py": "0f6a2b8f4b401c6ad2e32c5b0866670cfef19f99c6454f2772dd43f38fdba217",
+    "scripts/rules_b_panel.py": "8ac1c7d5fe4e275b7d9df5ab01c74f493ebc8956b9defb1804429f79f5ce462c",
+    "scripts/rules_b_plot.py": "eea49b0a1023e939f217d95ef17b9a9b6df03de120afbfba3458f3527a20c50f",
+    "scripts/rules_b_score.py": "5ae3c96e88097aaad6af102fa4e6e3a61633fb16866a52ad7a91c5e036409285"
+  }
+}
