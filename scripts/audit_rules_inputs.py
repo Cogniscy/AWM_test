@@ -23,7 +23,7 @@ def joint_by_block(lock):
     target = (grid[-6, 9] - grid[0, 0])[ok]
     with np.load(SOURCE / "forecasts.npz") as archive:
         cats = archive["category"][ok]
-        ends = archive["held"][:, :, :, ok, :, :, -1]
+        ends = archive["held"][..., -1][:, :, :, ok]
     assert np.bincount(cats).tolist() == [96, 95, 96]
     assert ends.shape == (9, 5, 7, 287, 2, 2) and np.isfinite(ends).all()
     # Joint hit iff the physical target and both final forecasts span at most 15 Hz.
