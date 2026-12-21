@@ -1,0 +1,30 @@
+# Windows. Reuse train/dev caches from ../2026-12-21_peft-transfer/commands.txt
+# through peft_extract.py, with the same encoder files, export and JD2 sources.
+# Run on a fresh output directory prior to the forecast commit.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/geometry_panel.py sources
+if($LASTEXITCODE){exit 1}
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/geometry_panel.py extract
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/geometry_fit.py tune
+.venv-awm/Scripts/python.exe scripts/geometry_fit.py train
+.venv-awm/Scripts/python.exe scripts/geometry_control.py
+.venv-awm/Scripts/python.exe scripts/geometry_freeze.py
+if($LASTEXITCODE){exit 1}
+git add -f experiments/runs/2026-12-21_geometry/freeze.json experiments/runs/2026-12-21_geometry/selection.json experiments/runs/2026-12-21_geometry/*_diagnostics.json experiments/runs/2026-12-21_geometry/fresh*.npz
+git diff --cached --check
+if($LASTEXITCODE){exit 1}
+git commit -m "Seal experiment 3a forecasts at four sample sizes before measuring JD2 targets"
+.venv-awm/Scripts/python.exe scripts/geometry_panel.py outcomes
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/geometry_score.py
+if($LASTEXITCODE){exit 1}
+.venv-awm/Scripts/python.exe scripts/geometry_plot.py
+.venv-awm/Scripts/python.exe scripts/geometry_audit.py
+# To reproduce from archived truth and forecasts run just geometry_score.py and geometry_plot.py.
