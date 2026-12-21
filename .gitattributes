@@ -36,3 +36,4 @@ scripts/path5_*.py text eol=lf
 scripts/jd2_mfcc_voicing.py text eol=lf
 scripts/build_articulatory_routes.py text eol=lf
 scripts/research_common.py text eol=lf
+scripts/move6_*.py text eol=lf

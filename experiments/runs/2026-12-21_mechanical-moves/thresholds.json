@@ -1,0 +1,14 @@
+{
+  "contentvec": {
+    "tau": 0.061408853081285714,
+    "eligible": true
+  },
+  "speech_jepa": {
+    "tau": 0.0553589540081296,
+    "eligible": true
+  },
+  "wavjepa": {
+    "tau": 0.1494689028372938,
+    "eligible": false
+  }
+}
