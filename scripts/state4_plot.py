@@ -21,7 +21,8 @@ ROUTES = {"iu":"i → u","vz":"v → z","tn":"t → n"}
 def export(fig,name):
     (RUN/"figures").mkdir(exist_ok=True)
     for ext in ("svg","pdf"):
-        fig.savefig(RUN/"figures"/f"{name}.{ext}",bbox_inches="tight")
+        fig.savefig(RUN/"figures"/f"{name}.{ext}",bbox_inches="tight",
+                    metadata={"Date":None} if ext=="svg" else {"CreationDate":None})
     plt.close(fig)
 
 
@@ -77,5 +78,49 @@ def figure():
         export(fig,filename)
 
 
+def identity():
+    """Summarize exploratory, non-independent substitutions separately."""
+    with (RUN/"tables/identity.csv").open(encoding="utf-8") as file:
+        by_mode = {(r["encoder"],r["route"],r["mode"]):r for r in csv.DictReader(file)}
+    with (RUN/"tables/templates.csv").open(encoding="utf-8") as file:
+        fixed = {(r["encoder"],r["route"],r["prior_percent"]):r for r in csv.DictReader(file)}
+    fig,ax = plt.subplots(figsize=(11.5,5.25))
+    fig.subplots_adjust(left=.04,right=.96,top=.75,bottom=.22)
+    ink,sub,teal,orange = "#14384c","#526775","#05756e","#a44a24"
+    fig.text(.04,.91,"Насколько важна исходная поза для прогноза?",fontsize=17,weight="bold",color=ink)
+    fig.text(.04,.845,"JD2   /   Обучение на частичных движениях. В каждой строке один слой и одно направление.",color=sub,fontsize=11)
+    labels = ["Свой звук","Чужой звук","Свой звук","Чужой звук","50%","50% и 90%","90%"]
+    centers = [2.4,3.8,5.6,7.0,8.75,10,11.25]
+    for a,b,group in [(0,1,"Общий + правило"),(2,3,"Раздельные + правило"),(4,6,"Один вектор без звука")]:
+        ax.text((centers[a]+centers[b])/2,-1.62,group,ha="center",weight="bold",color=ink,fontsize=11)
+    for c,label in zip(centers,labels):
+        ax.text(c,-.86,label,ha="center",color=sub)
+    for i,(enc,f) in enumerate(CELLS):
+        names = {"contentvec":NAMES[0],"speech_jepa":NAMES[1],"wavjepa":NAMES[2]}
+        if i in (0,3,6):
+            ax.text(-.92,i,names[enc],va="center",weight="bold",color=ink)
+        ax.text(1.11,i,ROUTES[f],ha="center",va="center",color=ink)
+        values = []
+        for m in ("VR","JR"):
+            r = by_mode[enc,f,m]
+            values.extend([(int(r["hits"]),48),(int(r["other_hits"]),int(r["other_total"]))])
+        values.extend((int(fixed[enc,f,k]["hits"]),48) for k in ("50","both","90"))
+        for j,(c,(a,b)) in enumerate(zip(centers,values)):
+            w = 1.36 if j<4 else 1.21
+            tint = teal if j<4 else orange
+            ax.add_patch(plt.Rectangle((c-w/2,i-.46),w,.92,facecolor=tint,alpha=.045+.83*a/b))
+            ax.text(c,i,f"{a} / {b}",ha="center",va="center",color="white" if a/b>=.73 else ink,
+                    fontsize=9.7,weight="bold" if a==b else "normal")
+    for i in [2.5,5.5]:
+        ax.axhline(i,color="#aab9bd",lw=1)
+    ax.set(xlim=(-.95,11.93),ylim=(6.55,-1.89))
+    ax.axis("off")
+    fig.text(.04,.13,"Для каждой из 48 целей взяты прогнозы по 47 чужим позам. Эти 2 256 подмен зависимы.",color=ink)
+    fig.text(.04,.078,"Справа усреднены обучающие цели обоих порядков при указанной доле первого движения.",color=ink)
+    fig.text(.04,.026,"Дополнительный анализ после проверки основного критерия. Чем темнее ячейка, тем выше доля успехов.",color=sub)
+    export(fig,"identity")
+
+
 if __name__=="__main__":
     figure()
+    identity()

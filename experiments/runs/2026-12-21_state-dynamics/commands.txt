@@ -42,11 +42,14 @@ $env:PYTHONPATH='src;scripts'
 .venv-awm/Scripts/python.exe scripts/state4_checks.py
 .venv-awm/Scripts/python.exe scripts/state4_score.py
 .venv-awm/Scripts/python.exe scripts/state4_diagnostics.py
+.venv-awm/Scripts/python.exe scripts/state4_identity.py
 .venv-awm/Scripts/python.exe scripts/state4_plot.py
+.venv-awm/Scripts/python.exe scripts/register_state4.py
 # Archive-only reproducibility. No VTL, GPU or model inference needed.
 # In the final checkout using the study Python environment, run these instead.
 $env:PYTHONPATH='src;scripts'
 .venv-awm/Scripts/python.exe scripts/state4_score.py --replay
 .venv-awm/Scripts/python.exe scripts/state4_diagnostics.py --replay
+.venv-awm/Scripts/python.exe scripts/state4_identity.py --replay
 .venv-awm/Scripts/python.exe scripts/state4_plot.py
 # proximity_train.csv additionally requires train vectors and --train-only.
