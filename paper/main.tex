@@ -1,68 +1,44 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 \usepackage{fontspec}
 \IfFileExists{C:/Windows/Fonts/times.ttf}{%
   \setmainfont{times.ttf}[Path=C:/Windows/Fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]%
-  \setmonofont{cour.ttf}[Path=C:/Windows/Fonts/,BoldFont=courbd.ttf,ItalicFont=couri.ttf,BoldItalicFont=courbi.ttf]%
-}{\setmainfont{DejaVu Serif}\setmonofont{DejaVu Sans Mono}}
+}{\setmainfont{DejaVu Serif}}
+\IfFileExists{C:/Windows/Fonts/arial.ttf}{\setsansfont{arial.ttf}[Path=C:/Windows/Fonts/,BoldFont=arialbd.ttf]}{\setsansfont{DejaVu Sans}}
 \usepackage{polyglossia}
 \setdefaultlanguage{russian}
 \setotherlanguage{english}
-\usepackage[margin=24mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,longtable}
-\usepackage{lscape}
-\renewcommand{\topfraction}{0.95}
-\renewcommand{\bottomfraction}{0.9}
-\renewcommand{\textfraction}{0.05}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
 \usepackage[unicode,hidelinks]{hyperref}
-\setlength{\emergencystretch}{3em}
-\title{Дискретные фонетические преобразования в пространстве замороженных акустических эмбеддингов}
-\author{Рабочая рукопись проекта AWM}
-\date{29 ноября 2026 года}
+\hypersetup{pdftitle={Перенос артикуляционных действий в акустических представлениях},pdfauthor={Проект AWM}}
+\definecolor{accent}{HTML}{135B60}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.07}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.10}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\parindent}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering
+  \includegraphics[width=\linewidth]{figures/#1.pdf}
+  \small\caption{#2}\label{#3}\end{figure}}
+\newcommand{\F}{F_{2}}
 \begin{document}
-\maketitle
+\begin{center}
+{\small\color{accent}\sffamily ПРОЕКТ AWM\quad / \quad РАБОЧАЯ РЕДАКЦИЯ\quad / \quad ДЕКАБРЬ 2026}\par\vspace{1.1em}
+{\LARGE\bfseries Перенос артикуляционных действий\\[3pt] в акустических представлениях\par}
+\vspace{.55em}
+{\large От прогноза отдельного изменения к композиции действий}
+\end{center}
 \begin{abstract}
-Проверяется, доступны ли фонетические преобразования общему предиктору малой ёмкости над замороженными акустическими представлениями. Исследование объединяет сегменты корпуса CORPRES и контролируемые вмешательства в артикуляционном синтезаторе. На 99 новых конфигурациях речевого тракта исходный эмбеддинг HuBERT-Soft помог предсказать индивидуальное изменение спектрального центроида при одном заданном смещении тела языка. Доля попаданий в допуск выросла на 35,86 процентного пункта относительно подмены эмбеддинга внутри гласной. На отдельной панели из 99 конфигураций выигрыш над прогнозом по исходному спектру составил 14,65 пункта с 95-процентным интервалом от 6,06 до 23,23. На 144 новых конфигурациях измеритель правильно восстановил сдвиг второго резонанса тракта в пределах $\pm15$ Гц на 274 из 288 пар как для одиночного действия, так и для состава. Среди 18 предикторов с командами лучшая доля попаданий по отдельным маршрутам составила 16,0--24,3\% при заранее заданном минимуме 75\%. Одновременные верхние границы не превысили 40,4\%. Гипотеза ограниченной акустической модели мира отвергнута для проверенных систем HuBERT-Soft с пошаговым предиктором в этом интервенционном тесте JD2.
-Отдельная проверка непрерывных маршрутов JD2 с двумя порядками действий дала для всех девяти условных предикторов 0/48 точных двухшаговых прогнозов на каждой из двух квалифицированных семей. Одновременная верхняя граница 17,70\%. У [i]$\to$[u] предиктор правильно различал реакцию на одну команду в разных настоящих состояниях на 47/48 основах. Это свидетельствует о частичной доступности информации для прогноза, при этом проверенное семейство нарушает необходимое условие композиции. Полноконтекстные векторы могут зависеть от предыстории даже при одинаковом конечном звуке.
-
-ContentVec L0 прошёл независимую квалификацию считывания F2. На отдельной закрытой панели истинные концы дали 98,96\% попаданий в пределах $\pm15$ Гц, условный предиктор 12--23\%, медианный прогноз для гласной 68--70\%. В отдельной проверке непрерывных маршрутов по 13 представлениям все 28 пригодных сочетаний энкодера и маршрута дали 0/48 точных композиций. Среди них Speech-JEPA L3, который прошёл квалификацию на трёх маршрутах. Для L12 Speech-JEPA проверка композиции осталась неопределённой. Перцептивная трактовка допуска $\pm15$ Гц вынесена в отдельный пилот на CORPRES.
-
-Обучение внешних операторов на естественной речи CORPRES повысило точность фонемной категории при использовании команд у HuBERT-Soft, ContentVec, WavJEPA, WavLM и MMS-300M. Подмена исходного экземпляра той же фонемы и диктора меняет двухшаговую точность менее чем на 0,47 процентного пункта. После переноса весов на JD2 с одинаковым одношаговым дообучением все пригодные проверки дали 0/48 точных композиций. У WavLM L0 подготовка на CORPRES уменьшила среднюю ошибку во всех 27 парных сравнениях, а у MMS L0 в 25 из 27. Сопоставление реакций у обоих энкодеров сохраняет максимальную точность после подмены исходной основы.
+Можно ли по звуку гласного предсказать, как изменится резонанс речевого тракта, если опустить язык и выдвинуть губы? В синтезаторе VocalTractLab мы обучили предикторы на отдельных движениях и проверили оба порядка их выполнения на новых конфигурациях тракта. При величинах смещения, отсутствовавших в обучении, акустические признаки дали 83,2 и 85,7\% попаданий в допуск для отдельных движений и 60,5\% для их совместного результата. У замороженных ContentVec и HuBERT-Soft точность композиции составила 59,3 и 54,8\%. Измерение реакции тракта на малые пробные движения повысило точность акустического прогноза до 77,6\%. Парный выигрыш составил 17,1 процентного пункта при одновременном 95\%-м интервале от 8,1 до 25,7. Пробы дают дополнительные сведения о конкретном речевом тракте. Для проверки пользы общих правил перехода мы предлагаем отдельный эксперимент, в котором правила используются только при обучении.
 \end{abstract}
-\input{sections/introduction}
-\input{sections/data}
-\input{sections/method}
-\input{sections/status}
-\input{sections/research_protocol}
-\input{sections/stage_reports}
-\input{sections/extraction_validation}
-\input{sections/full_extraction}
-\input{sections/followup_pilots}
-\input{sections/additional_diagnostics}
-\input{sections/controlled_vtl_results}
-\input{sections/vtl_factorization}
-\input{sections/full_training}
-\input{sections/formal_b1_results}
-\input{sections/corpres_b1_followup}
-\input{sections/source_spectrum}
-\input{sections/hubert_hidden}
-\input{sections/h4_falsification}
-\input{sections/hubert_articulatory_routes}
-\input{sections/contentvec_articulatory_routes}
-\input{sections/speech_jepa_articulatory_routes}
-\input{sections/wavjepa_articulatory_routes}
-\input{sections/route_observability_audit}
-\input{sections/corpres_route_transfer}
-\input{sections/wavlm_articulatory_routes}
-\input{sections/mms_articulatory_routes}
-\input{sections/alternate_articulatory_synthesis}
-\input{sections/jd2_mfcc_voicing}
-\input{sections/jd2_ssl_voicing}
-\input{sections/new_ssl_articulatory_routes}
-\input{sections/h4_test_measurability}
-\input{sections/h4_atomic_intervention}
+\input{article/transfer}
+\input{article/physical}
+\input{article/mechanism}
 \bibliographystyle{plain}
-\bibliography{references}
-\clearpage
-\appendix
-\input{sections/formal_transition_appendix}
+{\renewcommand{\baselinestretch}{1.0}\footnotesize\bibliography{references}}
 \end{document}
