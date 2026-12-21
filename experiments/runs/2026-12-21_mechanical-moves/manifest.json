@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-21_mechanical-moves",
+  "status": "completed",
+  "kind": "training",
+  "created_utc": "2026-12-21T17:29:34.972285+00:00",
+  "code": {
+    "repository": "https://github.com/Cogniscy/AWM_test",
+    "commit": "dd9a7875811f61274e6e240b45608a4eb554549d",
+    "dirty": false,
+    "source_files": {},
+    "training_commit": "a35744d4e0917601161e2c9a287d665aa7ff766b",
+    "freeze_commit": "6b858207993b8b98da60eb4c4a8ad7bc4990f06d"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "einops": "0.8.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.3.0",
+      "matplotlib": "3.10.7",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typer": "0.29.2",
+      "typer-slim": "0.24.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-21T17:21:04.450513+00:00"
+  },
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "models": [
+    {
+      "id": "contentvec",
+      "revision": "innnky/contentvec@0e23fcd",
+      "path": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "weights_sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    },
+    {
+      "id": "contentvec mechanical operators",
+      "revision": "a35744d4e0917601161e2c9a287d665aa7ff766b",
+      "path": "local-data/jd2-mechanical-signed/weights-contentvec.npz",
+      "weights_sha256": "aa220ef6da49325ec51067e5bf81dbaafb534d68f6f0a085c0a22148c369c87a"
+    },
+    {
+      "id": "speech_jepa",
+      "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+      "path": "local-models/speech-jepa-base/model.safetensors",
+      "weights_sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "speech_jepa mechanical operators",
+      "revision": "a35744d4e0917601161e2c9a287d665aa7ff766b",
+      "path": "local-data/jd2-mechanical-signed/weights-speech_jepa.npz",
+      "weights_sha256": "53bea8784cf86481de2de0e556616b9c613cff33b3f6e479b133097da826e56e"
+    },
+    {
+      "id": "wavjepa",
+      "revision": "6be4a5093f6c9adbbd55e00b6e5b8f067aa03345",
+      "path": "local-models/wavjepa-base/model.safetensors",
+      "weights_sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    },
+    {
+      "id": "wavjepa mechanical operators",
+      "revision": "a35744d4e0917601161e2c9a287d665aa7ff766b",
+      "path": "local-data/jd2-mechanical-signed/weights-wavjepa.npz",
+      "weights_sha256": "49594e761982e00209cf2d8a19887a686e1f0a82b0fce48151398cc0afcb148a"
+    }
+  ],
+  "data": [
+    {
+      "id": "configs/h4_contentvec_routes_v1.json",
+      "sha256": "c9890a299ee9357306c0b15223d8b92adc1cb56cf338a89e04e4f2fd4181f69e"
+    },
+    {
+      "id": "configs/h4_speech_jepa_routes_v1.json",
+      "sha256": "24e82d65be389f550612e9c86a2eaa01026e7eff1174750b7c15258d6dce61f0"
+    },
+    {
+      "id": "configs/h4_wavjepa_routes_v1.json",
+      "sha256": "97def612e6f978a108ea4f9fe9a1aa269b4540d4678b00f054057c0baa2373ca"
+    },
+    {
+      "id": "configs/jd2_mfcc_voicing_v1.json",
+      "sha256": "e39832ee4f6ba2285de1fc9b0ff12be85cba3a9d5f7976eca7fd12f919ef7723"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_mechanical-moves/tables/calibration.csv",
+      "sha256": "0c3ff6810430af6e96da812bff645cef74de1469d36b0b92789ed5e4ff2ae465"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_mechanical-moves/thresholds.json",
+      "sha256": "4b41f33feacb8d5c0a6bd20c091954e65b10a9e4ab405dd5b40f509da4e6b0cf"
+    },
+    {
+      "id": "local-data/h4-contentvec-route-export-v2/crop.pt",
+      "sha256": "3b7816838e59625be6cdd889b89c42592c04e2c7ae1f5ce9d190233adaafbe24"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-contentvec.json",
+      "sha256": "8773724aec39e7049c946ba3279288041f70311967a88acf2211c2114b17087f"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-contentvec.npy",
+      "sha256": "e15392de6a0872c43dace12ccd90537600d5c30bc03aa1dbe2141e8a3e46c0d1"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-speech_jepa.json",
+      "sha256": "3e44ea50eea9a048d811ee4735261893af2698db4c22f92179514d265d8b81cf"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-speech_jepa.npy",
+      "sha256": "8b9b03e32f0bfd08a22b93915c5b65c093cebfd969e85bd11bb34dfe3852c10f"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-wavjepa.json",
+      "sha256": "eba74eb533ce58d114cd921b5307fa0af598259d956d3dce3b821c6d5ae2d092"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal-wavjepa.npy",
+      "sha256": "15200546f7a160a00756bc0f20500019b0e411d3c6dc9c9d4eeb199d6508ea9d"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal.json",
+      "sha256": "f4a8bb98716046c79287c060c15b853212fb3587586458c754185ff83314c369"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/cal.npy",
+      "sha256": "dad1c5da6c386f71e89df74d15fa749e4b45302f27ca44fd8bee8e244c203910"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-contentvec.json",
+      "sha256": "7e12a7b1990e04c26a9f711a353b4e8c25d521cdaf5212e031dab495fad324b4"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-contentvec.npy",
+      "sha256": "c2256afe1e7e26bba834613953222d2c377a4e355ed5b6a4b1e12edeeca66e90"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-speech_jepa.json",
+      "sha256": "a901375bcbff37f87791b9e62423884c188b61e20cd270702806e754ca3fbee9"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-speech_jepa.npy",
+      "sha256": "64bdfa9760066feaaa6037ad94a1e3256efece09b016a2384ffe6bd353670b83"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-wavjepa.json",
+      "sha256": "2fba300da6e5f0f4f46dd4ba761caca4d6433d439799c05e382ec87d46a81d30"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev-wavjepa.npy",
+      "sha256": "8f9d236c051768af7d90dc5dadfda0411f0d1cff3e0bee34008f0c3194172e8e"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev.json",
+      "sha256": "494b9d220536f2e307eb17e4c4b5b222ae825259b4acea4d03fc65038108b87a"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/dev.npy",
+      "sha256": "2ad245abbee3f368da3bea5a34a700b10f9021ddfce3e46141f34105ef691155"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/environment.json",
+      "sha256": "05ef77f6e736f423dbe4dd84d83d5e3c66257a0a237494e251853888170e44e1"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/forecast-contentvec.npy",
+      "sha256": "8faf4cb85af3e7ad48a5f0267f1ae58d219dc5675be6dde9f3f8573df45fffa6"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/forecast-speech_jepa.npy",
+      "sha256": "8ca6ab9269feca37d77e3aa33e5dc888d229779fc3e9cb00d27002b008848024"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/forecast-wavjepa.npy",
+      "sha256": "65f843273544a0b6baf504ffdc7042fb66edc4106230177a32d3b164b175c672"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-contentvec.json",
+      "sha256": "7522de1e4a2aa5e91601d1dec49ac8d7cd624208fb26a2e9d64a5134a954581a"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-contentvec.npy",
+      "sha256": "a284fc5cdabce9b9955485cbd92a111011c33a806c999e2d01d3db33a4861e0e"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-speech_jepa.json",
+      "sha256": "2f35e8ecc9e999cd85548ee1a4af2a3cd80c44814a66505811898f0c7cdb576a"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-speech_jepa.npy",
+      "sha256": "e5e1d2b064b9ede69a6e3834828bfa958fd72196115966b3db29679ef4c3b3fa"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-wavjepa.json",
+      "sha256": "2dc8cfc6ae1ce0b50886725314f6f4e9e3e3579d523acefbf6449cfb95c741ff"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source-wavjepa.npy",
+      "sha256": "d7efd8c1c987050546aa0f7e60e38431914c9dc6e0a2f8a6e33b698530310fce"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source.json",
+      "sha256": "799973faf1e31d08961143ae602808534ba64865d3320f521c7440cc00cc6674"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/source.npy",
+      "sha256": "e967739361cb26156747042178bd426f3ffddb022f7f9cf86c739824492704f2"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-contentvec.json",
+      "sha256": "624c2e29b9a9d61d028dcb9037ac172d3584ccda18f5154a6533a896cc65f300"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-contentvec.npy",
+      "sha256": "c5e55b684d58caa448babecf26b1e8d5395777306744e9986b017e89ca80a5b5"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-speech_jepa.json",
+      "sha256": "570ecb48211e87eadd71a9957dbbe2bbe5c256ef195fe275fe4aae4b852e38c8"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-speech_jepa.npy",
+      "sha256": "a2d1ef035a8b665c91b57df11ea05f837ca89e3a063b6b6cfc19f80b8672aaa4"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-wavjepa.json",
+      "sha256": "c632063583b6449dc7d3c7f85e1c213aeb19e2013565f3033c9852b56adbf8e9"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-wavjepa.npy",
+      "sha256": "627a6097dbedbf9bf66742a2f7aae84666cd73ce5e1926027da6b97bc77120ef"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test.json",
+      "sha256": "21a6694743c644b41d04e29248914cf4718c5ff25989618f352c8278031feabd"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test.npy",
+      "sha256": "7211cd332e2dc01de92f5eaaf3a11421dce46dbaca1df91dd9a18482672f36f4"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-contentvec.json",
+      "sha256": "ddca965302e148b60356fa519ddb468e089560f937fe33635cfe754470d36e93"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-contentvec.npy",
+      "sha256": "a9c8866983b05ebe6877e3e5bcf9dca81865e2bd61bdd7a991ca56de2768cc6c"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-speech_jepa.json",
+      "sha256": "9adafcaf266ee7e6b88cf586c3eb68ed4c89531a7f366926edeff892441a6feb"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-speech_jepa.npy",
+      "sha256": "3770715fccab96e032feb641d257ae069db9072b55ede249ed3f7734e64f838e"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-wavjepa.json",
+      "sha256": "0ecca9e0e327b27837eff178b93d51a37292b11d45c931df584cad9aff74d7a1"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train-wavjepa.npy",
+      "sha256": "0041dcae7420ecfe5ae75620e9ceffa04c7eb428a6c544d6c6d575ecd9b79a3f"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train.json",
+      "sha256": "e22089d923ba2c1d1d272d48af345e99597f598ad32dd821d4cb90bce885c85c"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/train.npy",
+      "sha256": "edca81b9cc9d93776d3fa2d33cc6e54c7e84b3f7d7dc9991b051e48c98af4d00"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/weights-contentvec.npz",
+      "sha256": "aa220ef6da49325ec51067e5bf81dbaafb534d68f6f0a085c0a22148c369c87a"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/weights-speech_jepa.npz",
+      "sha256": "53bea8784cf86481de2de0e556616b9c613cff33b3f6e479b133097da826e56e"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/weights-wavjepa.npz",
+      "sha256": "49594e761982e00209cf2d8a19887a686e1f0a82b0fce48151398cc0afcb148a"
+    },
+    {
+      "id": "local-models/speech-jepa-base/model.safetensors",
+      "sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+    },
+    {
+      "id": "local-models/vtl/API/JD2.speaker",
+      "sha256": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec"
+    },
+    {
+      "id": "local-models/vtl/API/VocalTractLabApi.dll",
+      "sha256": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407"
+    },
+    {
+      "id": "local-models/wavjepa-base/model.safetensors",
+      "sha256": "988546976c453353c14ebb0798f275ea5eb95270d75eed506ea455c5b49f6be0"
+    },
+    {
+      "id": "scripts/encode_h4_speech_jepa_routes.py",
+      "sha256": "14486208e48249285f188b66c279a622a152b9b7b97e419050b4486d6a9ab1b0"
+    },
+    {
+      "id": "scripts/encode_h4_wavjepa_routes.py",
+      "sha256": "cc82b080dfe5b30b38c83558b7c808e0d1297e3732eacf75e6d850e13646e180"
+    },
+    {
+      "id": "scripts/move6_audit.py",
+      "sha256": "eb6c0b51d1a3f59aaab8463c99f549234615703b520b11cfcff4b15dd37b2e72"
+    },
+    {
+      "id": "scripts/move6_cal.py",
+      "sha256": "cdbbf0922f3ab6576b36de767f629c486b97425ef9fcd8aef4804be485a4ac1e"
+    },
+    {
+      "id": "scripts/move6_centroid.py",
+      "sha256": "cdf741cb324a1530505c2743d85bcb3d6e88e960e86cfba454c862137d3683c9"
+    },
+    {
+      "id": "scripts/move6_checks.py",
+      "sha256": "2a9e8f5bc405899f506f3f3bdb3aa9694c19fe5172f67eb0cf09b7b64d3984a5"
+    },
+    {
+      "id": "scripts/move6_encode.py",
+      "sha256": "b8f3409892388b95b6d512053b41c3eae0af93986adfdc4230b75530ab564e3d"
+    },
+    {
+      "id": "scripts/move6_fit.py",
+      "sha256": "d7d38747123a43044398fc7b744249babc341b605c1301b1a79eee4a4dd2c405"
+    },
+    {
+      "id": "scripts/move6_freeze.py",
+      "sha256": "331e514c6cf47ef861676906ce676ff3c491092e923c0b3556277ab169672795"
+    },
+    {
+      "id": "scripts/move6_panel.py",
+      "sha256": "ac321d4cf96f8cfb0066d261a40e00f5abddf04b32057a1a643ab847b838e906"
+    },
+    {
+      "id": "scripts/move6_physical.py",
+      "sha256": "e2c5d3461a3e3366e7c14122d396bf556332bea73c9790eb9a1b1895c570990f"
+    },
+    {
+      "id": "scripts/move6_plot.py",
+      "sha256": "34d10a5bac4317e3ee534827051a57a113bcdcd7fdb7c82f2f09abc7d73b96db"
+    },
+    {
+      "id": "scripts/move6_register.py",
+      "sha256": "b28dfcdf5d38637cf7eeb8c25ba95745c5eb03b0ea91cbe44583ab5f5fe7d859"
+    },
+    {
+      "id": "scripts/move6_score.py",
+      "sha256": "b043c345017b10fd0c8040458417c9aa7f54aef52a230c8643f130317ad41bce"
+    },
+    {
+      "id": "scripts/path5_cal.py",
+      "sha256": "f9bfae19fa2abe4dee78c529be65cece58c4f2684278c8af38970c1ebbb402f4"
+    },
+    {
+      "id": "scripts/path5_encode.py",
+      "sha256": "e2d730ebaf71ce211087af33c9e7b3852cd13f06eef9bf9edf72476e6ded7b9d"
+    },
+    {
+      "id": "scripts/peft_extract.py",
+      "sha256": "bda7052a2b8557cb48d3b6fb0b7e736e5e164b3e1589e784e9939ed1c47b7202"
+    },
+    {
+      "id": "scripts/research_common.py",
+      "sha256": "ed98642cf7eb9370d343b8869064a85434558b9ad0536b58b92a1ab4ffcba768"
+    },
+    {
+      "id": "scripts/state4_panel.py",
+      "sha256": "021ef1a2369575a22a96bc28e164d42053ec6affe50b235cc7f457bcf1940145"
+    },
+    {
+      "id": "src/phoneme_embeddings/vtl.py",
+      "sha256": "dbafa00eac7fa63b1bb1570ab13ab6e6ae8bfd7662fea16e41647f6b3bd4e4b8"
+    },
+    {
+      "id": "weights/contentvec_768_l12/checkpoint_best_legacy_500.pt",
+      "sha256": "f54b40fd2802423a5643779c4861af1e9ee9c1564dc9d32f54f20b5ffba7db96"
+    }
+  ],
+  "randomness": {
+    "seeds": [
+      17,
+      42,
+      2026,
+      796701,
+      796702,
+      796703,
+      796704,
+      796705,
+      796706
+    ],
+    "note": "Split-specific block generators in move6_panel.py, paired noises and training seeds."
+  },
+  "commands": [
+    "# Windows from AWM_test. Use .venv-awm with the package versions in manifest.json.",
+    "# Required external files and revisions: configs/jd2_mfcc_voicing_v1.json, configs/h4_{contentvec,speech_jepa,wavjepa}_routes_v1.json,",
+    "# plus experiments/runs/2026-12-21_state-dynamics/commands.txt for the ContentVec export and JEPA runtimes.",
+    "# Run a full reconstruction in a separate checkout with an empty local-data/jd2-mechanical-signed",
+    "# and no prior generated move6 artifacts. Keep README.md and commands.txt for registration.",
+    "# Stop on any nonzero exit. Never overwrite the original forecast lock or reuse its test data.",
+    "$env:OPENBLAS_NUM_THREADS='1'",
+    "$env:OMP_NUM_THREADS='1'",
+    "$env:PYTHONUTF8='1'",
+    "$env:HF_HUB_OFFLINE='1'",
+    "$env:TRANSFORMERS_OFFLINE='1'",
+    "$env:PYTHONPATH='src;scripts'",
+    "$env:HF_HUB_DISABLE_PROGRESS_BARS='1'",
+    "$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'",
+    ".venv-awm/Scripts/python.exe scripts/move6_panel.py dev",
+    ".venv-awm/Scripts/python.exe scripts/move6_encode.py dev",
+    ".venv-awm/Scripts/python.exe scripts/move6_panel.py cal source",
+    ".venv-awm/Scripts/python.exe scripts/move6_encode.py cal source",
+    ".venv-awm/Scripts/python.exe scripts/move6_cal.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_panel.py train",
+    ".venv-awm/Scripts/python.exe scripts/move6_encode.py train",
+    ".venv-awm/Scripts/python.exe scripts/move6_fit.py --check",
+    ".venv-awm/Scripts/python.exe scripts/move6_fit.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_freeze.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_audit.py",
+    "git add experiments/runs/2026-12-21_mechanical-moves/thresholds.json experiments/runs/2026-12-21_mechanical-moves/tables/calibration.csv experiments/runs/2026-12-21_mechanical-moves/audit.json experiments/runs/2026-12-21_mechanical-moves/freeze.json",
+    "git diff --cached --check",
+    "git commit -m \"Fix the numeric movement forecasts before test synthesis\"",
+    ".venv-awm/Scripts/python.exe scripts/move6_panel.py test",
+    ".venv-awm/Scripts/python.exe scripts/move6_encode.py test",
+    ".venv-awm/Scripts/python.exe scripts/move6_physical.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_checks.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_score.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_centroid.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_plot.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_register.py",
+    "# Archive-only replay in the final checkout. No GPU, VTL or external arrays needed here.",
+    "$env:PYTHONPATH='scripts;src'",
+    ".venv-awm/Scripts/python.exe scripts/move6_checks.py",
+    ".venv-awm/Scripts/python.exe scripts/move6_physical.py --replay",
+    ".venv-awm/Scripts/python.exe scripts/move6_score.py --replay",
+    ".venv-awm/Scripts/python.exe scripts/move6_centroid.py --replay",
+    ".venv-awm/Scripts/python.exe scripts/move6_plot.py"
+  ],
+  "artifacts": [
+    {
+      "path": "audit.json",
+      "sha256": "6adc5e0ecf07d0345b9a12ddf3625faa428965c5c33ac2cb8c128b19345ac500",
+      "bytes": 297,
+      "kind": "json"
+    },
+    {
+      "path": "commands.txt",
+      "sha256": "923bc254d1a7a54c373eb28b26874505951c88f80661932cc3a2874515e43aa9",
+      "bytes": 2784,
+      "kind": "txt"
+    },
+    {
+      "path": "distances/centroid-contentvec.npz",
+      "sha256": "603faca539c77d66da9773213cb0345a81f05d5047e55ac5f66d8fce28f2842f",
+      "bytes": 685436,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/centroid-speech_jepa.npz",
+      "sha256": "cd00f447c75f5be8300e9ad33bd85679e274db8e8d6a324d74eee092222300b7",
+      "bytes": 686329,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/contentvec.npz",
+      "sha256": "d6fafb20e5f931af87675ab769328e7ec3d454831950401b4f73d75cba8aabe5",
+      "bytes": 1831172,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/physical.npz",
+      "sha256": "8272a31898a2f968bbc61ddbaf88ef5dc39d4e2e627bd383f1369d64ab0a1e60",
+      "bytes": 20232,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/speech_jepa.npz",
+      "sha256": "126c58bbd8b0624fd7cad6dfae447c16a75c162ca5b1cef1388eedebb706c221",
+      "bytes": 1832137,
+      "kind": "npz"
+    },
+    {
+      "path": "distances/wavjepa.npz",
+      "sha256": "629bce2b8ef09f201673518789e319075c79a022408bc9edcd33643b48732690",
+      "bytes": 1818207,
+      "kind": "npz"
+    },
+    {
+      "path": "encoding.json",
+      "sha256": "d22b1b80cc95cd6ce2cc3ebcb5171088e9c22693177be796ad2db8cf0eef8960",
+      "bytes": 5643,
+      "kind": "json"
+    },
+    {
+      "path": "figures/mechanics.pdf",
+      "sha256": "817564e236cd271ca828c5891f2035baff2b2f261629fdf3ac60e965365b1342",
+      "bytes": 47396,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/mechanics.svg",
+      "sha256": "c717dab2780d9a2fbab71ef0c9242f0747f199ac1032f36081d1637368ae4807",
+      "bytes": 148910,
+      "kind": "svg"
+    },
+    {
+      "path": "figures/transfer.pdf",
+      "sha256": "e140bc1acd280ac2abba94d69e4eae43aa7510fdf8429257cdf4654b14891279",
+      "bytes": 55940,
+      "kind": "pdf"
+    },
+    {
+      "path": "figures/transfer.svg",
+      "sha256": "69d5d5a4294ef0a9f05fa5a7fb0973e55434eee841c8200d4eb3d212f6c3f193",
+      "bytes": 196321,
+      "kind": "svg"
+    },
+    {
+      "path": "freeze.json",
+      "sha256": "e8f5c390612282747ef7040cd0c54c88baf32885e88fee47070ebedf8d032c6a",
+      "bytes": 8278,
+      "kind": "json"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1a93a2dbfbae5a3daf00d4dc978e6d79a7c62d8ca0ebe6218544028ac4661905",
+      "bytes": 24033,
+      "kind": "md"
+    },
+    {
+      "path": "tables/axes.csv",
+      "sha256": "6cf5d4af721ed02ccaea24c6cab7c743d53bde4dc47227b5f3bc03f313e32fc6",
+      "bytes": 12159,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/by_seed.csv",
+      "sha256": "2ddf2f5008a1e05a3f544d476cb25857cd24f5d0cccd816853332452f775533d",
+      "bytes": 2881,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/calibration.csv",
+      "sha256": "0c3ff6810430af6e96da812bff645cef74de1469d36b0b92789ed5e4ff2ae465",
+      "bytes": 725,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/centroid.csv",
+      "sha256": "252f6613e05d37d6b3064ca81498e0b846455e6c5f732b1b4001220abbf942d7",
+      "bytes": 7553,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/contrasts.csv",
+      "sha256": "355cda356ac94eb77afa88c3dc497b954043c5a732ea411224ee88889ce70f3c",
+      "bytes": 1046,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/physical.csv",
+      "sha256": "3ca37a3526634e8662e44ea95d7cec9ac56b221c4456df4708ab2ddee9bc7e4d",
+      "bytes": 48181,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/qualification.csv",
+      "sha256": "fe0d7e7fb2da53e3894a6c0abaa6e10cefba41ed46d91cec408f1fadd9fd3724",
+      "bytes": 417,
+      "kind": "csv"
+    },
+    {
+      "path": "tables/summary.csv",
+      "sha256": "1af64c2bc37288ad43b7bd5b62c36de6cb6d71965a4afa7623e96a16c7deb9c8",
+      "bytes": 6750,
+      "kind": "csv"
+    },
+    {
+      "path": "thresholds.json",
+      "sha256": "4b41f33feacb8d5c0a6bd20c091954e65b10a9e4ab405dd5b40f509da4e6b0cf",
+      "bytes": 243,
+      "kind": "json"
+    }
+  ],
+  "reproducibility": {
+    "level": "path distances and staged provenance",
+    "limitations": [
+      "Single JD2 anatomy, frozen encoder checkpoints, steady-state vowels and paired noise.",
+      "Full synthesis and fitting require the registered local JD2 binary and encoder sources."
+    ]
+  }
+}
