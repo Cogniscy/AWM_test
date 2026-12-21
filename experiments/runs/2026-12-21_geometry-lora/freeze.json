@@ -1,0 +1,184 @@
+{
+  "utc": "2026-12-21T13:07:26.601782+00:00",
+  "inputs": [
+    "contentvec",
+    "hubert",
+    "wavlm",
+    "speech_jepa",
+    "wavjepa"
+  ],
+  "seeds": [
+    17,
+    42,
+    123,
+    2026,
+    31415
+  ],
+  "paths": {
+    "seen": [
+      [
+        -4,
+        6
+      ],
+      [
+        6,
+        -4
+      ]
+    ],
+    "held": [
+      [
+        -6,
+        9
+      ],
+      [
+        9,
+        -6
+      ]
+    ],
+    "outside": [
+      [
+        -10,
+        14
+      ],
+      [
+        14,
+        -10
+      ]
+    ],
+    "three": [
+      [
+        -3,
+        -3,
+        9
+      ],
+      [
+        -3,
+        9,
+        -3
+      ],
+      [
+        9,
+        -3,
+        -3
+      ]
+    ],
+    "four": [
+      [
+        -3,
+        -3,
+        4.5,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        -3,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        -3,
+        -3,
+        4.5
+      ],
+      [
+        4.5,
+        -3,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        4.5,
+        -3,
+        -3
+      ]
+    ]
+  },
+  "hashes": {
+    "configs/h4_atomic_intervention_v1.json": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013",
+    "experiments/runs/2026-12-21_geometry-lora/contentvec_diagnostics.json": "d69ccab683d46367fb0316212cf220ffd7d5105b9264ffb1610abb81528df103",
+    "experiments/runs/2026-12-21_geometry-lora/fresh90.npz": "9e6011ebf219ab1157dca337a56e5730a6467e553caf820246db12e646e39377",
+    "experiments/runs/2026-12-21_geometry-lora/hubert_diagnostics.json": "787fe784622ce446e825b078455c48aecd87e824d64a5dfc0e119aa4099a75d0",
+    "experiments/runs/2026-12-21_geometry-lora/speech_jepa_diagnostics.json": "a00d83b620f6d93646b7bc907d11e475929c491baa70bc8c9e2ea9e781845d74",
+    "experiments/runs/2026-12-21_geometry-lora/wavjepa_diagnostics.json": "6c33cc54cf0d44ac87627656f5c306098339c6ddc515da8907a8fcc62cfe4d18",
+    "experiments/runs/2026-12-21_geometry-lora/wavlm_diagnostics.json": "a0cf87abae98e61fdaa86392211aea640ebeee9f023e54452ea0f77a3a309c20",
+    "local-data/h4-atomic-intervention/dev/sources.json": "92888816ea38b357977a6ec1ccabc99e05d6276633bd841909a3e70a8729375d",
+    "local-data/h4-atomic-intervention/dev/targets.json": "766fd3b26de700517734d85bb922cb4838cda07f770c4faf773f69fda2de441f",
+    "local-data/h4-atomic-intervention/dev/targets.npz": "b68aed375fded285f0636823a845e1ef74bc7a94a635d95ba472839cccbf1d98",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/contentvec.json": "aecce2331ea033f0135f82ea9673f9045271ca32e52e9266862dbaea67cbf016",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/contentvec.npz": "3e759729617063d690d745a9cfa61898ff4e3d5d36b0f04eecf65a79db140681",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/hubert.json": "3df9c10f60764b22845b1e50b606b9686dffe0604736c1ccd9e04b75ef16e259",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/hubert.npz": "8f4d395d64154ba2aed2dd7153084830513c374f22ac1e2c143d975af138bd3a",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/sources.json": "1060d178957b30e3eed0082e257ad28edfcde5f56d39493c3a7c3eb035fd1f89",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/sources.npz": "ef4ac72d676b7ac694f21820b7205d00638321cbac94c36820c0e2f81ecbad51",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/speech_jepa.json": "42746fbcf1150f4b757b006bb0e0558c76489570ef169b58158fc0cf4657f46c",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/speech_jepa.npz": "9e9b54e281c162c9420b26ad7a2038318fba50f4f1fd0fcdcf3a61af27e22f60",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/wavjepa.json": "2316389e090d754c85ef25a219b90b3c23559005331bb698ce4f263df8c272d7",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/wavjepa.npz": "aca71ecbaef36e676c0d6a20909198475608d9f419699fadbaded27adc075d32",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/wavlm.json": "f339e8045ae1ec11742ca8f72254a9d557e1f03ffc710d338737adcba69948c7",
+    "local-data/h4-atomic-intervention/geometry-lora/blind/wavlm.npz": "2a3846d2991daf1e752a614f2c329ca171ceefc081645db02d129b6deed318b9",
+    "local-data/h4-atomic-intervention/geometry-lora/contentvec_90.npz": "8dff8d43fb332576c091a784a931c709f9fe2eb4f85629f3a15a22b33cb6348d",
+    "local-data/h4-atomic-intervention/geometry-lora/contentvec_adapt.npz": "6fbc49a8f5c956f470874ce9fda2195ea7914f59e629032c0628bfad5191648f",
+    "local-data/h4-atomic-intervention/geometry-lora/contentvec_diagnostics.json": "d69ccab683d46367fb0316212cf220ffd7d5105b9264ffb1610abb81528df103",
+    "local-data/h4-atomic-intervention/geometry-lora/environment.json": "a763d2a8ccc18cfea2bfa475fc2d6a972d1003251169c68a3b29f41d20eaced6",
+    "local-data/h4-atomic-intervention/geometry-lora/hubert_90.npz": "78d88b2e657cf371c33dd4a2147d3775b2383c98e5e40f42f798e224859aa549",
+    "local-data/h4-atomic-intervention/geometry-lora/hubert_adapt.npz": "3c62b9832e50e6369e3e21843ee406970cc9b2647a2232f2e2f0bee71f9fc3e5",
+    "local-data/h4-atomic-intervention/geometry-lora/hubert_diagnostics.json": "787fe784622ce446e825b078455c48aecd87e824d64a5dfc0e119aa4099a75d0",
+    "local-data/h4-atomic-intervention/geometry-lora/speech_jepa_90.npz": "7f6bd3e9af3c0fdc441a9ec26cdf3b907f3cdb49f9bc3d76bc2ee38c983243d6",
+    "local-data/h4-atomic-intervention/geometry-lora/speech_jepa_adapt.npz": "6926523b0ddf126853b5657ac8a34cd259f98f80c76a52b2dbbb4ab53529fbc4",
+    "local-data/h4-atomic-intervention/geometry-lora/speech_jepa_diagnostics.json": "a00d83b620f6d93646b7bc907d11e475929c491baa70bc8c9e2ea9e781845d74",
+    "local-data/h4-atomic-intervention/geometry-lora/wavjepa_90.npz": "6a955cc850bb76672d28e85c132382a7ed3c09866cb4afc6c83afaf48251b77e",
+    "local-data/h4-atomic-intervention/geometry-lora/wavjepa_adapt.npz": "6fd4ea1d467b1564aed3ec6acdad1b8c996716d8f82dc3144f15f08dbd5ab0aa",
+    "local-data/h4-atomic-intervention/geometry-lora/wavjepa_diagnostics.json": "6c33cc54cf0d44ac87627656f5c306098339c6ddc515da8907a8fcc62cfe4d18",
+    "local-data/h4-atomic-intervention/geometry-lora/wavlm_90.npz": "88f72b28e8edfcfd6232a49f472c9a088df4a233171a66e182c481388eae455c",
+    "local-data/h4-atomic-intervention/geometry-lora/wavlm_adapt.npz": "26feed959bfd6677fe1ab19e86069bc8c78122be01cb408bd1cbd12fc6cad2dc",
+    "local-data/h4-atomic-intervention/geometry-lora/wavlm_diagnostics.json": "a0cf87abae98e61fdaa86392211aea640ebeee9f023e54452ea0f77a3a309c20",
+    "local-data/h4-atomic-intervention/peft/dev/contentvec.json": "0443dcbaeef6335f3b7f5d3b3841a4a490def6b2a12231bafbb112731047d42a",
+    "local-data/h4-atomic-intervention/peft/dev/contentvec.npz": "dcef65cd99f631770c922db5783e21dcda25f89d1c094c2603a35674093b03f9",
+    "local-data/h4-atomic-intervention/peft/dev/hubert.json": "07ab739ffa2537ae0082092022dba1294f2402049fdd532f783a7b6480173821",
+    "local-data/h4-atomic-intervention/peft/dev/hubert.npz": "3ff6fda1170144fef0b74fa6f91fe8bd199ec9c2be0c6308c7c84d62ba382b94",
+    "local-data/h4-atomic-intervention/peft/dev/replay.json": "fc4ecba17c6af099178c5eab69c2399378ed2916a58dd880e2df95ac93a0d596",
+    "local-data/h4-atomic-intervention/peft/dev/replay.npz": "2717b4837bc66a40bcf6e8069348035d960bd2b99b946c6dd85d7f4827d489d0",
+    "local-data/h4-atomic-intervention/peft/dev/speech_jepa.json": "a42d273913f9d32071821501118433feefefde8915d3345beb172e0c82bd9f86",
+    "local-data/h4-atomic-intervention/peft/dev/speech_jepa.npz": "00e15b20a879abb494e185dd983b83348b3ef0f53043b770f6af69c7e6fbda9e",
+    "local-data/h4-atomic-intervention/peft/dev/wavjepa.json": "eb07b61f895d571be716f7666d38fd36727b657a1c677ba28b553cebc32ad5a5",
+    "local-data/h4-atomic-intervention/peft/dev/wavjepa.npz": "4a69f65f40c1ebfa8bf93c525fe26627493aa8f535355846ce7f9a77d8b5b115",
+    "local-data/h4-atomic-intervention/peft/dev/wavlm.json": "64c9ebbd0f135983b9a3fe6dee797bd60c8e3c2cb4a4abfb4ae880aa944b023d",
+    "local-data/h4-atomic-intervention/peft/dev/wavlm.npz": "d88f9e7f2cfeb73a5d433cbc66b9a0582b9100dc364c5b67eaf4bfe2961043bf",
+    "local-data/h4-atomic-intervention/peft/train/contentvec.json": "d69d1f7def5bba42cce2844eef2ea00c254c12b1e973a66dd0378a9b8ef01bc6",
+    "local-data/h4-atomic-intervention/peft/train/contentvec.npz": "f52df0e648e1670ef3f50d3e768a126618c66f010ac68fbe02f48b70ed6c2446",
+    "local-data/h4-atomic-intervention/peft/train/hubert.json": "d8af355c2400c7e3e3ebc34ff4a9dff6c382e9e21c7af9aae973947d6543b78d",
+    "local-data/h4-atomic-intervention/peft/train/hubert.npz": "1bad05731b40a56dd1ba721601ddcd06a002c71cbad013f28d569da2a63ae381",
+    "local-data/h4-atomic-intervention/peft/train/speech_jepa.json": "534cf8926f6b401618d4562805767f0328c3bd96b78c13b94ce07d35f38d7cb4",
+    "local-data/h4-atomic-intervention/peft/train/speech_jepa.npz": "7d57962e84f036874b31d6b00c3192cac2017f2f4be6be4768fdc8614d5aa6d0",
+    "local-data/h4-atomic-intervention/peft/train/wavjepa.json": "01cb50d4e0194b40cd4c8406f84b1e227d77170951ae3b7a436b66298808f61f",
+    "local-data/h4-atomic-intervention/peft/train/wavjepa.npz": "8e5ccd1041735909e3c244274778e49daa483d29746c6dda50ea44302b61df6c",
+    "local-data/h4-atomic-intervention/peft/train/wavlm.json": "4148d7608954e72c65274038958d96e1342a2e2ba426b3af0ba3646aa8f1ac1d",
+    "local-data/h4-atomic-intervention/peft/train/wavlm.npz": "3669bfdd771b5258d5918f93a68b01c49bb22a70544d7d9d605dc55c21948dd2",
+    "local-data/h4-atomic-intervention/train/sources.json": "b604ef5c19ac7e10759a7e9ab2b4b27b8659b7fd9196502bfb56dc12e1db5ff1",
+    "local-data/h4-atomic-intervention/train/targets.json": "19078e00b411a773673636e954c066091d987cc3144a24beac3cc3d54219ae99",
+    "local-data/h4-atomic-intervention/train/targets.npz": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1",
+    "local-models/vtl/API/JD2.speaker": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+    "local-models/vtl/API/VocalTractLabApi.dll": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+    "scripts/geometry_fit.py": "94c7fcbeb9e9c566fb6272fdc7cb7d017132e2950920114978a5afc3de851372",
+    "scripts/geometry_lora_fit.py": "5284dc5888de17bda6c66326a70ec6d679d47b6d6385f115c44094a54b8d1aba",
+    "scripts/geometry_lora_freeze.py": "d792db1a5a844a33a229d4f49c253b29f83eca222b1464998b844fc7719386ed",
+    "scripts/geometry_lora_panel.py": "77841e124f42526991b59f89ebd4e7beb489a94937e7a0de1c15376e6d8d62c2",
+    "scripts/geometry_panel.py": "2e3f9bb6832e83bc8b5d788fce1d41299c002dbae8129a1fa1770f36f9f1ebe2",
+    "scripts/h4_atomic_forecast.py": "eb456b65e42316ac684965230deb20a1508a7f12e14855fa8d74be9fe7edb902",
+    "scripts/h4_atomic_panel.py": "3a3c35758e8fa52ef732475ee1ea10d39bb1ad2b2a6cdb66f8289e90ba317a0b",
+    "scripts/peft_extract.py": "bda7052a2b8557cb48d3b6fb0b7e736e5e164b3e1589e784e9939ed1c47b7202",
+    "scripts/peft_fit.py": "45e501b34f94608fad509c9277dc93dde31284649f590a9decc71f15befe9301",
+    "scripts/peft_freeze.py": "5a448cd344e470c2aea0314a8fe7d9200707512e48cabfd6340928e34c26d369",
+    "scripts/peft_panel.py": "7e88a054eb3e235abde10a3997f2e97f210fc59e0fc4ed38f94f434a34aeb63c",
+    "scripts/rules_b_panel.py": "8ac1c7d5fe4e275b7d9df5ab01c74f493ebc8956b9defb1804429f79f5ce462c",
+    "scripts/transition_rules.py": "b4fcdc2e3bea464c9b4ac07b7398c96c85d42ec73436bb063cf1b3d2d1c35db9"
+  }
+}
