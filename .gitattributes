@@ -31,3 +31,8 @@ scripts/encode_h4_wavjepa_routes.py text eol=lf
 scripts/synthesize_h4_hubert_routes.py text eol=lf
 scripts/peft_extract.py text eol=lf
 src/phoneme_embeddings/vtl.py text eol=lf
+# Freeze JD2 path-study hashes independently of Windows autocrlf.
+scripts/path5_*.py text eol=lf
+scripts/jd2_mfcc_voicing.py text eol=lf
+scripts/build_articulatory_routes.py text eol=lf
+scripts/research_common.py text eol=lf
