@@ -1,0 +1,30 @@
+{
+  "contentvec-iu": {
+    "max_l2": 6.652058851373847e-07,
+    "vectors": 18432
+  },
+  "contentvec-vz": {
+    "max_l2": 6.011804143439379e-07,
+    "vectors": 18432
+  },
+  "contentvec-tn": {
+    "max_l2": 4.924445323814599e-07,
+    "vectors": 18432
+  },
+  "speech_jepa-iu": {
+    "max_l2": 5.971970657884611e-07,
+    "vectors": 18432
+  },
+  "speech_jepa-vz": {
+    "max_l2": 8.121576921485774e-07,
+    "vectors": 18432
+  },
+  "speech_jepa-tn": {
+    "max_l2": 1.008209581955257e-06,
+    "vectors": 18432
+  },
+  "wavjepa-tn": {
+    "max_l2": 7.445303881450791e-07,
+    "vectors": 18432
+  }
+}

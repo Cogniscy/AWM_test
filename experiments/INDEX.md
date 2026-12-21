@@ -1,5 +1,9 @@
 # Индекс экспериментов
 
+## Состояние и механизм перехода
+
+[4. Достаточность информации о состоянии и механизме перехода](runs/2026-12-21_state-dynamics/README.md) · [Протокол](../openspec/changes/awm-state-dynamics/design.md) · [Подмена исходной позы](runs/2026-12-21_state-dynamics/figures/identity.pdf)
+
 ## Правила перехода
 
 [1б. Ретроспективные интервалы по девяти входам](runs/2026-12-21_rules-by-input/README.md)

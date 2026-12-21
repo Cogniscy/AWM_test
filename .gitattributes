@@ -23,3 +23,11 @@ paper/figures/*.svg -whitespace
 paper/sources/raw/** -whitespace
 # Preserve primary PDFs in the Obsidian catalog byte for byte.
 "ssl модели/**/*.pdf" binary
+# JD2 forecast lock records the bytes of these source files before scoring.
+scripts/state4_*.py text eol=lf
+scripts/register_state4.py text eol=lf
+scripts/encode_h4_speech_jepa_routes.py text eol=lf
+scripts/encode_h4_wavjepa_routes.py text eol=lf
+scripts/synthesize_h4_hubert_routes.py text eol=lf
+scripts/peft_extract.py text eol=lf
+src/phoneme_embeddings/vtl.py text eol=lf
