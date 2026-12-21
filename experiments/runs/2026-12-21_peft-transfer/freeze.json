@@ -1,0 +1,282 @@
+{
+  "utc": "2026-12-21T12:24:19.214616+00:00",
+  "inputs": [
+    "contentvec",
+    "hubert",
+    "wavlm",
+    "speech_jepa",
+    "wavjepa"
+  ],
+  "seeds": [
+    17,
+    42,
+    123,
+    2026,
+    31415
+  ],
+  "paths": {
+    "seen": [
+      [
+        -4,
+        6
+      ],
+      [
+        6,
+        -4
+      ]
+    ],
+    "held": [
+      [
+        -6,
+        9
+      ],
+      [
+        9,
+        -6
+      ]
+    ],
+    "outside": [
+      [
+        -10,
+        14
+      ],
+      [
+        14,
+        -10
+      ]
+    ],
+    "three": [
+      [
+        -3,
+        -3,
+        9
+      ],
+      [
+        -3,
+        9,
+        -3
+      ],
+      [
+        9,
+        -3,
+        -3
+      ]
+    ],
+    "four": [
+      [
+        -3,
+        -3,
+        4.5,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        -3,
+        4.5
+      ],
+      [
+        -3,
+        4.5,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        -3,
+        -3,
+        4.5
+      ],
+      [
+        4.5,
+        -3,
+        4.5,
+        -3
+      ],
+      [
+        4.5,
+        4.5,
+        -3,
+        -3
+      ]
+    ]
+  },
+  "diagnostics": {
+    "contentvec": {
+      "variance": [
+        1.0023202896118164,
+        1.0023202896118164,
+        1.0223853588104248,
+        1.0474659204483032,
+        1.0039207935333252,
+        1.0055562257766724,
+        0.9923292398452759
+      ],
+      "drift": [
+        0.0,
+        0.0,
+        0.006372861564159393,
+        0.011699074879288673,
+        0.0010619142558425665,
+        0.000999212497845292,
+        0.06868185847997665
+      ],
+      "train_rows": 3136,
+      "replacement_rows": 1302
+    },
+    "hubert": {
+      "variance": [
+        1.0023202896118164,
+        1.0023202896118164,
+        1.010254144668579,
+        1.0279442071914673,
+        1.0056482553482056,
+        1.0117394924163818,
+        0.9809609651565552
+      ],
+      "drift": [
+        0.0,
+        0.0,
+        0.0046138702891767025,
+        0.006383749656379223,
+        0.0007468945113942027,
+        0.001090143108740449,
+        0.06525655090808868
+      ],
+      "train_rows": 3136,
+      "replacement_rows": 1302
+    },
+    "wavlm": {
+      "variance": [
+        1.0023202896118164,
+        1.0023202896118164,
+        1.0335395336151123,
+        1.0726467370986938,
+        1.0031485557556152,
+        1.0038354396820068,
+        1.005194067955017
+      ],
+      "drift": [
+        0.0,
+        0.0,
+        0.007142582442611456,
+        0.01576825976371765,
+        0.00045893091009929776,
+        0.0004798367735929787,
+        0.06111130118370056
+      ],
+      "train_rows": 3136,
+      "replacement_rows": 1302
+    },
+    "speech_jepa": {
+      "variance": [
+        1.0023202896118164,
+        1.0023202896118164,
+        1.0290319919586182,
+        1.0672636032104492,
+        1.0098826885223389,
+        1.0285301208496094,
+        1.0166075229644775
+      ],
+      "drift": [
+        0.0,
+        0.0,
+        0.006341992877423763,
+        0.013681814074516296,
+        0.001017789589241147,
+        0.0018086160998791456,
+        0.05454161763191223
+      ],
+      "train_rows": 3136,
+      "replacement_rows": 1302
+    },
+    "wavjepa": {
+      "variance": [
+        1.0023202896118164,
+        1.0023202896118164,
+        0.9975702166557312,
+        1.0070254802703857,
+        1.0024535655975342,
+        1.0026799440383911,
+        0.9721682667732239
+      ],
+      "drift": [
+        0.0,
+        0.0,
+        0.0033830523025244474,
+        0.004268844611942768,
+        0.00011136836837977171,
+        9.509899246040732e-05,
+        0.05051945894956589
+      ],
+      "train_rows": 3136,
+      "replacement_rows": 1302
+    }
+  },
+  "hashes": {
+    "configs/h4_atomic_intervention_v1.json": "3cd4a47a50981bf779286bc26361766f4bf93cf1f98620aab6e000257e3ba013",
+    "experiments/runs/2026-12-21_peft-transfer/fresh.npz": "deb990631bb8fe30f61688f1f8e34d67b369d051b234f27fc1cfaeedfd0fe21d",
+    "experiments/runs/2026-12-21_peft-transfer/joint.npz": "fb41347fc78f198884e7e38277c2def034599e66f28154992648bbfd7f3c97cd",
+    "local-data/h4-atomic-intervention/dev/sources.json": "92888816ea38b357977a6ec1ccabc99e05d6276633bd841909a3e70a8729375d",
+    "local-data/h4-atomic-intervention/dev/targets.json": "766fd3b26de700517734d85bb922cb4838cda07f770c4faf773f69fda2de441f",
+    "local-data/h4-atomic-intervention/dev/targets.npz": "b68aed375fded285f0636823a845e1ef74bc7a94a635d95ba472839cccbf1d98",
+    "local-data/h4-atomic-intervention/peft/blind/contentvec.json": "98e69ed344978be3054407549796644b1b894698d804c4b6335483c3317dd8f8",
+    "local-data/h4-atomic-intervention/peft/blind/contentvec.npz": "fdfb4ed2495193465d88c27b2e86aacbaeac799a2233e41848aaee6616f14b10",
+    "local-data/h4-atomic-intervention/peft/blind/hubert.json": "743397b5afba75b1e68660d97b4e3be2d15299450112a7d09fc3a6635a8c45e5",
+    "local-data/h4-atomic-intervention/peft/blind/hubert.npz": "8ef78759f7e56499ba8e216e1d606de2422b7b13f979dc23a2d272297be2c03f",
+    "local-data/h4-atomic-intervention/peft/blind/sources.json": "e0eb149b002ca28527aea7b379cdf15c19230746214f4dae0a9444f022abfe82",
+    "local-data/h4-atomic-intervention/peft/blind/sources.npz": "249b62449a2a38c078b2fc9eae00a3e68761efddd16f87ec1bb855a3e0e89c02",
+    "local-data/h4-atomic-intervention/peft/blind/speech_jepa.json": "46eee24bdc2fdb8af3eb89ffae7a9936b24bde10f11b23f6700e34dd36db7269",
+    "local-data/h4-atomic-intervention/peft/blind/speech_jepa.npz": "92a1b4c0d32525c224a419617945875f32e94a473b7a74dbc07c941ab1b9a754",
+    "local-data/h4-atomic-intervention/peft/blind/wavjepa.json": "6b703fb81e78e188106fbd359a7cf3846d3652b5b8d2b5d5496b2eefb7aa8041",
+    "local-data/h4-atomic-intervention/peft/blind/wavjepa.npz": "af36cd6f6e0ee1bec6cf9f4b1ddc1035e5eba073baa9d53efa211d823153331e",
+    "local-data/h4-atomic-intervention/peft/blind/wavlm.json": "5c0d901440921399428d889847fd92a5fd1b2c8a7f9fd9bf2443d9aef0b0c0aa",
+    "local-data/h4-atomic-intervention/peft/blind/wavlm.npz": "d883d6d5d1e6f92c99d916bbc84e24e4969fc1cff3788446ba9c764d753f3184",
+    "local-data/h4-atomic-intervention/peft/contentvec_fresh.npz": "9379b5fdf2eaa07590a9d019265b842de649bd81ba6c6abc362fac5ee9b54722",
+    "local-data/h4-atomic-intervention/peft/contentvec_joint.npz": "78077131b82481a95f1786ccb3116469c67bbe7e34995b16a4539c9455226a75",
+    "local-data/h4-atomic-intervention/peft/dev/contentvec.json": "0443dcbaeef6335f3b7f5d3b3841a4a490def6b2a12231bafbb112731047d42a",
+    "local-data/h4-atomic-intervention/peft/dev/contentvec.npz": "dcef65cd99f631770c922db5783e21dcda25f89d1c094c2603a35674093b03f9",
+    "local-data/h4-atomic-intervention/peft/dev/hubert.json": "07ab739ffa2537ae0082092022dba1294f2402049fdd532f783a7b6480173821",
+    "local-data/h4-atomic-intervention/peft/dev/hubert.npz": "3ff6fda1170144fef0b74fa6f91fe8bd199ec9c2be0c6308c7c84d62ba382b94",
+    "local-data/h4-atomic-intervention/peft/dev/replay.json": "fc4ecba17c6af099178c5eab69c2399378ed2916a58dd880e2df95ac93a0d596",
+    "local-data/h4-atomic-intervention/peft/dev/replay.npz": "2717b4837bc66a40bcf6e8069348035d960bd2b99b946c6dd85d7f4827d489d0",
+    "local-data/h4-atomic-intervention/peft/dev/speech_jepa.json": "a42d273913f9d32071821501118433feefefde8915d3345beb172e0c82bd9f86",
+    "local-data/h4-atomic-intervention/peft/dev/speech_jepa.npz": "00e15b20a879abb494e185dd983b83348b3ef0f53043b770f6af69c7e6fbda9e",
+    "local-data/h4-atomic-intervention/peft/dev/wavjepa.json": "eb07b61f895d571be716f7666d38fd36727b657a1c677ba28b553cebc32ad5a5",
+    "local-data/h4-atomic-intervention/peft/dev/wavjepa.npz": "4a69f65f40c1ebfa8bf93c525fe26627493aa8f535355846ce7f9a77d8b5b115",
+    "local-data/h4-atomic-intervention/peft/dev/wavlm.json": "64c9ebbd0f135983b9a3fe6dee797bd60c8e3c2cb4a4abfb4ae880aa944b023d",
+    "local-data/h4-atomic-intervention/peft/dev/wavlm.npz": "d88f9e7f2cfeb73a5d433cbc66b9a0582b9100dc364c5b67eaf4bfe2961043bf",
+    "local-data/h4-atomic-intervention/peft/environment.json": "d15c4ee4fdb01b0806abc4393debab9f763ba65875077a5130da093ba1107bfb",
+    "local-data/h4-atomic-intervention/peft/hubert_fresh.npz": "b095e8fc50676035256bb996956dfd1231a754bfa464596dabdbba3b9a7e2910",
+    "local-data/h4-atomic-intervention/peft/hubert_joint.npz": "e22650e2d27d66675562c63beaa96f0f2a5ca167ae965ba787ad81601b60de2b",
+    "local-data/h4-atomic-intervention/peft/speech_jepa_fresh.npz": "e202fbbec29e64946e1a851ce81f786c9f8f0b9d68a9a924612b00817dfeb41c",
+    "local-data/h4-atomic-intervention/peft/speech_jepa_joint.npz": "7a50c6fb847aba819e763b9086d7281dc25f18f3d5828557666bcaad6948aca2",
+    "local-data/h4-atomic-intervention/peft/train/contentvec.json": "d69d1f7def5bba42cce2844eef2ea00c254c12b1e973a66dd0378a9b8ef01bc6",
+    "local-data/h4-atomic-intervention/peft/train/contentvec.npz": "f52df0e648e1670ef3f50d3e768a126618c66f010ac68fbe02f48b70ed6c2446",
+    "local-data/h4-atomic-intervention/peft/train/hubert.json": "d8af355c2400c7e3e3ebc34ff4a9dff6c382e9e21c7af9aae973947d6543b78d",
+    "local-data/h4-atomic-intervention/peft/train/hubert.npz": "1bad05731b40a56dd1ba721601ddcd06a002c71cbad013f28d569da2a63ae381",
+    "local-data/h4-atomic-intervention/peft/train/speech_jepa.json": "534cf8926f6b401618d4562805767f0328c3bd96b78c13b94ce07d35f38d7cb4",
+    "local-data/h4-atomic-intervention/peft/train/speech_jepa.npz": "7d57962e84f036874b31d6b00c3192cac2017f2f4be6be4768fdc8614d5aa6d0",
+    "local-data/h4-atomic-intervention/peft/train/wavjepa.json": "01cb50d4e0194b40cd4c8406f84b1e227d77170951ae3b7a436b66298808f61f",
+    "local-data/h4-atomic-intervention/peft/train/wavjepa.npz": "8e5ccd1041735909e3c244274778e49daa483d29746c6dda50ea44302b61df6c",
+    "local-data/h4-atomic-intervention/peft/train/wavlm.json": "4148d7608954e72c65274038958d96e1342a2e2ba426b3af0ba3646aa8f1ac1d",
+    "local-data/h4-atomic-intervention/peft/train/wavlm.npz": "3669bfdd771b5258d5918f93a68b01c49bb22a70544d7d9d605dc55c21948dd2",
+    "local-data/h4-atomic-intervention/peft/wavjepa_fresh.npz": "60a60039424ac6a4c3919cb959780acfcee35bb40538ff150e2b7434cb68187f",
+    "local-data/h4-atomic-intervention/peft/wavjepa_joint.npz": "0f1c96ef2da3f2f81866792f9808fbf669ce8a69451baa2b95b87eff5c4cd2d7",
+    "local-data/h4-atomic-intervention/peft/wavlm_fresh.npz": "1e778c9cc1f5b46aa6f23999910e9119a8dea6c483b67704d0cd487fab9522ea",
+    "local-data/h4-atomic-intervention/peft/wavlm_joint.npz": "105170d3b4fa796617054b932339ec103ce63c1f4d1d31094490df6e894ea7f1",
+    "local-data/h4-atomic-intervention/train/sources.json": "b604ef5c19ac7e10759a7e9ab2b4b27b8659b7fd9196502bfb56dc12e1db5ff1",
+    "local-data/h4-atomic-intervention/train/targets.json": "19078e00b411a773673636e954c066091d987cc3144a24beac3cc3d54219ae99",
+    "local-data/h4-atomic-intervention/train/targets.npz": "a55f5fe6d94a52eb06c27a1f28dcec149ac87abfe3a283ad95030cac3d403bb1",
+    "local-models/vtl/API/JD2.speaker": "fc118b8150e65eca4aa636800128c343df13d3724044ca54ed3682ca3be222ec",
+    "local-models/vtl/API/VocalTractLabApi.dll": "caaab296b4c2362ada1a5d94aaffe6c1804b3ed8279c04427bcca1ac348e2407",
+    "scripts/peft_extract.py": "bda7052a2b8557cb48d3b6fb0b7e736e5e164b3e1589e784e9939ed1c47b7202",
+    "scripts/peft_fit.py": "45e501b34f94608fad509c9277dc93dde31284649f590a9decc71f15befe9301",
+    "scripts/peft_freeze.py": "5a448cd344e470c2aea0314a8fe7d9200707512e48cabfd6340928e34c26d369",
+    "scripts/peft_panel.py": "7e88a054eb3e235abde10a3997f2e97f210fc59e0fc4ed38f94f434a34aeb63c",
+    "scripts/peft_replay.py": "e9fb2ed21432df4701bd317cabae09bf2a53e29b0167252ca85d521d0e3e3f0e",
+    "scripts/peft_score.py": "4d9027867501d358aba4f6158026532837cee05626eeec4858b40e93bfc49d28",
+    "scripts/rules_b_panel.py": "8ac1c7d5fe4e275b7d9df5ab01c74f493ebc8956b9defb1804429f79f5ce462c",
+    "scripts/transition_rules.py": "b4fcdc2e3bea464c9b4ac07b7398c96c85d42ec73436bb063cf1b3d2d1c35db9"
+  }
+}

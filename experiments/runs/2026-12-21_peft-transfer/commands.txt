@@ -1,0 +1,25 @@
+# Windows, fresh cache at AWM_test. Use the fixed JD2 train and dev data described in
+# ../2026-11-29_h4-atomic-control-qualification/commands.txt and the ContentVec L0 export
+# in ../2026-11-29_h4-atomic-composition/commands.txt. Same releases as experiment 1b.
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:TRANSFORMERS_OFFLINE='1'
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/peft_panel.py sources
+.venv-awm/Scripts/python.exe scripts/peft_replay.py
+$env:PYTHONPATH='scripts;src;experiments/runs/2026-11-21_h4-hubert-continuous-routes/reproduce;local-data/ssl-speech-jepa-runtime;local-data/ssl-wavjepa-deps'
+.venv-awm/Scripts/python.exe scripts/peft_extract.py hubert,contentvec,wavlm,speech_jepa,wavjepa train dev blind
+$env:PYTHONPATH='src;scripts'
+.venv-awm/Scripts/python.exe scripts/peft_fit.py joint contentvec hubert
+.venv-awm/Scripts/python.exe scripts/peft_fit.py joint wavlm speech_jepa wavjepa
+.venv-awm/Scripts/python.exe scripts/peft_fit.py fresh
+# Regeneration in a fresh checkout before forecast commit. Freeze is write-once.
+.venv-awm/Scripts/python.exe scripts/peft_freeze.py
+git add -f experiments/runs/2026-12-21_peft-transfer/freeze.json experiments/runs/2026-12-21_peft-transfer/joint.npz experiments/runs/2026-12-21_peft-transfer/fresh.npz
+git commit -m "Freeze experiment 2 predictions"
+.venv-awm/Scripts/python.exe scripts/peft_panel.py outcomes
+# With the stored prediction and truth archives, resume at scoring.
+.venv-awm/Scripts/python.exe scripts/peft_score.py
+.venv-awm/Scripts/python.exe scripts/peft_plot.py
