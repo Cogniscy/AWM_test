@@ -1,0 +1,4 @@
+run,encoder,blocks,paths,matching_paths,blocks_ge6
+path-ambiguity,speech_jepa,48,384,308,38
+mechanical-moves,contentvec,48,384,307,35
+mechanical-moves,speech_jepa,45,360,295,35

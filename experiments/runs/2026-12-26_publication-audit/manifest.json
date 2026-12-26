@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-26_publication-audit",
+  "status": "completed",
+  "kind": "audit",
+  "created_utc": "2026-12-26T10:50:23.074397+00:00",
+  "code": {
+    "commit": "65c945693a3ed159a04ea811056577f240111b86",
+    "dirty": true,
+    "source_files": {
+      "reproduce/repeats.py": "5bcd07cf09c47c477891a327065ec2f0204acc5becf617f3908518af0a69a338"
+    },
+    "source_tree_sha256": "49a2fb74aeab93e608258e73359366f299371271d9e869d9608a09485b91b9e5"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.3",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "fsspec": "2026.9.0",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.20",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.7",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "praat-parselmouth": "0.4.7",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "regex": "2026.11.19",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.1.99",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "timm": "1.0.22",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0+cu128",
+      "torchaudio": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.0",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0"
+    },
+    "captured_utc": "2026-12-26T10:50:23.311060+00:00"
+  },
+  "models": [],
+  "randomness": {
+    "seeds": [],
+    "note": "Fixed archived repeat distances."
+  },
+  "data": [
+    {
+      "id": "experiments/runs/2026-12-21_path-ambiguity/manifest.json",
+      "sha256": "7c6c44bf14de1819882c69e501f6dfb84ef3df93e4699480c6ed98fec36e1862"
+    },
+    {
+      "id": "local-data/jd2-path-ambiguity-context/test-speech_jepa.npy",
+      "sha256": "77c4fd53fc055431d73443951e550ebf9aa82a913ee723c0e44e6ef9847ea2a4"
+    },
+    {
+      "id": "experiments/runs/2026-12-21_mechanical-moves/manifest.json",
+      "sha256": "004709f28d617bbf8d9f198e3bad6662ffa6475e6c6666c2c1240960d1ffe02f"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-contentvec.npy",
+      "sha256": "c5e55b684d58caa448babecf26b1e8d5395777306744e9986b017e89ca80a5b5"
+    },
+    {
+      "id": "local-data/jd2-mechanical-signed/test-speech_jepa.npy",
+      "sha256": "a2d1ef035a8b665c91b57df11ea05f837ca89e3a063b6b6cfc19f80b8672aaa4"
+    }
+  ],
+  "commands": [
+    "$env:PYTHONPATH='scripts;src'",
+    "# Full extraction with archived local arrays in a separate checkout",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-12-26_publication-audit/reproduce/repeats.py --extract",
+    "# Replay from archived ratios alone",
+    ".venv-awm/Scripts/python.exe experiments/runs/2026-12-26_publication-audit/reproduce/repeats.py"
+  ],
+  "artifacts": [
+    {
+      "path": "commands.txt",
+      "sha256": "13d0fd79947bdec0418f7aca841e3a9f4010b6a24bab31f7cd24777524a16992",
+      "bytes": 336,
+      "kind": "txt"
+    },
+    {
+      "path": "README.md",
+      "sha256": "366abeccf8e002d6930eee9097969724bbf9b09a5f96d3542cf3b928daae611c",
+      "bytes": 10093,
+      "kind": "md"
+    },
+    {
+      "path": "repeat.csv",
+      "sha256": "cb961f05579d8f47c00fa1011df087e09f092e8e6b9852b44883021edc84862c",
+      "bytes": 181,
+      "kind": "csv"
+    },
+    {
+      "path": "repeat_ratios.npz",
+      "sha256": "ac16dc200933719123888239d085e40af67ab4f586aeabab9acc6f3f4d7d48fe",
+      "bytes": 13501,
+      "kind": "npz"
+    },
+    {
+      "path": "reproduce/repeats.py",
+      "sha256": "5bcd07cf09c47c477891a327065ec2f0204acc5becf617f3908518af0a69a338",
+      "bytes": 3077,
+      "kind": "source"
+    }
+  ],
+  "reproducibility": {
+    "level": "per-node repeat distances"
+  }
+}

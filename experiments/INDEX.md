@@ -1,5 +1,7 @@
 # Индекс экспериментов
 
+[Готовность результатов к публикации и проверка шумовых повторов](runs/2026-12-26_publication-audit/README.md)
+
 ## Состояние и механизм перехода
 
 [6. Относительные движения речевого тракта](runs/2026-12-21_mechanical-moves/README.md) · [Протокол](../openspec/changes/awm-mechanical-moves/design.md) · [Физические эффекты](runs/2026-12-21_mechanical-moves/figures/mechanics.pdf) · [Перенос](runs/2026-12-21_mechanical-moves/figures/transfer.pdf)

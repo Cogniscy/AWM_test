@@ -1,0 +1,5 @@
+$env:PYTHONPATH='scripts;src'
+# Full extraction with archived local arrays in a separate checkout
+.venv-awm/Scripts/python.exe experiments/runs/2026-12-26_publication-audit/reproduce/repeats.py --extract
+# Replay from archived ratios alone
+.venv-awm/Scripts/python.exe experiments/runs/2026-12-26_publication-audit/reproduce/repeats.py
