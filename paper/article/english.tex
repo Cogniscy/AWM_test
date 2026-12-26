@@ -1,7 +1,7 @@
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Can Speech Embeddings Predict the Effects\\[3pt]
-of Articulatory Movements?\par}
+{\LARGE\bfseries Predicting the Effects of Articulatory\\[3pt]
+Movements from Speech Embeddings\par}
 \vspace{.55em}
 {\large A two-step test of state representations for acoustic world models}
 \end{center}
@@ -26,7 +26,7 @@ Our main experiment asks whether the initial embedding supports precise composit
 Self-supervised speech encoders learn from targets that vary in their treatment of acoustic detail. HuBERT predicts masked units~\cite{hsu2021hubert}, and ContentVec aims to separate content from speaker information~\cite{qian2022contentvec}. Speech-JEPA and WavJEPA provide predictive encoders for speech and audio~\cite{hamlet2026speechjepa,yuksel2025wavjepa}. Prediction from context can exploit regularities in naturally occurring sequences. Our test supplies an external command specifying how the sound source will change. We evaluate a particular layer and readout in each encoder.
 
 \paragraph{Articulatory information and vector operations.}
-Probing with electromagnetic articulography asks how well a representation encodes measured articulator positions~\cite{pollio2026bilingual}. Phonological vector arithmetic asks whether a difference between speech representations recurs across contrasts~\cite{choi2026phonologicalarithmetic}. These questions motivate two controls here. A mean displacement tests how far a recurring difference can take a predictor. A coarse representation of the initial posture tests whether predicting the correct alternative requires the fine detail of the recording.
+Probing with electromagnetic articulography asks how well a representation encodes measured articulator positions~\cite{pollio2026bilingual}. Phonological vector arithmetic asks whether a difference between speech representations recurs across contrasts~\cite{choi2026phonologicalarithmetic}. Our test combines a known intervention with an unobserved successor. The operator must predict the resulting embedding from the initial sound and reuse its prediction for a second movement. We use two controls to interpret success. A mean displacement tests how far a recurring difference can take a predictor. A coarse representation of the initial posture tests whether predicting the correct alternative requires the fine detail of the recording.
 
 \paragraph{Articulatory synthesis.}
 Articulatory phonology describes speech in terms of coordinated gestures~\cite{browman1992gestures}. A synthesizer gives us a more restricted but directly manipulable object. We use VocalTractLab~\cite{birkholz2025vtlmanual} to set control coordinates and generate repeated observations. The resulting interventions have a known interpretation in the simulator. We make no assumption that a speaker can move the corresponding anatomical structures independently.
@@ -87,7 +87,7 @@ Include steps after a full movement & No & F & FJ\\
 
 Each condition uses 512 labeled transitions. The partial and full conditions replace some root transitions with transitions from an altered posture. The full condition thus has access to composed examples on familiar pairs. We use J0 as a descriptive example throughout because it separates the controls and learns from isolated movements without additional rules. Our primary decision includes all ten conditions.
 
-\subsection{What information do the rules supply?}
+\subsection{Information supplied by the transition rules}
 
 We minimize mean squared error on observed steps. In four conditions we add the mean of three squared discrepancies between predicted states. Writing $T_u(z)=T(z,u)$ and using $u,v$ on different controls, the desired identities are
 \begin{align*}
@@ -115,7 +115,7 @@ For path $p$ and noise repeat $r$, let $e_{ptr}=\|\hat z_{ptr}-z_{ptr}\|_2/\tau$
 The target success rate is above 75\% of qualifying blocks. We use simultaneous 95\% Clopper--Pearson intervals with Bonferroni correction for 30 planned layer--condition combinations. A lower bound above 75\% supports success and an upper bound below 75\% supports failure. Paths share starts and commands, so path counts and results by control pair are descriptive. We record predictions before synthesizing the held-out target sounds.
 
 \section{Main results}
-\subsection{Which layers resolve the reference states?}
+\subsection{Separation of reference states across layers}
 
 \begin{table}[!htbp]\centering
 \caption{Resolution of the reference graph and primary result. The final two columns apply separately to each of the ten conditions. The upper bound concerns the proportion of successful blocks.}
@@ -166,7 +166,7 @@ Figure~\ref{fig:errors} shows that all ten conditions rank at least 80\% of held
 
 \section{Ablations and controls}
 
-\subsection{How much of the starting sound is necessary?}
+\subsection{Contribution of the individual starting sound}
 
 We first change one input at a time while retaining the original target. Swapping the two starting sounds eliminates all correct J0 choices. Reversing the first sign leaves 3 of 384 correct choices for ContentVec and 1 of 360 for Speech-JEPA. Reversing the second leaves one for each. The forecasts depend on all three inputs. This test leaves open how finely the operator resolves the initial posture.
 
@@ -189,7 +189,7 @@ Mean shift & 90/128 & 66/104\\
 
 The two group means preserve most correct choices (Table~\ref{tab:control}). Individual sound still improves precision. Across all qualifying blocks, replacing the sound with a mean raises endpoint error from 3.18 to 3.52 tolerance units for ContentVec and from 3.10 to 3.36 for Speech-JEPA. The individual input reduces mean error in 43 of 48 and 38 of 45 blocks, respectively. The control demonstrates a simple route to high ranking accuracy. It cannot identify the strategy that J0 learned.
 
-\subsection{Does the operator recover movement magnitude?}
+\subsection{Discrimination of movement magnitudes}
 
 We compare a first movement with a half-sized version from the same start. The two targets clear the separation criterion for 129 of 192 comparisons with ContentVec and 129 of 180 with Speech-JEPA. For each comparison we assign the two predictions to the two targets by minimizing summed squared distance. J0 assigns every resolvable pair correctly. A mean-shift control does equally well. J0 places both predictions within tolerance in only 14 and 15 of the 129 comparisons, respectively. Correct relative ordering is thus compatible with substantial error even for one movement.
 
@@ -199,7 +199,7 @@ The 90th percentile calibrates one distance. The trajectory criterion combines s
 
 Even a fresh observation of the true configuration can miss the threshold. This comparison provides a reference for interpreting zero successful blocks. It need not be a ceiling because a predictor could estimate the center of the noise distribution. The numerical 75\% target is a design choice whose practical meaning depends on the observation process.
 
-\subsection{Do consistency constraints improve composition?}
+\subsection{Effect of consistency constraints on composition}
 
 We find no significant improvement in trajectory accuracy from adding the rules in the embedding experiment. The planned family contains 36 paired two-sided sign tests with Bonferroni correction. Almost all block comparisons tie at zero, leaving little power to distinguish conditions. The continuous errors also give a mixed picture. For ContentVec the mean endpoint error increases from 3.18 to 3.32 units between J0 and J0R and decreases from 2.91 to 2.89 between J and JR.
 
@@ -239,13 +239,13 @@ The rules improve joint accuracy over step supervision for all nine inputs. The 
 
 \section{Discussion}
 
-\paragraph{What does correct ranking establish?}
+\paragraph{Interpretation of endpoint ranking.}
 The operator transfers enough structure to discriminate among the available outcomes. The held-out pairing is especially informative because the operator never saw the two tongue controls together. Yet the candidate set supplies eight true endpoints and the scoring rule asks only which is closest. A forecast may move in approximately the right direction and still miss the target by several times the variability of repeated observations. The two-mean control shows how little information about the initial sound may suffice when the alternatives are widely spaced.
 
-\paragraph{Where does precision fail?}
+\paragraph{Possible sources of prediction error.}
 Several explanations remain compatible with the evidence. Pooling can discard information about the current posture. The finite training set may sample too few local responses for a small operator to interpolate. Distances in a given layer may also emphasize details of the excitation that are irrelevant to articulatory changes. Providing the true intermediate state addresses error propagation but leaves all three explanations open. Our inference concerns a frozen layer paired with a specified operator, observation window and intervention distribution. It cannot establish the absence of articulatory information throughout an encoder.
 
-\paragraph{Which causal claim is justified?}
+\paragraph{Limits of causal inference.}
 We manipulate the simulator directly, so we can attribute the change in its output to a specified intervention while holding the starting posture and noise realization fixed. Whether a learned representation recovers the underlying mechanism is a separate question. Rules governing coordinate addition constrain how predictions relate to one another. The physical experiment shows that these constraints can help estimate a scalar consequence given the vowel. We find no corresponding evidence for precise vector trajectories. The results do not establish that the constraints are necessary, that each contributes independently or that an encoder has acquired a causal model.
 
 \paragraph{Scope and next test.}

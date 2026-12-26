@@ -1,6 +1,6 @@
 # Статья AWM
 
-[Can Speech Embeddings Predict the Effects of Articulatory Movements?](current.pdf) — английская рукопись для подачи, 11 страниц. [Основной файл](main.tex) и [текст статьи](article/english.tex). Формат одноколоночный, без привязки к конкретному изданию.
+[Predicting the Effects of Articulatory Movements from Speech Embeddings](current.pdf) — английская рукопись для подачи, 11 страниц. [Основной файл](main.tex) и [текст статьи](article/english.tex). Формат одноколоночный, без привязки к конкретному изданию.
 
 - [Механические движения](../experiments/runs/2026-12-21_mechanical-moves/README.md) — рисунки 1–2, таблицы 1–4. Воспроизведение рисунков из корня проекта в исследовательском окружении командой `python scripts/plot_paper_en.py`.
 - [Аудит результатов](../experiments/runs/2026-12-26_publication-audit/README.md) — сравнение шумовых повторов и границы выводов.

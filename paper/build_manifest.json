@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-12-26T12:05:49.048233+00:00",
+  "built_utc": "2026-12-26T12:10:40.068182+00:00",
   "sources": {
-    "article/english.tex": "9e1a37e99ad3512f8950f65040bab9b9d17e12db09af5d157b5cec7c13511ac1",
+    "article/english.tex": "2dad10896f3c6130d2e1fe9e3ba3790f3e8ccf9308de75f1b5ce131c752bdfdc",
     "article/mechanism.tex": "9430ccca181ffb9a25635876802a3c809733152f87392c6c5753c00b489c0be8",
     "article/physical.tex": "86493d077fdea8422bc26719419e4d45aa2e5c4f4e14225fe16a3ab3464917cd",
     "article/transfer.tex": "936c1fb75206eca5af3f03764b28c7d0193d188f1dc9096f84dd2c47470a72a1",
@@ -97,7 +97,7 @@
     "figures/vtl_tcy_dose.svg": "21bf268dd3a9153e0e3b69858afc5bf6ab0e223c60b026bb55a25c8f06d6f997",
     "figures/vtl_tcy_replication.pdf": "700dbdd0368676872cf59672e1c1a560d500ec98b74042d0d4f308a7aafa1ea3",
     "figures/vtl_tcy_replication.svg": "7b7f8596be9e47001b9e1cb900d76c6e621b455cc5d120b9b0b4f6287c2665b1",
-    "main.tex": "621cbef8897c234f472ff3290a7132e3902191879b097feafadeb524a6359a1a",
+    "main.tex": "c690a1a2213b6922f6085ecf081a433938704c393706fbd138197439cabaf98a",
     "main_ru.tex": "7124762b08fce9fb10e9a98055628d47accb253bca9dcc3c4aba1a63b83aa6c2",
     "next/representation_transfer.tex": "216813b57b73cc6832dd270ebd827974f7d25302518a243141415d87fa0b7d02",
     "references.bib": "55fb94ec1480a837190ab9aa6fa7f4ed30996a22c4c1a113b1dfec2d76dc5ac7",
@@ -141,7 +141,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "0aee457f8bd4c7385de22c87bad20edab5f836185c66f4ea902e54ac5213bb82",
+  "pdf_sha256": "e762e123b43285b3d0e29830b39c0747bca2c3ba77472ec7cfac274c629f8bbd",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
