@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "built_utc": "2026-12-26T12:10:40.068182+00:00",
+  "built_utc": "2026-12-26T12:51:57.115000+00:00",
   "sources": {
-    "article/english.tex": "2dad10896f3c6130d2e1fe9e3ba3790f3e8ccf9308de75f1b5ce131c752bdfdc",
+    "article/english.tex": "27c01c445a78ead48bb0464c61a779312cb75e45fb2dabfc9add4c5c316284fd",
     "article/mechanism.tex": "9430ccca181ffb9a25635876802a3c809733152f87392c6c5753c00b489c0be8",
     "article/physical.tex": "86493d077fdea8422bc26719419e4d45aa2e5c4f4e14225fe16a3ab3464917cd",
     "article/transfer.tex": "936c1fb75206eca5af3f03764b28c7d0193d188f1dc9096f84dd2c47470a72a1",
@@ -100,7 +100,7 @@
     "main.tex": "c690a1a2213b6922f6085ecf081a433938704c393706fbd138197439cabaf98a",
     "main_ru.tex": "7124762b08fce9fb10e9a98055628d47accb253bca9dcc3c4aba1a63b83aa6c2",
     "next/representation_transfer.tex": "216813b57b73cc6832dd270ebd827974f7d25302518a243141415d87fa0b7d02",
-    "references.bib": "55fb94ec1480a837190ab9aa6fa7f4ed30996a22c4c1a113b1dfec2d76dc5ac7",
+    "references.bib": "a1ad8e3b1829fc982f0737eef4c4ecaf8a5f7a8f6c57c4dc16dce251165307ce",
     "sections/additional_diagnostics.tex": "654bc62b74e2b317a009fd62854dc49d9b0e6f0bddba811e1648cf3f3c3d43ff",
     "sections/alternate_articulatory_synthesis.tex": "e056042ab1b1fb6e1bf29237d84806315c7966755e04ee61f40ea445277a6377",
     "sections/contentvec_articulatory_routes.tex": "6571990f38e3622f14badef1e8c581fee1962dea03949dd957dea1ed3f1d9049",
@@ -141,7 +141,7 @@
     "tables/formal_transition_sensitivity.tex": "81de693fd0e69b5105b8127c65f20c6c0386fb60bd78c593a1bcdbe6e4cb3fd6"
   },
   "pdf": "current.pdf",
-  "pdf_sha256": "e762e123b43285b3d0e29830b39c0747bca2c3ba77472ec7cfac274c629f8bbd",
+  "pdf_sha256": "155a72f130a9a9de42cb51695656ac4a9da5eb07e0a265da228d31e11591e3c3",
   "tools": {
     "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
     "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"

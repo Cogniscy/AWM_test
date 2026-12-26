@@ -234,6 +234,15 @@
       "bytes": 3462041,
       "retrieved_date": "2026-11-22",
       "analysis": "analysis/story2011tubetalker.md"
+    },
+    {
+      "citation_key": "shitov2023imitation",
+      "url": "https://mdpi-res.com/d_attachment/sensors/sensors-23-03437/article_deploy/sensors-23-03437.pdf?version=1679942972",
+      "file": "raw/shitov2023imitation.pdf",
+      "sha256": "e5ef55aed12f3941d7d9dfb146c4332cda50f935fec577e9eef62864366a447e",
+      "bytes": 1829523,
+      "retrieved_date": "2026-12-26",
+      "analysis": "analysis/shitov2023imitation.md"
     }
   ]
 }
