@@ -1,0 +1,269 @@
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Can Speech Embeddings Predict the Effects\\[3pt]
+of Articulatory Movements?\par}
+\vspace{.55em}
+{\large A two-step test of state representations for acoustic world models}
+\end{center}
+
+\begin{abstract}
+Can a speech embedding support precise prediction of how a sound will change after an articulatory intervention? We train external transition operators on frozen embeddings of synthesized vowels and withhold the combination of horizontal and vertical tongue movements. On this combination, an operator trained on isolated movements ranks the correct endpoint first among eight candidates on 122 of 128 paths for ContentVec and 102 of 104 for Speech-JEPA. Neither system predicts both steps within a tolerance calibrated from repeated synthesis on any of these paths. Replacing each initial embedding with one of two group means preserves most of the ranking accuracy. WavJEPA fails a prerequisite for resolving the reference states. In a separate experiment with known vowel identity, transition constraints improve joint prediction of second-resonance shifts by 9.35 percentage points on average across nine inputs. The results distinguish coarse transfer of action effects from precise prediction of individual trajectories.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose a speaker retracts the tongue and then changes lip protrusion. How will the sound change? The same movements can shift a vocal tract resonance by different amounts depending on the initial posture. A system that predicts the direction of the shift may still give a poor account of the effect on this particular sound.
+
+We study one capability that a speech world model would need to support such predictions. Given a brief sound and a sequence of actions, can a transition operator predict the representations of the sounds that would follow each action? We treat the speech encoder as a candidate source of state information. An external operator learns how to update this state. At the second step it has access only to its own prediction and the next command.
+
+Two design choices determine what success would mean. First, a command such as “replace the next vowel with /i/” already specifies part of the target. We instead express each command as a signed displacement of one articulatory control. We execute every program from two initial configurations and require distinguishable outcomes. Second, the correct outcome may be the nearest candidate even when the predicted vector lies far from any observed sound. We therefore score both candidate selection and absolute error relative to repeated synthesis.
+
+Our main experiment asks whether the initial embedding supports precise composition when two familiar controls occur together for the first time. We then examine how much information about the initial sound is needed for accurate selection. Finally, we test a narrower hypothesis about learning. If we give a predictor algebraic constraints on how actions combine, does its prediction of a physical consequence improve? We keep this experiment separate because its predictor receives the vowel identity and its target is a scalar.
+
+\section{Related work}
+
+\paragraph{Predictive speech representations.}
+Self-supervised speech encoders learn from targets that vary in their treatment of acoustic detail. HuBERT predicts masked units~\cite{hsu2021hubert}, and ContentVec aims to separate content from speaker information~\cite{qian2022contentvec}. Speech-JEPA and WavJEPA provide predictive encoders for speech and audio~\cite{hamlet2026speechjepa,yuksel2025wavjepa}. Prediction from context can exploit regularities in naturally occurring sequences. Our test supplies an external command specifying how the sound source will change. We evaluate a particular layer and readout in each encoder.
+
+\paragraph{Articulatory information and vector operations.}
+Probing with electromagnetic articulography asks how well a representation encodes measured articulator positions~\cite{pollio2026bilingual}. Phonological vector arithmetic asks whether a difference between speech representations recurs across contrasts~\cite{choi2026phonologicalarithmetic}. These questions motivate two controls here. A mean displacement tests how far a recurring difference can take a predictor. A coarse representation of the initial posture tests whether predicting the correct alternative requires the fine detail of the recording.
+
+\paragraph{Articulatory synthesis.}
+Articulatory phonology describes speech in terms of coordinated gestures~\cite{browman1992gestures}. A synthesizer gives us a more restricted but directly manipulable object. We use VocalTractLab~\cite{birkholz2025vtlmanual} to set control coordinates and generate repeated observations. The resulting interventions have a known interpretation in the simulator. We make no assumption that a speaker can move the corresponding anatomical structures independently.
+
+\section{Data and methods}
+\subsection{Stimuli and interventions}
+
+We use one VocalTractLab anatomy (JD2). The two starting postures are perturbed mixtures of /a/, /e/ and /u/ settings centered on weights $(.62,.15,.23)$ and $(.12,.70,.18)$, respectively. Let $q$ denote a configuration and $d$ a command in percentage points of each control's range. The simulator receives
+\[
+  q'_j=q_j+\frac{d_j}{100}(q_{j,\max}-q_{j,\min}).
+\]
+Each command changes one coordinate. The nominal magnitudes are 10 for horizontal tongue body position (TCX), 12 for vertical position (TCY) and 22 for lip protrusion (LP). The operator receives $u$, the three components of $d$ divided by their respective nominal magnitudes. It receives neither $q$ nor the final coordinates.
+
+Figure~\ref{fig:response} illustrates the remaining uncertainty. In the first test block, displacements of $-10.24$ on TCX and $-22.25$ on LP reduce the second resonance by 202~Hz from one posture and 57~Hz from the other. Across all 192 matched programs, the median absolute difference between the two shifts is 59.35~Hz. It exceeds 30~Hz in 133 pairs. The shifts always have the same sign within a pair. This stimulus set thus tests differences in magnitude more directly than differences in direction. The resonance measurements serve only to characterize the stimuli in this experiment.
+
+\fig{en_response}{Dependence of resonance shifts on the starting posture. (A) Net shifts for the first test program. (B) Number of programs for which the two shifts differ by more than the value on the horizontal axis. The 30~Hz marker is descriptive. Four programs share each block's starting postures.}{fig:response}
+
+\subsection{Paths and data partitions}
+
+A block fixes two starts, an ordered pair of distinct controls and their displacement magnitudes. Both signs of each movement are possible. The block contains two roots, four intermediate states and eight endpoints. Its eight paths vary in the start, the first sign and the second sign. For any one program, the command sequence alone leaves two possible endpoints. Each start also has four possible continuations.
+
+Independent coordinate additions commute. Counting both orders from the same start as distinct alternatives would assign different labels to the same endpoint. We place the reverse order in separate blocks with new starts. Within a block we check the separation of every pair of states before scoring predictions.
+
+We allocate 64 blocks to training, eight to development, 24 to calibration and 48 to testing. Training uses one noise realization per block. Calibration and testing use two, each shared across the states in a block. Training pairs one tongue control with LP. We exclude TCX with TCY from training, including the consistency loss. Training magnitudes use multipliers of 0.60, 0.79, 1.10 and 1.20 of the nominal values. Test multipliers are drawn uniformly from $[0.94,1.06]$.
+
+The test contains 16 blocks for each unordered pair, eight in each order. All test blocks use new postures and magnitudes. The 16 tongue-only blocks additionally require transfer to a new pairing of axes. We call the other pairs familiar even when a particular operator saw only isolated movements.
+
+\subsection{Representations and transition operators}
+
+From each sustained sound we retain 300~ms (110--410~ms), resample from 48 to 16~kHz, average the selected layer's frames and normalize the vector to unit length. We use ContentVec layer 0, Speech-JEPA layer 3 and WavJEPA layer 12. Each step represents a separately rendered steady state. The sequence tracks changes in configuration and contains no observation of the movement itself.
+
+Let $z_0,z_1,z_2$ be the resulting vectors. An operator $T$ predicts
+\[
+ \hat z_1=T(z_0,u_1),\qquad \hat z_2=T(\hat z_1,u_2).
+\]
+We compare a shared residual network with an alternative that allocates one hidden block to each control. With $N(x)=x/\|x\|_2$, the latter computes
+\[
+ T(z,u)=N\left(z+\sum_{j=1}^3 u_j h_j(z,u)\right).
+\]
+Only the active control contributes to the update. Each $h_j$ can depend on both the state and the dose. This structure makes a zero command an identity and allows the response to vary with posture. The shared network instead adds a single learned residual $h(z,u)$ before normalization.
+
+\begin{table}[!htbp]\centering
+\caption{Ten training conditions. Additional supervision changes where a training transition starts.}
+\label{tab:modes}
+\small
+\begin{tabular}{lccc}
+\toprule
+Supervised transitions & Rules & Shared & By control\\
+\midrule
+Single movements from roots & No & D1 & J0\\
+Single movements from roots & Yes & D2 & J0R\\
+Include steps after a half movement & No & V & J\\
+Include steps after a half movement & Yes & VR & JR\\
+Include steps after a full movement & No & F & FJ\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each condition uses 512 labeled transitions. The partial and full conditions replace some root transitions with transitions from an altered posture. The full condition thus has access to composed examples on familiar pairs. We use J0 as a descriptive example throughout because it separates the controls and learns from isolated movements without additional rules. Our primary decision includes all ten conditions.
+
+\subsection{What information do the rules supply?}
+
+We minimize mean squared error on observed steps. In four conditions we add the mean of three squared discrepancies between predicted states. Writing $T_u(z)=T(z,u)$ and using $u,v$ on different controls, the desired identities are
+\begin{align*}
+ T_{-u}(T_u(z)) &= z,\\
+ T_{u/2}(T_{u/2}(z)) &= T_u(z),\\
+ T_v(T_u(z)) &= T_u(T_v(z)).
+\end{align*}
+These identities constrain the relation between predictions. They supply no measured endpoint for a new combination. For example, in an unconstrained vector space the family $S_u(z)=z+Mu$ satisfies all three identities for every matrix $M$. Even the identity map satisfies them on the unit sphere. Consequently the rules alone identify neither the direction nor the size of the acoustic response.
+
+The identities hold for independent additions to simulator coordinates within range. Their validity after acoustic encoding is an empirical question. If two postures have the same embedding and different successors under a common action, a deterministic operator cannot produce both successors. This ambiguity would limit even an operator trained with exact physical rules.
+
+\subsection{Calibration, scoring and inference}
+
+For each layer we set $\tau$ to the 90th percentile of Euclidean distances between noise repeats of the same state on calibration data. A block qualifies if each of its $\binom{14}{2}=91$ distinct state pairs has distance greater than $2\tau$ under all four pairings of repeats. This makes the acceptance regions disjoint. A layer needs at least 18 of 24 calibration blocks and 36 of 48 test blocks to support a decision.
+
+This geometry bounds what an incomplete predictor can achieve. For a fixed program a deterministic prediction without the start can fall inside at most one of two endpoint regions. Across a block it can hit at most four of eight endpoints. Omitting either sign gives the same bound. A predictor with only the start can hit at most two. These bounds concern the information needed to separate alternatives. A single bit identifying the start within a pair may suffice for that purpose.
+
+For path $p$ and noise repeat $r$, let $e_{ptr}=\|\hat z_{ptr}-z_{ptr}\|_2/\tau$ at step $t$. We use three complementary scores.
+\begin{itemize}
+\item A trajectory is accurate if $\max_{t,r}e_{ptr}\leq 1$. A block succeeds if at least six of its eight trajectories are accurate.
+\item An endpoint ranks first if it is strictly closer to the prediction than each of the other seven endpoints in the same block for each repeat. Candidates enter only at scoring time.
+\item Mean endpoint error averages $e_{p2r}$ over paths and repeats. It retains differences between predictions even when both miss the tolerance.
+\end{itemize}
+
+The target success rate is above 75\% of qualifying blocks. We use simultaneous 95\% Clopper--Pearson intervals with Bonferroni correction for 30 planned layer--condition combinations. A lower bound above 75\% supports success and an upper bound below 75\% supports failure. Paths share starts and commands, so path counts and results by control pair are descriptive. We record predictions before synthesizing the held-out target sounds.
+
+\section{Main results}
+\subsection{Which layers resolve the reference states?}
+
+\begin{table}[!htbp]\centering
+\caption{Resolution of the reference graph and primary result. The final two columns apply separately to each of the ten conditions. The upper bound concerns the proportion of successful blocks.}
+\label{tab:gate}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Layer & $\tau$ & Calibration & Test & Successes & Upper bound\\
+\midrule
+ContentVec L0 & .06141 & 24/24 & 48/48 & 0/48 & 13.73\%\\
+Speech-JEPA L3 & .05536 & 22/24 & 45/48 & 0/45 & 14.58\%\\
+WavJEPA L12 & .14947 & 0/24 & 0/48 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ContentVec resolves all test blocks. Speech-JEPA loses three blocks, all from the held-out pairing, leaving 13 for that comparison. WavJEPA fails the separation check even for the two starting states in every test block. Its tolerance is large relative to the distances between states. We cannot assign a transfer result to this layer under the protocol.
+
+\subsection{Precise trajectories are rare}
+
+No condition reaches six accurate trajectories in any qualifying block (Table~\ref{tab:gate}). Both upper bounds lie far below the criterion. Across all ten conditions, the sole accurate trajectory occurs with ContentVec and FJ, the operator with separate control blocks and full examples on familiar pairs. It accounts for one of 384 paths in that condition.
+
+The first movement is already difficult. J0 predicts the intermediate state within tolerance on both repeats for 53 of 192 distinct first steps with ContentVec and 42 of 180 with Speech-JEPA. Supplying the observed intermediate vector to J0 at the second step yields zero accurate endpoints for both layers. Accumulation of first-step errors therefore cannot fully explain the failure.
+
+\subsection{Endpoint ranking remains high}
+
+\begin{table}[!htbp]\centering
+\caption{J0 predictions by exposure to the pair of controls. Each row counts paths. Error is the mean distance to the true endpoint in units of $\tau$.}
+\label{tab:ranking}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Layer & Pair & Ranked first & Accurate trajectory & Error\\
+\midrule
+ContentVec & Familiar & 256/256 & 0/256 & 2.73\\
+           & Held out & 122/128 & 0/128 & 4.09\\
+Speech-JEPA & Familiar & 256/256 & 0/256 & 2.78\\
+            & Held out & 102/104 & 0/104 & 3.88\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+J0 selects the correct endpoint on every familiar path and misses just eight choices across the two held-out subsets (Table~\ref{tab:ranking}). Its average endpoint error across all eligible blocks is $3.18\tau$ for ContentVec and $3.10\tau$ for Speech-JEPA. For each of the ten conditions in each layer, mean error is higher on the tongue-only combination. The controls themselves also change across subsets, so this difference cannot be attributed solely to withholding a pair.
+
+\fig{en_errors}{Ranking versus prediction error. Each symbol summarizes one condition from Table~\ref{tab:modes} on one subset. Rings highlight J0. Some symbols overlap. The dashed line marks one tolerance unit. The vertical scale starts at 78\%. The held-out subset also changes which controls move.}{fig:errors}
+
+Figure~\ref{fig:errors} shows that all ten conditions rank at least 80\% of held-out endpoints first, yet their mean errors on this subset range from $3.74\tau$ to $5.06\tau$. Pooling both subsets for Speech-JEPA, J0 and FJ each rank 358 of 360 endpoints first. Their mean errors differ by about $0.60\tau$. A selection score near saturation obscures that difference, while the strict trajectory score assigns both systems zero.
+
+\section{Ablations and controls}
+
+\subsection{How much of the starting sound is necessary?}
+
+We first change one input at a time while retaining the original target. Swapping the two starting sounds eliminates all correct J0 choices. Reversing the first sign leaves 3 of 384 correct choices for ContentVec and 1 of 360 for Speech-JEPA. Reversing the second leaves one for each. The forecasts depend on all three inputs. This test leaves open how finely the operator resolves the initial posture.
+
+We therefore perform a retrospective control. We compute two mean starting vectors from training data and replace each test embedding with the mean for its group. The assignment uses privileged information about which start has the larger horizontal tongue coordinate within its pair. The control asks how well a coarse label could do if supplied without error.
+
+\begin{table}[!htbp]\centering
+\caption{Correct choices on the held-out tongue pair. The group mean replaces the initial sound in J0. The mean-shift control retains the individual sound and uses average action effects.}
+\label{tab:control}
+\small
+\begin{tabular}{lrr}
+\toprule
+Predictor & ContentVec & Speech-JEPA\\
+\midrule
+J0 with individual sound & 122/128 & 102/104\\
+J0 with group mean & 117/128 & 101/104\\
+Mean shift & 90/128 & 66/104\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two group means preserve most correct choices (Table~\ref{tab:control}). Individual sound still improves precision. Across all qualifying blocks, replacing the sound with a mean raises endpoint error from 3.18 to 3.52 tolerance units for ContentVec and from 3.10 to 3.36 for Speech-JEPA. The individual input reduces mean error in 43 of 48 and 38 of 45 blocks, respectively. The control demonstrates a simple route to high ranking accuracy. It cannot identify the strategy that J0 learned.
+
+\subsection{Does the operator recover movement magnitude?}
+
+We compare a first movement with a half-sized version from the same start. The two targets clear the separation criterion for 129 of 192 comparisons with ContentVec and 129 of 180 with Speech-JEPA. For each comparison we assign the two predictions to the two targets by minimizing summed squared distance. J0 assigns every resolvable pair correctly. A mean-shift control does equally well. J0 places both predictions within tolerance in only 14 and 15 of the 129 comparisons, respectively. Correct relative ordering is thus compatible with substantial error even for one movement.
+
+\subsection{Sensitivity to synthesis noise}
+
+The 90th percentile calibrates one distance. The trajectory criterion combines several distances, and the block criterion combines paths. To measure how demanding this is, we retrospectively substitute one synthesis repeat for the other at both steps using the original tolerance. The comparison succeeds on 307 of 384 trajectories and 35 of 48 blocks for ContentVec and on 295 of 360 trajectories and 35 of 45 blocks for Speech-JEPA.
+
+Even a fresh observation of the true configuration can miss the threshold. This comparison provides a reference for interpreting zero successful blocks. It need not be a ceiling because a predictor could estimate the center of the noise distribution. The numerical 75\% target is a design choice whose practical meaning depends on the observation process.
+
+\subsection{Do consistency constraints improve composition?}
+
+We find no significant improvement in trajectory accuracy from adding the rules in the embedding experiment. The planned family contains 36 paired two-sided sign tests with Bonferroni correction. Almost all block comparisons tie at zero, leaving little power to distinguish conditions. The continuous errors also give a mixed picture. For ContentVec the mean endpoint error increases from 3.18 to 3.32 units between J0 and J0R and decreases from 2.91 to 2.89 between J and JR.
+
+\section{A separate test of physical prediction}
+\label{sec:physical}
+
+We next ask whether the same types of constraint can improve prediction of a physical quantity with a common scale across encoders. This experiment supplies vowel identity and asks for the change in the second vocal tract resonance in hertz. It uses a different set of JD2 configurations around /a/, /i/ and /u/. The comparison of interest is between training objectives at fixed input.
+
+We standardize each input and project it onto up to 32 variance-scaled principal components estimated on training starts. A network with a tanh hidden layer takes the projected state, a one-hot vowel code, and signed and absolute command values. Its output for the active control is multiplied by the signed dose. Each step predicts both an update to the projected state and a resonance shift in units of 100~Hz. We add the two predicted shifts to obtain the total and apply the consistency penalties to both outputs.
+
+We train on 216 blocks and compare step supervision alone, step supervision with tuned $L_2$ regularization, and step supervision with the three consistency penalties. We select the regularization coefficient separately for each input from five values on a pilot set. The nine inputs comprise acoustic features, MFCCs, ContentVec, HuBERT-Soft~\cite{vanniekerk2021soft}, CPC, WavLM~\cite{chen2021wavlm}, MMS~\cite{pratap2023mms}, Speech-JEPA and WavJEPA. Each uses five initializations. We fix forecasts before evaluating physical targets on 288 new configurations, of which 287 are valid for the selected movements.
+
+For a vertical tongue displacement of $-6$ and a lip displacement of $+9$ in percentage points of control range, the two orders give the same physical endpoint. Here we deliberately use them as repeated predictions of one target $D$. Denote the predicted shifts by $a$ and $b$. Joint success requires
+\[
+  \max\{|a-D|,|b-D|,|a-b|\}\leq 15\ \mathrm{Hz}.
+\]
+This tolerance specifies physical accuracy and carries no claim about perceptual discrimination. Because the score rewards agreement, we also report absolute error relative to the physical target.
+
+\begin{table}[!htbp]\centering
+\caption{Physical prediction averaged over nine inputs. Differences compare the rules with each baseline. Positive error reductions indicate closer predictions. Brackets give simultaneous 95\% intervals.}
+\label{tab:physical}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Training & Joint success & Gain (percentage points) & Error reduction (Hz)\\
+\midrule
+Step only & 45.17\% & 9.35 [8.19, 10.48] & 0.86 [0.55, 1.15]\\
+Tuned $L_2$ & 49.69\% & 4.83 [3.21, 6.45] & 1.77 [1.36, 2.18]\\
+Rules & 54.51\% & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use 40,000 paired bootstrap resamples of configurations within vowels, averaging over noise repeats and initializations within configuration and weighting vowels equally. Intervals use a Bonferroni correction for four comparisons conditional on the fitted models. We compute contrasts before rounding.
+
+The rules improve joint accuracy over step supervision for all nine inputs. The mean gain is 9.35 percentage points (Table~\ref{tab:physical}). When each order is scored separately, accuracy rises from 62.49\% to 64.81\%. Agreement contributes substantially to the joint result, although absolute error also decreases. Tuned $L_2$ yields higher joint point estimates than the rules for both JEPA inputs. These data support an average benefit for this scalar task and leave its specificity to the proposed rules unresolved.
+
+\section{Discussion}
+
+\paragraph{What does correct ranking establish?}
+The operator transfers enough structure to discriminate among the available outcomes. The held-out pairing is especially informative because the operator never saw the two tongue controls together. Yet the candidate set supplies eight true endpoints and the scoring rule asks only which is closest. A forecast may move in approximately the right direction and still miss the target by several times the variability of repeated observations. The two-mean control shows how little information about the initial sound may suffice when the alternatives are widely spaced.
+
+\paragraph{Where does precision fail?}
+Several explanations remain compatible with the evidence. Pooling can discard information about the current posture. The finite training set may sample too few local responses for a small operator to interpolate. Distances in a given layer may also emphasize details of the excitation that are irrelevant to articulatory changes. Providing the true intermediate state addresses error propagation but leaves all three explanations open. Our inference concerns a frozen layer paired with a specified operator, observation window and intervention distribution. It cannot establish the absence of articulatory information throughout an encoder.
+
+\paragraph{Which causal claim is justified?}
+We manipulate the simulator directly, so we can attribute the change in its output to a specified intervention while holding the starting posture and noise realization fixed. Whether a learned representation recovers the underlying mechanism is a separate question. Rules governing coordinate addition constrain how predictions relate to one another. The physical experiment shows that these constraints can help estimate a scalar consequence given the vowel. We find no corresponding evidence for precise vector trajectories. The results do not establish that the constraints are necessary, that each contributes independently or that an encoder has acquired a causal model.
+
+\paragraph{Scope and next test.}
+All interventions use a single anatomy and steady vowels. The two noise repeats capture only one source of variability. The fixed balance of control pairs and orders also limits the interpretation of the binomial intervals, which condition on the fitted systems and the assumed block model. A stronger test would select nearby starts within a posture group that produce reliably different responses to the same action. Comparing individual predictions with group means and local neighbors on such starts would test the contribution of fine state information. Other anatomies and continuous gestures would be needed to assess generalization to natural speech.
+
+\section{Conclusion}
+
+For two resolvable speech representations, a learned operator could usually identify the outcome of an unseen combination of tongue movements among eight alternatives. Neither representation paired with any tested operator met the block criterion for precise two-step prediction. The third representation could not resolve the reference graph at the calibrated scale. Explicit transition rules improved a separate physical prediction task on average. Together these findings motivate reporting candidate selection, absolute prediction error and sensitivity to the starting state separately when evaluating acoustic world models.
+
+\appendix
+\section{Implementation and reproducibility}
+
+\paragraph{Training.}
+The shared network uses 144 GELU units. The alternative uses three groups of 48 units. Both take the concatenated state and normalized command as input. For each of 128 training starts we include the two signs of the first command and the two signs of the second. The latter two examples start at the root, after half of the first movement, or after a full first movement according to Table~\ref{tab:modes}. We train with Adam at a learning rate of 0.001 for 1,000 updates with batches of 128. Seeds 17, 42 and 2026 yield 90 fits across the three layers and ten conditions. Each fit generates its own trajectory. We average predictions across seeds at each step and normalize the mean before scoring.
+
+\paragraph{Evidence and data availability.}
+The project archive contains the stimulus generation and scoring scripts, prediction manifests and numerical tables. The mechanical intervention study records the prediction freeze at revision \texttt{6b85820}. The separate resonance study records its freeze at \texttt{d375134}. The group-mean comparison and the repeated-synthesis analysis are retrospective. Recreating the embeddings requires VocalTractLab and the corresponding pretrained checkpoints.
+
+\bibliographystyle{plain}
+{\renewcommand{\baselinestretch}{1.0}\footnotesize\bibliography{references}}
+\end{document}

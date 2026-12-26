@@ -125,6 +125,10 @@
     }
   ],
   "reproducibility": {
-    "level": "per-node repeat distances"
+    "level": "per-node repeat distances",
+    "limitations": [
+      "Retrospective comparison of two noise realizations on the same JD2 anatomy.",
+      "Archived distances support rescoring but cannot reconstruct waveforms or embeddings."
+    ]
   }
 }

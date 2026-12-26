@@ -5,12 +5,11 @@
 }{\setmainfont{DejaVu Serif}}
 \IfFileExists{C:/Windows/Fonts/arial.ttf}{\setsansfont{arial.ttf}[Path=C:/Windows/Fonts/,BoldFont=arialbd.ttf]}{\setsansfont{DejaVu Sans}}
 \usepackage{polyglossia}
-\setdefaultlanguage{russian}
-\setotherlanguage{english}
+\setdefaultlanguage{english}
 \usepackage[margin=25mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Проверка акустических представлений как состояний модели мира},pdfauthor={Проект AWM}}
+\hypersetup{pdftitle={Can Speech Embeddings Predict the Effects of Articulatory Movements?}}
 \definecolor{accent}{HTML}{135B60}
 \renewcommand{\topfraction}{.93}
 \renewcommand{\bottomfraction}{.82}
@@ -26,19 +25,4 @@
   \includegraphics[width=\linewidth]{figures/#1.pdf}
   \small\caption{#2}\label{#3}\end{figure}}
 \newcommand{\F}{F_{2}}
-\begin{document}
-\begin{center}
-{\small\color{accent}\sffamily ПРОЕКТ AWM\quad / \quad РАБОЧАЯ РЕДАКЦИЯ\quad / \quad ДЕКАБРЬ 2026}\par\vspace{1.1em}
-{\LARGE\bfseries Проверка акустических представлений\\[3pt] как состояний модели мира\par}
-\vspace{.55em}
-{\large Прогноз последствий артикуляционных действий}
-\end{center}
-\begin{abstract}
-Можно ли по представлению звука предсказать, как изменится звучание после двух заданных движений речевого тракта? Мы заморозили акустические энкодеры и обучили внешние операторы на одиночных движениях в синтезаторе VocalTractLab. Для 28 из 52 сочетаний представления и маршрута удалось установить различимый эталон. В каждом из 28 случаев операторы дали 0 точных двухшаговых прогнозов из 48. В отдельном опыте проверили, помогают ли правила выполнения движений предсказывать сдвиг второго резонанса. При новых величинах смещений правила повысили совместную точность двух порядков на всех девяти входах, в среднем с 45,17 до 54,51\%. Лучший результат с правилами составил 64,48\% при ориентире 75\%. Перенос отдельных изменений и выигрыш от правил совместимы с недостаточной точностью композиции.
-\end{abstract}
-\input{article/transfer}
-\input{article/physical}
-\input{article/mechanism}
-\bibliographystyle{plain}
-{\renewcommand{\baselinestretch}{1.0}\footnotesize\bibliography{references}}
-\end{document}
+\input{article/english}
